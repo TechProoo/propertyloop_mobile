@@ -2,11 +2,15 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   AppState,
+  Image,
   Pressable,
   ScrollView,
   Text,
   View,
 } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { LinearGradient } from "expo-linear-gradient";
+import { StatusBar } from "expo-status-bar";
 import { Redirect, router, useFocusEffect, type Href } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,6 +19,13 @@ import { useAuth } from "@/context/auth";
 import { Alert } from "@/lib/dialog";
 
 const RETURN_URL = "propertyloopmobile://agent-billing";
+const INK = "#172b22";
+const GREEN = "#204f39";
+const features = [
+  { icon: "business-outline", label: "Manage your property listings" },
+  { icon: "chatbubbles-outline", label: "Follow up with leads and viewings" },
+  { icon: "stats-chart-outline", label: "Track listing performance" },
+] as const;
 
 export default function AgentBillingScreen() {
   const { user, status, refreshUser, signOut } = useAuth();
@@ -132,77 +143,173 @@ export default function AgentBillingScreen() {
   const amount = ((subscription?.amountKobo ?? 5_000_000) / 100).toLocaleString(
     "en-NG",
   );
+  const renewalOff = active && subscription?.status === "CANCELLED";
+  const planStatus = !subscription
+    ? error
+      ? "Billing unavailable"
+      : "Loading"
+    : renewalOff
+      ? "Renewal off"
+      : active
+        ? "Active"
+        : subscription.pendingReference
+          ? "Checkout started"
+          : "Access required";
+  const settings = () => router.push("/settings" as Href);
 
   return (
-    <SafeAreaView className="flex-1 bg-cream">
+    <SafeAreaView className="flex-1 bg-[#f3f5ee]">
+      <StatusBar style="dark" />
       <ScrollView
         contentContainerStyle={{
           flexGrow: 1,
-          justifyContent: "center",
-          padding: 24,
+          paddingHorizontal: 20,
+          paddingBottom: 28,
         }}
       >
-        <Text className="font-serif text-[32px] text-ink">
-          Agent subscription
-        </Text>
-        <View className="mt-5 gap-4 rounded-3xl border border-black/10 bg-white p-5">
-          <Text className="font-sans-bold text-[25px] text-ink">
-            ₦{amount} / month
-          </Text>
-          <Text className="font-sans text-[15px] leading-6 text-ink-2">
-            {active && subscription?.accessUntil
-              ? `Agent access is active until ${new Date(subscription.accessUntil).toLocaleDateString("en-NG")}.`
-              : "An active subscription is required to use your agent account on the app and website."}
-          </Text>
-          <Text className="font-sans text-[14px] text-ink-2">
-            {subscription?.status === "CANCELLED" && active
-              ? "Automatic renewal is off."
-              : "The plan renews monthly through Paystack. You can turn off renewal in Billing."}
-          </Text>
-          {busy && <ActivityIndicator color="#1f6f43" />}
-          {(active || subscription) && (
+        <View className="mx-auto w-full max-w-[500px]">
+          <View className="mb-6 flex-row items-center justify-between border-b border-[#dce5db] pb-3 pt-1">
+            <Image
+              source={require("../assets/images/logo.png")}
+              accessibilityLabel="PropertyLoop"
+              style={{ width: 114, height: 48 }}
+              resizeMode="contain"
+            />
             <Pressable
               accessibilityRole="button"
+              accessibilityLabel="Account settings"
               disabled={busy}
-              className="items-center rounded-full bg-[#1f6f43] px-5 py-3.5 disabled:opacity-50"
+              onPress={settings}
+              className="h-11 w-11 items-center justify-center rounded-full border border-[#dce5db] bg-[#fcfdf9] active:bg-[#e6eee3]"
+            >
+              <Ionicons name="settings-outline" size={19} color={GREEN} />
+            </Pressable>
+          </View>
+
+          <Text
+            accessibilityRole="header"
+            className="font-sans-bold text-[30px] leading-9 tracking-tight text-[#172b22]"
+          >
+            Agent subscription
+          </Text>
+          <Text className="mb-5 mt-1.5 font-sans text-[14px] leading-5 text-[#53645b]">
+            One subscription gives you agent access on the app and website.
+          </Text>
+
+          <LinearGradient
+            colors={["#285941", "#143b2d"]}
+            start={{ x: 1, y: 0 }}
+            end={{ x: 0, y: 1 }}
+            style={{ borderRadius: 24, padding: 20 }}
+          >
+            <View className="flex-row flex-wrap items-center justify-between gap-2">
+              <Text className="font-sans-semibold text-[15px] text-[#fffdf5]">
+                Monthly plan
+              </Text>
+              <Text
+                accessibilityLiveRegion="polite"
+                className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 font-sans-semibold text-[11px] text-[#e5f1df]"
+              >
+                {planStatus}
+              </Text>
+            </View>
+            <Text className="mt-3 font-sans-bold text-[44px] tracking-tight text-[#fffdf5]">
+              ₦{amount}
+              <Text className="font-sans text-[15px] tracking-normal text-[#dceadd]">
+                {" "}
+                / month
+              </Text>
+            </Text>
+            <Text className="mb-4 mt-1 font-sans text-[13px] leading-5 text-[#dceadd]">
+              {active && subscription?.accessUntil
+                ? `Access through ${new Date(subscription.accessUntil).toLocaleDateString("en-NG", { dateStyle: "medium" })}.`
+                : "Renews monthly. Turn off automatic renewal anytime in Billing."}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityState={{ disabled: busy || !subscription, busy }}
+              disabled={busy || !subscription}
+              className="min-h-[50px] flex-row items-center justify-between gap-3 rounded-xl bg-[#ebf3d9] px-4 py-3 active:bg-[#f7faee] disabled:opacity-70"
               onPress={
                 active
                   ? () => router.replace("/(agent-tabs)" as Href)
                   : checkout
               }
             >
-              <Text className="font-sans-bold text-white">
+              <Text className="flex-shrink font-sans-bold text-[14px] text-[#163d2e]">
                 {active
                   ? "Go to dashboard"
                   : subscription?.pendingReference
                     ? "Resume checkout"
                     : "Subscribe with Paystack"}
               </Text>
+              {busy || (!subscription && !error) ? (
+                <ActivityIndicator size="small" color={GREEN} />
+              ) : (
+                <Ionicons name="arrow-forward" size={19} color={GREEN} />
+              )}
             </Pressable>
-          )}
-          {canCancel && (
-            <BillingAction
-              title="Turn off auto-renewal"
-              disabled={busy}
-              onPress={confirmCancel}
-            />
-          )}
-          <BillingAction
-            title="Refresh billing"
-            disabled={busy}
-            onPress={checkPayment}
-          />
-          <BillingAction
-            title="Account settings"
-            disabled={busy}
-            onPress={() => router.push("/settings" as Href)}
-          />
-          <BillingAction title="Sign out" disabled={busy} onPress={leave} />
+            <View className="mt-3 flex-row items-center justify-center gap-1.5">
+              <Ionicons name="lock-closed-outline" size={13} color="#dceadd" />
+              <Text className="font-sans text-[11px] text-[#dceadd]">
+                Payments are processed by Paystack
+              </Text>
+            </View>
+          </LinearGradient>
+
           {error ? (
-            <Text accessibilityRole="alert" className="text-sm text-red-700">
-              {error}
-            </Text>
+            <View className="mt-3 flex-row items-start gap-2 rounded-xl bg-[#fff0e9] p-3">
+              <Ionicons name="alert-circle-outline" size={17} color="#922f20" />
+              <Text
+                accessibilityRole="alert"
+                className="flex-1 font-sans text-[13px] leading-5 text-[#922f20]"
+              >
+                {error}
+              </Text>
+            </View>
           ) : null}
+
+          <View className="mt-4 rounded-2xl border border-[#dce5db] bg-[#fcfdf9] px-4 py-3.5">
+            <Text
+              accessibilityRole="header"
+              className="mb-1 font-sans-bold text-[15px] text-[#172b22]"
+            >
+              What’s included
+            </Text>
+            {features.map(({ icon, label }) => (
+              <View key={icon} className="flex-row items-center gap-3 py-2">
+                <View className="h-8 w-8 items-center justify-center rounded-lg bg-[#e9f0e4]">
+                  <Ionicons name={icon} size={17} color={GREEN} />
+                </View>
+                <Text className="flex-1 font-sans-semibold text-[13px] text-[#273d31]">
+                  {label}
+                </Text>
+              </View>
+            ))}
+          </View>
+
+          <View className="mt-3">
+            <BillingAction
+              icon="refresh-outline"
+              title="Refresh billing"
+              disabled={busy}
+              onPress={checkPayment}
+            />
+            {canCancel && (
+              <BillingAction
+                icon="calendar-outline"
+                title="Turn off auto-renewal"
+                disabled={busy}
+                onPress={confirmCancel}
+              />
+            )}
+            <BillingAction
+              icon="log-out-outline"
+              title="Sign out"
+              disabled={busy}
+              onPress={leave}
+            />
+          </View>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -210,10 +317,12 @@ export default function AgentBillingScreen() {
 }
 
 function BillingAction({
+  icon,
   title,
   disabled,
   onPress,
 }: {
+  icon: keyof typeof Ionicons.glyphMap;
   title: string;
   disabled: boolean;
   onPress: () => void;
@@ -222,10 +331,17 @@ function BillingAction({
     <Pressable
       accessibilityRole="button"
       disabled={disabled}
-      className="items-center py-2"
+      className="min-h-[44px] flex-row items-center gap-3 rounded-lg px-2 active:bg-[#e6eee3] disabled:opacity-60"
       onPress={onPress}
     >
-      <Text className="font-sans-semibold text-[#1f6f43]">{title}</Text>
+      <Ionicons name={icon} size={18} color={GREEN} />
+      <Text
+        className="flex-1 font-sans-semibold text-[13px]"
+        style={{ color: INK }}
+      >
+        {title}
+      </Text>
+      <Ionicons name="chevron-forward" size={15} color="#62796b" />
     </Pressable>
   );
 }
