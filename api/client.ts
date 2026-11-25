@@ -36,6 +36,11 @@ api.interceptors.request.use((config) => {
 // isn't replayed (which the backend would flag as reuse).
 
 let onSessionExpired: (() => void) | null = null;
+let onAgentSubscriptionRequired: (() => void) | null = null;
+
+export function setOnAgentSubscriptionRequired(cb: (() => void) | null) {
+  onAgentSubscriptionRequired = cb;
+}
 
 /** Let the auth context react when the session can no longer be refreshed. */
 export function setOnSessionExpired(cb: (() => void) | null) {
@@ -83,6 +88,9 @@ api.interceptors.response.use(
       | (typeof error.config & { _retry?: boolean })
       | undefined;
     const status = error.response?.status;
+    if (status === 402 && error.response?.data?.code === "AGENT_SUBSCRIPTION_REQUIRED") {
+      onAgentSubscriptionRequired?.();
+    }
     const url = original?.url || "";
     const isAuthCall =
       url.includes("/auth/refresh") ||

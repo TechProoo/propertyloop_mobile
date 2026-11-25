@@ -78,7 +78,7 @@ export function JoinPartnerPrompt() {
 
           <View className="gap-2.5 mt-5">
             {[
-              "Free to join, free to list",
+              "Agent access with your PropertyLoop subscription",
               "Commission paid through escrow",
               "Your own referral link",
             ].map((line) => (

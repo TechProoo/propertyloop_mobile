@@ -101,6 +101,7 @@ const GROUPS: { label: string; rows: LinkRow[] }[] = [
   {
     label: "Preferences",
     rows: [
+      { id: "billing", icon: "card-outline", title: "Subscription billing", detail: "Manage your agent access", href: "/agent-billing" },
       { id: "notif",   icon: "notifications-outline", title: "Notifications", detail: "Messages, email, SMS", href: "/notification-settings" },
     ],
   },
@@ -287,7 +288,6 @@ export default function AgentProfileTab() {
             </View>
           </View>
 
-          {/* PropertyLoop is free for all agents — no subscription/billing. */}
 
           {/* Groups */}
           {GROUPS.map((g) => (

@@ -13,7 +13,7 @@ import authService, {
   type LoginPayload,
   type SignupPayload,
 } from "@/api/services/auth";
-import { refreshSession, setOnSessionExpired } from "@/api/client";
+import { refreshSession, setOnAgentSubscriptionRequired, setOnSessionExpired } from "@/api/client";
 import { tokenStore } from "@/api/tokenStore";
 import { syncSavedFromServer, clearSaved } from "@/lib/favourites";
 import { getChatSocket, disconnectChatSocket } from "@/api/socket";
@@ -69,7 +69,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setUser(me);
           setStatus("authed");
           void syncSavedFromServer();
-          getChatSocket();
         }
       } catch {
         if (mounted) setStatus("guest");
@@ -91,15 +90,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       disconnectChatSocket();
       router.replace("/login");
     });
-    return () => setOnSessionExpired(null);
+    setOnAgentSubscriptionRequired(() => {
+      setUser((current) => current?.role === "AGENT" && current.agentAccessUntil
+        ? { ...current, agentAccessUntil: null }
+        : current);
+    });
+    return () => {
+      setOnSessionExpired(null);
+      setOnAgentSubscriptionRequired(null);
+    };
   }, []);
+
+  const chatEnabled = status === "authed" &&
+    (user?.role !== "AGENT" || Date.parse(user.agentAccessUntil ?? "") > Date.now());
+  useEffect(() => {
+    if (chatEnabled) getChatSocket();
+    else disconnectChatSocket();
+  }, [chatEnabled]);
 
   const signIn = useCallback(async (payload: LoginPayload) => {
     const res = await authService.login(payload);
     setUser(res.user);
     setStatus("authed");
     void syncSavedFromServer();
-    getChatSocket();
     return res.user;
   }, []);
 
@@ -107,7 +120,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const res = await authService.signup(payload);
     setUser(res.user);
     setStatus("authed");
-    getChatSocket();
     return res.user;
   }, []);
 

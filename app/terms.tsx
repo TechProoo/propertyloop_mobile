@@ -39,7 +39,7 @@ const SECTIONS: { h: string; b: string[] }[] = [
     b: [
       "Buyers, renters and shortlet guests pay the price listed by the agent or vendor. PropertyLoop adds no mark-up to what you pay, and payments are processed securely through Paystack.",
       "For Service Loop bookings, PropertyLoop charges the vendor a 10% commission, deducted from the job price when escrow is released. The vendor receives the remaining 90%, and the price the customer pays is unchanged.",
-      "Agents are billed according to their subscription plan, which is shown and separately accepted before purchase.",
+      "Agent access costs ₦50,000 per month and renews automatically through Paystack until you turn off renewal. You keep access through the end of your paid period.",
     ],
   },
   {

@@ -33,7 +33,7 @@ function useActiveTabIndex() {
 }
 
 export default function AgentTabLayout() {
-  const { status } = useAuth();
+  const { status, user } = useAuth();
   const { tabBarStyle } = useTabBarStyle("rgba(255,255,255,0.96)");
   const activeIndex = useActiveTabIndex();
   const tabBarHeight = Number(tabBarStyle.height ?? 60);
@@ -46,6 +46,10 @@ export default function AgentTabLayout() {
   // Hooks above run unconditionally to satisfy the rules of hooks.
   if (status === "guest") return <Redirect href={"/welcome" as Href} />;
   if (status !== "authed") return null; // session still resolving; BootGate covers the screen
+  if (user?.role !== "AGENT") return <Redirect href={"/(tabs)" as Href} />;
+  if (!(Date.parse(user.agentAccessUntil ?? "") > Date.now())) {
+    return <Redirect href={"/agent-billing" as Href} />;
+  }
 
   return (
     <View style={{ flex: 1 }}>

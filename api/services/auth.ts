@@ -30,6 +30,7 @@ export interface AuthUser {
   phone?: string | null;
   avatarUrl?: string | null;
   emailVerifiedAt?: string | null;
+  agentAccessUntil?: string | null;
 }
 
 interface AuthResponse {

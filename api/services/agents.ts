@@ -60,14 +60,10 @@ const agentsService = {
   getSubscription(): Promise<AgentSubscription> {
     return api.get<AgentSubscription>("/agents/me/subscription").then((r) => r.data);
   },
-  initCheckout(
-    tier: "STANDARD" | "PRO",
-    returnUrl?: string,
-  ): Promise<{ paymentUrl: string; reference: string }> {
+  initCheckout(): Promise<{ paymentUrl: string | null; reference: string }> {
     return api
       .post("/agents/me/subscription/checkout", {
-        tier,
-        ...(returnUrl ? { returnUrl } : {}),
+        mobile: true,
       })
       .then((r) => r.data);
   },
@@ -76,13 +72,11 @@ const agentsService = {
    * Activates the plan server-side without waiting on the webhook.
    */
   verifySubscription(reference: string): Promise<{
-    paymentStatus: "success" | "failed" | "pending";
-    tier: AgentSubscription["tier"];
-    status: AgentSubscription["status"];
-    renewsAt: string | null;
+    paymentStatus: string;
+    accessUntil: string | null;
   }> {
     return api
-      .get(`/payments/subscription/verify/${reference}`)
+      .get(`/payments/subscription/verify/${encodeURIComponent(reference)}`)
       .then((r) => r.data);
   },
   cancelSubscription(): Promise<{ success: boolean }> {
@@ -91,10 +85,11 @@ const agentsService = {
 };
 
 export interface AgentSubscription {
-  tier: "FOUNDING" | "STANDARD" | "PRO" | null;
   status: "ACTIVE" | "LAPSED" | "CANCELLED" | null;
-  renewsAt: string | null;
+  accessUntil: string | null;
+  amountKobo: number;
   paystackSubscriptionCode: string | null;
+  pendingReference: string | null;
 }
 
 export default agentsService;

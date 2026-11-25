@@ -299,6 +299,12 @@ export default function SignupScreen() {
               </Pressable>
             </Text>
 
+            {role === "AGENT" && (
+              <Text className="mt-3 text-sm leading-5 text-ink-2">
+                Agent access costs ₦50,000 per month. Subscribe after verifying your email.
+              </Text>
+            )}
+
             {/* Core fields */}
             <View className="mt-7 gap-4">
               <Field

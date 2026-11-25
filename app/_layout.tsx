@@ -1,6 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { ARTISAN_CORNER } from '@/config/features';
-import { Stack, router, useRootNavigationState, type Href } from 'expo-router';
+import { Stack, router, useSegments, useRootNavigationState, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -68,6 +68,7 @@ export default function RootLayout() {
       <AuthProvider>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <SessionRedirect />
+        <AgentAccessRedirect />
         <Stack
           initialRouteName="welcome"
           screenOptions={{
@@ -85,6 +86,7 @@ export default function RootLayout() {
         <Stack.Screen name="role-select" options={{ headerShown: false }} />
         <Stack.Screen name="buyer-preferences" options={{ headerShown: false }} />
         <Stack.Screen name="agent-setup" options={{ headerShown: false }} />
+        <Stack.Screen name="agent-billing" options={{ headerShown: false }} />
         <Stack.Screen name="signup" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         {/* Buyer flow — modal-style sheets pushed from the listing detail */}
@@ -248,6 +250,21 @@ function SessionRedirect() {
       }
     }
   }, [navState?.key, status, user]);
+
+  return null;
+}
+
+function AgentAccessRedirect() {
+  const { user, status } = useAuth();
+  const navState = useRootNavigationState();
+  const [screen] = useSegments();
+
+  useEffect(() => {
+    if (!navState?.key || status !== 'authed' || user?.role !== 'AGENT' || !user.emailVerifiedAt) return;
+    if (Date.parse(user.agentAccessUntil ?? '') > Date.now()) return;
+    if (['agent-billing', 'settings', 'edit-profile', 'notification-settings', 'terms', 'privacy', 'help'].includes(screen)) return;
+    router.replace('/agent-billing' as Href);
+  }, [navState?.key, screen, status, user]);
 
   return null;
 }
