@@ -214,14 +214,18 @@ function shipPlatform(platform, message, dryRun) {
     console.log("  no finished production build — nothing to update. SKIPPED");
     return false;
   }
+  const targetRuntime = build.runtime?.version ?? build.runtimeVersion;
+  if (!targetRuntime) {
+    throw new Error(`Expo did not report a runtime version for ${platform} build ${build.id}.`);
+  }
   console.log(
-    `  installed build: ${build.appVersion} (${build.appBuildVersion}), runtime ${build.runtimeVersion}`,
+    `  installed build: ${build.appVersion} (${build.appBuildVersion}), runtime ${targetRuntime}`,
   );
 
   const local = fingerprint(platform);
   console.log(`  this tree:       ${local}`);
 
-  if (local === build.runtimeVersion) {
+  if (local === targetRuntime) {
     console.log("  fingerprints match — installed builds will receive this.");
     if (dryRun) return true;
     publish(platform, message);
@@ -239,14 +243,14 @@ function shipPlatform(platform, message, dryRun) {
       const previous = run("git", ["show", `${build.gitCommitHash}:eas.json`], { capture: true });
       if (previous.status === 0 && onlyApiUrlsDiffer(originalEas, previous.stdout)) {
         fs.writeFileSync(easJsonPath, alignLineEndings(previous.stdout, originalEas));
-        if (fingerprint(platform) === build.runtimeVersion) {
+        if (fingerprint(platform) === targetRuntime) {
           console.log("  native fingerprint matches with the build's API URL metadata.");
           if (!dryRun) publish(platform, message);
           return true;
         }
       }
     }
-    const candidate = findMatchingVersionCode(platform, build.runtimeVersion, original);
+    const candidate = findMatchingVersionCode(platform, targetRuntime, original);
     if (candidate === null) {
       console.log(
         "  no versionCode within lookback reproduces that runtime version.\n" +
