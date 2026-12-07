@@ -1,5 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { ARTISAN_CORNER } from '@/config/features';
+import { MaintenanceScreen } from '@/components/brand/MaintenanceScreen';
 import { Stack, router, useSegments, useRootNavigationState, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import 'react-native-reanimated';
@@ -38,7 +39,13 @@ export const unstable_settings = {
   anchor: 'welcome',
 };
 
+const maintenanceEnabled = true;
+
 export default function RootLayout() {
+  return maintenanceEnabled ? <MaintenanceScreen /> : <ApplicationLayout />;
+}
+
+function ApplicationLayout() {
   const colorScheme = useColorScheme();
 
   const [fontsLoaded, fontError] = useFonts({

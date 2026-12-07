@@ -27,6 +27,7 @@ async function probeAuth(baseUrl, request = fetch) {
   const body = await response.json();
   // A root-page 200 is insufficient: verify that the authentication controller
   // is reachable. This request has no session and must not authenticate.
+  if (response.status === 503 && body.code === "PROPERTYLOOP_MAINTENANCE" && body.statusCode === 503) return;
   if (response.status !== 401 || body.statusCode !== 401 || body.message !== "Unauthorized") {
     throw new Error(`Authentication probe failed: HTTP ${response.status}`);
   }
