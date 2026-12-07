@@ -42,6 +42,12 @@ async function main() {
   // Expo's loader uses the same .env precedence as a local bundle export.
   require("@expo/env").loadProjectEnv(root, { mode: "production", silent: true });
   validateReleaseUrl(process.env.EXPO_PUBLIC_API_URL ?? PRODUCTION_API_URL, "Bundle environment");
+  // The standalone maintenance screen mounts no API clients. It must also be
+  // publishable while the API itself is offline or undergoing maintenance.
+  if (require("../config/maintenance.json").enabled && !process.argv.includes("--all-hosts")) {
+    console.log("Maintenance release: endpoint configuration verified; app runs offline.");
+    return;
+  }
   await probeAuth(PRODUCTION_API_URL);
   if (process.argv.includes("--all-hosts")) await probeAuth(PREVIOUS_API_URL);
   console.log("API release check passed: build profiles, bundle environment, and live authentication route.");

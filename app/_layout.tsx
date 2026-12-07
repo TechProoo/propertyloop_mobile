@@ -1,5 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { ARTISAN_CORNER } from '@/config/features';
+import maintenance from '@/config/maintenance.json';
 import { MaintenanceScreen } from '@/components/brand/MaintenanceScreen';
 import { Stack, router, useSegments, useRootNavigationState, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -39,10 +40,8 @@ export const unstable_settings = {
   anchor: 'welcome',
 };
 
-const maintenanceEnabled = true;
-
 export default function RootLayout() {
-  return maintenanceEnabled ? <MaintenanceScreen /> : <ApplicationLayout />;
+  return maintenance.enabled ? <MaintenanceScreen /> : <ApplicationLayout />;
 }
 
 function ApplicationLayout() {
