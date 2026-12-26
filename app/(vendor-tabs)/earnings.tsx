@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
@@ -9,6 +9,7 @@ import vendorEarningsService, {
   type EarningsSummary,
   type VendorEarning,
 } from "@/api/services/vendorEarnings";
+import { TabScrollView } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -103,7 +104,7 @@ export default function VendorEarningsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
+      <TabScrollView contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
         <View className="px-5 pt-1">
           <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">Earnings</Text>
           <Text className="font-serif text-ink mt-1" style={{ fontSize: 28, letterSpacing: -0.6, lineHeight: 30 }}>
@@ -323,7 +324,7 @@ export default function VendorEarningsScreen() {
             )}
           </>
         )}
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }

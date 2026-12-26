@@ -1,42 +1,12 @@
 import { View } from "react-native";
-import { Tabs, useSegments, Redirect, type Href } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import { HapticTab } from "@/components/haptic-tab";
-import { TabBarIcon, MorphingTabIndicator } from "@/components/anim";
-import { useTabBarStyle } from "@/hooks/use-tab-bar";
+import { Redirect, type Href } from "expo-router";
+import { SwipeTabs } from "@/components/tabs/SwipeTabs";
 import { useUnreadMessages } from "@/hooks/useUnreadMessages";
 import { useAuth } from "@/context/auth";
 
-const PRIMARY = "#1f6f43";
-const INK_3 = "#7f857f";
-const BADGE = "#e5484d";
-
-type IonName = keyof typeof Ionicons.glyphMap;
-
-// Five vendor tabs: Home (today + queue), Jobs (schedule), Inbox,
-// Earnings, Profile.
-const TAB_ICON: Record<string, { off: IonName; on: IonName }> = {
-  index:    { off: "grid-outline",           on: "grid"           },
-  jobs:     { off: "calendar-outline",       on: "calendar"       },
-  inbox:    { off: "chatbubble-outline",     on: "chatbubble"     },
-  earnings: { off: "wallet-outline",         on: "wallet"         },
-  profile:  { off: "person-outline",         on: "person"         },
-};
-
-const TAB_ORDER = ["index", "jobs", "inbox", "earnings", "profile"];
-
-function useActiveTabIndex() {
-  const segments = useSegments();
-  const last = segments[segments.length - 1] ?? "index";
-  const name = last.startsWith("(") ? "index" : last;
-  return Math.max(0, TAB_ORDER.indexOf(name));
-}
-
+// Home · Jobs · Inbox · Earnings · Profile. Order here is the swipe order.
 export default function VendorTabLayout() {
   const { status } = useAuth();
-  const { tabBarStyle } = useTabBarStyle("rgba(255,255,255,0.96)");
-  const activeIndex = useActiveTabIndex();
-  const tabBarHeight = Number(tabBarStyle.height ?? 60);
   const unread = useUnreadMessages();
 
   // The vendor area is account-only (unlike the buyer tabs, which allow guest
@@ -49,52 +19,28 @@ export default function VendorTabLayout() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Tabs
-        screenOptions={({ route }) => ({
-          headerShown: false,
-          tabBarButton: HapticTab,
-          tabBarActiveTintColor: PRIMARY,
-          tabBarInactiveTintColor: INK_3,
-          tabBarLabelStyle: {
-            fontFamily: "Inter_600SemiBold",
-            fontSize: 10,
-            letterSpacing: 0.2,
-            marginTop: -2,
-          },
-          tabBarStyle,
-          tabBarIcon: ({ focused, color }) => {
-            const icons = TAB_ICON[route.name] ?? TAB_ICON.index;
-            return (
-              <TabBarIcon
-                focused={focused}
-                color={color}
-                name={focused ? icons.on : icons.off}
-                size={22}
-              />
-            );
-          },
-        })}
-      >
-        <Tabs.Screen name="index"    options={{ title: "Home" }} />
-        <Tabs.Screen name="jobs"     options={{ title: "Jobs" }} />
-        <Tabs.Screen
-          name="inbox"
-          options={{
-            title: "Inbox",
-            tabBarBadge: unread > 0 ? (unread > 99 ? "99+" : unread) : undefined,
-            tabBarBadgeStyle: { backgroundColor: BADGE, color: "#ffffff", fontSize: 10 },
-          }}
+      <SwipeTabs>
+        <SwipeTabs.Screen
+          name="index"
+          options={{ title: "Home", icon: { off: "grid-outline", on: "grid" } }}
         />
-        <Tabs.Screen name="earnings" options={{ title: "Earnings" }} />
-        <Tabs.Screen name="profile"  options={{ title: "Profile" }} />
-      </Tabs>
-
-      <MorphingTabIndicator
-        activeIndex={activeIndex}
-        tabCount={TAB_ORDER.length}
-        bottom={tabBarHeight - 3}
-        color={PRIMARY}
-      />
+        <SwipeTabs.Screen
+          name="jobs"
+          options={{ title: "Jobs", icon: { off: "calendar-outline", on: "calendar" } }}
+        />
+        <SwipeTabs.Screen
+          name="inbox"
+          options={{ title: "Inbox", icon: { off: "chatbubble-outline", on: "chatbubble" }, badge: unread }}
+        />
+        <SwipeTabs.Screen
+          name="earnings"
+          options={{ title: "Earnings", icon: { off: "wallet-outline", on: "wallet" } }}
+        />
+        <SwipeTabs.Screen
+          name="profile"
+          options={{ title: "Profile", icon: { off: "person-outline", on: "person" } }}
+        />
+      </SwipeTabs>
     </View>
   );
 }

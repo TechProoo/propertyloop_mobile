@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { ARTISAN_CORNER } from '@/config/features';
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -14,6 +14,7 @@ import offersService, {
   type PropertyPurchase,
 } from "@/api/services/offers";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
+import { TabScrollView } from "@/components/tabs/chrome";
 
 type IonName = keyof typeof Ionicons.glyphMap;
 type UpNextTone = "primary" | "accent" | "neutral";
@@ -250,7 +251,7 @@ export default function AccountScreen() {
   return (
     <View className="flex-1 bg-cream">
       <SafeAreaView className="flex-1" edges={["top"]}>
-        <ScrollView
+        <TabScrollView
           contentContainerStyle={{ paddingBottom: 104 }}
           showsVerticalScrollIndicator={false}
         >
@@ -391,7 +392,7 @@ export default function AccountScreen() {
             </>
           )}
 
-        </ScrollView>
+        </TabScrollView>
       </SafeAreaView>
     </View>
   );
@@ -410,7 +411,7 @@ function GuestAccountView() {
   return (
     <View className="flex-1 bg-cream">
       <SafeAreaView className="flex-1" edges={["top"]}>
-        <ScrollView
+        <TabScrollView
           contentContainerStyle={{ paddingBottom: 104 }}
           showsVerticalScrollIndicator={false}
         >
@@ -468,7 +469,7 @@ function GuestAccountView() {
               </Pressable>
             ))}
           </View>
-        </ScrollView>
+        </TabScrollView>
       </SafeAreaView>
     </View>
   );

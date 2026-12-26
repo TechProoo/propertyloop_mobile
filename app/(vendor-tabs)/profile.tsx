@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import {
   Pressable,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -16,6 +15,7 @@ import { useAuth } from "@/context/auth";
 import vendorsService, { type VendorStats } from "@/api/services/vendors";
 import usersService from "@/api/services/users";
 import { confirmAccountDeletion } from "@/lib/accountSecurity";
+import { TabScrollView } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -240,7 +240,7 @@ export default function VendorProfileScreen() {
       {tab === "profile" ? (
         <VendorDashboard embedded />
       ) : (
-        <ScrollView
+        <TabScrollView
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 104 }}
           showsVerticalScrollIndicator={false}
         >
@@ -376,7 +376,7 @@ export default function VendorProfileScreen() {
           <Text className="text-center text-[11px] text-ink-3 mt-6">
             propertyloop for vendors · v0.1.0
           </Text>
-        </ScrollView>
+        </TabScrollView>
       )}
     </View>
   );

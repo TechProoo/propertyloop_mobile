@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
   Pressable,
-  ScrollView,
   Text,
   TextInput,
   View,
@@ -40,6 +39,7 @@ import {
   type PropertyMapHandle,
 } from "@/components/explore/PropertyMap";
 import { tapLight, tapSelection } from "@/lib/haptics";
+import { SideScrollView, TabScrollView, useNoTabSwipe, useTabContentStyle, useTabScroll, useTabSpace } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const ACCENT = "#b9842c";
@@ -199,6 +199,11 @@ export default function ExploreScreen() {
     router.push(`/property/${id}` as Href);
   };
 
+  const tabScroll = useTabScroll();
+  const listStyle = useTabContentStyle(LIST_STYLE);
+  // Dragging the map has to pan the map, not change tab.
+  useNoTabSwipe(view === "map");
+
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <ExploreHeader
@@ -337,7 +342,8 @@ export default function ExploreScreen() {
               <ExploreListCard listing={item} onPress={() => openListing(item.id)} />
             </Appear>
           )}
-          contentContainerStyle={{ padding: 16, paddingBottom: 30, gap: 15 }}
+          {...tabScroll}
+          contentContainerStyle={listStyle}
           showsVerticalScrollIndicator={false}
           onEndReached={requestMore}
           onEndReachedThreshold={0.45}
@@ -483,8 +489,7 @@ function ExploreHeader({
         ) : null}
       </View>
 
-      <ScrollView
-        horizontal
+      <SideScrollView
         keyboardShouldPersistTaps="handled"
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingTop: 12 }}
@@ -500,10 +505,9 @@ function ExploreHeader({
             />
           );
         })}
-      </ScrollView>
+      </SideScrollView>
 
-      <ScrollView
-        horizontal
+      <SideScrollView
         keyboardShouldPersistTaps="handled"
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingTop: 9, paddingBottom: 2 }}
@@ -521,7 +525,7 @@ function ExploreHeader({
             />
           );
         })}
-      </ScrollView>
+      </SideScrollView>
     </View>
   );
 }
@@ -808,6 +812,7 @@ function MapResults({
   onLoadMore: () => void;
   loadingMore: boolean;
 }) {
+  const tabSpace = useTabSpace();
   return (
     <View className="flex-1">
       <PropertyMap
@@ -828,7 +833,7 @@ function MapResults({
         />
       </View>
 
-      <View className="absolute left-0 right-0 bottom-3">
+      <View className="absolute left-0 right-0" style={{ bottom: tabSpace }}>
         <FlatList
           data={items}
           horizontal
@@ -963,9 +968,11 @@ function MapControl({
   );
 }
 
+const LIST_STYLE = { padding: 16, gap: 15 };
+
 function ExploreSkeleton() {
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, gap: 15 }} showsVerticalScrollIndicator={false}>
+    <TabScrollView contentContainerStyle={{ padding: 16, gap: 15 }} showsVerticalScrollIndicator={false}>
       {[0, 1, 2].map((key) => (
         <View key={key} className="bg-white rounded-3xl overflow-hidden border-line" style={{ borderWidth: 0.5 }}>
           <Skeleton style={{ width: "100%", height: 194 }} radius={0} />
@@ -975,7 +982,7 @@ function ExploreSkeleton() {
           </View>
         </View>
       ))}
-    </ScrollView>
+    </TabScrollView>
   );
 }
 

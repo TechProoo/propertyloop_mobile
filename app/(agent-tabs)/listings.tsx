@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Pressable,
-  ScrollView,
   Text,
   TextInput,
   View,
@@ -25,6 +24,7 @@ import {
 } from "@/components/agent/PartnerStock";
 import { useAuth } from "@/context/auth";
 import type { Listing, ListingType } from "@/api/types";
+import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -194,7 +194,7 @@ export default function AgentListingsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <ScrollView
+      <TabScrollView
         contentContainerStyle={{ paddingBottom: 100 }}
         showsVerticalScrollIndicator={false}
         stickyHeaderIndices={[1]}
@@ -297,8 +297,7 @@ export default function AgentListingsScreen() {
 
           {/* Mine: status tabs */}
           {scope === "mine" && (
-            <ScrollView
-              horizontal
+            <SideScrollView
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={{ gap: 18, paddingTop: 12, paddingBottom: 2 }}
             >
@@ -322,7 +321,7 @@ export default function AgentListingsScreen() {
                   </Pressable>
                 );
               })}
-            </ScrollView>
+            </SideScrollView>
           )}
 
           {/* All: search + type chips */}
@@ -347,8 +346,7 @@ export default function AgentListingsScreen() {
                   </Pressable>
                 )}
               </View>
-              <ScrollView
-                horizontal
+              <SideScrollView
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{ gap: 8, paddingTop: 10, paddingBottom: 2 }}
               >
@@ -374,7 +372,7 @@ export default function AgentListingsScreen() {
                     </Pressable>
                   );
                 })}
-              </ScrollView>
+              </SideScrollView>
             </View>
           )}
         </View>
@@ -470,7 +468,7 @@ export default function AgentListingsScreen() {
               ))}
             </View>
           ))}
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }

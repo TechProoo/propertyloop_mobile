@@ -4,7 +4,6 @@ import {
   Linking,
   Pressable,
   Share,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -39,6 +38,7 @@ import { ProductCard } from "@/components/marketplace/ProductCard";
 import marketplaceService, {
   type ProductWithStore,
 } from "@/api/services/marketplace";
+import { SideScrollView } from "@/components/tabs/chrome";
 
 // The minimal shape the horizontal rail cards render — satisfied by both a full
 // Listing and a stored RecentListing.
@@ -491,8 +491,7 @@ function HomeHero({
       )}
 
       {/* Category pills */}
-      <ScrollView
-        horizontal
+      <SideScrollView
         showsHorizontalScrollIndicator={false}
         contentContainerClassName="gap-2 px-5 py-4"
       >
@@ -527,7 +526,7 @@ function HomeHero({
             </Pressable>
           );
         })}
-      </ScrollView>
+      </SideScrollView>
     </View>
   );
 }
@@ -540,8 +539,7 @@ function ModeChips({
   onSelect: (c: Mode) => void;
 }) {
   return (
-    <ScrollView
-      horizontal
+    <SideScrollView
       showsHorizontalScrollIndicator={false}
       contentContainerClassName="px-5 pt-4 gap-2.5"
     >
@@ -572,7 +570,7 @@ function ModeChips({
           </Pressable>
         );
       })}
-    </ScrollView>
+    </SideScrollView>
   );
 }
 
@@ -797,15 +795,14 @@ function QuickActions() {
 
   return (
     <Appear delay={60} style={{ paddingTop: 18 }}>
-      <ScrollView
-        horizontal
+      <SideScrollView
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
       >
         {actions.map((a) => (
           <QuickTile key={a.id} action={a} />
         ))}
-      </ScrollView>
+      </SideScrollView>
     </Appear>
   );
 }
@@ -879,15 +876,14 @@ function SectionHeader({
 
 function ListingRail({ items }: { items: RailListing[] }) {
   return (
-    <ScrollView
-      horizontal
+    <SideScrollView
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, gap: 12 }}
     >
       {items.map((l) => (
         <ListingRailCard key={l.id} listing={l} />
       ))}
-    </ScrollView>
+    </SideScrollView>
   );
 }
 
@@ -955,15 +951,14 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
 
 function AgentRail({ items }: { items: PublicAgent[] }) {
   return (
-    <ScrollView
-      horizontal
+    <SideScrollView
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, gap: 12 }}
     >
       {items.map((a) => (
         <AgentRailCard key={a.id} agent={a} />
       ))}
-    </ScrollView>
+    </SideScrollView>
   );
 }
 
@@ -1273,8 +1268,7 @@ function MarketplaceSection() {
         </Pressable>
       </View>
 
-      <ScrollView
-        horizontal
+      <SideScrollView
         showsHorizontalScrollIndicator={false}
         contentContainerClassName="gap-2.5 px-5 pt-3"
       >
@@ -1303,7 +1297,7 @@ function MarketplaceSection() {
             </Text>
           </Pressable>
         ))}
-      </ScrollView>
+      </SideScrollView>
 
       {products.length > 0 && (
         <>
@@ -1318,15 +1312,14 @@ function MarketplaceSection() {
               <Ionicons name="chevron-forward" size={13} color="#38764b" />
             </Pressable>
           </View>
-          <ScrollView
-            horizontal
+          <SideScrollView
             showsHorizontalScrollIndicator={false}
             contentContainerClassName="gap-3 px-5 pt-3"
           >
             {products.slice(0, 6).map((p) => (
               <ProductCard key={p.id} product={p} width={164} />
             ))}
-          </ScrollView>
+          </SideScrollView>
         </>
       )}
       {loaded && products.length === 0 && (

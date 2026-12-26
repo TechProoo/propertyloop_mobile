@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Linking,
   Pressable,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -17,6 +16,7 @@ import viewingsService, { type Viewing } from "@/api/services/viewings";
 import leadsService, { type Lead, type LeadStatus } from "@/api/services/leads";
 import offersService, { type Offer } from "@/api/services/offers";
 import messagesService, { type ConversationRole } from "@/api/services/messages";
+import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -169,7 +169,7 @@ export default function AgentLeadsScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <ScrollView contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false} stickyHeaderIndices={[1]}>
+      <TabScrollView contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false} stickyHeaderIndices={[1]}>
         {/* Header */}
         <View className="px-5 pt-1 pb-3 bg-cream">
           <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">Inbound</Text>
@@ -180,7 +180,7 @@ export default function AgentLeadsScreen() {
 
         {/* Sticky tabs */}
         <View className="bg-cream" style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
+          <SideScrollView showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
             {TABS.map((t) => {
               const on = tab === t.id;
               return (
@@ -191,7 +191,7 @@ export default function AgentLeadsScreen() {
                 </Pressable>
               );
             })}
-          </ScrollView>
+          </SideScrollView>
         </View>
 
         {loading ? (
@@ -214,7 +214,7 @@ export default function AgentLeadsScreen() {
             )}
           </View>
         )}
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }

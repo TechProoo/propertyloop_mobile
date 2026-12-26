@@ -43,6 +43,7 @@ import Animated, {
   type AnimatedRef,
   type SharedValue,
 } from "react-native-reanimated";
+import { useReportScroll, useTabContentStyle } from "@/components/tabs/chrome";
 
 const ScrollCtx = createContext<SharedValue<number> | null>(null);
 
@@ -52,15 +53,25 @@ const ScrollCtx = createContext<SharedValue<number> | null>(null);
  */
 export function RevealScrollView({
   children,
+  contentContainerStyle,
   ...props
 }: ScrollViewProps & { children: ReactNode }) {
   const scrollY = useSharedValue(0);
+  const report = useReportScroll();
+  const content = useTabContentStyle(contentContainerStyle);
   const onScroll = useAnimatedScrollHandler((e) => {
     scrollY.value = e.contentOffset.y;
+    // On a tab screen, scrolling down also shrinks the floating tab bar.
+    report(e.contentOffset.y, e.contentSize.height - e.layoutMeasurement.height);
   });
   return (
     <ScrollCtx.Provider value={scrollY}>
-      <Animated.ScrollView {...props} onScroll={onScroll} scrollEventThrottle={16}>
+      <Animated.ScrollView
+        {...props}
+        contentContainerStyle={content}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+      >
         {children}
       </Animated.ScrollView>
     </ScrollCtx.Provider>

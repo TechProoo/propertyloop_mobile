@@ -19,6 +19,7 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import adsService, { type AdPlacement, type PublicAd } from "@/api/services/ads";
+import { KeepSwipe } from "@/components/tabs/chrome";
 
 const INK = "#1a2120";
 const INK_3 = "#7f857f";
@@ -284,30 +285,32 @@ export function AdRail({
         </Text>
       </View>
 
-      <FlatList
-        data={ads}
-        keyExtractor={(a) => a.id}
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, gap: 12 }}
-        // Snapping makes a two-ad rail feel deliberate rather than loose.
-        snapToInterval={CARD_W + 12}
-        decelerationRate="fast"
-        snapToAlignment="start"
-        viewabilityConfig={viewabilityConfig}
-        onViewableItemsChanged={onViewableItemsChanged}
-        renderItem={({ item }) => (
-          <Pressable
-            onPress={() => open(item)}
-            className="rounded-3xl overflow-hidden active:opacity-95"
-            style={{ width: CARD_W, height: 134 }}
-            accessibilityRole="button"
-            accessibilityLabel={`Sponsored by ${item.brandName}: ${item.headline}`}
-          >
-            <BannerCreative ad={item} />
-          </Pressable>
-        )}
-      />
+      <KeepSwipe>
+        <FlatList
+          data={ads}
+          keyExtractor={(a) => a.id}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, gap: 12 }}
+          // Snapping makes a two-ad rail feel deliberate rather than loose.
+          snapToInterval={CARD_W + 12}
+          decelerationRate="fast"
+          snapToAlignment="start"
+          viewabilityConfig={viewabilityConfig}
+          onViewableItemsChanged={onViewableItemsChanged}
+          renderItem={({ item }) => (
+            <Pressable
+              onPress={() => open(item)}
+              className="rounded-3xl overflow-hidden active:opacity-95"
+              style={{ width: CARD_W, height: 134 }}
+              accessibilityRole="button"
+              accessibilityLabel={`Sponsored by ${item.brandName}: ${item.headline}`}
+            >
+              <BannerCreative ad={item} />
+            </Pressable>
+          )}
+        />
+      </KeepSwipe>
     </View>
   );
 }

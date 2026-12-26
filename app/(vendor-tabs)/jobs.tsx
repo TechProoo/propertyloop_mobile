@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import {
   Pressable,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -15,6 +14,7 @@ import vendorJobsService, {
   type JobStatus,
   type VendorJob,
 } from "@/api/services/vendorJobs";
+import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -96,7 +96,7 @@ export default function VendorJobsScreen() {
       </View>
 
       <View className="mt-3.5" style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
+        <SideScrollView showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
           {TABS.map((t) => {
             const on = tab === t.id;
             return (
@@ -111,7 +111,7 @@ export default function VendorJobsScreen() {
               </Pressable>
             );
           })}
-        </ScrollView>
+        </SideScrollView>
       </View>
 
       {loading ? (
@@ -119,7 +119,7 @@ export default function VendorJobsScreen() {
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
+        <TabScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
           {filtered.length === 0 ? (
             <View className="bg-white rounded-2xl py-12 items-center border-line" style={{ borderWidth: 0.5 }}>
               <Ionicons name="calendar-outline" size={26} color={INK_3} />
@@ -133,7 +133,7 @@ export default function VendorJobsScreen() {
               ))}
             </View>
           )}
-        </ScrollView>
+        </TabScrollView>
       )}
     </SafeAreaView>
   );

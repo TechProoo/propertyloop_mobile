@@ -10,11 +10,9 @@ export {
   stagger,
 } from "./motion";
 export { SaveHeart } from "./SaveHeart";
-export { TabBarIcon } from "./TabBarIcon";
 export { Reveal, RevealScrollView } from "./Reveal";
 export {
   HeaderTransform,
   HeaderFadeLayer,
   useHeaderTransform,
 } from "./HeaderTransform";
-export { MorphingTabIndicator } from "./MorphingTabIndicator";

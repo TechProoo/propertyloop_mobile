@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { ScrollView, Text, TextInput, View } from "react-native";
+import { Text, TextInput, View } from "react-native";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -8,6 +8,7 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import { Appear, PressableScale, stagger } from "@/components/anim/motion";
 import messagesService, { type Conversation } from "@/api/services/messages";
 import { useAuth } from "@/context/auth";
+import { TabScrollView } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -79,7 +80,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
 
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <ScrollView
+      <TabScrollView
         contentContainerStyle={{ paddingBottom: 24 }}
         showsVerticalScrollIndicator={false}
       >
@@ -214,7 +215,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
             ))}
           </View>
         )}
-      </ScrollView>
+      </TabScrollView>
     </SafeAreaView>
   );
 }

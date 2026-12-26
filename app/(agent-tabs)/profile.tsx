@@ -2,7 +2,6 @@ import { useCallback, useState } from "react";
 import { ARTISAN_CORNER } from '@/config/features';
 import {
   Pressable,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -17,6 +16,7 @@ import { useAuth } from "@/context/auth";
 import agentsService from "@/api/services/agents";
 import usersService from "@/api/services/users";
 import { confirmAccountDeletion } from "@/lib/accountSecurity";
+import { TabScrollView } from "@/components/tabs/chrome";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -241,7 +241,7 @@ export default function AgentProfileTab() {
       {tab === "profile" ? (
         <AgentDashboard embedded />
       ) : (
-        <ScrollView
+        <TabScrollView
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 104 }}
           showsVerticalScrollIndicator={false}
         >
@@ -342,7 +342,7 @@ export default function AgentProfileTab() {
           <Text className="text-center text-[11px] text-ink-3 mt-6">
             PropertyLoop · v0.1.0
           </Text>
-        </ScrollView>
+        </TabScrollView>
       )}
     </View>
   );
