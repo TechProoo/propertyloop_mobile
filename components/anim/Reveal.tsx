@@ -27,6 +27,7 @@ import {
 } from "react";
 import {
   useWindowDimensions,
+  type FlatListProps,
   type ScrollViewProps,
   type ViewStyle,
 } from "react-native";
@@ -45,7 +46,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { useReportScroll, useTabContentStyle } from "@/components/tabs/chrome";
 
-const ScrollCtx = createContext<SharedValue<number> | null>(null);
+export const ScrollCtx = createContext<SharedValue<number> | null>(null);
 
 /**
  * Drop-in replacement for <ScrollView> that drives <Reveal> children. Forwards
@@ -54,9 +55,18 @@ const ScrollCtx = createContext<SharedValue<number> | null>(null);
 export function RevealScrollView({
   children,
   contentContainerStyle,
+  offset,
+  scroller,
   ...props
-}: ScrollViewProps & { children: ReactNode }) {
-  const scrollY = useSharedValue(0);
+}: ScrollViewProps & {
+  children: ReactNode;
+  /** Receives the scroll position. */
+  offset?: SharedValue<number>;
+  /** For moving the page with `scrollTo`. */
+  scroller?: AnimatedRef<Animated.ScrollView>;
+}) {
+  const own = useSharedValue(0);
+  const scrollY = offset ?? own;
   const report = useReportScroll();
   const content = useTabContentStyle(contentContainerStyle);
   const onScroll = useAnimatedScrollHandler((e) => {
@@ -68,6 +78,7 @@ export function RevealScrollView({
     <ScrollCtx.Provider value={scrollY}>
       <Animated.ScrollView
         {...props}
+        ref={scroller}
         contentContainerStyle={content}
         onScroll={onScroll}
         scrollEventThrottle={16}
@@ -78,8 +89,39 @@ export function RevealScrollView({
   );
 }
 
+/**
+ * The same for a <FlatList>: drives <Reveal> and <Glide> inside its rows.
+ * `offset` receives the scroll position, for a header that reacts to it.
+ */
+export function RevealFlatList<T>({
+  contentContainerStyle,
+  offset,
+  ...props
+}: Omit<FlatListProps<T>, "onScroll" | "CellRendererComponent"> & {
+  offset?: SharedValue<number>;
+}) {
+  const own = useSharedValue(0);
+  const scrollY = offset ?? own;
+  const report = useReportScroll();
+  const content = useTabContentStyle(contentContainerStyle);
+  const onScroll = useAnimatedScrollHandler((e) => {
+    scrollY.value = e.contentOffset.y;
+    report(e.contentOffset.y, e.contentSize.height - e.layoutMeasurement.height);
+  });
+  return (
+    <ScrollCtx.Provider value={scrollY}>
+      <Animated.FlatList
+        {...props}
+        contentContainerStyle={content}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+      />
+    </ScrollCtx.Provider>
+  );
+}
+
 // Reveal an item once its top edge rises above `threshold` of the screen
-// height (0.88 → starts animating just before fully on-screen). Runs on the UI
+// height (0.96 → starts animating just before fully on-screen). Runs on the UI
 // thread; bails until `measure` returns a real frame (null during layout).
 function applyReveal(
   ref: AnimatedRef<Animated.View>,
@@ -89,10 +131,14 @@ function applyReveal(
   duration: number,
 ) {
   "worklet";
+  // Already in: nothing left to do, so don't measure on every scroll frame.
+  if (shown.value > 0) return;
   const m = measure(ref);
   if (m == null) return;
-  const inView = m.pageY < winH * threshold && m.pageY + m.height > 0;
-  if (inView && shown.value < 1) {
+  // Mounted above the screen while scrolling back up: it has been seen.
+  if (m.pageY + m.height <= 0) {
+    shown.value = 1;
+  } else if (m.pageY < winH * threshold) {
     shown.value = withTiming(1, {
       duration,
       easing: Easing.out(Easing.cubic),
@@ -107,9 +153,9 @@ function applyReveal(
 export function Reveal({
   children,
   style,
-  distance = 26,
-  threshold = 0.88,
-  duration = 520,
+  distance = 24,
+  threshold = 0.96,
+  duration = 460,
 }: {
   children: ReactNode;
   style?: ViewStyle | ViewStyle[];

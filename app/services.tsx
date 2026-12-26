@@ -9,6 +9,8 @@ import {
   View,
 } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
+import { SideScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -225,8 +227,8 @@ export default function ServicesScreen() {
         </View>
 
         {/* Category filter chips — horizontal, with live counts */}
-        <ScrollView
-          horizontal
+        <SideScrollView
+          at={FILTERS.findIndex((c) => c.id === selected) / (FILTERS.length - 1)}
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 14, gap: 8 }}
           keyboardShouldPersistTaps="handled"
@@ -280,8 +282,14 @@ export default function ServicesScreen() {
               </Pressable>
             );
           })}
-        </ScrollView>
+        </SideScrollView>
 
+        <SwipeArea
+          index={FILTERS.findIndex((c) => c.id === selected)}
+          count={FILTERS.length}
+          onChange={(i) => setSelected(FILTERS[i].id)}
+          style={{ minHeight: 260 }}
+        >
         {/* Vendors header */}
         <View className="px-5 pt-4 flex-row items-baseline justify-between">
           <Text className="text-[14px] font-sans-bold text-ink tracking-tight">
@@ -338,6 +346,8 @@ export default function ServicesScreen() {
             ))}
           </View>
         )}
+
+        </SwipeArea>
 
         {/* Facility management — whole-building upkeep, run by our partner
             Ultramodern rather than booked per-job like the artisans above. */}

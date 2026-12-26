@@ -17,13 +17,15 @@ import Animated, {
   withTiming,
   Easing,
 } from "react-native-reanimated";
-import { toggleSaved, useIsSaved } from "@/lib/favourites";
+import { saveHome, toggleSaved, unsaveHome, useIsSaved } from "@/lib/favourites";
+import type { SavedHome } from "@/lib/guestSaves";
 import { useAuth } from "@/context/auth";
 
 const SAVED_COLOR = "#ff6b66";
 
 export function SaveHeart({
   id,
+  home,
   size = 16,
   color = "#ffffff",
   style,
@@ -31,6 +33,8 @@ export function SaveHeart({
   hitSlop = 10,
 }: {
   id: string;
+  /** Pass the listing to let a guest save it on this device. */
+  home?: SavedHome;
   size?: number;
   /** Icon colour when *not* saved. Saved is always the warm coral. */
   color?: string;
@@ -38,10 +42,10 @@ export function SaveHeart({
   onToggle?: (nowSaved: boolean) => void;
   hitSlop?: number;
 }) {
-  const { requireAuth } = useAuth();
+  const { requireAuth, isAuthed } = useAuth();
   const saved = useIsSaved(id);
   const scale = useSharedValue(1);
-  const burst = useSharedValue(0); // 0 → 1 ring expansion on save
+  const burst = useSharedValue(1); // 0 → 1 ring expansion on save; 1 = gone
 
   // Replay the pop whenever this heart flips to saved (covers external
   // toggles too — e.g. saved on the detail screen, reflected on the card).
@@ -71,6 +75,16 @@ export function SaveHeart({
     <Pressable
       onPress={(e) => {
         e.stopPropagation?.();
+        // A guest can take back a home they saved from the deck.
+        if (saved && !isAuthed) {
+          unsaveHome(id);
+          onToggle?.(false);
+          return;
+        }
+        if (home && !isAuthed && saveHome(home, false)) {
+          onToggle?.(true);
+          return;
+        }
         if (!requireAuth("save this home")) return;
         const next = toggleSaved(id);
         onToggle?.(next);

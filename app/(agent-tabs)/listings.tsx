@@ -25,6 +25,7 @@ import {
 import { useAuth } from "@/context/auth";
 import type { Listing, ListingType } from "@/api/types";
 import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -66,6 +67,13 @@ const TYPE_FILTERS: { id: TypeFilter; label: string }[] = [
   { id: "SALE", label: "Buy" },
   { id: "RENT", label: "Rent" },
   { id: "SHORTLET", label: "Shortlet" },
+];
+
+// Everything the two rows of tabs can show, in the order you swipe through it.
+const STOPS: { scope: Scope; tab?: TabId; type?: TypeFilter }[] = [
+  ...TABS.map((t) => ({ scope: "mine" as const, tab: t.id })),
+  ...TYPE_FILTERS.map((t) => ({ scope: "all" as const, type: t.id })),
+  { scope: "stock" },
 ];
 
 function initialsOf(name?: string | null) {
@@ -192,6 +200,19 @@ export default function AgentListingsScreen() {
     });
   }, [all, query, typeFilter]);
 
+  const stop = STOPS.findIndex(
+    (s) =>
+      s.scope === scope &&
+      (s.tab === undefined || s.tab === tab) &&
+      (s.type === undefined || s.type === typeFilter),
+  );
+  const goToStop = (i: number) => {
+    const next = STOPS[i];
+    setScope(next.scope);
+    if (next.tab) setTab(next.tab);
+    if (next.type) setTypeFilter(next.type);
+  };
+
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <TabScrollView
@@ -298,6 +319,7 @@ export default function AgentListingsScreen() {
           {/* Mine: status tabs */}
           {scope === "mine" && (
             <SideScrollView
+              at={TABS.findIndex((t) => t.id === tab) / (TABS.length - 1)}
               showsHorizontalScrollIndicator={false}
               contentContainerStyle={{ gap: 18, paddingTop: 12, paddingBottom: 2 }}
             >
@@ -347,6 +369,7 @@ export default function AgentListingsScreen() {
                 )}
               </View>
               <SideScrollView
+                at={TYPE_FILTERS.findIndex((t) => t.id === typeFilter) / (TYPE_FILTERS.length - 1)}
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={{ gap: 8, paddingTop: 10, paddingBottom: 2 }}
               >
@@ -377,6 +400,7 @@ export default function AgentListingsScreen() {
           )}
         </View>
 
+        <SwipeArea index={stop} count={STOPS.length} onChange={goToStop} style={{ minHeight: 460 }}>
         {/* List */}
         {scope === "mine" ? (
           loadingMine && mine.length === 0 ? (
@@ -468,6 +492,7 @@ export default function AgentListingsScreen() {
               ))}
             </View>
           ))}
+        </SwipeArea>
       </TabScrollView>
     </SafeAreaView>
   );

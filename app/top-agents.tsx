@@ -2,13 +2,13 @@
 // "View more". Agents are ranked by listing count (same ordering as the
 // rail), each row opening the agent's public profile.
 import { useCallback, useEffect, useState } from "react";
-import { FlatList, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
-import { PressableScale } from "@/components/anim";
+import { PressableScale, Reveal, RevealFlatList } from "@/components/anim";
 import { tapLight } from "@/lib/haptics";
 import agentsService, { type PublicAgent } from "@/api/services/agents";
 
@@ -107,14 +107,18 @@ export default function TopAgentsScreen() {
           </Pressable>
         </View>
       ) : (
-        <FlatList
+        <RevealFlatList
           data={items}
           keyExtractor={(a) => a.id}
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32, gap: 10 }}
           showsVerticalScrollIndicator={false}
           onEndReached={loadMore}
           onEndReachedThreshold={0.4}
-          renderItem={({ item, index }) => <AgentRow agent={item} rank={index + 1} />}
+          renderItem={({ item, index }) => (
+            <Reveal>
+              <AgentRow agent={item} rank={index + 1} />
+            </Reveal>
+          )}
           ListEmptyComponent={
             <View className="items-center px-6 py-16">
               <Ionicons name="people-outline" size={28} color={INK_3} />

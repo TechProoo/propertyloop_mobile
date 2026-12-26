@@ -10,7 +10,7 @@ export {
   stagger,
 } from "./motion";
 export { SaveHeart } from "./SaveHeart";
-export { Reveal, RevealScrollView } from "./Reveal";
+export { Reveal, RevealFlatList, RevealScrollView } from "./Reveal";
 export {
   HeaderTransform,
   HeaderFadeLayer,

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
@@ -20,7 +20,9 @@ import {
   useSelectedLocation,
 } from "@/lib/location";
 import type { Listing, ListingType } from "@/api/types";
+import { Reveal, RevealFlatList } from "@/components/anim";
 import { AdSlot } from "@/components/AdSlot";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { LocationSheet } from "@/components/LocationSheet";
 import { tapLight, tapSelection } from "@/lib/haptics";
 import { SaveSearchButton } from "@/components/SaveSearchButton";
@@ -136,6 +138,7 @@ export default function SearchResultsScreen() {
     limit: 20,
   });
 
+  const typeAt = Math.max(TYPE_CHIPS.findIndex((c) => c.value === filters.type), 0);
   const sortOption = SORTS.find((o) => o.value === sort) ?? SORTS[0];
 
   const clearSearch = () => {
@@ -446,6 +449,12 @@ export default function SearchResultsScreen() {
       </View>
 
       {/* Results */}
+      <SwipeArea
+        index={typeAt}
+        count={TYPE_CHIPS.length}
+        onChange={(i) => patchSearchFilters({ type: TYPE_CHIPS[i].value })}
+        style={{ flex: 1 }}
+      >
       {loading ? (
         <View className="flex-1 items-center justify-center">
           <BouncyLoader color={PRIMARY} />
@@ -483,34 +492,35 @@ export default function SearchResultsScreen() {
           />
         )
       ) : (
-        <ScrollView
+        <RevealFlatList
+          data={items}
+          keyExtractor={(l) => l.id}
           contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 14 }}
           showsVerticalScrollIndicator={false}
           keyboardDismissMode="on-drag"
-          onScroll={({ nativeEvent }) => {
-            const { layoutMeasurement, contentOffset, contentSize } = nativeEvent;
-            if (layoutMeasurement.height + contentOffset.y >= contentSize.height - 400) {
-              loadMore();
-            }
-          }}
-          scrollEventThrottle={400}
-        >
-          {items.map((c, i) => (
-            <Fragment key={c.id}>
+          onEndReached={loadMore}
+          onEndReachedThreshold={1.2}
+          renderItem={({ item, index }) => (
+            <Reveal>
               {/* Sponsored card after the 3rd result — renders nothing when
                   no campaign is live for this slot. */}
-              {i === 3 && <AdSlot placement="SEARCH_INLINE" />}
-              <ResultCard listing={c} />
-            </Fragment>
-          ))}
-          {loadingMore && <BouncyLoader color={PRIMARY} style={{ marginTop: 4 }} />}
-          {!hasMore && (
-            <Text className="text-center text-[12px] text-ink-3 font-sans-semibold pt-1">
-              That’s all {total} home{total === 1 ? "" : "s"}
-            </Text>
+              {index === 3 && <AdSlot placement="SEARCH_INLINE" style={{ marginBottom: 14 }} />}
+              <ResultCard listing={item} />
+            </Reveal>
           )}
-        </ScrollView>
+          ListFooterComponent={
+            loadingMore ? (
+              <BouncyLoader color={PRIMARY} style={{ marginTop: 4 }} />
+            ) : !hasMore ? (
+              <Text className="text-center text-[12px] text-ink-3 font-sans-semibold pt-1">
+                That’s all {total} home{total === 1 ? "" : "s"}
+              </Text>
+            ) : null
+          }
+        />
       )}
+
+      </SwipeArea>
 
       <LocationSheet
         visible={locationOpen}

@@ -7,6 +7,7 @@ import {
 } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -139,6 +140,12 @@ export default function AgentOffersScreen() {
           })}
         </View>
 
+        <SwipeArea
+          index={TABS.findIndex((t) => t.id === tab)}
+          count={TABS.length}
+          onChange={(i) => setTab(TABS[i].id)}
+          style={{ minHeight: 520 }}
+        >
         {loading ? (
           <View className="py-20 items-center">
             <BouncyLoader color={PRIMARY} />
@@ -169,6 +176,7 @@ export default function AgentOffersScreen() {
             ))}
           </View>
         )}
+        </SwipeArea>
       </ScrollView>
     </SafeAreaView>
   );

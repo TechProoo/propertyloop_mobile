@@ -3,7 +3,6 @@ import {
   ActivityIndicator,
   Pressable,
   RefreshControl,
-  ScrollView,
   Text,
   TextInput,
   View,
@@ -12,7 +11,9 @@ import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { Appear, PressableScale, stagger } from "@/components/anim";
+import { Appear, PressableScale, Reveal, RevealScrollView, stagger } from "@/components/anim";
+import { SideScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { ProductCard } from "@/components/marketplace/ProductCard";
 import { useCartCount } from "@/lib/storeCart";
 import { tapLight } from "@/lib/haptics";
@@ -140,7 +141,7 @@ export default function MarketplaceHubScreen() {
           </View>
         </View>
 
-        <ScrollView
+        <RevealScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 40 }}
           refreshControl={
@@ -155,8 +156,8 @@ export default function MarketplaceHubScreen() {
           }
         >
           {/* Category chips */}
-          <ScrollView
-            horizontal
+          <SideScrollView
+            at={CATEGORIES.findIndex((c) => c.label === category) / (CATEGORIES.length - 1)}
             showsHorizontalScrollIndicator={false}
             contentContainerClassName="gap-2 px-5 py-4"
           >
@@ -191,7 +192,7 @@ export default function MarketplaceHubScreen() {
                 </Pressable>
               );
             })}
-          </ScrollView>
+          </SideScrollView>
 
           {/* Featured stores */}
           {stores.length > 0 && (
@@ -199,8 +200,7 @@ export default function MarketplaceHubScreen() {
               <Text className="px-5 text-[15px] font-sans-bold text-ink">
                 Featured stores
               </Text>
-              <ScrollView
-                horizontal
+              <SideScrollView
                 showsHorizontalScrollIndicator={false}
                 contentContainerClassName="gap-3 px-5 py-3"
               >
@@ -209,10 +209,19 @@ export default function MarketplaceHubScreen() {
                     <StoreChip store={s} />
                   </Appear>
                 ))}
-              </ScrollView>
+              </SideScrollView>
             </View>
           )}
 
+          <SwipeArea
+            index={CATEGORIES.findIndex((c) => c.label === category)}
+            count={CATEGORIES.length}
+            onChange={(i) => {
+              setCategory(CATEGORIES[i].label);
+              setLoading(true);
+            }}
+            style={{ minHeight: 420 }}
+          >
           {/* Products */}
           <View className="px-5 pt-2">
             <Text className="text-[15px] font-sans-bold text-ink mb-3">
@@ -232,19 +241,19 @@ export default function MarketplaceHubScreen() {
               </View>
             ) : (
               <View className="flex-row flex-wrap justify-between">
-                {products.map((p, i) => (
-                  <Appear
+                {products.map((p) => (
+                  <Reveal
                     key={p.id}
-                    delay={stagger(i, 40)}
                     style={{ width: "48.5%", marginBottom: 14 }}
                   >
                     <ProductCard product={p} />
-                  </Appear>
+                  </Reveal>
                 ))}
               </View>
             )}
           </View>
-        </ScrollView>
+          </SwipeArea>
+        </RevealScrollView>
       </SafeAreaView>
     </View>
   );

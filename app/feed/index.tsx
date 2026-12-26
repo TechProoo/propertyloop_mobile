@@ -1,10 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  FlatList,
   Pressable,
   RefreshControl,
-  ScrollView,
   Text,
   View,
 } from "react-native";
@@ -22,6 +20,9 @@ import feedService, {
   type FeedPost,
 } from "@/api/services/feed";
 import { useAuth } from "@/context/auth";
+import { Reveal, RevealFlatList } from "@/components/anim";
+import { SideScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { PostCard } from "@/components/feed/PostCard";
 import { FeedToast } from "@/components/feed/FeedToast";
 import { useFeedInteractions } from "@/components/feed/useFeedInteractions";
@@ -167,6 +168,9 @@ export default function FeedScreen() {
     setFilter(key);
   };
 
+  // Guests swipe past the filters that need an account.
+  const swipeFilters = FILTERS.filter((f) => !f.auth || user);
+
   const onRefresh = async () => {
     setRefreshing(true);
     try {
@@ -225,7 +229,14 @@ export default function FeedScreen() {
           </Pressable>
         </View>
 
-        <FlatList
+        <SwipeArea
+          index={swipeFilters.findIndex((f) => f.key === filter)}
+          count={swipeFilters.length}
+          onChange={(i) => selectFilter(swipeFilters[i].key)}
+          enabled={!hashtag}
+          style={{ flex: 1 }}
+        >
+        <RevealFlatList
           data={posts}
           keyExtractor={(p) => p.id}
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
@@ -296,8 +307,8 @@ export default function FeedScreen() {
                   </Pressable>
                 </View>
               ) : (
-                <ScrollView
-                  horizontal
+                <SideScrollView
+                  at={FILTERS.findIndex((f) => f.key === filter) / (FILTERS.length - 1)}
                   showsHorizontalScrollIndicator={false}
                   contentContainerStyle={{ gap: 8, paddingBottom: 16 }}
                 >
@@ -326,7 +337,7 @@ export default function FeedScreen() {
                       </Pressable>
                     );
                   })}
-                </ScrollView>
+                </SideScrollView>
               )}
 
               {/* Trending now */}
@@ -338,8 +349,7 @@ export default function FeedScreen() {
                       Trending now
                     </Text>
                   </View>
-                  <ScrollView
-                    horizontal
+                  <SideScrollView
                     showsHorizontalScrollIndicator={false}
                     contentContainerStyle={{ gap: 8 }}
                   >
@@ -362,13 +372,13 @@ export default function FeedScreen() {
                         </Text>
                       </Pressable>
                     ))}
-                  </ScrollView>
+                  </SideScrollView>
                 </View>
               )}
             </View>
           }
           renderItem={({ item, index }) => (
-            <View>
+            <Reveal>
               <PostCard
                 post={item}
                 onLike={() => void feed.handleLike(item)}
@@ -394,7 +404,7 @@ export default function FeedScreen() {
                   onProfile={feed.openProfile}
                 />
               )}
-            </View>
+            </Reveal>
           )}
           ListEmptyComponent={
             loading ? (
@@ -427,6 +437,7 @@ export default function FeedScreen() {
             ) : null
           }
         />
+        </SwipeArea>
       </SafeAreaView>
 
       <FeedToast message={feed.toast} />

@@ -3,6 +3,7 @@ import { Modal, Pressable, ScrollView, Text, TextInput, View } from "react-nativ
 import { Alert } from "@/lib/dialog";
 import { Image } from "expo-image";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -208,6 +209,12 @@ export default function LogbookScreen() {
             })}
           </View>
 
+          <SwipeArea
+            index={TABS.indexOf(tab)}
+            count={TABS.length}
+            onChange={(i) => setTab(TABS[i])}
+            style={{ minHeight: 420 }}
+          >
           {/* Timeline */}
           <View className="px-5 pt-4">
             {visible.length === 0 ? (
@@ -230,6 +237,7 @@ export default function LogbookScreen() {
               ))
             )}
           </View>
+          </SwipeArea>
         </ScrollView>
       )}
 

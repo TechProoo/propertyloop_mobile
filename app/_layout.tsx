@@ -17,6 +17,7 @@ import { useLaunchUpdate } from '@/lib/launchUpdate';
 import { DialogHost } from '@/lib/dialog';
 // v0.4 of @expo-google-fonts moved to per-weight subpaths so you only
 // bundle the weights you actually use (instead of all 18 variants).
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useFonts } from '@expo-google-fonts/inter/useFonts';
 import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
 import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
@@ -70,6 +71,7 @@ function ApplicationLayout() {
   }
 
   return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
     <KeyboardProvider>
       <AuthProvider>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
@@ -136,6 +138,7 @@ function ApplicationLayout() {
         <Stack.Screen name="offer-action" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="logbook-info" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="search-results" options={{ headerShown: false }} />
+        <Stack.Screen name="homes/[kind]" options={{ headerShown: false }} />
         <Stack.Screen name="saved-searches" options={{ headerShown: false }} />
         <Stack.Screen name="escrow-info" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="advertise-info" options={{ headerShown: false, presentation: 'modal' }} />
@@ -197,6 +200,7 @@ function ApplicationLayout() {
       </ThemeProvider>
       </AuthProvider>
     </KeyboardProvider>
+    </GestureHandlerRootView>
   );
 }
 

@@ -10,6 +10,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactElement,
   type RefObject,
@@ -38,6 +39,19 @@ export type TabChrome = {
 
 export const TabChromeContext = createContext<TabChrome | null>(null);
 export const TabPageContext = createContext(0);
+
+/** Swipes around this one, nearest first: tab strips inside a screen. */
+export const SwipeAreaContext = createContext<RefObject<GestureType | undefined>[]>([]);
+
+/** Every swipe a sideways drag here should win over. */
+export function useSwipeParents() {
+  const tabs = useContext(TabChromeContext)?.swipe;
+  const areas = useContext(SwipeAreaContext);
+  return useMemo(
+    () => (tabs && !areas.includes(tabs) ? [...areas, tabs] : areas),
+    [areas, tabs],
+  );
+}
 
 // Travel in one direction before the bar reacts, so a resting thumb or the
 // bounce at either end of a list doesn't make it flicker.
@@ -106,26 +120,36 @@ export function TabScrollView({ contentContainerStyle, ...props }: ScrollViewPro
 
 /** Wrap a sideways list so dragging it scrolls the list, not the tabs. */
 export function KeepSwipe({ children, on = true }: { children: ReactElement; on?: boolean }) {
-  const swipe = useContext(TabChromeContext)?.swipe;
+  const parents = useSwipeParents();
   const gesture = useMemo(
-    () => (swipe && on ? Gesture.Native().blocksExternalGesture(swipe) : null),
-    [on, swipe],
+    () => (parents.length && on ? Gesture.Native().blocksExternalGesture(...parents) : null),
+    [on, parents],
   );
   if (!gesture) return children;
   return <GestureDetector gesture={gesture}>{children}</GestureDetector>;
 }
 
-/** A sideways row that keeps its own drags, unless everything in it already fits. */
-export function SideScrollView(props: ScrollViewProps) {
+/**
+ * A sideways row that keeps its own drags, unless everything in it already fits.
+ * For a tab strip, `at` (0 to 1, how far along the selected tab is) keeps that
+ * tab in view when it changes by swiping.
+ */
+export function SideScrollView({ at, ...props }: ScrollViewProps & { at?: number }) {
+  const row = useRef<ScrollView>(null);
   const [content, setContent] = useState(0);
   const [visible, setVisible] = useState(0);
   // Assume it scrolls until measured. A row that fits must not hold the gesture
   // at all: a disabled one still makes the tab swipe wait for it.
   const scrolls = !content || !visible || content > visible + 1;
+  const spare = Math.max(content - visible, 0);
+  useEffect(() => {
+    if (at !== undefined && spare) row.current?.scrollTo({ x: spare * at, animated: true });
+  }, [at, spare]);
   return (
     <KeepSwipe on={scrolls}>
       <ScrollView
         {...props}
+        ref={row}
         horizontal
         // Browsers would also block vertical scrolling that starts on the row.
         scrollEnabled={scrolls || Platform.OS === "web"}
@@ -139,6 +163,11 @@ export function SideScrollView(props: ScrollViewProps) {
 /** Room the floating bar needs, for things pinned to the bottom of a tab. */
 export function useTabSpace() {
   return useContext(TabChromeContext)?.space ?? 12;
+}
+
+/** The tab swipe, for a gesture that has to win over it (`blocksExternalGesture`). */
+export function useTabSwipeRef() {
+  return useContext(TabChromeContext)?.swipe;
 }
 
 /** Turns tab swiping off while `off` is true, e.g. over a map. */

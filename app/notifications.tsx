@@ -6,6 +6,7 @@ import {
   View,
 } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -209,6 +210,12 @@ export default function NotificationsScreen() {
         })}
       </View>
 
+      <SwipeArea
+        index={TABS.indexOf(tab)}
+        count={TABS.length}
+        onChange={(i) => setTab(TABS[i])}
+        style={{ flex: 1 }}
+      >
       {loading ? (
         <View className="flex-1 items-center justify-center">
           <BouncyLoader color={PRIMARY} />
@@ -295,6 +302,7 @@ export default function NotificationsScreen() {
           )}
         </ScrollView>
       )}
+      </SwipeArea>
     </SafeAreaView>
   );
 }

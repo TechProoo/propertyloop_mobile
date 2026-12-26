@@ -1,37 +1,24 @@
 import { useEffect, useState } from "react";
 import {
-  FlatList,
   Linking,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
   Pressable,
-  ScrollView,
   Share,
   Text,
-  useWindowDimensions,
   View,
 } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
-import Animated, {
-  Easing,
-  FadeIn,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import {
-  Appear,
+  Reveal,
+  RevealScrollView,
   PressableScale,
-  SaveHeart,
-  stagger,
 } from "@/components/anim";
+import { PropertyStage } from "@/components/property/PropertyStage";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { RichText } from "@/lib/richText";
 import { tapLight, tapMedium } from "@/lib/haptics";
@@ -155,13 +142,10 @@ function ListingDetail({
   listingId: string;
 }) {
   const { user, requireAuth } = useAuth();
-  const { width: screenW } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [startingChat, setStartingChat] = useState(false);
-  const [activePhoto, setActivePhoto] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [viewerIndex, setViewerIndex] = useState(0);
-  const period = listing.period ?? "";
   const listedDays = daysAgo(listing.createdAt);
   const fees = listing.type === "RENT" ? Math.round(listing.priceNaira * 0.1) : 0;
 
@@ -175,7 +159,6 @@ function ListingDetail({
       ),
     ),
   );
-  const photoCount = gallery.length;
 
   // Videos attached to the listing. `videoUrls` is the source of truth;
   // `videoUrl` is the legacy single-video field. Dedupe and drop empties.
@@ -189,11 +172,6 @@ function ListingDetail({
       ).filter(Boolean),
     ),
   );
-
-  const onPhotoScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const i = Math.round(e.nativeEvent.contentOffset.x / screenW);
-    if (i !== activePhoto) setActivePhoto(i);
-  };
 
   const messageAgent = async () => {
     if (!listing.agent || startingChat) return;
@@ -217,30 +195,6 @@ function ListingDetail({
       setStartingChat(false);
     }
   };
-
-  const stats: { icon: keyof typeof Ionicons.glyphMap; n: string; l: string }[] =
-    [
-      { icon: "bed-outline", n: String(listing.beds), l: "Beds" },
-      { icon: "water-outline", n: String(listing.baths), l: "Baths" },
-      ...(listing.sqft
-        ? [
-            {
-              icon: "resize-outline" as const,
-              n: `${listing.sqft}`,
-              l: "m²",
-            },
-          ]
-        : []),
-      ...(listing.yearBuilt
-        ? [
-            {
-              icon: "calendar-outline" as const,
-              n: `${listing.yearBuilt}`,
-              l: "Built",
-            },
-          ]
-        : []),
-    ];
 
   const handleShare = () => {
     tapLight();
@@ -273,125 +227,23 @@ function ListingDetail({
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView
+      <RevealScrollView
         contentContainerStyle={{ paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* ── Hero ─────────────────────────────────────────────────── */}
-        <View style={{ height: 360 }} className="relative">
-          <FlatList
-            data={gallery}
-            keyExtractor={(uri, i) => `${i}-${uri}`}
-            horizontal
-            pagingEnabled
-            showsHorizontalScrollIndicator={false}
-            onScroll={onPhotoScroll}
-            scrollEventThrottle={16}
-            scrollEnabled={photoCount > 1}
-            renderItem={({ item, index }) => (
-              <Pressable
-                onPress={() => {
-                  setViewerIndex(index);
-                  setViewerOpen(true);
-                }}
-              >
-                {index === 0 ? (
-                  <HeroImage source={item} width={screenW} />
-                ) : (
-                  <Image
-                    source={item}
-                    style={{ width: screenW, height: 360 }}
-                    contentFit="cover"
-                  />
-                )}
-              </Pressable>
-            )}
-          />
-          <View
-            pointerEvents="none"
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 140,
-              backgroundColor: "rgba(0,0,0,0.25)",
-            }}
-          />
-
-          {/* Top chrome */}
-          <View
-            className="absolute left-4 right-4 flex-row items-center justify-between"
-            style={{ top: 56 }}
-          >
-            <Pressable
-              onPress={() => router.back()}
-              className="w-10 h-10 rounded-full items-center justify-center"
-              style={{ backgroundColor: "rgba(0,0,0,0.35)" }}
-            >
-              <Ionicons name="chevron-back" size={20} color="#ffffff" />
-            </Pressable>
-            <View className="flex-row gap-2">
-              <Pressable
-                onPress={() => reportContent("LISTING", listing.id, listing.title)}
-                className="w-10 h-10 rounded-full items-center justify-center"
-                style={{ backgroundColor: "rgba(0,0,0,0.35)" }}
-                accessibilityRole="button"
-                accessibilityLabel="Report this listing"
-              >
-                <Ionicons name="flag-outline" size={17} color="#ffffff" />
-              </Pressable>
-              <Pressable
-                onPress={handleShare}
-                className="w-10 h-10 rounded-full items-center justify-center"
-                style={{ backgroundColor: "rgba(0,0,0,0.35)" }}
-              >
-                <Ionicons name="share-outline" size={18} color="#ffffff" />
-              </Pressable>
-              <View
-                className="w-10 h-10 rounded-full items-center justify-center"
-                style={{ backgroundColor: "rgba(0,0,0,0.35)" }}
-              >
-                <SaveHeart id={listing.id} size={18} />
-              </View>
-            </View>
-          </View>
-
-          {/* Photo counter */}
-          {photoCount > 1 && (
-            <View
-              className="absolute right-4 flex-row items-center gap-1 px-2.5 py-1 rounded-full"
-              style={{ bottom: 56, backgroundColor: "rgba(0,0,0,0.55)" }}
-            >
-              <Ionicons name="image" size={11} color="#ffffff" />
-              <Text className="text-[11px] font-sans-bold text-white">
-                {activePhoto + 1} / {photoCount}
-              </Text>
-            </View>
-          )}
-
-          {/* Page indicator dots */}
-          {photoCount > 1 && photoCount <= 10 && (
-            <View
-              className="absolute left-0 right-0 flex-row items-center justify-center gap-1.5"
-              style={{ bottom: 58 }}
-              pointerEvents="none"
-            >
-              {gallery.map((_, i) => (
-                <View
-                  key={i}
-                  style={{
-                    width: i === activePhoto ? 18 : 6,
-                    height: 6,
-                    borderRadius: 3,
-                    backgroundColor:
-                      i === activePhoto ? "#ffffff" : "rgba(255,255,255,0.55)",
-                  }}
-                />
-              ))}
-            </View>
-          )}
-        </View>
+        <PropertyStage
+          listing={listing}
+          gallery={gallery}
+          own={isOwnListing}
+          messaging={startingChat}
+          onOpenPhoto={(index) => {
+            setViewerIndex(index);
+            setViewerOpen(true);
+          }}
+          onReport={() => reportContent("LISTING", listing.id, listing.title)}
+          onShare={handleShare}
+          onMessage={messageAgent}
+        />
 
         {/* ── Body ─────────────────────────────────────────────────── */}
         <View
@@ -422,88 +274,33 @@ function ListingDetail({
                 {listing.propertyType}
               </Text>
             </View>
-            {listing.verified && (
-              <View className="ml-auto bg-primary-soft px-2.5 py-1.5 rounded-full flex-row items-center gap-1">
-                <Ionicons name="shield-checkmark" size={11} color={PRIMARY} />
-                <Text
-                  className="text-[10px] font-sans-bold tracking-widest uppercase"
-                  style={{ color: PRIMARY_INK }}
-                >
-                  Verified
-                </Text>
-              </View>
-            )}
-          </View>
-
-          {/* Title + address */}
-          <Appear delay={40}>
-          <Text
-            className="font-sans-bold text-ink tracking-tight"
-            style={{ fontSize: 22, lineHeight: 26 }}
-          >
-            {listing.title}
-          </Text>
-          <View className="flex-row items-center gap-1 mt-1.5">
-            <Ionicons name="location-outline" size={14} color={INK_2} />
-            <Text className="text-[13.5px] font-sans-medium text-ink-2">
-              {listing.address}
+            <Text className="ml-auto text-[12px] font-sans-semibold text-ink-3">
+              {listedDays === 0 ? "Listed today" : `Listed ${listedDays} day${listedDays === 1 ? "" : "s"} ago`}
             </Text>
           </View>
-          </Appear>
 
-          {/* Price */}
-          <Appear delay={110}>
-          <View className="mt-4 bg-primary-soft rounded-2xl px-4 py-3.5">
-            <View className="flex-row items-start justify-between gap-3">
-              <View className="flex-1">
-                <Text className="text-[10px] font-sans-bold tracking-widest uppercase" style={{ color: PRIMARY_INK, opacity: 0.65 }}>
-                  {listing.type === "RENT" ? "Annual rent" : "Asking price"}
+          {listing.type === "SALE" && (
+            <View className="flex-row items-center justify-between rounded-2xl bg-primary-soft px-4 py-3.5">
+              <Text className="text-[13px]" style={{ color: PRIMARY_INK }}>
+                Open to <Text className="font-sans-bold">offers</Text>
+              </Text>
+              <Pressable
+                onPress={() => {
+                  tapLight();
+                  router.push(`/comps?id=${listingId}` as Href);
+                }}
+                hitSlop={8}
+                className="flex-row items-center gap-1"
+                accessibilityRole="button"
+                accessibilityLabel="See comparable sales"
+              >
+                <Text className="text-[13px] font-sans-bold" style={{ color: PRIMARY_INK }}>
+                  Compare prices
                 </Text>
-              <Text
-                className="font-serif"
-                style={{ fontSize: 32, letterSpacing: -1, color: PRIMARY_INK }}
-              >
-                {listing.priceLabel}
-                <Text style={{ fontSize: 14, color: PRIMARY_INK, opacity: 0.7 }}>{period}</Text>
-              </Text>
-              </View>
-              <Text
-                className="text-[11px] font-sans-semibold"
-                style={{ color: PRIMARY_INK, opacity: 0.7, marginTop: 2 }}
-              >
-                {listedDays === 0 ? "Listed today" : `Listed ${listedDays} days ago`}
-              </Text>
+                <Ionicons name="arrow-forward" size={12} color={PRIMARY_INK} />
+              </Pressable>
             </View>
-            {listing.type === "SALE" && (
-              <View className="mt-1.5 flex-row items-center justify-between">
-                <Text
-                  className="text-[12.5px]"
-                  style={{ color: PRIMARY_INK, opacity: 0.8 }}
-                >
-                  Open to <Text className="font-sans-bold">offers</Text>
-                </Text>
-                <Pressable
-                  onPress={() => {
-                    tapLight();
-                    router.push(`/comps?id=${listingId}` as Href);
-                  }}
-                  hitSlop={8}
-                  className="flex-row items-center gap-1"
-                  accessibilityRole="button"
-                  accessibilityLabel="See comparable sales"
-                >
-                  <Text
-                    className="text-[12.5px] font-sans-bold"
-                    style={{ color: PRIMARY_INK }}
-                  >
-                    Comps
-                  </Text>
-                  <Ionicons name="arrow-forward" size={11} color={PRIMARY_INK} />
-                </Pressable>
-              </View>
-            )}
-          </View>
-          </Appear>
+          )}
 
           {listing.type === "RENT" && (
             <View className="bg-white rounded-2xl border-line p-4 mt-3.5" style={{ borderWidth: 0.5 }}>
@@ -515,32 +312,9 @@ function ListingDetail({
             </View>
           )}
 
-          {/* Stats grid — each tile pops in on a short cascade */}
-          <View className="flex-row gap-2 mt-3.5">
-            {stats.map((s, i) => (
-              <Appear key={s.l} delay={180 + i * 70} style={{ flex: 1 }}>
-              <View
-                className="bg-cream-2 rounded-xl items-center"
-                style={{ paddingVertical: 10 }}
-              >
-                <Ionicons name={s.icon} size={16} color={INK_2} />
-                <Text
-                  className="text-[15px] font-sans-bold text-ink mt-1"
-                  style={{ letterSpacing: -0.3 }}
-                >
-                  {s.n}
-                </Text>
-                <Text className="text-[10px] font-sans-semibold text-ink-3 tracking-widest uppercase mt-0.5">
-                  {s.l}
-                </Text>
-              </View>
-              </Appear>
-            ))}
-          </View>
-
           {/* Description */}
           {!!listing.description && (
-            <Appear delay={stagger(5, 200)}>
+            <Reveal>
               <>
                 <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
                   About this home
@@ -556,7 +330,7 @@ function ListingDetail({
                   boldStyle={{ fontFamily: "Inter_700Bold", color: "#1a2120" }}
                 />
               </>
-            </Appear>
+            </Reveal>
           )}
 
           <View className="bg-white rounded-2xl border-line p-4 mt-6" style={{ borderWidth: 0.5 }}>
@@ -575,7 +349,7 @@ function ListingDetail({
 
           {/* Features */}
           {listing.features?.length > 0 && (
-            <>
+            <Reveal>
               <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2.5">
                 Features
               </Text>
@@ -592,12 +366,12 @@ function ListingDetail({
                   </View>
                 ))}
               </View>
-            </>
+            </Reveal>
           )}
 
           {/* Video tour */}
           {videos.length > 0 && (
-            <>
+            <Reveal>
               <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2.5">
                 {videos.length > 1 ? "Video tours" : "Video tour"}
               </Text>
@@ -606,12 +380,12 @@ function ListingDetail({
                   <ListingVideo key={uri} uri={uri} />
                 ))}
               </View>
-            </>
+            </Reveal>
           )}
 
           {/* Listed by */}
           {listing.agent && (
-            <Appear delay={stagger(6, 200)}>
+            <Reveal>
               <>
                 <Text className="text-[14px] font-sans-bold text-ink mt-6 mb-2.5">
                   Listed by
@@ -666,10 +440,10 @@ function ListingDetail({
                   </Pressable>
                 </Pressable>
               </>
-            </Appear>
+            </Reveal>
           )}
         </View>
-      </ScrollView>
+      </RevealScrollView>
 
       {/* ── Sticky dual CTA ─────────────────────────────────────────── */}
       <View
@@ -748,43 +522,6 @@ function ListingDetail({
         onClose={() => setViewerOpen(false)}
       />
     </View>
-  );
-}
-
-/**
- * Hero entrance for the first gallery image: a gentle fade-in with a subtle
- * zoom-settle (1.06 → 1) so the detail page "arrives" rather than snapping in.
- * `FadeIn` guarantees the image ends fully visible even if the scale worklet
- * never runs, so the hero can never get stuck invisible.
- */
-function HeroImage({
-  source,
-  width,
-}: {
-  source: string;
-  width: number;
-}) {
-  const scale = useSharedValue(1.06);
-
-  useEffect(() => {
-    scale.value = withTiming(1, {
-      duration: 650,
-      easing: Easing.out(Easing.cubic),
-    });
-  }, [scale]);
-
-  const style = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
-
-  return (
-    <Animated.View entering={FadeIn.duration(360)} style={style}>
-      <Image
-        source={source}
-        style={{ width, height: 360 }}
-        contentFit="cover"
-      />
-    </Animated.View>
   );
 }
 

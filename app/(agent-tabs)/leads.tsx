@@ -17,6 +17,7 @@ import leadsService, { type Lead, type LeadStatus } from "@/api/services/leads";
 import offersService, { type Offer } from "@/api/services/offers";
 import messagesService, { type ConversationRole } from "@/api/services/messages";
 import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -167,6 +168,8 @@ export default function AgentLeadsScreen() {
       (tab === "offer" && offers.length === 0) ||
       (tab === "all" && counts.all === 0));
 
+  const at = TABS.findIndex((t) => t.id === tab);
+
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
       <TabScrollView contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false} stickyHeaderIndices={[1]}>
@@ -180,7 +183,7 @@ export default function AgentLeadsScreen() {
 
         {/* Sticky tabs */}
         <View className="bg-cream" style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}>
-          <SideScrollView showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
+          <SideScrollView at={at / (TABS.length - 1)} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
             {TABS.map((t) => {
               const on = tab === t.id;
               return (
@@ -194,6 +197,7 @@ export default function AgentLeadsScreen() {
           </SideScrollView>
         </View>
 
+        <SwipeArea index={at} count={TABS.length} onChange={(i) => setTab(TABS[i].id)} style={{ minHeight: 460 }}>
         {loading ? (
           <View className="py-16 items-center">
             <BouncyLoader color={PRIMARY} />
@@ -214,6 +218,7 @@ export default function AgentLeadsScreen() {
             )}
           </View>
         )}
+        </SwipeArea>
       </TabScrollView>
     </SafeAreaView>
   );

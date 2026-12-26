@@ -18,6 +18,10 @@ export function useListings(params: ListListingsParams) {
   const [error, setError] = useState(false);
 
   const key = JSON.stringify(params);
+  // Which params `items` and the page counts came from. Until this catches up
+  // with `key`, they describe the previous filters.
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const stale = loadedKey !== key;
   const activeKeyRef = useRef(key);
   const requestSequenceRef = useRef(0);
 
@@ -62,6 +66,7 @@ export function useListings(params: ListListingsParams) {
         setPage(res.page);
         setPages(res.pages);
         setTotal(res.total);
+        setLoadedKey(requestKey);
       } catch {
         if (isCurrentRequest()) setError(true);
       } finally {
@@ -81,13 +86,15 @@ export function useListings(params: ListListingsParams) {
   }, [fetchPage]);
 
   const loadMore = useCallback(() => {
-    if (!loading && !loadingMore && page < pages) fetchPage(page + 1, false);
-  }, [loading, loadingMore, page, pages, fetchPage]);
+    if (!stale && !loading && !loadingMore && page < pages) fetchPage(page + 1, false);
+  }, [stale, loading, loadingMore, page, pages, fetchPage]);
 
   const reload = useCallback(() => fetchPage(1, true), [fetchPage]);
 
   return {
     items,
+    /** `items` still belong to the previous params. */
+    stale,
     total,
     page,
     pages,

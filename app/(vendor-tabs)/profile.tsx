@@ -16,6 +16,7 @@ import vendorsService, { type VendorStats } from "@/api/services/vendors";
 import usersService from "@/api/services/users";
 import { confirmAccountDeletion } from "@/lib/accountSecurity";
 import { TabScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -237,6 +238,12 @@ export default function VendorProfileScreen() {
         </View>
       </SafeAreaView>
 
+      <SwipeArea
+        index={TOGGLE_OPTIONS.findIndex((o) => o.id === tab)}
+        count={TOGGLE_OPTIONS.length}
+        onChange={(i) => setTab(TOGGLE_OPTIONS[i].id)}
+        style={{ flex: 1 }}
+      >
       {tab === "profile" ? (
         <VendorDashboard embedded />
       ) : (
@@ -378,6 +385,7 @@ export default function VendorProfileScreen() {
           </Text>
         </TabScrollView>
       )}
+      </SwipeArea>
     </View>
   );
 }

@@ -15,6 +15,7 @@ import vendorJobsService, {
   type VendorJob,
 } from "@/api/services/vendorJobs";
 import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -83,6 +84,7 @@ export default function VendorJobsScreen() {
   } satisfies Record<TabId, number>;
 
   const filtered = jobs.filter((j) => GROUPS[tab].includes(j.status));
+  const at = TABS.findIndex((t) => t.id === tab);
 
   return (
     <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
@@ -96,7 +98,7 @@ export default function VendorJobsScreen() {
       </View>
 
       <View className="mt-3.5" style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}>
-        <SideScrollView showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
+        <SideScrollView at={at / (TABS.length - 1)} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
           {TABS.map((t) => {
             const on = tab === t.id;
             return (
@@ -114,6 +116,7 @@ export default function VendorJobsScreen() {
         </SideScrollView>
       </View>
 
+      <SwipeArea index={at} count={TABS.length} onChange={(i) => setTab(TABS[i].id)} style={{ flex: 1 }}>
       {loading ? (
         <View className="py-16 items-center">
           <BouncyLoader color={PRIMARY} />
@@ -135,6 +138,7 @@ export default function VendorJobsScreen() {
           )}
         </TabScrollView>
       )}
+      </SwipeArea>
     </SafeAreaView>
   );
 }

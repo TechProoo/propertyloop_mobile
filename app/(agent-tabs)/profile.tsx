@@ -17,6 +17,7 @@ import agentsService from "@/api/services/agents";
 import usersService from "@/api/services/users";
 import { confirmAccountDeletion } from "@/lib/accountSecurity";
 import { TabScrollView } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -238,6 +239,12 @@ export default function AgentProfileTab() {
         </View>
       </SafeAreaView>
 
+      <SwipeArea
+        index={TOGGLE_OPTIONS.findIndex((o) => o.id === tab)}
+        count={TOGGLE_OPTIONS.length}
+        onChange={(i) => setTab(TOGGLE_OPTIONS[i].id)}
+        style={{ flex: 1 }}
+      >
       {tab === "profile" ? (
         <AgentDashboard embedded />
       ) : (
@@ -344,6 +351,7 @@ export default function AgentProfileTab() {
           </Text>
         </TabScrollView>
       )}
+      </SwipeArea>
     </View>
   );
 }

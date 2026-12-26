@@ -25,10 +25,10 @@ import {
 } from "@/lib/location";
 import { LocationSheet } from "@/components/LocationSheet";
 import {
-  Appear,
+  Reveal,
+  RevealFlatList,
   PressableScale,
   SaveHeart,
-  stagger,
 } from "@/components/anim";
 import { Skeleton } from "@/components/brand/Skeleton";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
@@ -39,7 +39,8 @@ import {
   type PropertyMapHandle,
 } from "@/components/explore/PropertyMap";
 import { tapLight, tapSelection } from "@/lib/haptics";
-import { SideScrollView, TabScrollView, useNoTabSwipe, useTabContentStyle, useTabScroll, useTabSpace } from "@/components/tabs/chrome";
+import { SideScrollView, TabScrollView, useNoTabSwipe, useTabSpace } from "@/components/tabs/chrome";
+import { SwipeArea } from "@/components/tabs/SwipeArea";
 
 const PRIMARY = "#1f6f43";
 const ACCENT = "#b9842c";
@@ -194,13 +195,13 @@ export default function ExploreScreen() {
     setSortMenuOpen(false);
   };
 
+  const typeAt = Math.max(TYPE_CHIPS.findIndex((c) => c.value === filters.type), 0);
+
   const openListing = (id: string) => {
     tapLight();
     router.push(`/property/${id}` as Href);
   };
 
-  const tabScroll = useTabScroll();
-  const listStyle = useTabContentStyle(LIST_STYLE);
   // Dragging the map has to pan the map, not change tab.
   useNoTabSwipe(view === "map");
 
@@ -315,6 +316,13 @@ export default function ExploreScreen() {
         </View>
       </View>
 
+      <SwipeArea
+        index={typeAt}
+        count={TYPE_CHIPS.length}
+        onChange={(i) => setType(TYPE_CHIPS[i].value)}
+        enabled={view === "list"}
+        style={{ flex: 1 }}
+      >
       {loading && items.length === 0 ? (
         <ExploreSkeleton />
       ) : error ? (
@@ -334,19 +342,18 @@ export default function ExploreScreen() {
           onAction={resetDiscovery}
         />
       ) : view === "list" ? (
-        <FlatList
+        <RevealFlatList
           data={items}
           keyExtractor={(item) => item.id}
-          renderItem={({ item, index }) => (
-            <Appear delay={stagger(Math.min(index, 6), 20)}>
+          renderItem={({ item }) => (
+            <Reveal>
               <ExploreListCard listing={item} onPress={() => openListing(item.id)} />
-            </Appear>
+            </Reveal>
           )}
-          {...tabScroll}
-          contentContainerStyle={listStyle}
+          contentContainerStyle={LIST_STYLE}
           showsVerticalScrollIndicator={false}
           onEndReached={requestMore}
-          onEndReachedThreshold={0.45}
+          onEndReachedThreshold={1.2}
           keyboardDismissMode="on-drag"
           keyboardShouldPersistTaps="handled"
           ListFooterComponent={
@@ -377,6 +384,8 @@ export default function ExploreScreen() {
           loadingMore={loadingMore}
         />
       )}
+
+      </SwipeArea>
 
       <LocationSheet
         visible={locationSheetOpen}
