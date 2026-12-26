@@ -8,12 +8,6 @@ export interface SignupPayload {
   phone?: string;
   role: "BUYER" | "AGENT" | "VENDOR";
   buyer?: { preferredLocations?: string; lookingFor?: string; budgetRange?: string };
-  agent?: {
-    agencyName: string;
-    /** NIESV/CAC number — optional; blank is stored as NULL. */
-    licenseNumber?: string;
-    businessAddress: string;
-  };
   vendor?: { serviceCategory: string; yearsExperience: string; serviceArea: string };
 }
 
@@ -31,6 +25,17 @@ export interface AuthUser {
   avatarUrl?: string | null;
   emailVerifiedAt?: string | null;
   agentAccessUntil?: string | null;
+  // Undefined when the server did not send it; blank strings mean not filled in.
+  agentProfile?: {
+    agencyName: string;
+    businessAddress: string;
+    licenseNumber: string | null;
+  } | null;
+  buyerProfile?: {
+    lookingFor: string | null;
+    preferredLocations: string | null;
+    budgetRange: string | null;
+  } | null;
 }
 
 interface AuthResponse {

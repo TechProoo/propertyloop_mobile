@@ -174,6 +174,7 @@ export function Stage({
         style={{ flexDirection: "row", alignItems: "center", gap: 14 }}
       >
         <View style={{ flex: 1 }}>
+        <Animated.View key={big ?? title} entering={FadeIn.duration(320)}>
         <Text
           accessibilityRole="header"
           className="font-serif text-white"
@@ -181,6 +182,7 @@ export function Stage({
         >
           <StageWords>{starred(big ?? title)}</StageWords>
         </Text>
+        </Animated.View>
         {body ? (
           <Text
             className="mt-2 text-[13.5px] font-sans-medium"

@@ -1,11 +1,15 @@
 import { useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Image } from "expo-image";
-import { Stack, router, type Href } from "expo-router";
+import { Redirect, Stack } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
-import { Stage, StageScroll } from "@/components/stage/Stage";
+import { goBack, Stage, StageScroll } from "@/components/stage/Stage";
+import { useAuth } from "@/context/auth";
+import usersService from "@/api/services/users";
+import { seedLocationIfUnset } from "@/lib/location";
+import { Alert } from "@/lib/dialog";
 
 type Intent = "RENTING" | "BUYING" | "BROWSING";
 
@@ -58,18 +62,29 @@ const BUDGETS: Record<Intent, string[]> = {
   BROWSING: [],
 };
 
+// Saved as BuyerProfile.lookingFor.
+const INTENT_LABEL: Record<Intent, string> = {
+  RENTING: "Rent a home",
+  BUYING: "Buy a home",
+  BROWSING: "Just browsing",
+};
+
+/** Asked once someone has an account, from their profile or the home feed. */
 export default function BuyerPreferencesScreen() {
+  const { user, status, refreshUser } = useAuth();
+  const saved = user?.buyerProfile;
   const insets = useSafeAreaInsets();
   // Measure the sticky CTA so the scroll content can pad past it — a fixed
   // padding leaves the last section hidden behind a taller CTA on some devices.
   const [footerH, setFooterH] = useState(0);
-  const [intent, setIntent] = useState<Intent>("RENTING");
-  const [budget, setBudget] = useState<string | null>(null);
-  const [areas, setAreas] = useState<string[]>([
-    "Lekki Phase 1",
-    "Ikoyi",
-    "Victoria Island",
-  ]);
+  const [intent, setIntent] = useState<Intent>(
+    () => INTENTS.find((i) => INTENT_LABEL[i.id] === saved?.lookingFor)?.id ?? "RENTING",
+  );
+  const [budget, setBudget] = useState<string | null>(saved?.budgetRange ?? null);
+  const [areas, setAreas] = useState<string[]>(
+    () => saved?.preferredLocations?.split(", ").filter((a) => AREAS.includes(a)) ?? [],
+  );
+  const [saving, setSaving] = useState(false);
 
   const toggleArea = (a: string) => {
     setAreas((prev) => {
@@ -80,42 +95,40 @@ export default function BuyerPreferencesScreen() {
   };
 
   const canContinue = useMemo(
-    () => areas.length > 0,
-    [areas.length],
+    () => areas.length > 0 || intent === "BROWSING",
+    [areas.length, intent],
   );
 
-  const handleContinue = () => {
-    if (!canContinue) return;
-    router.push({
-      pathname: "/signup",
-      params: {
-        role: "BUYER",
-        intent,
-        areas: areas.join("|"),
-        ...(budget ? { budget } : {}),
-      },
-    } as Href);
+  const save = async () => {
+    setSaving(true);
+    const preferredLocations = areas.join(", ");
+    try {
+      await usersService.updateBuyerPreferences({
+        lookingFor: INTENT_LABEL[intent],
+        preferredLocations,
+        budgetRange: budget ?? "",
+      });
+      // Start the home feed in their area, unless they already picked one.
+      await seedLocationIfUnset(preferredLocations);
+      await refreshUser();
+      goBack();
+    } catch {
+      Alert.alert("Couldn’t save", "Check your connection and try again.");
+    } finally {
+      setSaving(false);
+    }
   };
+
+  // Only reachable signed in, but an old link could still land a guest here.
+  if (status === "guest") return <Redirect href="/role-select" />;
 
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
       <Stage
         title="Your preferences"
-        right={<Pressable
-            onPress={() =>
-              router.push({
-                pathname: "/signup",
-                params: { role: "BUYER" },
-              } as Href)
-            }
-            hitSlop={12}
-          >
-            <Text className="text-white/70 text-sm font-sans-medium">Skip</Text>
-          </Pressable>}
-        step={[2, 3]}
-        big="What brings *you* here?"
-        body="We'll tailor your home feed. You can change this any time."
+        big="What are you *looking* for?"
+        body="We’ll start your home feed there. You can change this any time."
       >
         <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: footerH + 24 }}
@@ -265,9 +278,11 @@ export default function BuyerPreferencesScreen() {
           onLayout={(e) => setFooterH(e.nativeEvent.layout.height)}
         >
           <OnboardingCta
-            label="Show me homes"
+            label="Save"
+            loading={saving}
+            loadingLabel="Saving…"
             ready={canContinue}
-            onPress={handleContinue}
+            onPress={save}
             getMissing={() => ["at least one area you like"]}
           />
         </View>

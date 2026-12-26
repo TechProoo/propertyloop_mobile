@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ARTISAN_CORNER } from '@/config/features';
 import {
   AppState,
@@ -6,9 +6,20 @@ import {
   Platform,
   Pressable,
   Text,
-  TextInput,
+  type TextInput,
   View,
 } from "react-native";
+import Animated, {
+  FadeInDown,
+  interpolateColor,
+  LinearTransition,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue,
+  withSequence,
+  withSpring,
+  withTiming,
+} from "react-native-reanimated";
 import { Ionicons } from "@expo/vector-icons";
 import {
   Stack,
@@ -20,9 +31,14 @@ import { useAuth } from "@/context/auth";
 import { capturePartialSignup } from "@/api/services/partialSignups";
 import { clearGuestLead, getGuestPrefill } from "@/lib/guestLead";
 import { type SignupPayload } from "@/api/services/auth";
-import { seedLocationIfUnset } from "@/lib/location";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { LIME, STAGE_SOFT } from "@/components/deck/theme";
+import { Appear, stagger } from "@/components/anim";
+import { HouseLights } from "@/components/form/HouseLights";
+import { LiveField } from "@/components/form/LiveField";
+import { PasswordRules, passwordOk } from "@/components/form/PasswordRules";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { tapLight, tapSuccess } from "@/lib/haptics";
 
 type Role = "BUYER" | "AGENT" | "VENDOR";
 
@@ -32,9 +48,6 @@ const ROLE_LABEL: Record<Role, string> = {
   VENDOR: "Building services vendor",
 };
 
-// Mirrors backend: 8+ chars, at least 1 lowercase, 1 uppercase, 1 digit.
-// Source: backend/src/auth/dto/signup.dto.ts password regex.
-const PASSWORD_RULE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // A person's name is letters, spaces and the occasional hyphen/apostrophe/period
@@ -43,44 +56,16 @@ const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // accented and non-Latin letters intact.
 const sanitizeName = (text: string) => text.replace(/[^\p{L}\p{M}\s'.-]/gu, "");
 
-// Onboarding intent → BuyerProfile.lookingFor label (see buyer-preferences.tsx).
-const INTENT_LABEL: Record<string, string> = {
-  RENTING: "Rent a home",
-  BUYING: "Buy a home",
-  BROWSING: "Just browsing",
-};
-
 export default function SignupScreen() {
-  const params = useLocalSearchParams<{
-    role?: string;
-    areas?: string;
-    intent?: string;
-    budget?: string;
-  }>();
+  // Phone, agency and search preferences are asked for later, from the profile
+  // (see lib/profileGaps). Only what the account needs is asked for here.
+  const params = useLocalSearchParams<{ role?: string }>();
   const role: Role =
     params.role === "AGENT" || (ARTISAN_CORNER && params.role === "VENDOR") ? params.role : "BUYER";
-  // areas comes in as "Lekki Phase 1|Ikoyi|Victoria Island" — buyer-preferences
-  // joins on "|" because commas appear inside area names like "Maitama (Abuja)".
-  const preferredLocations =
-    role === "BUYER" && params.areas
-      ? params.areas.split("|").join(", ")
-      : undefined;
-  // Intent + budget chosen on the preferences screen, carried into the buyer
-  // profile so the account starts personalised instead of blank.
-  const lookingFor =
-    role === "BUYER" && params.intent ? INTENT_LABEL[params.intent] : undefined;
-  const budgetRange = role === "BUYER" ? params.budget : undefined;
-
   // Common
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [phone, setPhone] = useState("");
-
-  // Agent-specific — collected here now, alongside the vendor fields below.
-  const [agencyName, setAgencyName] = useState("");
-  const [licenseNumber, setLicenseNumber] = useState("");
-  const [businessAddress, setBusinessAddress] = useState("");
 
   // Vendor-specific
   const [serviceCategory, setServiceCategory] = useState("");
@@ -96,31 +81,44 @@ export default function SignupScreen() {
   const [agreedToTerms, setAgreedToTerms] = useState(false);
   const { signUp, signOut } = useAuth();
 
+  const parts = {
+    name: !!name.trim(),
+    email: EMAIL_RULE.test(email.trim()),
+    password: passwordOk(password),
+    terms: agreedToTerms,
+  };
+  const trade = {
+    category: !!serviceCategory.trim(),
+    years: !!yearsExperience.trim(),
+    area: !!serviceArea.trim(),
+  };
+  const lit = Object.values(parts);
+  const ready = lit.every(Boolean) && (role !== "VENDOR" || Object.values(trade).every(Boolean));
+
+  // How many times the button was pressed with something missing. Each press
+  // shakes whatever is still missing.
+  const [tries, setTries] = useState(0);
+  const nudge = (ok: boolean) => (ok ? 0 : tries);
+
+  const emailRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInput>(null);
+  const [passwordFocused, setPasswordFocused] = useState(false);
+
+  // The title greets them once the name is in, not on every letter.
+  const [greeting, setGreeting] = useState<string | null>(null);
+  const greet = () => {
+    const first = name.trim().split(/\s+/)[0];
+    setGreeting(first && first.length <= 11 ? `Welcome, *${first}*` : null);
+  };
+
   const validate = (): string | null => {
-    if (!name.trim()) return "Please enter your full name.";
-    if (!EMAIL_RULE.test(email.trim())) return "Please enter a valid email address.";
-    if (!PASSWORD_RULE.test(password)) {
-      return "Password must be 8+ characters with an uppercase letter, lowercase letter, and number.";
+    if (!parts.name) return "Please enter your full name.";
+    if (!parts.email) return "Please enter a valid email address.";
+    if (!parts.password) return "Your password still needs a few things.";
+    if (role === "VENDOR" && !Object.values(trade).every(Boolean)) {
+      return "Service category, years of experience, and service area are required.";
     }
-    if (!agreedToTerms) {
-      return "Please agree to the Terms of Service to continue.";
-    }
-    if (role === "AGENT") {
-      // Registration number stays optional — agents can register without a
-      // NIESV/CAC number, and the signup DTO stores a blank one as NULL.
-      if (!agencyName.trim() || !businessAddress.trim()) {
-        return "Agency name and business address are required.";
-      }
-    }
-    if (role === "VENDOR") {
-      if (
-        !serviceCategory.trim() ||
-        !yearsExperience.trim() ||
-        !serviceArea.trim()
-      ) {
-        return "Service category, years of experience, and service area are required.";
-      }
-    }
+    if (!parts.terms) return "Please agree to the Terms of Service to continue.";
     return null;
   };
 
@@ -157,7 +155,6 @@ export default function SignupScreen() {
     const payload = {
       email: trimmed,
       name: name.trim() || undefined,
-      phone: phone.trim() || undefined,
       role,
       step: "signup",
     };
@@ -178,9 +175,9 @@ export default function SignupScreen() {
   });
 
   const handleSignup = async () => {
-    const v = validate();
-    if (v) {
-      setError(v);
+    if (validate()) {
+      setError(null);
+      setTries((n) => n + 1);
       return;
     }
     setError(null);
@@ -190,20 +187,7 @@ export default function SignupScreen() {
       name: name.trim(),
       email: email.trim().toLowerCase(),
       password,
-      phone: phone.trim() || undefined,
       role,
-      ...(role === "BUYER" && (preferredLocations || lookingFor || budgetRange)
-        ? { buyer: { preferredLocations, lookingFor, budgetRange } }
-        : {}),
-      ...(role === "AGENT"
-        ? {
-            agent: {
-              agencyName: agencyName.trim(),
-              licenseNumber: licenseNumber.trim() || undefined,
-              businessAddress: businessAddress.trim(),
-            },
-          }
-        : {}),
       ...(role === "VENDOR"
         ? {
             vendor: {
@@ -217,6 +201,7 @@ export default function SignupScreen() {
 
     try {
       await signUp(payload);
+      tapSuccess();
       // The guest details have done their job — drop them so a later signup
       // on this device starts clean.
       void clearGuestLead();
@@ -231,11 +216,6 @@ export default function SignupScreen() {
       // headshot verification step. That step is gone, so the app no longer
       // asks for a national ID number, a licence document, or a photo of the
       // agent's face.
-      //
-      // Seed the Home feed location from the buyer's preferred areas. Stored
-      // device-locally, so it survives the sign-out below and is there when
-      // they log back in. Only seeds if they've never picked one themselves.
-      if (preferredLocations) await seedLocationIfUnset(preferredLocations);
       await signOut();
       router.replace({
         pathname: "/verify-email-sent",
@@ -249,10 +229,15 @@ export default function SignupScreen() {
     }
   };
 
+  // Follows the form once they have tried, so it clears as things are fixed.
+  const problem = (tries > 0 ? validate() : null) ?? error;
+
   return (
     <Stage
       title="Create account"
-      big="Let’s get you *started*"
+      big={greeting ?? "Let’s get you *started*"}
+      aside={<HouseLights lit={lit} />}
+      step={role === "VENDOR" ? undefined : [2, 2]}
       right={
         <Pressable hitSlop={12} onPress={() => router.push("/help" as Href)} accessibilityRole="button">
           <Text className="text-[13px] font-sans-bold text-white/70">Help</Text>
@@ -287,136 +272,118 @@ export default function SignupScreen() {
             )}
 
             {/* Core fields */}
-            <View className="mt-2 gap-4">
-              <Field
-                label="Full name"
-                value={name}
-                onChangeText={(t) => setName(sanitizeName(t))}
-                placeholder="Your full name"
-                autoCapitalize="words"
-                autoComplete="name"
-                textContentType="name"
-                onBlur={captureProgress}
-              />
-              <Field
-                label="Email"
-                value={email}
-                onChangeText={setEmail}
-                placeholder="you@example.com"
-                autoCapitalize="none"
-                autoComplete="email"
-                keyboardType="email-address"
-                textContentType="emailAddress"
-                onBlur={captureProgress}
-              />
-              <Field
-                label="Password"
-                value={password}
-                onChangeText={setPassword}
-                placeholder="8+ chars · upper, lower, number"
-                secureToggle
-                autoComplete="new-password"
-                textContentType="newPassword"
-              />
-              <Field
-                label="Phone (optional)"
-                value={phone}
-                onChangeText={setPhone}
-                placeholder="+234 80 1234 5678"
-                keyboardType="phone-pad"
-                autoComplete="tel"
-                textContentType="telephoneNumber"
-                onBlur={captureProgress}
-              />
-            </View>
+            <View className="mt-3" style={{ gap: 12 }}>
+              <Appear delay={stagger(0, 140)}>
+                <LiveField
+                  label="Full name"
+                  icon="person"
+                  value={name}
+                  valid={parts.name}
+                  nudge={nudge(parts.name)}
+                  onChangeText={(t) => setName(sanitizeName(t))}
+                  placeholder="Ada Obi"
+                  autoCapitalize="words"
+                  autoComplete="name"
+                  textContentType="name"
+                  returnKeyType="next"
+                  submitBehavior="submit"
+                  onSubmitEditing={() => emailRef.current?.focus()}
+                  onBlur={() => {
+                    greet();
+                    captureProgress();
+                  }}
+                />
+              </Appear>
+              <Appear delay={stagger(1, 140)}>
+                <LiveField
+                  ref={emailRef}
+                  label="Email"
+                  icon="mail"
+                  value={email}
+                  valid={parts.email}
+                  nudge={nudge(parts.email)}
+                  onChangeText={setEmail}
+                  placeholder="you@example.com"
+                  autoCapitalize="none"
+                  autoComplete="email"
+                  keyboardType="email-address"
+                  textContentType="emailAddress"
+                  returnKeyType="next"
+                  submitBehavior="submit"
+                  onSubmitEditing={() => passwordRef.current?.focus()}
+                  onBlur={captureProgress}
+                />
+              </Appear>
+              <Appear delay={stagger(2, 140)}>
+                <LiveField
+                  ref={passwordRef}
+                  label="Password"
+                  icon="lock-closed"
+                  value={password}
+                  valid={parts.password}
+                  nudge={nudge(parts.password)}
+                  onChangeText={setPassword}
+                  secure
+                  autoCapitalize="none"
+                  autoComplete="new-password"
+                  textContentType="newPassword"
+                  onFocus={() => setPasswordFocused(true)}
+                  onBlur={() => setPasswordFocused(false)}
+                />
+                {!parts.password && (passwordFocused || password.length > 0) && (
+                  <PasswordRules password={password} />
+                )}
+              </Appear>
 
-            {/* Agent-only fields */}
-            {role === "AGENT" && (
-              <>
-                <SectionTitle>Agency details</SectionTitle>
-                <View className="gap-4">
-                  <Field
-                    label="Agency name"
-                    value={agencyName}
-                    onChangeText={setAgencyName}
-                    placeholder="e.g. Lekki Premier Realty"
-                    autoCapitalize="words"
-                  />
-                  <Field
-                    label="Reg. number (NIESV or CAC) — optional"
-                    value={licenseNumber}
-                    onChangeText={setLicenseNumber}
-                    placeholder="e.g. F1234 (NIESV) or BN1234567 (CAC)"
-                    autoCapitalize="characters"
-                  />
-                  <Field
-                    label="Business address"
-                    value={businessAddress}
-                    onChangeText={setBusinessAddress}
-                    placeholder="e.g. 36 Lekki-Epe Expressway, Lekki"
-                    autoCapitalize="words"
-                  />
-                </View>
-              </>
-            )}
-
-            {/* Vendor-only fields */}
-            {role === "VENDOR" && (
-              <>
-                <SectionTitle>Service details</SectionTitle>
-                <View className="gap-4">
-                  <Field
+              {role === "VENDOR" && (
+                <>
+                  <LiveField
                     label="Service category"
+                    icon="construct"
                     value={serviceCategory}
+                    valid={trade.category}
+                    nudge={nudge(trade.category)}
                     onChangeText={setServiceCategory}
-                    placeholder="e.g. Plumbing, Electrical, Cleaning"
+                    placeholder="Plumbing, electrical, cleaning"
                     autoCapitalize="words"
                   />
-                  <Field
+                  <LiveField
                     label="Years of experience"
+                    icon="time"
                     value={yearsExperience}
+                    valid={trade.years}
+                    nudge={nudge(trade.years)}
                     onChangeText={setYearsExperience}
-                    placeholder="e.g. 5"
+                    placeholder="5"
                     keyboardType="number-pad"
                   />
-                  <Field
+                  <LiveField
                     label="Service area"
+                    icon="location"
                     value={serviceArea}
+                    valid={trade.area}
+                    nudge={nudge(trade.area)}
                     onChangeText={setServiceArea}
-                    placeholder="e.g. Lekki, Ajah, VI"
+                    placeholder="Lekki, Ajah, VI"
                     autoCapitalize="words"
                   />
-                </View>
-              </>
-            )}
+                </>
+              )}
+            </View>
 
-            {error && <Text className="text-red-600 text-xs mt-3">{error}</Text>}
-
+            <Animated.View layout={LinearTransition.springify().damping(20).stiffness(180)}>
             {/* Required agreement — must be ticked before an account can be
                 created. Terms includes the zero-tolerance policy for abusive
                 or objectionable content (App Store guideline 1.2). */}
-            <Pressable
-              onPress={() => setAgreedToTerms((v) => !v)}
-              className="flex-row items-start gap-2.5 mt-6"
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: agreedToTerms }}
-            >
-              <View
-                className="items-center justify-center mt-0.5"
-                style={{
-                  width: 20,
-                  height: 20,
-                  borderRadius: 5,
-                  borderWidth: 1.5,
-                  borderColor: agreedToTerms ? "#1f6f43" : "#cfc8ba",
-                  backgroundColor: agreedToTerms ? "#1f6f43" : "transparent",
+            <Appear delay={stagger(3, 140)}>
+              <AgreeRow
+                agreed={agreedToTerms}
+                nudge={nudge(parts.terms)}
+                onToggle={() => {
+                  tapLight();
+                  setAgreedToTerms((v) => !v);
                 }}
               >
-                {agreedToTerms && (
-                  <Ionicons name="checkmark" size={14} color="#ffffff" />
-                )}
-              </View>
-              <Text className="flex-1 text-ink-3 text-[11.5px] leading-4">
                 I agree to the{" "}
                 <Text
                   className="text-primary font-sans-semibold"
@@ -433,18 +400,40 @@ export default function SignupScreen() {
                   Privacy Policy
                 </Text>
                 .
-              </Text>
-            </Pressable>
+              </AgreeRow>
+            </Appear>
 
-            <Pressable
-              onPress={handleSignup}
-              disabled={submitting || !agreedToTerms}
-              className="bg-primary rounded-full py-4 items-center mt-5 active:opacity-80 disabled:opacity-60"
-            >
-              <Text className="text-white font-sans-semibold text-base">
-                {submitting ? "Creating account…" : "Continue"}
-              </Text>
-            </Pressable>
+            {problem && (
+              <Animated.View
+                key={problem}
+                entering={FadeInDown.springify().damping(16).stiffness(200)}
+                accessibilityLiveRegion="polite"
+                style={{
+                  marginTop: 12,
+                  borderRadius: 18,
+                  backgroundColor: "#fdecec",
+                  paddingHorizontal: 14,
+                  paddingVertical: 12,
+                  flexDirection: "row",
+                  gap: 10,
+                }}
+              >
+                <Ionicons name="alert-circle" size={18} color="#c23b3b" />
+                <Text className="flex-1 font-sans-medium text-[13px] leading-[18px]" style={{ color: "#8f2626" }}>
+                  {problem}
+                </Text>
+              </Animated.View>
+            )}
+
+            <Appear delay={stagger(4, 140)} style={{ marginTop: 18 }}>
+              <SubmitButton
+                label="Create account"
+                busyLabel="Creating your account"
+                ready={ready}
+                busy={submitting}
+                onPress={handleSignup}
+              />
+            </Appear>
 
             <View className="flex-row justify-center mt-5">
               <Text className="text-ink-2 text-sm">
@@ -456,67 +445,69 @@ export default function SignupScreen() {
                 </Text>
               </Pressable>
             </View>
+            </Animated.View>
           </StageScroll>
         </KeyboardAvoidingView>
     </Stage>
   );
 }
 
-// ─── Small primitives ──────────────────────────────────────────────────────
-
-type FieldProps = React.ComponentProps<typeof TextInput> & {
-  label: string;
-  // When set, masks input by default and shows an eye toggle to reveal it.
-  secureToggle?: boolean;
-};
-
-function Field({ label, secureToggle, ...inputProps }: FieldProps) {
-  const [hidden, setHidden] = useState(true);
-
-  if (!secureToggle) {
-    return (
-      <View>
-        <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">{label}</Text>
-        <TextInput
-          {...inputProps}
-          placeholderTextColor="#7f857f"
-          className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
-        />
-      </View>
+function AgreeRow({
+  agreed,
+  nudge,
+  onToggle,
+  children,
+}: {
+  agreed: boolean;
+  nudge: number;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  const on = useDerivedValue(
+    () => withSpring(agreed ? 1 : 0, { damping: 11, stiffness: 230, mass: 0.7 }),
+    [agreed],
+  );
+  const shake = useSharedValue(0);
+  useEffect(() => {
+    if (!nudge) return;
+    shake.value = withSequence(
+      withTiming(-9, { duration: 55 }),
+      withTiming(8, { duration: 70 }),
+      withTiming(-5, { duration: 65 }),
+      withSpring(0, { damping: 9, stiffness: 300 }),
     );
-  }
-
+  }, [nudge, shake]);
+  const row = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(on.value, [0, 1], ["#f1f4ee", "#dcf5c4"]),
+    transform: [{ translateX: shake.value }],
+  }));
+  const box = useAnimatedStyle(() => ({
+    backgroundColor: interpolateColor(on.value, [0, 1], ["#ffffff", "#1f6f43"]),
+    transform: [{ scale: 1 + Math.sin(Math.min(1, on.value) * Math.PI) * 0.18 }],
+  }));
+  const tick = useAnimatedStyle(() => ({ transform: [{ scale: on.value }] }));
   return (
-    <View>
-      <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">{label}</Text>
-      <View className="bg-tile rounded-2xl px-4 flex-row items-center">
-        <TextInput
-          {...inputProps}
-          secureTextEntry={hidden}
-          placeholderTextColor="#7f857f"
-          className="flex-1 py-3.5 text-ink text-base"
-        />
-        <Pressable
-          onPress={() => setHidden((v) => !v)}
-          hitSlop={8}
-          className="pl-2"
+    <Pressable
+      onPress={onToggle}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: agreed }}
+      style={{ marginTop: 12 }}
+    >
+      <Animated.View
+        style={[{ flexDirection: "row", gap: 12, borderRadius: 24, padding: 14 }, row]}
+      >
+        <Animated.View
+          style={[
+            { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+            box,
+          ]}
         >
-          <Ionicons
-            name={hidden ? "eye-outline" : "eye-off-outline"}
-            size={20}
-            color="#7f857f"
-          />
-        </Pressable>
-      </View>
-    </View>
+          <Animated.View style={tick}>
+            <Ionicons name="checkmark" size={18} color="#ffffff" />
+          </Animated.View>
+        </Animated.View>
+        <Text className="flex-1 text-ink-2 text-[12.5px] leading-[18px]">{children}</Text>
+      </Animated.View>
+    </Pressable>
   );
 }
-
-function SectionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <Text className="text-primary text-[11px] font-sans-bold tracking-[1.5px] mt-6 mb-3">
-      {String(children).toUpperCase()}
-    </Text>
-  );
-}
-

@@ -22,6 +22,7 @@ import {
   type ReactNode,
 } from "react";
 import {
+  Platform,
   Pressable,
   Text,
   type PressableProps,
@@ -37,6 +38,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from "react-native-reanimated";
+import { cssInterop } from "nativewind";
 
 // The signature spring — soft, slightly under-damped so arrivals feel alive
 // without overshooting into bounce. Reused everywhere for consistency.
@@ -154,6 +156,13 @@ export function CountUp({
 }
 
 const AReanimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+// On web, Reanimated ships pre-built, so NativeWind never sees the inner
+// Pressable and `className` is dropped (white label on no background). Map it to
+// `style` here. Native compiles Reanimated from source and already handles it.
+if (Platform.OS === "web") {
+  cssInterop(AReanimatedPressable, { className: "style" });
+}
 
 /**
  * Drop-in <Pressable> that springs down to `activeScale` (and optionally dims)

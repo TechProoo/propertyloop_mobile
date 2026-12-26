@@ -16,6 +16,13 @@ const usersService = {
   updateProfile(payload: UpdateProfilePayload): Promise<any> {
     return api.patch("/users/me", payload).then((r) => r.data);
   },
+  updateBuyerPreferences(payload: {
+    lookingFor?: string;
+    preferredLocations?: string;
+    budgetRange?: string;
+  }): Promise<any> {
+    return api.patch("/users/me/buyer", payload).then((r) => r.data);
+  },
   /**
    * Presign + PUT a locally-picked image to storage; returns the hosted URL to
    * pass as `avatarUrl` in updateProfile. Uses a direct-to-R2 PUT rather than

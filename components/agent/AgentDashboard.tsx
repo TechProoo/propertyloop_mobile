@@ -18,6 +18,7 @@ import {
   stagger,
 } from "@/components/anim";
 import { useAuth } from "@/context/auth";
+import { FinishProfile } from "@/components/profile/FinishProfile";
 import { NotificationBell } from "@/components/brand/NotificationBell";
 import agentsService, { type AgentStats } from "@/api/services/agents";
 import listingsService from "@/api/services/listings";
@@ -351,6 +352,8 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
           </View>
         ) : (
           <>
+            <FinishProfile />
+
             {/* Up next */}
             {upNext.length > 0 && (
               <>

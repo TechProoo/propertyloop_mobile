@@ -19,6 +19,9 @@ import {
   CREATE_LISTING_AMENITIES,
   CREATE_LISTING_TYPES,
 } from "@/mocks/agent";
+import agentsService from "@/api/services/agents";
+import { useAuth } from "@/context/auth";
+import { AgencyField } from "@/components/profile/AgencyField";
 import listingsService from "@/api/services/listings";
 import type { DocumentType, ListingType } from "@/api/types";
 import { Stage } from "@/components/stage/Stage";
@@ -105,6 +108,12 @@ export default function CreateListingScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const isEdit = !!id;
   const [loadingEdit, setLoadingEdit] = useState(!!id);
+  const { refreshUser } = useAuth();
+  // Signup doesn't ask for these, so the first listing does. Which ones are
+  // missing is fixed on load, so a field doesn't vanish as it is typed into.
+  const [asks, setAsks] = useState({ phone: false, agency: false });
+  const [phone, setPhone] = useState("");
+  const [agency, setAgency] = useState("");
   const insets = useSafeAreaInsets();
 
   const [step, setStep] = useState<Step>("Basics");
@@ -128,6 +137,20 @@ export default function CreateListingScreen() {
   const [description, setDescription] = useState("");
   // Rich description editor (HTML in/out — matches the website's Quill).
   const richRef = useRef<RichEditor>(null);
+
+  useEffect(() => {
+    if (id) return;
+    let active = true;
+    agentsService
+      .getMe()
+      .then((me) => {
+        if (active) setAsks({ phone: !me?.phone?.trim(), agency: !me?.agency?.trim() });
+      })
+      .catch(() => {}); // the server checks the agency again on publish
+    return () => {
+      active = false;
+    };
+  }, [id]);
 
   // Editing: load the real listing and prefill every field.
   useEffect(() => {
@@ -354,7 +377,8 @@ export default function CreateListingScreen() {
         ? photos.length >= 1
         : step === "Details"
           ? !!beds && !!baths && wordCount >= MIN_WORDS
-          : true;
+          : (!asks.phone || phone.replace(/\D/g, "").length >= 10) &&
+            (!asks.agency || !!agency.trim());
 
   const buildPayload = (urls: string[], videoUrls: string[]) => ({
     title: title.trim(),
@@ -379,6 +403,13 @@ export default function CreateListingScreen() {
   const publish = async () => {
     setSubmitting(true);
     try {
+      if (asks.phone || asks.agency) {
+        await agentsService.updateMe({
+          ...(asks.phone ? { phone: phone.trim() } : {}),
+          ...(asks.agency ? { agencyName: agency.trim() } : {}),
+        });
+        void refreshUser();
+      }
       let urls: string[];
       let videoUrls: string[];
       try {
@@ -855,6 +886,30 @@ export default function CreateListingScreen() {
                 Review your listing summary. You can edit anything afterwards from
                 the listings tab.
               </Text>
+              {(asks.phone || asks.agency) && (
+                <View className="mt-5 gap-4">
+                  <View>
+                    <Text className="font-sans-bold text-[16px] text-ink">Before your first listing</Text>
+                    <Text className="mt-1 text-[13px] leading-5 text-ink-2">
+                      Buyers see these on your listings. You only add them once.
+                    </Text>
+                  </View>
+                  {asks.phone && (
+                    <View>
+                      <Label>Phone number</Label>
+                      <Field
+                        value={phone}
+                        onChangeText={setPhone}
+                        placeholder="+234 80 1234 5678"
+                        keyboardType="phone-pad"
+                        autoComplete="tel"
+                        accessibilityLabel="Phone number"
+                      />
+                    </View>
+                  )}
+                  {asks.agency && <AgencyField value={agency} onChange={setAgency} />}
+                </View>
+              )}
               <View
                 className="mt-4 bg-tile rounded-2xl px-4 py-3.5 gap-2"
               >

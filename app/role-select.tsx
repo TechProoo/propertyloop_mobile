@@ -40,7 +40,7 @@ const ALL_CARDS: RoleCard[] = [
     iconName: "key-outline",
     iconColor: "#1f6f43", // emerald-700
     title: "I'm looking for a home",
-    desc: "Search verified listings, save favourites, make offers, book viewings, and hire property service vendors.",
+    desc: "Search verified listings, save favourites, make offers and book viewings.",
     chips: ["Search & save", "Mortgage tools", "Make offers"],
     ctaLabel: "Continue as buyer",
   },
@@ -86,15 +86,7 @@ export default function RoleSelectScreen() {
   const insets = useSafeAreaInsets();
 
   const handleContinue = () => {
-    if (selected === "BUYER") {
-      router.push("/buyer-preferences" as Href);
-    } else {
-      // Agents go straight to signup, same as vendors: the two fields the
-      // account actually needs (agency name, business address) are on that
-      // screen already. The old /agent-setup detour asked for five required
-      // fields before an account existed, and discarded most of the answers.
-      router.push({ pathname: "/signup", params: { role: selected } } as Href);
-    }
+    router.push({ pathname: "/signup", params: { role: selected } } as Href);
   };
 
   return (
@@ -103,8 +95,8 @@ export default function RoleSelectScreen() {
       <Stage
         title="Get started"
         big="How will you use *PropertyLoop*?"
-        body="Pick one to start. You can add other roles later from settings."
-        step={[1, 3]}
+        body="Pick one to start."
+        step={[1, 2]}
       >
         <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 128 }}

@@ -27,6 +27,7 @@ import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
 import { useSelectedLocation } from "@/lib/location";
 import { useRecentlyViewed } from "@/lib/recentlyViewed";
+import { needsSearchPreferences } from "@/lib/profileGaps";
 import { AdRail, AdSlot } from "@/components/AdSlot";
 import { ProductCard } from "@/components/marketplace/ProductCard";
 import marketplaceService, {
@@ -89,6 +90,8 @@ const TOP_AGENT_MIN_LISTINGS = 5;
 
 // Homes shown per tab before "View more" opens the full list.
 const PREVIEW_COUNT = 5;
+// Homes opened before asking a new buyer what they are looking for.
+const ASK_AFTER_VIEWS = 3;
 
 // ─────────────────────────────────────────────────────────────────
 // Buyer home — swipe deck, shop and ads, then a few homes of each kind.
@@ -107,6 +110,7 @@ export default function HomeScreen() {
   const [topAgents, setTopAgents] = useState<PublicAgent[]>([]);
   // Personal "continue where you left off" — updates the instant a listing opens.
   const recentlyViewed = useRecentlyViewed();
+  const { user } = useAuth();
 
   const kind = kindForMode(mode);
   const pageKey = `${kind.slug}|${location ?? ""}`;
@@ -245,6 +249,13 @@ export default function HomeScreen() {
           </Reveal>
         )}
 
+        {/* Asked once they have looked around, not at signup. */}
+        {recentlyViewed.length >= ASK_AFTER_VIEWS && needsSearchPreferences(user) && (
+          <Reveal>
+            <SearchPreferencesCard />
+          </Reveal>
+        )}
+
         {/* The Rent/Buy/Shortlet chips sit directly on the grid they switch. They
             used to sit at the top of the screen, above the sponsored rail and
             "Jump back in", so a tap changed a grid the viewer couldn't see and
@@ -349,6 +360,33 @@ export default function HomeScreen() {
         )}
       </RevealScrollView>
     </View>
+  );
+}
+
+function SearchPreferencesCard() {
+  return (
+    <PressableScale
+      onPress={() => {
+        tapLight();
+        router.push("/buyer-preferences" as Href);
+      }}
+      activeScale={0.98}
+      accessibilityRole="button"
+      className="mx-4 mt-6 flex-row items-center gap-3 rounded-3xl bg-stage px-4 py-4"
+    >
+      <View className="flex-1">
+        <Text className="font-sans-bold text-[16px] text-white">What are you looking for?</Text>
+        <Text className="mt-1 text-[13px] leading-[18px] text-white/65">
+          Tell us your areas and budget and we’ll start your feed there.
+        </Text>
+      </View>
+      <View
+        className="h-11 w-11 items-center justify-center rounded-full"
+        style={{ backgroundColor: "#a3e635" }}
+      >
+        <Ionicons name="arrow-forward" size={18} color="#0b1d13" />
+      </View>
+    </PressableScale>
   );
 }
 

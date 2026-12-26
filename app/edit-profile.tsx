@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
-import { Stack, router } from "expo-router";
+import { Stack, router, type Href } from "expo-router";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
@@ -10,6 +10,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
 import usersService from "@/api/services/users";
+import agentsService from "@/api/services/agents";
+import { AgencyField } from "@/components/profile/AgencyField";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const INK_3 = "#7f857f";
@@ -33,6 +35,10 @@ export default function EditProfileScreen() {
   const [location, setLocation] = useState("");
   const [bio, setBio]     = useState("");
   const [avatarUri, setAvatarUri] = useState<string | null>(user?.avatarUrl ?? null);
+  const isAgent = user?.role === "AGENT";
+  const [agency, setAgency] = useState(user?.agentProfile?.agencyName ?? "");
+  const [address, setAddress] = useState(user?.agentProfile?.businessAddress ?? "");
+  const [regNumber, setRegNumber] = useState(user?.agentProfile?.licenseNumber ?? "");
   const [saving, setSaving] = useState(false);
   const insets = useSafeAreaInsets();
 
@@ -47,6 +53,11 @@ export default function EditProfileScreen() {
         if (p?.phone) setPhone(p.phone);
         if (p?.location) setLocation(p.location);
         if (p?.bio) setBio(p.bio);
+        if (p?.agentProfile) {
+          setAgency(p.agentProfile.agencyName ?? "");
+          setAddress(p.agentProfile.businessAddress ?? "");
+          setRegNumber(p.agentProfile.licenseNumber ?? "");
+        }
       })
       .catch(() => {});
     return () => {
@@ -112,13 +123,23 @@ export default function EditProfileScreen() {
         avatarUrl = "";
       }
 
-      await usersService.updateProfile({
+      const profile = {
         name: name.trim(),
         phone: phone.trim() || undefined,
         location: location.trim() || undefined,
         bio: bio.trim() || undefined,
         ...(avatarUrl !== undefined ? { avatarUrl } : {}),
-      });
+      };
+      if (isAgent) {
+        await agentsService.updateMe({
+          ...profile,
+          agencyName: agency.trim(),
+          businessAddress: address.trim(),
+          licenseNumber: regNumber.trim(),
+        });
+      } else {
+        await usersService.updateProfile(profile);
+      }
       await refreshUser();
       Alert.alert("Saved", "Your profile has been updated.", [
         { text: "OK", onPress: () => router.back() },
@@ -189,6 +210,41 @@ export default function EditProfileScreen() {
             <Field label="Phone" value={phone} onChangeValue={setPhone} keyboardType="phone-pad" />
             <Field label="Location" value={location} onChangeValue={setLocation} placeholder="e.g. Lekki, Lagos" autoCapitalize="words" />
 
+            {user?.role === "BUYER" && (
+              <Pressable
+                onPress={() => router.push("/buyer-preferences" as Href)}
+                accessibilityRole="button"
+                className="flex-row items-center rounded-2xl bg-tile px-4 py-3.5 active:opacity-80"
+              >
+                <View className="flex-1">
+                  <Text className="text-[14px] font-sans-bold text-ink">What you’re looking for</Text>
+                  <Text className="mt-0.5 text-[12px] text-ink-3" numberOfLines={1}>
+                    {[
+                      user.buyerProfile?.lookingFor,
+                      user.buyerProfile?.preferredLocations,
+                      user.buyerProfile?.budgetRange,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ") || "Rent or buy, your areas and budget"}
+                  </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={16} color={INK_3} />
+              </Pressable>
+            )}
+
+            {isAgent && (
+              <>
+                <AgencyField value={agency} onChange={setAgency} />
+                <Field label="Business address" value={address} onChangeValue={setAddress} placeholder="e.g. 36 Lekki-Epe Expressway, Lekki" autoCapitalize="words" />
+                <View>
+                  <Field label="Registration number · optional" value={regNumber} onChangeValue={setRegNumber} placeholder="NIESV or CAC number" autoCapitalize="characters" autoCorrect={false} />
+                  <Text className="text-[11px] text-ink-3 mt-1.5">
+                    Add this when you want to be verified. Buyers don’t see it.
+                  </Text>
+                </View>
+              </>
+            )}
+
             <View>
               <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
                 About you · optional
@@ -198,13 +254,19 @@ export default function EditProfileScreen() {
                 onChangeText={setBio}
                 multiline
                 textAlignVertical="top"
-                placeholder="A short intro — what you're looking for, when you'd like to move."
+                placeholder={
+                  isAgent
+                    ? "A short intro: the areas you cover and the homes you handle."
+                    : "A short intro: what you’re looking for and when you’d like to move."
+                }
                 placeholderTextColor={INK_3}
                 className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px]"
                 style={{ minHeight: 100 }}
               />
               <Text className="text-[11px] text-ink-3 mt-1.5">
-                Shared with agents and landlords you reach out to.
+                {isAgent
+                  ? "Shown on your public profile."
+                  : "Shared with agents and landlords you reach out to."}
               </Text>
             </View>
           </View>

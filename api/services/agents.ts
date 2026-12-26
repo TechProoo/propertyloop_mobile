@@ -1,4 +1,5 @@
 import api from "../client";
+import type { UpdateProfilePayload } from "./users";
 
 export interface AgentStats {
   profile: {
@@ -37,6 +38,12 @@ export interface PublicAgent {
   verified?: boolean;
 }
 
+export interface UpdateAgentPayload extends UpdateProfilePayload {
+  agencyName?: string;
+  businessAddress?: string;
+  licenseNumber?: string;
+}
+
 const agentsService = {
   /** Public agents marketplace list. */
   list(params?: {
@@ -50,6 +57,9 @@ const agentsService = {
   },
   getMe(): Promise<any> {
     return api.get("/agents/me").then((r) => r.data);
+  },
+  updateMe(payload: UpdateAgentPayload): Promise<any> {
+    return api.patch("/agents/me", payload).then((r) => r.data);
   },
   getPublic(agentId: string): Promise<any> {
     return api.get(`/agents/${agentId}`).then((r) => r.data);

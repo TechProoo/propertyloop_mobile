@@ -15,6 +15,7 @@ import offersService, {
   type PropertyPurchase,
 } from "@/api/services/offers";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
+import { FinishProfile } from "@/components/profile/FinishProfile";
 import { GuestAccount } from "@/components/account/GuestAccount";
 import { RevealScrollView } from "@/components/anim";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
@@ -331,6 +332,8 @@ export default function AccountScreen() {
               ))}
             </View>
           </View>
+
+          <FinishProfile />
 
           {loading ? (
             <View className="py-10 items-center">
