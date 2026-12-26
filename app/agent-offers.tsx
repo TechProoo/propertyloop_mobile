@@ -1,25 +1,20 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import offersService, {
   type Offer,
   type OfferStatus,
 } from "@/api/services/offers";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StageTabs } from "@/components/stage/StageTabs";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
 
 const TABS = [
   { id: "review", label: "To review" },
@@ -39,8 +34,8 @@ const STATUS_UI: Record<
   COUNTERED: { bg: "#fbe6d8", fg: "#7a3a13", dot: "#c05a1f", label: "In negotiation" },
   ACCEPTED: { bg: "#e3efe7", fg: PRIMARY_INK, dot: PRIMARY, label: "Accepted" },
   DECLINED: { bg: "#f3e0de", fg: "#7a1f17", dot: "#b3261e", label: "Declined" },
-  WITHDRAWN: { bg: "#ece6df", fg: "#4d524f", dot: "#7f857f", label: "Withdrawn" },
-  EXPIRED: { bg: "#ece6df", fg: "#4d524f", dot: "#7f857f", label: "Expired" },
+  WITHDRAWN: { bg: "#e3e7df", fg: "#4d524f", dot: "#7f857f", label: "Withdrawn" },
+  EXPIRED: { bg: "#e3e7df", fg: "#4d524f", dot: "#7f857f", label: "Expired" },
 };
 
 export default function AgentOffersScreen() {
@@ -85,61 +80,19 @@ export default function AgentOffersScreen() {
   });
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Offers received"
+      big="Offers *received*"
+      extra={
+        <StageTabs
+          tabs={TABS.map((t) => ({ ...t, count: counts[t.id] }))}
+          value={tab}
+          onChange={setTab}
+        />
+      }
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView
-        contentContainerStyle={{ paddingBottom: 24 }}
-        showsVerticalScrollIndicator={false}
-      >
-        {/* Header */}
-        <View className="px-5 pt-1 flex-row items-center gap-2">
-          <Pressable
-            onPress={() => router.back()}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Text className="text-ink-2 text-xl">‹</Text>
-          </Pressable>
-          <View>
-            <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">
-              Agent
-            </Text>
-            <Text
-              className="font-serif text-ink"
-              style={{ fontSize: 26, letterSpacing: -0.6, lineHeight: 30 }}
-            >
-              Offers <Text className="font-serif-italic">received</Text>
-            </Text>
-          </View>
-        </View>
-
-        {/* Tabs */}
-        <View
-          className="flex-row gap-4 px-5 pt-4"
-          style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}
-        >
-          {TABS.map((t) => {
-            const on = tab === t.id;
-            return (
-              <Pressable
-                key={t.id}
-                onPress={() => setTab(t.id)}
-                style={{
-                  paddingBottom: 12,
-                  marginBottom: -1,
-                  borderBottomWidth: on ? 2 : 0,
-                  borderBottomColor: "#1a2120",
-                }}
-              >
-                <Text
-                  className={`text-[13px] ${on ? "font-sans-bold text-ink" : "font-sans-semibold text-ink-3"}`}
-                >
-                  {t.label} · {counts[t.id]}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </View>
-
+      <StageScroll contentContainerStyle={{ paddingBottom: 24, paddingTop: 4 }}>
         <SwipeArea
           index={TABS.findIndex((t) => t.id === tab)}
           count={TABS.length}
@@ -177,8 +130,8 @@ export default function AgentOffersScreen() {
           </View>
         )}
         </SwipeArea>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
@@ -216,10 +169,10 @@ function OfferCard({
   };
 
   return (
-    <View className="bg-white rounded-[18px] overflow-hidden border-line" style={{ borderWidth: 0.5 }}>
+    <View className="bg-tile rounded-[18px] overflow-hidden">
       <View className="flex-row items-center gap-2 px-3.5 py-2" style={{ backgroundColor: T.bg }}>
         <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: T.dot }} />
-        <Text className="text-[11px] font-sans-bold tracking-widest uppercase" style={{ color: T.fg }}>
+        <Text className="text-[11px] font-sans-bold" style={{ color: T.fg }}>
           {T.label}
         </Text>
       </View>
@@ -248,11 +201,11 @@ function OfferCard({
       </Pressable>
 
       {busy ? (
-        <View className="py-3 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="py-3 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : myTurn ? (
-        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <ActionBtn
             label="Decline"
             soft
@@ -282,7 +235,7 @@ function OfferCard({
           />
         </View>
       ) : offer.status === "COUNTERED" ? (
-        <View className="px-3.5 py-2.5" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="px-3.5 py-2.5" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <Text className="text-[11.5px] text-ink-3">
             Waiting on the buyer to respond to your counter.
           </Text>
@@ -301,12 +254,12 @@ function PriceTag({
   value: string;
   highlight?: boolean;
 }) {
-  const bg = highlight ? "#e3efe7" : "#ece6df";
+  const bg = highlight ? "#e3efe7" : "#e3e7df";
   const fg = highlight ? PRIMARY_INK : "#1a2120";
   return (
     <View style={{ backgroundColor: bg, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 6 }}>
       <Text
-        className="text-[9.5px] font-sans-bold tracking-widest uppercase"
+        className="text-[11px] font-sans-bold"
         style={{ color: highlight ? PRIMARY_INK : INK_3 }}
       >
         {label}
@@ -341,7 +294,7 @@ function ActionBtn({
         backgroundColor: bg,
         paddingVertical: 13,
         borderRightWidth: filled ? 0 : 0.5,
-        borderRightColor: "#ece6df",
+        borderRightColor: "#e3e7df",
       }}
     >
       <Text className="text-[13px] font-sans-bold" style={{ color: fg }}>
@@ -364,11 +317,11 @@ function Empty({
 }) {
   return (
     <View className="px-5 pt-10 items-center">
-      <View className="bg-white rounded-2xl px-4 py-10 items-center w-full border-line" style={{ borderWidth: 0.5 }}>
+      <View className="bg-tile rounded-2xl px-4 py-10 items-center w-full">
         <Text className="text-[15px] font-sans-bold text-ink">{title}</Text>
         <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">{body}</Text>
         {actionLabel && onAction && (
-          <Pressable onPress={onAction} className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80">
+          <Pressable onPress={onAction} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
             <Text className="text-white text-[13px] font-sans-bold">{actionLabel}</Text>
           </Pressable>
         )}

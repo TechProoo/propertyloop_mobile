@@ -5,12 +5,10 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   Text,
   TextInput,
   View,
 } from "react-native";
-import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import {
   Stack,
@@ -18,12 +16,13 @@ import {
   useLocalSearchParams,
   type Href,
 } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { useAuth } from "@/context/auth";
 import { capturePartialSignup } from "@/api/services/partialSignups";
 import { clearGuestLead, getGuestPrefill } from "@/lib/guestLead";
 import { type SignupPayload } from "@/api/services/auth";
 import { seedLocationIfUnset } from "@/lib/location";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { LIME, STAGE_SOFT } from "@/components/deck/theme";
 
 type Role = "BUYER" | "AGENT" | "VENDOR";
 
@@ -251,62 +250,44 @@ export default function SignupScreen() {
   };
 
   return (
-    <View className="flex-1 bg-cream">
+    <Stage
+      title="Create account"
+      big="Let’s get you *started*"
+      right={
+        <Pressable hitSlop={12} onPress={() => router.push("/help" as Href)} accessibilityRole="button">
+          <Text className="text-[13px] font-sans-bold text-white/70">Help</Text>
+        </Pressable>
+      }
+      extra={
+        <Pressable
+          onPress={() => router.replace("/role-select" as Href)}
+          accessibilityRole="button"
+          accessibilityLabel={`Signing up as ${ROLE_LABEL[role]}. Change`}
+          className="flex-row items-center self-start rounded-full px-4 active:opacity-80"
+          style={{ height: 40, backgroundColor: STAGE_SOFT }}
+        >
+          <Text className="text-[13px] font-sans-semibold text-white">{ROLE_LABEL[role]}</Text>
+          <Text className="ml-2 text-[13px] font-sans-bold" style={{ color: LIME }}>
+            Change
+          </Text>
+        </Pressable>
+      }
+      bottom
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : undefined}
-          className="flex-1"
+          style={{ flex: 1 }}
         >
-          <ScrollView
-            contentContainerClassName="flex-grow px-5 pb-6"
-            keyboardShouldPersistTaps="handled"
-          >
-            {/* Top bar */}
-            <View className="flex-row items-center justify-between pt-2">
-              <Pressable onPress={() => router.back()} hitSlop={12}>
-                <Text className="text-ink-2 text-xl">‹</Text>
-              </Pressable>
-              <Pressable
-                hitSlop={12}
-                onPress={() => router.push("/help" as Href)}
-              >
-                <Text className="text-ink-2 text-sm font-sans-medium">Help</Text>
-              </Pressable>
-            </View>
-
-            <View className="mt-3">
-              <Image
-                source={require("@/assets/images/logo.png")}
-                style={{ width: 120, height: 32 }}
-                contentFit="contain"
-              />
-            </View>
-
-            {/* Heading */}
-            <Text className="text-ink font-serif text-3xl mt-6 leading-[36px]">
-              Let&apos;s get you <Text className="font-serif-italic">started</Text>.
-            </Text>
-            <Text className="text-ink-3 text-sm mt-2 leading-5">
-              Signing up as <Text className="font-sans-semibold">{ROLE_LABEL[role]}</Text>.{" "}
-              <Pressable
-                onPress={() => router.replace("/role-select" as Href)}
-                hitSlop={6}
-              >
-                <Text className="text-primary font-sans-semibold text-sm">
-                  Change
-                </Text>
-              </Pressable>
-            </Text>
-
+          <StageScroll contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 20, paddingBottom: 24 }}>
             {role === "AGENT" && (
               <Text className="mt-3 text-sm leading-5 text-ink-2">
-                Agent access costs ₦50,000 per month. Subscribe after verifying your email.
+                Agent access costs ₦5,000 per month. Subscribe after verifying your email.
               </Text>
             )}
 
             {/* Core fields */}
-            <View className="mt-7 gap-4">
+            <View className="mt-2 gap-4">
               <Field
                 label="Full name"
                 value={name}
@@ -475,10 +456,9 @@ export default function SignupScreen() {
                 </Text>
               </Pressable>
             </View>
-          </ScrollView>
+          </StageScroll>
         </KeyboardAvoidingView>
-      </SafeAreaView>
-    </View>
+    </Stage>
   );
 }
 
@@ -500,7 +480,7 @@ function Field({ label, secureToggle, ...inputProps }: FieldProps) {
         <TextInput
           {...inputProps}
           placeholderTextColor="#7f857f"
-          className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-base"
+          className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
         />
       </View>
     );
@@ -509,7 +489,7 @@ function Field({ label, secureToggle, ...inputProps }: FieldProps) {
   return (
     <View>
       <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">{label}</Text>
-      <View className="bg-white border border-line rounded-2xl px-4 flex-row items-center">
+      <View className="bg-tile rounded-2xl px-4 flex-row items-center">
         <TextInput
           {...inputProps}
           secureTextEntry={hidden}

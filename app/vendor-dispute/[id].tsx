@@ -1,11 +1,5 @@
 import { useEffect, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
@@ -13,13 +7,14 @@ import { Stack, router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import vendorJobsService, {
   type JobDispute,
   type DisputeMessage,
 } from "@/api/services/vendorJobs";
 import vendorsService from "@/api/services/vendors";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -131,16 +126,19 @@ export default function VendorDisputeScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Dispute">
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
 
   if (error || !dispute) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center px-8">
+      <Stage title="Dispute">
+<View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="shield-outline" size={36} color={INK_3} />
         <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
@@ -151,38 +149,23 @@ export default function VendorDisputeScreen() {
         </Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-5 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
       </View>
+</Stage>
     );
   }
 
   const hrs = hoursLeft(dispute.responseDeadline);
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title={`Job ${dispute.jobRef}`}
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <View className="items-center">
-          <Text className="text-[14px] font-sans-bold text-ink">Dispute</Text>
-          <Text className="text-[11px] font-sans-semibold text-ink-3 mt-0.5">
-            Job {dispute.jobRef}
-          </Text>
-        </View>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 150 }}
         showsVerticalScrollIndicator={false}
       >
@@ -193,7 +176,7 @@ export default function VendorDisputeScreen() {
         >
           <View className="flex-row items-center gap-2">
             <View className="px-2 py-0.5 rounded-full" style={{ backgroundColor: DISPUTE_PILL }}>
-              <Text className="text-[10px] font-sans-bold text-white tracking-widest uppercase">
+              <Text className="text-[11px] font-sans-bold text-white">
                 Open dispute
               </Text>
             </View>
@@ -227,8 +210,7 @@ export default function VendorDisputeScreen() {
 
         {/* Job summary */}
         <View
-          className="mt-3.5 bg-white rounded-2xl p-3 flex-row items-center gap-3 border-line"
-          style={{ borderWidth: 0.5 }}
+          className="mt-3.5 bg-tile rounded-2xl p-3 flex-row items-center gap-3"
         >
           <PLAvatar
             initials={initialsOf(dispute.customer.name)}
@@ -250,7 +232,7 @@ export default function VendorDisputeScreen() {
         </View>
 
         {/* Conversation */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-5 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
           Conversation
         </Text>
         <View className="gap-2">
@@ -260,7 +242,7 @@ export default function VendorDisputeScreen() {
         </View>
 
         {/* Your response */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-5 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
           Your response
         </Text>
         <TextInput
@@ -270,7 +252,7 @@ export default function VendorDisputeScreen() {
           textAlignVertical="top"
           placeholder="Explain what happened. Be specific."
           placeholderTextColor={INK_3}
-          className="bg-white border border-line rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
+          className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
           style={{ minHeight: 90, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
         />
 
@@ -287,7 +269,7 @@ export default function VendorDisputeScreen() {
                 onPress={() => setPhotos((p) => p.filter((u) => u !== uri))}
                 className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white items-center justify-center"
                 hitSlop={6}
-                style={{ borderWidth: 1, borderColor: "#e1dcd3" }}
+                style={{ borderWidth: 1, borderColor: "#e3e7df" }}
               >
                 <Ionicons name="close" size={10} color={INK_2} />
               </Pressable>
@@ -303,14 +285,14 @@ export default function VendorDisputeScreen() {
                 borderRadius: 10,
                 borderWidth: 1.5,
                 borderStyle: "dashed",
-                borderColor: "#d3cdc1",
+                borderColor: "#cfd5ca",
               }}
             >
               <Ionicons name="add" size={18} color={INK_2} />
             </Pressable>
           )}
         </View>
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -337,7 +319,7 @@ export default function VendorDisputeScreen() {
           )}
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -356,7 +338,7 @@ function MessageBubble({ message: m }: { message: DisputeMessage }) {
     <View
       className={isMine ? "self-end rounded-2xl px-3.5 py-2.5" : "self-start rounded-2xl px-3.5 py-2.5"}
       style={{
-        backgroundColor: isMine ? "#e3efe7" : "#f0f0f0",
+        backgroundColor: isMine ? "#e3efe7" : "#eceee9",
         maxWidth: "85%",
         borderBottomRightRadius: isMine ? 4 : 16,
         borderBottomLeftRadius: isMine ? 16 : 4,

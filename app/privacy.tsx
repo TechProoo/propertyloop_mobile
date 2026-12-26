@@ -1,10 +1,9 @@
-import { Pressable, ScrollView, Text, View } from "react-native";
-import { Stack, router } from "expo-router";
+import { Text, View } from "react-native";
+import { Stack } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK_2 = "#4d524f";
 
 const PRINCIPLES = [
   {
@@ -105,36 +104,16 @@ const SECTIONS: { h: string; b: string[] }[] = [
 
 export default function PrivacyScreen() {
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Privacy policy"
+      big="Privacy *policy*"
+      body="Last updated · 27 Jul 2026 · v2.8"
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">
-          Privacy policy
-        </Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text
-          className="font-serif text-ink mt-2"
-          style={{ fontSize: 28, letterSpacing: -0.6, lineHeight: 30 }}
-        >
-          Privacy <Text className="font-serif-italic">policy</Text>
-        </Text>
-        <Text className="text-[11.5px] text-ink-3 mt-2 font-sans-semibold">
-          Last updated · 27 Jul 2026 · v2.8
-        </Text>
         <Text className="text-[13px] text-ink-2 mt-3 leading-5">
           The short version: we collect what we need to run the service, encrypt
           the sensitive bits, share only with people you've chosen to contact,
@@ -146,8 +125,7 @@ export default function PrivacyScreen() {
           {PRINCIPLES.map((p) => (
             <View
               key={p.title}
-              className="bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-3 border-line"
-              style={{ borderWidth: 0.5 }}
+              className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3"
             >
               <View
                 className="w-10 h-10 rounded-xl items-center justify-center"
@@ -182,7 +160,7 @@ export default function PrivacyScreen() {
           Questions? support.propertyloop@propertyloop.ng. We reply within 30
           days.
         </Text>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }

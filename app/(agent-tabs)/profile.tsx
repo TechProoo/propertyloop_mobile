@@ -10,7 +10,6 @@ import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
-import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import AgentDashboard from "@/components/agent/AgentDashboard";
 import { useAuth } from "@/context/auth";
 import agentsService from "@/api/services/agents";
@@ -18,6 +17,9 @@ import usersService from "@/api/services/users";
 import { confirmAccountDeletion } from "@/lib/accountSecurity";
 import { TabScrollView } from "@/components/tabs/chrome";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
+import { StageSegments } from "@/components/deck/StageSegments";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { STAGE } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -232,11 +234,23 @@ export default function AgentProfileTab() {
 
   return (
     <View className="flex-1 bg-cream">
-      {/* Toggle header — flips between the dashboard ("Profile") and Settings */}
-      <SafeAreaView edges={["top"]} className="bg-cream">
-        <View className="px-4 pt-1 pb-2">
-          <SegmentedToggle options={TOGGLE_OPTIONS} value={tab} onChange={setTab} />
-        </View>
+      {/* Flips between the dashboard ("Profile") and Settings */}
+      <StageStatusBar />
+      <SafeAreaView
+        edges={["top"]}
+        style={{
+          backgroundColor: STAGE,
+          paddingTop: 10,
+          paddingBottom: tab === "profile" ? 8 : 20,
+          borderBottomLeftRadius: tab === "profile" ? 0 : 26,
+          borderBottomRightRadius: tab === "profile" ? 0 : 26,
+        }}
+      >
+        <StageSegments
+          labels={TOGGLE_OPTIONS.map((o) => o.label)}
+          at={TOGGLE_OPTIONS.findIndex((o) => o.id === tab)}
+          onSelect={(i) => setTab(TOGGLE_OPTIONS[i].id)}
+        />
       </SafeAreaView>
 
       <SwipeArea
@@ -249,13 +263,12 @@ export default function AgentProfileTab() {
         <AgentDashboard embedded />
       ) : (
         <TabScrollView
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 104 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 104 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Profile card */}
           <View
-            className="bg-white rounded-2xl px-4 py-4 border-line mt-1"
-            style={{ borderWidth: 0.5 }}
+            className="bg-tile rounded-2xl px-4 py-4 mt-1"
           >
             <View className="flex-row items-center gap-3">
               <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={60} tone="primary" />
@@ -295,16 +308,14 @@ export default function AgentProfileTab() {
             </View>
           </View>
 
-
           {/* Groups */}
           {GROUPS.map((g) => (
             <View key={g.label} className="mt-5">
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-2 px-1">
+              <Text className="text-[15px] font-sans-bold text-ink mb-2 px-1">
                 {g.label}
               </Text>
               <View
-                className="bg-white rounded-2xl overflow-hidden border-line"
-                style={{ borderWidth: 0.5 }}
+                className="bg-tile rounded-2xl overflow-hidden"
               >
                 {g.rows.map((r, i) => (
                   <Pressable
@@ -313,12 +324,12 @@ export default function AgentProfileTab() {
                     className="flex-row items-center gap-3 px-3.5 py-3.5 active:opacity-90"
                     style={{
                       borderBottomWidth: i === g.rows.length - 1 ? 0 : 0.5,
-                      borderBottomColor: "#ece6df",
+                      borderBottomColor: "#e3e7df",
                     }}
                   >
                     <View
                       className="w-9 h-9 rounded-xl items-center justify-center"
-                      style={{ backgroundColor: ROW_TINTS[r.id]?.bg ?? "#f0f0f0" }}
+                      style={{ backgroundColor: ROW_TINTS[r.id]?.bg ?? "#eceee9" }}
                     >
                       <Ionicons
                         name={r.icon}

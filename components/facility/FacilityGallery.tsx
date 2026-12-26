@@ -164,8 +164,7 @@ export function FacilityGallery() {
   return (
     <View>
       <Text
-        className="text-[11px] font-sans-bold text-primary tracking-widest uppercase mt-8"
-        style={{ letterSpacing: 1.2 }}
+        className="text-[16px] font-sans-bold text-ink mt-8"
       >
         From the field
       </Text>
@@ -175,7 +174,7 @@ export function FacilityGallery() {
 
       {/* Stage */}
       <View
-        className="rounded-3xl overflow-hidden bg-ink"
+        className="rounded-3xl overflow-hidden bg-stage"
         style={{ height: STAGE_H }}
       >
         <Pressable
@@ -222,7 +221,7 @@ export function FacilityGallery() {
           {/* Caption */}
           <View className="absolute left-4 right-4 bottom-4">
             <Text
-              className="text-[10px] font-sans-bold tracking-widest uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: "rgba(255,255,255,0.72)" }}
             >
               {active.place}

@@ -1,35 +1,28 @@
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import Constants from "expo-constants";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
 import usersService from "@/api/services/users";
 import { confirmAccountDeletion } from "@/lib/accountSecurity";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 const DESTRUCTIVE = "#b3261e";
 
-// Per-row icon tints — colour breaks up the monochrome list and gives each
-// destination its own identity. Kept on-brand (greens/amber) with a few calm
-// accent hues for variety.
+// Icons are green, apart from the ones that sign you out or end the account.
 const TINTS: Record<string, { bg: string; fg: string }> = {
   edit:    { bg: "#e3efe7", fg: "#1f6f43" }, // green
-  notif:   { bg: "#fbeacd", fg: "#b9842c" }, // amber
-  help:    { bg: "#e4ecfb", fg: "#3b5bdb" }, // blue
-  logbook: { bg: "#dcf0ef", fg: "#0e7c7b" }, // teal
+  notif:   { bg: "#e3efe7", fg: "#1f6f43" },
+  help:    { bg: "#e3efe7", fg: "#1f6f43" },
+  logbook: { bg: "#e3efe7", fg: "#1f6f43" },
   escrow:  { bg: "#e3efe7", fg: "#1f6f43" }, // green
-  terms:   { bg: "#ebe6fb", fg: "#6741d9" }, // violet
-  privacy: { bg: "#e4ecfb", fg: "#3b5bdb" }, // blue
-  blocked: { bg: "#fbeacd", fg: "#b9842c" }, // amber
+  terms:   { bg: "#e3efe7", fg: "#1f6f43" },
+  privacy: { bg: "#e3efe7", fg: "#1f6f43" },
+  blocked: { bg: "#e3efe7", fg: "#1f6f43" },
   out:     { bg: "#fde6e4", fg: DESTRUCTIVE }, // red (destructive)
   deactivate: { bg: "#fbeacd", fg: "#b9842c" }, // amber — reversible, less severe than delete
   delete:  { bg: "#fde6e4", fg: DESTRUCTIVE }, // red (destructive)
@@ -172,31 +165,17 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Settings"
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">
-          Settings
-        </Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 104 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Profile card */}
         <View
           className="bg-primary-soft rounded-2xl px-4 py-4 flex-row items-center gap-3 mt-1"
-          style={{ borderWidth: 1, borderColor: "#cfe5d8" }}
         >
           <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={56} tone="primary" />
           <View className="flex-1">
@@ -222,15 +201,14 @@ export default function SettingsScreen() {
         {/* Groups */}
         {GROUPS.map((g) => (
           <View key={g.label} className="mt-5">
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-2 px-1">
+            <Text className="text-[15px] font-sans-bold text-ink mb-2 px-1">
               {g.label}
             </Text>
             <View
-              className="bg-white rounded-2xl overflow-hidden border-line"
-              style={{ borderWidth: 0.5 }}
+              className="bg-tile rounded-2xl overflow-hidden"
             >
               {g.links.map((l, i) => {
-                const tint = TINTS[l.id] ?? { bg: "#f0f0f0", fg: INK_2 };
+                const tint = TINTS[l.id] ?? { bg: "#eceee9", fg: INK_2 };
                 return (
                 <Pressable
                   key={l.id}
@@ -238,7 +216,7 @@ export default function SettingsScreen() {
                   className="flex-row items-center gap-3 px-3.5 py-3.5 active:opacity-90"
                   style={{
                     borderBottomWidth: i === g.links.length - 1 ? 0 : 0.5,
-                    borderBottomColor: "#ece6df",
+                    borderBottomColor: "#e3e7df",
                   }}
                 >
                   <View
@@ -273,7 +251,7 @@ export default function SettingsScreen() {
         <Text className="text-center text-[11px] text-ink-3 mt-6">
           PropertyLoop · v{Constants.expoConfig?.version ?? "1.0.1"}
         </Text>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }

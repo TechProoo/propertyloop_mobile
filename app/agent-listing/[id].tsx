@@ -1,10 +1,5 @@
 import { useCallback, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
@@ -16,9 +11,10 @@ import {
   type Href,
 } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import type { Listing } from "@/api/types";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -29,10 +25,10 @@ const INK_3 = "#7f857f";
 const STATUS_UI: Record<string, { label: string; bg: string; fg: string }> = {
   ACTIVE: { label: "Live", bg: "#e3efe7", fg: PRIMARY_INK },
   PENDING_REVIEW: { label: "In review", bg: "#f5ead4", fg: "#6b4a16" },
-  PAUSED: { label: "Paused", bg: "#f0f0f0", fg: INK_2 },
+  PAUSED: { label: "Paused", bg: "#eceee9", fg: INK_2 },
   SOLD: { label: "Sold", bg: "#1a2120", fg: "#ffffff" },
   RENTED: { label: "Rented", bg: "#1a2120", fg: "#ffffff" },
-  ARCHIVED: { label: "Archived", bg: "#f0f0f0", fg: INK_3 },
+  ARCHIVED: { label: "Archived", bg: "#eceee9", fg: INK_3 },
 };
 
 export default function AgentListingDetailScreen() {
@@ -105,26 +101,30 @@ export default function AgentListingDetailScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Listing">
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
 
   if (!listing) {
     return (
-      <SafeAreaView className="flex-1 bg-cream items-center justify-center px-8" edges={["top"]}>
+      <Stage title="Listing">
+<View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="albums-outline" size={34} color={INK_3} />
         <Text className="text-[16px] font-sans-bold text-ink mt-4">Listing not found</Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
-      </SafeAreaView>
+      </View>
+</Stage>
     );
   }
 
@@ -134,24 +134,15 @@ export default function AgentListingDetailScreen() {
   const soldStatus = listing.type === "RENT" ? "RENTED" : "SOLD";
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Listing"
+      big="Your *listing*"
+      right={<Pressable onPress={() => router.push(`/property/${listing.id}` as Href)} hitSlop={8}>
+          <Ionicons name="open-outline" size={18} color={"#ffffff"} />
+        </Pressable>}
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Listing</Text>
-        <Pressable onPress={() => router.push(`/property/${listing.id}` as Href)} hitSlop={8}>
-          <Ionicons name="open-outline" size={18} color={INK_2} />
-        </Pressable>
-      </View>
-
-      <ScrollView contentContainerStyle={{ paddingBottom: 130 }} showsVerticalScrollIndicator={false}>
+      <StageScroll contentContainerStyle={{ paddingBottom: 130 }} showsVerticalScrollIndicator={false}>
         {/* Hero */}
         <View style={{ height: 210 }} className="relative">
           <Image
@@ -161,7 +152,7 @@ export default function AgentListingDetailScreen() {
           />
           <View className="absolute top-3 left-3 px-2 py-1 rounded-full" style={{ backgroundColor: meta.bg }}>
             <Text
-              className="text-[10.5px] font-sans-bold tracking-widest uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: meta.fg }}
             >
               {meta.label}
@@ -194,8 +185,7 @@ export default function AgentListingDetailScreen() {
           {/* Edit */}
           <Pressable
             onPress={() => router.push(`/create-listing?id=${listing.id}` as Href)}
-            className="mt-5 bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-3 border-line active:opacity-90"
-            style={{ borderWidth: 0.5 }}
+            className="mt-5 bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
           >
             <View className="w-9 h-9 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
               <Ionicons name="create-outline" size={17} color={PRIMARY} />
@@ -210,7 +200,7 @@ export default function AgentListingDetailScreen() {
           </Pressable>
 
           {/* Lifecycle */}
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+          <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
             Lifecycle
           </Text>
           {busy ? (
@@ -261,14 +251,14 @@ export default function AgentListingDetailScreen() {
                 />
               )}
               {listing.status === "PENDING_REVIEW" && (
-                <View className="bg-white rounded-2xl px-3.5 py-3 border-line" style={{ borderWidth: 1 }}>
+                <View className="bg-tile rounded-2xl px-3.5 py-3">
                   <Text className="text-[12.5px] text-ink-2">
                     This listing is awaiting review. You&apos;ll be notified once it goes live.
                   </Text>
                 </View>
               )}
               {isClosed && (
-                <View className="bg-white rounded-2xl px-3.5 py-3 border-line" style={{ borderWidth: 1 }}>
+                <View className="bg-tile rounded-2xl px-3.5 py-3">
                   <Text className="text-[12.5px] text-ink-2">
                     This listing is {meta.label.toLowerCase()}.
                   </Text>
@@ -278,7 +268,7 @@ export default function AgentListingDetailScreen() {
             </View>
           )}
         </View>
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -295,15 +285,15 @@ export default function AgentListingDetailScreen() {
           </Text>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
 function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   return (
     <View
-      className="flex-1 rounded-xl border-line px-2.5 py-2.5"
-      style={{ borderWidth: 0.5, backgroundColor: tone === "primary" ? "#e3efe7" : "#ffffff" }}
+      className="flex-1 rounded-2xl px-3.5 py-2.5"
+      style={{ backgroundColor: tone === "primary" ? "#e3efe7" : "#f1f4ee" }}
     >
       <Text
         className="font-serif"
@@ -311,7 +301,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
       >
         {n}
       </Text>
-      <Text className="text-[10px] font-sans-bold text-ink-3 tracking-widest uppercase mt-0.5">
+      <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5">
         {l}
       </Text>
     </View>
@@ -331,7 +321,7 @@ function LifecycleBtn({
   tone?: "primary";
   destructive?: boolean;
 }) {
-  const bg = tone === "primary" ? PRIMARY : destructive ? "#fde6e4" : "#ffffff";
+  const bg = tone === "primary" ? PRIMARY : destructive ? "#fde6e4" : "#f1f4ee";
   const fg = tone === "primary" ? "#ffffff" : destructive ? "#b3261e" : INK;
   return (
     <Pressable
@@ -339,8 +329,6 @@ function LifecycleBtn({
       className="rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
       style={{
         backgroundColor: bg,
-        borderWidth: tone === "primary" ? 0 : 1,
-        borderColor: destructive ? "transparent" : "#e1dcd3",
       }}
     >
       <Ionicons name={icon} size={17} color={fg} />

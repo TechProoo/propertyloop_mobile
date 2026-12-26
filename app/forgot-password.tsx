@@ -1,22 +1,12 @@
 import { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import authService from "@/api/services/auth";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const PRIMARY_INK = "#134a2d";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
 // Mirrors backend: 8+ chars, at least 1 lowercase, 1 uppercase, 1 digit.
@@ -92,41 +82,25 @@ export default function ForgotPasswordScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Reset password"
+      big="Reset your *password*"
+      onBack={() => (step === "reset" ? setStep("request") : router.back())}
+      right={<Pressable onPress={() => router.back()} hitSlop={8}>
+            <Text className="text-[13px] font-sans-bold text-white/70">Cancel</Text>
+          </Pressable>}
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-3">
-          <Pressable
-            onPress={() => (step === "reset" ? setStep("request") : router.back())}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name="chevron-back" size={18} color={INK_2} />
-          </Pressable>
-          <Pressable onPress={() => router.back()} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-ink-3">Cancel</Text>
-          </Pressable>
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 24 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
           {/* Lock badge */}
-          <View className="w-14 h-14 rounded-[16px] bg-primary-soft items-center justify-center">
-            <Ionicons name="lock-closed-outline" size={26} color={PRIMARY_INK} />
-          </View>
-
-          <Text
-            className="font-serif text-ink mt-5"
-            style={{ fontSize: 30, lineHeight: 32, letterSpacing: -0.6 }}
-          >
-            Reset your <Text className="font-serif-italic">password</Text>
-          </Text>
 
           {step === "request" ? (
             <>
@@ -144,7 +118,7 @@ export default function ForgotPasswordScreen() {
                 autoComplete="email"
                 keyboardType="email-address"
                 textContentType="emailAddress"
-                className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px]"
+                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px]"
               />
             </>
           ) : (
@@ -163,11 +137,11 @@ export default function ForgotPasswordScreen() {
                 placeholderTextColor={INK_3}
                 keyboardType="number-pad"
                 textContentType="oneTimeCode"
-                className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[18px] tracking-[6px]"
+                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[18px] tracking-[6px]"
               />
 
               <Label className="mt-4">New password</Label>
-              <View className="bg-white border border-line rounded-2xl px-4 flex-row items-center">
+              <View className="bg-tile rounded-2xl px-4 flex-row items-center">
                 <TextInput
                   value={password}
                   onChangeText={setPassword}
@@ -204,7 +178,7 @@ export default function ForgotPasswordScreen() {
             For your security, we'll sign you out from all devices once your
             password is reset.
           </Text>
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky CTA */}
         <View className="px-5 pb-8 pt-2">
@@ -226,14 +200,14 @@ export default function ForgotPasswordScreen() {
           </Pressable>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <Text
-      className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-1.5 ${className ?? ""}`}
+      className={`text-[13px] font-sans-semibold text-ink-2 mb-1.5 ${className ??""}`}
     >
       {children}
     </Text>

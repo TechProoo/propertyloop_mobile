@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   formatNaira,
   getSearchFilters,
@@ -13,8 +10,8 @@ import {
 } from "@/lib/searchFilters";
 import listingsService from "@/api/services/listings";
 import { useSelectedLocation } from "@/lib/location";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
-const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -153,33 +150,19 @@ export default function FiltersScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Filters"
+      big="Narrow it *down*"
+      close
+      right={<Pressable onPress={reset} hitSlop={8}>
+          <Text className="text-[13px] font-sans-bold text-[#a3e635]">Reset</Text>
+        </Pressable>}
+    >
       <Stack.Screen options={{ headerShown: false }} />
 
       {/* Drag handle */}
-      <View className="items-center pt-2 pb-1">
-        <View
-          style={{
-            width: 38,
-            height: 4,
-            borderRadius: 2,
-            backgroundColor: "#d3cdc1",
-          }}
-        />
-      </View>
 
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-2 pb-3">
-        <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Text className="text-[13px] font-sans-bold text-ink-2">Close</Text>
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Filters</Text>
-        <Pressable onPress={reset} hitSlop={8}>
-          <Text className="text-[13px] font-sans-bold text-primary">Reset</Text>
-        </Pressable>
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 160 }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
@@ -237,7 +220,7 @@ export default function FiltersScreen() {
         {/* Baths */}
         <SectionLabel className="mt-6">Bathrooms</SectionLabel>
         <ChipRow values={BATHS} selected={baths} onSelect={setBaths} />
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -265,7 +248,7 @@ export default function FiltersScreen() {
           </Text>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -278,7 +261,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}
+      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
     >
       {children}
     </Text>
@@ -307,7 +290,7 @@ function PriceField({
         placeholder={placeholder}
         placeholderTextColor={INK_3}
         keyboardType="number-pad"
-        className="bg-white border border-line rounded-2xl px-3.5 py-3 text-ink text-[14px] font-sans-bold"
+        className="bg-tile rounded-2xl px-3.5 py-3 text-ink text-[14px] font-sans-bold"
       />
     </View>
   );
@@ -337,9 +320,7 @@ function ChipRow({
             onPress={() => onSelect(v)}
             className="px-4 py-2.5 rounded-full"
             style={{
-              backgroundColor: on ? INK : "#ffffff",
-              borderWidth: on ? 0 : 1,
-              borderColor: "#e1dcd3",
+              backgroundColor: on ? "#0b1d13" : "#f1f4ee",
             }}
           >
             <Text

@@ -1,11 +1,11 @@
 import { Linking, Platform, Pressable, Text, View } from "react-native";
-import { Stack, router } from "expo-router";
+import { Stack } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Stage } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
 const WEBSITE_URL = "https://propertyloop.ng/account/billing";
@@ -24,20 +24,12 @@ export default function AddCardScreen() {
   const showWebsite = Platform.OS !== "ios";
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Payment methods"
+      big="Payment *methods*"
+      close
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="close" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Payment methods</Text>
-        <View style={{ width: 36 }} />
-      </View>
 
       <View className="flex-1 items-center justify-center px-8">
         <View
@@ -90,6 +82,6 @@ export default function AddCardScreen() {
           </Pressable>
         </View>
       )}
-    </SafeAreaView>
+    </Stage>
   );
 }

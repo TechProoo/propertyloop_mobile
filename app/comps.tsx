@@ -1,19 +1,18 @@
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import listingsService, {
   type Comp,
   type CompsResponse,
 } from "@/api/services/listings";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const ACCENT_INK = "#6b4a16";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
 function naira(n: number) {
@@ -49,22 +48,12 @@ export default function CompsScreen() {
   const pct = data?.askingVsMedianPct ?? null;
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Comparable listings"
+      big="How similar homes *are priced*"
+      body={!data?.count ? undefined : `${data.count} active listing${data.count === 1 ? "" : "s"} in ${data.location} · around ${data.beds} bed${data.beds === 1 ? "" : "s"}.`}
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">
-          Comparable listings
-        </Text>
-        <View style={{ width: 36 }} />
-      </View>
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
@@ -81,24 +70,10 @@ export default function CompsScreen() {
           </Text>
         </View>
       ) : (
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
           showsVerticalScrollIndicator={false}
         >
-          {/* Hero */}
-          <Text
-            className="font-serif text-ink mt-2"
-            style={{ fontSize: 26, letterSpacing: -0.5, lineHeight: 28 }}
-          >
-            How similar homes{" "}
-            <Text className="font-serif-italic">are priced</Text>
-          </Text>
-          <Text className="text-[13px] text-ink-2 mt-1.5 leading-5">
-            {data.count} active listing{data.count === 1 ? "" : "s"} in{" "}
-            {data.location} · around {data.beds} bed
-            {data.beds === 1 ? "" : "s"}.
-          </Text>
-
           {/* Stat strip */}
           <View className="flex-row gap-2 mt-4">
             <Stat
@@ -118,10 +93,9 @@ export default function CompsScreen() {
 
           {/* This listing */}
           <View
-            className="mt-4 bg-white rounded-2xl px-3.5 py-3 border-line"
-            style={{ borderWidth: 0.5 }}
+            className="mt-4 bg-tile rounded-2xl px-3.5 py-3"
           >
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+            <Text className="text-[15px] font-sans-bold text-ink">
               This listing
             </Text>
             <View className="flex-row items-baseline gap-2 mt-1">
@@ -140,7 +114,7 @@ export default function CompsScreen() {
           </View>
 
           {/* Comp list */}
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+          <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
             Comparable · {data.count}
           </Text>
           <View className="gap-3">
@@ -148,9 +122,9 @@ export default function CompsScreen() {
               <CompCard key={c.id} comp={c} />
             ))}
           </View>
-        </ScrollView>
+        </StageScroll>
       )}
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -158,8 +132,7 @@ function CompCard({ comp }: { comp: Comp }) {
   return (
     <Pressable
       onPress={() => router.push(`/property/${comp.id}` as Href)}
-      className="bg-white rounded-2xl overflow-hidden border-line active:opacity-90"
-      style={{ borderWidth: 0.5 }}
+      className="bg-tile rounded-2xl overflow-hidden active:opacity-90"
     >
       <View className="flex-row gap-3 p-3">
         <Image
@@ -177,7 +150,7 @@ function CompCard({ comp }: { comp: Comp }) {
             </Text>
             <View className="px-1.5 py-0.5 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
               <Text
-                className="text-[9.5px] font-sans-bold tracking-widest uppercase"
+                className="text-[11px] font-sans-bold"
                 style={{ color: PRIMARY_INK }}
               >
                 Listed {comp.daysListed}d ago
@@ -211,7 +184,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   return (
     <View
       className="flex-1 rounded-2xl px-3 py-3"
-      style={{ backgroundColor: primary ? PRIMARY : "#ffffff", borderWidth: primary ? 0 : 0.5, borderColor: "#e1dcd3" }}
+      style={{ backgroundColor: primary ? PRIMARY : "#f1f4ee" }}
     >
       <Text
         className="font-serif"

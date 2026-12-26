@@ -14,7 +14,6 @@ import {
   type Href,
 } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import feedService, {
   type FeedMeta,
   type FeedPost,
@@ -26,16 +25,12 @@ import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { PostCard } from "@/components/feed/PostCard";
 import { FeedToast } from "@/components/feed/FeedToast";
 import { useFeedInteractions } from "@/components/feed/useFeedInteractions";
-import {
-  Avatar,
-  INK_3,
-  LINE,
-  PRIMARY,
-  ACCENT,
-} from "@/components/feed/FeedPrimitives";
+import { Avatar, INK_3, PRIMARY, ACCENT } from "@/components/feed/FeedPrimitives";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { tapLight } from "@/lib/haptics";
 import { drainFeedSync } from "@/components/feed/feedSync";
+import { Stage, StageButton } from "@/components/stage/Stage";
+import { StageTabs } from "@/components/stage/StageTabs";
 
 /**
  * Every filter the website exposes, flattened into one chip row. The web splits
@@ -204,31 +199,27 @@ export default function FeedScreen() {
   };
 
   return (
-    <View className="flex-1 bg-cream-2">
+    <Stage
+      title="Community"
+      big="The *community*"
+      fixed
+      background="#eceee9"
+      right={<StageButton icon="add" label="Create a post" onPress={() => openComposer()} />}
+      extra={
+        hashtag ? null : (
+          <StageTabs
+            tabs={FILTERS.map((f) => ({
+              id: f.key,
+              label: f.label,
+              count: f.key === "saved" && meta?.savedCount ? meta.savedCount : undefined,
+            }))}
+            value={filter}
+            onChange={(key) => selectFilter(key, FILTERS.find((f) => f.key === key)?.auth)}
+          />
+        )
+      }
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-2 pb-1">
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            className="w-9 h-9 rounded-full bg-white items-center justify-center"
-          >
-            <Ionicons name="chevron-back" size={20} color="#4d524f" />
-          </Pressable>
-          <Text className="text-ink font-sans-bold text-base">Community</Text>
-          <Pressable
-            onPress={() => openComposer()}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel="Create a post"
-            className="w-9 h-9 rounded-full items-center justify-center"
-            style={{ backgroundColor: PRIMARY }}
-          >
-            <Ionicons name="add" size={22} color="#ffffff" />
-          </Pressable>
-        </View>
-
         <SwipeArea
           index={swipeFilters.findIndex((f) => f.key === filter)}
           count={swipeFilters.length}
@@ -267,7 +258,7 @@ export default function FeedScreen() {
                 </View>
                 <View
                   className="flex-row gap-1.5 mt-3.5 pt-3.5"
-                  style={{ borderTopWidth: 1, borderTopColor: "#ece6df" }}
+                  style={{ borderTopWidth: 1, borderTopColor: "#e3e7df" }}
                 >
                   {COMPOSER_SHORTCUTS.map((b) => (
                     <Pressable
@@ -286,8 +277,7 @@ export default function FeedScreen() {
 
               {hashtag ? (
                 <View
-                  className="flex-row items-center gap-3 bg-white rounded-full pl-5 pr-2 py-2 mb-4"
-                  style={{ borderWidth: 1, borderColor: LINE }}
+                  className="flex-row items-center gap-3 bg-tile rounded-full pl-5 pr-2 py-2 mb-4"
                 >
                   <Text
                     className="text-[15px] font-sans-bold"
@@ -306,46 +296,14 @@ export default function FeedScreen() {
                     </Text>
                   </Pressable>
                 </View>
-              ) : (
-                <SideScrollView
-                  at={FILTERS.findIndex((f) => f.key === filter) / (FILTERS.length - 1)}
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={{ gap: 8, paddingBottom: 16 }}
-                >
-                  {FILTERS.map((f) => {
-                    const active = filter === f.key;
-                    return (
-                      <Pressable
-                        key={f.key}
-                        onPress={() => selectFilter(f.key, f.auth)}
-                        className="px-4 py-2 rounded-full"
-                        style={{
-                          borderWidth: 1,
-                          borderColor: active ? "#1a2120" : LINE,
-                          backgroundColor: active ? "#1a2120" : "#ffffff",
-                        }}
-                      >
-                        <Text
-                          className="text-[13.5px] font-sans-bold"
-                          style={{ color: active ? "#ffffff" : "#4d524f" }}
-                        >
-                          {f.label}
-                          {f.key === "saved" && meta?.savedCount
-                            ? ` · ${meta.savedCount}`
-                            : ""}
-                        </Text>
-                      </Pressable>
-                    );
-                  })}
-                </SideScrollView>
-              )}
+              ) : null}
 
               {/* Trending now */}
               {!hashtag && !!meta?.trending.length && (
                 <View className="mb-4">
                   <View className="flex-row items-center gap-1.5 mb-2">
                     <Ionicons name="trending-up" size={14} color={INK_3} />
-                    <Text className="text-ink-3 text-[11px] font-sans-bold uppercase tracking-widest">
+                    <Text className="text-ink text-[15px] font-sans-bold">
                       Trending now
                     </Text>
                   </View>
@@ -360,8 +318,7 @@ export default function FeedScreen() {
                           tapLight();
                           setHashtag(t.tag.replace(/^#/, ""));
                         }}
-                        className="bg-white px-3.5 py-2 rounded-full active:opacity-80"
-                        style={{ borderWidth: 1, borderColor: LINE }}
+                        className="bg-tile px-3.5 py-2 rounded-full active:opacity-80"
                       >
                         <Text
                           className="text-[13px] font-sans-bold"
@@ -438,7 +395,6 @@ export default function FeedScreen() {
           }
         />
         </SwipeArea>
-      </SafeAreaView>
 
       <FeedToast message={feed.toast} />
 
@@ -448,7 +404,7 @@ export default function FeedScreen() {
         initialIndex={lightbox?.index ?? 0}
         onClose={() => setLightbox(null)}
       />
-    </View>
+    </Stage>
   );
 }
 
@@ -465,7 +421,7 @@ function Suggestions({
     <View className="bg-white rounded-[20px] p-4 mb-4">
       <View className="flex-row items-center gap-1.5 mb-3">
         <Ionicons name="person-add-outline" size={14} color={INK_3} />
-        <Text className="text-ink-3 text-[11px] font-sans-bold uppercase tracking-widest">
+        <Text className="text-ink text-[15px] font-sans-bold">
           People to follow
         </Text>
       </View>

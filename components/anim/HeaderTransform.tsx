@@ -34,7 +34,7 @@ export function HeaderTransform({
   minHeight = 80,
   maxHeight = 140,
   children,
-  backgroundColor = "#fffbf4",
+  backgroundColor = "#ffffff",
 }: HeaderTransformProps) {
   const animStyle = useAnimatedStyle(() => {
     const progress = interpolate(

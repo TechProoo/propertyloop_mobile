@@ -1,9 +1,7 @@
-import { Pressable, ScrollView, Text, View } from "react-native";
-import { Stack, router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Text, View } from "react-native";
+import { Stack } from "expo-router";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
-const INK_2 = "#4d524f";
 
 const SECTIONS: { h: string; b: string[] }[] = [
   {
@@ -39,7 +37,7 @@ const SECTIONS: { h: string; b: string[] }[] = [
     b: [
       "Buyers, renters and shortlet guests pay the price listed by the agent or vendor. PropertyLoop adds no mark-up to what you pay, and payments are processed securely through Paystack.",
       "For Service Loop bookings, PropertyLoop charges the vendor a 10% commission, deducted from the job price when escrow is released. The vendor receives the remaining 90%, and the price the customer pays is unchanged.",
-      "Agent access costs ₦50,000 per month and renews automatically through Paystack until you turn off renewal. You keep access through the end of your paid period.",
+      "Agent access costs ₦5,000 per month and renews automatically through Paystack until you turn off renewal. You keep access through the end of your paid period.",
     ],
   },
   {
@@ -79,37 +77,16 @@ const SECTIONS: { h: string; b: string[] }[] = [
 
 export default function TermsScreen() {
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Terms of service"
+      big="Terms of *service*"
+      body="Last updated · 22 Jul 2026 · v3.5"
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">
-          Terms of service
-        </Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text
-          className="font-serif text-ink mt-2"
-          style={{ fontSize: 28, letterSpacing: -0.6, lineHeight: 30 }}
-        >
-          Terms of <Text className="font-serif-italic">service</Text>
-        </Text>
-        <Text className="text-[11.5px] text-ink-3 mt-2 font-sans-semibold">
-          Last updated · 22 Jul 2026 · v3.5
-        </Text>
-
         <Text className="text-[13px] text-ink-2 mt-3 leading-5">
           Please read these Terms carefully, as they govern your use of the
           PropertyLoop platform. By signing up or continuing to use the app, you
@@ -130,7 +107,7 @@ export default function TermsScreen() {
         <Text className="text-[11px] text-ink-3 mt-8 text-center leading-4">
           © 2026 PropertyLoop. All rights reserved.
         </Text>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }

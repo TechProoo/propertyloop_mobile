@@ -1,17 +1,11 @@
 import { useCallback, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Switch,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Switch, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Stack, router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import vendorsService from "@/api/services/vendors";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -74,32 +68,24 @@ export default function VendorAvailabilityScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Availability">
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Availability"
+      right={<Pressable onPress={save} hitSlop={8} disabled={saving}>
+          <Text className="text-[13px] font-sans-bold text-[#a3e635]">{saving ? "Saving…" : "Save"}</Text>
+        </Pressable>}
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Availability</Text>
-        <Pressable onPress={save} hitSlop={8} disabled={saving}>
-          <Text className="text-[13px] font-sans-bold text-primary">{saving ? "Saving…" : "Save"}</Text>
-        </Pressable>
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
       >
@@ -141,8 +127,7 @@ export default function VendorAvailabilityScreen() {
         {/* Working hours */}
         <Label className="mt-6">Working hours</Label>
         <View
-          className="bg-white rounded-2xl overflow-hidden border-line mt-2"
-          style={{ borderWidth: 0.5 }}
+          className="bg-tile rounded-2xl overflow-hidden mt-2"
         >
           {schedule.map((row, i, arr) => (
             <View
@@ -150,7 +135,7 @@ export default function VendorAvailabilityScreen() {
               className="flex-row items-center gap-3 px-3.5 py-3"
               style={{
                 borderBottomWidth: i === arr.length - 1 ? 0 : 0.5,
-                borderBottomColor: "#ece6df",
+                borderBottomColor: "#e3e7df",
               }}
             >
               <Switch
@@ -178,8 +163,7 @@ export default function VendorAvailabilityScreen() {
         {/* Limits */}
         <Label className="mt-6">Limits</Label>
         <View
-          className="bg-white rounded-2xl overflow-hidden border-line mt-2"
-          style={{ borderWidth: 0.5 }}
+          className="bg-tile rounded-2xl overflow-hidden mt-2"
         >
           <View className="flex-row items-center justify-between px-3.5 py-3">
             <Text className="text-[13.5px] font-sans-semibold text-ink">Max jobs per day</Text>
@@ -187,7 +171,7 @@ export default function VendorAvailabilityScreen() {
               <Pressable
                 onPress={() => setMaxJobs((n) => Math.max(1, n - 1))}
                 className="w-7 h-7 rounded-full items-center justify-center"
-                style={{ borderWidth: 1, borderColor: "#e1dcd3", backgroundColor: "#ffffff" }}
+                style={{ borderWidth: 1, borderColor: "#e3e7df", backgroundColor: "#ffffff" }}
               >
                 <Ionicons name="remove" size={14} color={INK_2} />
               </Pressable>
@@ -197,7 +181,7 @@ export default function VendorAvailabilityScreen() {
               <Pressable
                 onPress={() => setMaxJobs((n) => n + 1)}
                 className="w-7 h-7 rounded-full items-center justify-center"
-                style={{ borderWidth: 1, borderColor: "#e1dcd3", backgroundColor: "#ffffff" }}
+                style={{ borderWidth: 1, borderColor: "#e3e7df", backgroundColor: "#ffffff" }}
               >
                 <Ionicons name="add" size={14} color={INK_2} />
               </Pressable>
@@ -212,7 +196,7 @@ export default function VendorAvailabilityScreen() {
             <View
               key={b.id}
               className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5"
-              style={{ backgroundColor: "#1a2120" }}
+              style={{ backgroundColor: "#0b1d13" }}
             >
               <Text className="text-[12px] font-sans-bold text-white">{b.date}</Text>
             </View>
@@ -221,7 +205,7 @@ export default function VendorAvailabilityScreen() {
             onPress={() => router.push("/vendor-blackout" as Href)}
             className="flex-row items-center gap-1.5 rounded-full px-3.5 py-1.5"
             style={{
-              borderWidth: 1, borderStyle: "dashed", borderColor: "#d3cdc1",
+              borderWidth: 1, borderStyle: "dashed", borderColor: "#cfd5ca",
               backgroundColor: "transparent",
             }}
           >
@@ -229,14 +213,14 @@ export default function VendorAvailabilityScreen() {
             <Text className="text-[12.5px] font-sans-bold text-ink-2">Block dates</Text>
           </Pressable>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}>
+    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

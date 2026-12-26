@@ -36,7 +36,7 @@ export function ProductCard({
         router.push(`/marketplace/product/${product.id}` as Href);
       }}
       style={width ? { width } : undefined}
-      className="rounded-3xl bg-white border border-line overflow-hidden"
+      className="rounded-3xl bg-tile overflow-hidden"
     >
       <View className="relative">
         <Image
@@ -50,14 +50,14 @@ export function ProductCard({
             className="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1"
             style={{ backgroundColor: product.tag === "sale" ? "#c2410c" : "#1f6f43" }}
           >
-            <Text className="text-white text-[10px] font-sans-bold uppercase tracking-wide">
+            <Text className="text-white text-[11px] font-sans-bold">
               {TAG_LABEL[product.tag] ?? product.tag}
             </Text>
           </View>
         )}
         {!product.inStock && (
           <View className="absolute inset-0 items-center justify-center bg-black/35">
-            <Text className="text-white text-xs font-sans-bold uppercase tracking-wider">
+            <Text className="text-white text-xs font-sans-bold">
               Sold out
             </Text>
           </View>

@@ -20,6 +20,8 @@ import { naira } from "@/lib/money";
 import marketplaceService, {
   type ProductDetail,
 } from "@/api/services/marketplace";
+import { CartButton, GlassButton } from "@/components/marketplace/CartButton";
+import { LIME, STAGE } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const ACCENT = "#b9842c";
@@ -121,33 +123,8 @@ export default function ProductDetailScreen() {
       {/* Floating controls */}
       <SafeAreaView edges={["top"]} className="absolute left-0 right-0 z-10">
         <View className="flex-row items-center justify-between px-5 pt-2">
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            className="h-9 w-9 rounded-full items-center justify-center bg-black/30"
-          >
-            <Ionicons name="chevron-back" size={22} color="#ffffff" />
-          </Pressable>
-          <Pressable
-            onPress={() => {
-              tapLight();
-              router.push("/marketplace/cart" as Href);
-            }}
-            hitSlop={12}
-            className="h-9 w-9 rounded-full items-center justify-center bg-black/30 relative"
-          >
-            <Ionicons name="cart-outline" size={20} color="#ffffff" />
-            {cartCount > 0 && (
-              <View
-                className="absolute -right-1.5 -top-1 rounded-full items-center justify-center px-1"
-                style={{ minWidth: 17, height: 17, backgroundColor: ACCENT }}
-              >
-                <Text className="text-white text-[10px] font-sans-bold">
-                  {cartCount}
-                </Text>
-              </View>
-            )}
-          </Pressable>
+          <GlassButton icon="chevron-back" label="Back" onPress={() => router.back()} />
+          <CartButton count={cartCount} glass />
         </View>
       </SafeAreaView>
 
@@ -184,7 +161,7 @@ export default function ProductDetailScreen() {
                   style={{
                     width: i === activeImage ? 18 : 6,
                     height: 6,
-                    backgroundColor: i === activeImage ? PRIMARY : "#d4d8d4",
+                    backgroundColor: i === activeImage ? LIME : "rgba(255,255,255,0.3)",
                   }}
                 />
               ))}
@@ -250,7 +227,7 @@ export default function ProductDetailScreen() {
                         setSelected((s) => ({ ...s, [opt.label]: v }));
                       }}
                       className={`rounded-full border px-4 py-2 ${
-                        active ? "bg-primary border-primary" : "bg-white border-line"
+                        active ? "bg-primary border-primary" : "bg-tile border-transparent"
                       }`}
                     >
                       <Text
@@ -270,7 +247,7 @@ export default function ProductDetailScreen() {
           {/* Quantity */}
           <View className="mt-5 flex-row items-center justify-between">
             <Text className="text-ink text-[13px] font-sans-bold">Quantity</Text>
-            <View className="flex-row items-center gap-4 rounded-full bg-white border border-line px-3 py-1.5">
+            <View className="flex-row items-center gap-4 rounded-full bg-tile px-3 py-1.5">
               <Pressable onPress={() => setQty((q) => Math.max(1, q - 1))} hitSlop={8}>
                 <Ionicons name="remove" size={18} color="#1a2120" />
               </Pressable>
@@ -301,7 +278,7 @@ export default function ProductDetailScreen() {
               <Text className="text-ink text-[14px] font-sans-bold mb-2">
                 Details
               </Text>
-              <View className="rounded-2xl bg-white border border-line overflow-hidden">
+              <View className="rounded-2xl bg-tile overflow-hidden">
                 {product.specs.map((s, i) => (
                   <View
                     key={s.label}

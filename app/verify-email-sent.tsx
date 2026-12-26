@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import authService from "@/api/services/auth";
+import { Stage } from "@/components/stage/Stage";
+import { Appear } from "@/components/anim";
 
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 const PRIMARY = "#2f9e61";
 
@@ -71,42 +71,26 @@ export default function VerifyEmailSentScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top", "bottom"]}>
+    <Stage
+      title="Verify your email"
+      big="Check your *inbox*"
+      body={`${
+        fromLogin
+          ? "Your email isn't verified yet. We've sent a verification link to"
+          : "We've sent a verification link to"
+      } ${email}. Open it to confirm your account, then come back and sign in.`}
+      bottom
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="px-5 pt-1">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-      </View>
-
-      <View className="flex-1 px-7 justify-center">
-        {/* Icon */}
-        <View className="items-center">
+      <View className="flex-1 px-6 justify-center">
+        <Appear from="fade">
           <View
-            className="rounded-full items-center justify-center"
-            style={{ width: 84, height: 84, backgroundColor: "#e3f3ea" }}
+            className="self-center items-center justify-center rounded-full"
+            style={{ width: 132, height: 132, backgroundColor: "#e3efe7" }}
           >
-            <Ionicons name="mail-unread-outline" size={38} color={PRIMARY} />
+            <Ionicons name="mail-unread" size={56} color={PRIMARY} />
           </View>
-        </View>
-
-        {/* Heading */}
-        <Text className="text-ink font-serif text-3xl text-center mt-7 leading-9">
-          Check your <Text className="font-serif-italic">inbox</Text>
-        </Text>
-
-        <Text className="text-ink-2 text-[15px] text-center mt-3 leading-6">
-          {fromLogin
-            ? "Your email isn't verified yet. We've sent a verification link to"
-            : "We've sent a verification link to"}{" "}
-          <Text className="font-sans-bold text-ink">{email}</Text>. Open it to
-          confirm your account, then come back and log in.
-        </Text>
+        </Appear>
 
         {notice && (
           <Text className="text-primary text-[13px] text-center mt-4">
@@ -147,6 +131,6 @@ export default function VerifyEmailSentScreen() {
           )}
         </View>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }

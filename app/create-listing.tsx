@@ -1,10 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { Image } from "expo-image";
@@ -18,7 +13,7 @@ import {
   RichToolbar,
   actions,
 } from "react-native-pell-rich-editor";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import {
   CREATE_LISTING_AMENITIES,
@@ -26,6 +21,7 @@ import {
 } from "@/mocks/agent";
 import listingsService from "@/api/services/listings";
 import type { DocumentType, ListingType } from "@/api/types";
+import { Stage } from "@/components/stage/Stage";
 
 const TYPE_TO_ID: Record<string, string> = {
   SALE: "sale",
@@ -445,32 +441,27 @@ export default function CreateListingScreen() {
 
   if (loadingEdit) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Details" slim>
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title={`${isEdit ? "Edit listing" : "New listing"}`}
+      slim
+      onBack={goBack}
+      close
+      right={<Text className="text-[11px] font-sans-bold text-white/70">
+            {stepIdx + 1}/{STEPS.length}
+          </Text>}
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <View className="flex-1">
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
-          <Pressable
-            onPress={goBack}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name={stepIdx === 0 ? "close" : "chevron-back"} size={18} color={INK_2} />
-          </Pressable>
-          <Text className="text-[15px] font-sans-bold text-ink">
-            {isEdit ? "Edit listing" : "New listing"}
-          </Text>
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest">
-            {stepIdx + 1}/{STEPS.length}
-          </Text>
-        </View>
 
         {/* Progress bar */}
         <View className="px-5 mt-2">
@@ -483,7 +474,7 @@ export default function CreateListingScreen() {
               style={{ width: `${progress * 100}%`, height: 4 }}
             />
           </View>
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-2">
+          <Text className="text-[15px] font-sans-bold text-ink mt-2">
             {step}
           </Text>
         </View>
@@ -508,9 +499,7 @@ export default function CreateListingScreen() {
                       onPress={() => setType(t.id)}
                       className="flex-1 rounded-full items-center py-2.5"
                       style={{
-                        backgroundColor: on ? INK : "#ffffff",
-                        borderWidth: on ? 0 : 1,
-                        borderColor: "#e1dcd3",
+                        backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                       }}
                     >
                       <Text
@@ -534,9 +523,9 @@ export default function CreateListingScreen() {
                       onPress={() => setPropertyType(p)}
                       className="px-3.5 py-2 rounded-full"
                       style={{
-                        backgroundColor: on ? "#e3efe7" : "#ffffff",
+                        backgroundColor: on ? "#e3efe7" : "#f1f4ee",
                         borderWidth: 1,
-                        borderColor: on ? PRIMARY : "#e1dcd3",
+                        borderColor: on ? PRIMARY : "transparent",
                       }}
                     >
                       <Text
@@ -597,8 +586,8 @@ export default function CreateListingScreen() {
                       contentFit="cover"
                     />
                     {i === 0 && (
-                      <View className="absolute top-1 left-1 bg-ink px-1.5 py-0.5 rounded-full">
-                        <Text className="text-[9px] font-sans-bold text-white tracking-widest uppercase">
+                      <View className="absolute top-1 left-1 bg-stage px-1.5 py-0.5 rounded-full">
+                        <Text className="text-[11px] font-sans-bold text-white">
                           Cover
                         </Text>
                       </View>
@@ -607,7 +596,7 @@ export default function CreateListingScreen() {
                       onPress={() => setPhotos((p) => p.filter((u) => u !== uri))}
                       className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white items-center justify-center"
                       hitSlop={6}
-                      style={{ borderWidth: 1, borderColor: "#e1dcd3" }}
+                      style={{ borderWidth: 1, borderColor: "#e3e7df" }}
                     >
                       <Ionicons name="close" size={12} color={INK_2} />
                     </Pressable>
@@ -623,7 +612,7 @@ export default function CreateListingScreen() {
                       borderRadius: 12,
                       borderWidth: 1.5,
                       borderStyle: "dashed",
-                      borderColor: "#d3cdc1",
+                      borderColor: "#cfd5ca",
                     }}
                   >
                     <Ionicons name="add" size={22} color={INK_2} />
@@ -644,7 +633,7 @@ export default function CreateListingScreen() {
                 {videos.map((v) => (
                   <View key={v.uri} className="relative" style={{ width: "31.5%" }}>
                     <View
-                      className="items-center justify-center bg-ink"
+                      className="items-center justify-center bg-stage"
                       style={{ width: "100%", height: 100, borderRadius: 12 }}
                     >
                       <Ionicons name="play-circle" size={30} color="#ffffff" />
@@ -655,7 +644,7 @@ export default function CreateListingScreen() {
                       }
                       className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white items-center justify-center"
                       hitSlop={6}
-                      style={{ borderWidth: 1, borderColor: "#e1dcd3" }}
+                      style={{ borderWidth: 1, borderColor: "#e3e7df" }}
                     >
                       <Ionicons name="close" size={12} color={INK_2} />
                     </Pressable>
@@ -671,7 +660,7 @@ export default function CreateListingScreen() {
                       borderRadius: 12,
                       borderWidth: 1.5,
                       borderStyle: "dashed",
-                      borderColor: "#d3cdc1",
+                      borderColor: "#cfd5ca",
                     }}
                   >
                     <Ionicons name="videocam-outline" size={22} color={INK_2} />
@@ -695,8 +684,7 @@ export default function CreateListingScreen() {
               {docs.map((d) => (
                 <View
                   key={d.key}
-                  className="flex-row items-center bg-white border-line rounded-2xl px-3 py-2.5 mb-2"
-                  style={{ borderWidth: 1 }}
+                  className="flex-row items-center bg-tile rounded-2xl px-3 py-2.5 mb-2"
                 >
                   <Ionicons name="document-text-outline" size={20} color={INK_2} />
                   <View className="flex-1 ml-2.5">
@@ -734,11 +722,11 @@ export default function CreateListingScreen() {
               {docs.length < MAX_DOCS && (
                 <Pressable
                   onPress={pickDocuments}
-                  className="flex-row items-center justify-center bg-white border-line rounded-2xl py-3"
+                  className="flex-row items-center justify-center bg-tile rounded-2xl py-3"
                   style={{
                     borderWidth: 1.5,
                     borderStyle: "dashed",
-                    borderColor: "#d3cdc1",
+                    borderColor: "#cfd5ca",
                   }}
                 >
                   <Ionicons name="add" size={18} color={INK_2} />
@@ -793,9 +781,9 @@ export default function CreateListingScreen() {
                       onPress={() => toggleAmenity(a)}
                       className="px-3.5 py-2 rounded-full"
                       style={{
-                        backgroundColor: on ? "#e3efe7" : "#ffffff",
+                        backgroundColor: on ? "#e3efe7" : "#f1f4ee",
                         borderWidth: 1,
-                        borderColor: on ? PRIMARY : "#e1dcd3",
+                        borderColor: on ? PRIMARY : "transparent",
                       }}
                     >
                       <Text
@@ -811,8 +799,7 @@ export default function CreateListingScreen() {
 
               <Label className="mt-5">Description</Label>
               <View
-                className="bg-white border border-line rounded-2xl mt-2 overflow-hidden"
-                style={{ borderWidth: 1 }}
+                className="bg-tile border rounded-2xl mt-2 overflow-hidden"
               >
                 {/* Formatting toolbar — bold / italic / lists, mirroring the
                     website's Quill editor. Output is HTML, which both the web
@@ -832,7 +819,7 @@ export default function CreateListingScreen() {
                   style={{
                     backgroundColor: "#f7f4ee",
                     borderBottomWidth: 1,
-                    borderBottomColor: "#ece6df",
+                    borderBottomColor: "#e3e7df",
                   }}
                 />
                 <RichEditor
@@ -869,8 +856,7 @@ export default function CreateListingScreen() {
                 the listings tab.
               </Text>
               <View
-                className="mt-4 bg-white rounded-2xl px-4 py-3.5 border-line gap-2"
-                style={{ borderWidth: 0.5 }}
+                className="mt-4 bg-tile rounded-2xl px-4 py-3.5 gap-2"
               >
                 <Summary label="Type"        value={CREATE_LISTING_TYPES.find((t) => t.id === type)?.label ?? type} />
                 <Summary label="Title"       value={title || "—"} />
@@ -926,7 +912,7 @@ export default function CreateListingScreen() {
           </Pressable>
         </View>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -957,7 +943,7 @@ function Heading({ title, italic }: { title: string; italic: string }) {
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-1.5 ${className ?? ""}`}>
+    <Text className={`text-[13px] font-sans-semibold text-ink-2 mb-1.5 ${className ??""}`}>
       {children}
     </Text>
   );
@@ -967,7 +953,7 @@ function Field(props: React.ComponentProps<typeof TextInput>) {
   return (
     <TextInput
       placeholderTextColor={INK_3}
-      className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px]"
+      className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px]"
       {...props}
     />
   );
@@ -985,7 +971,7 @@ function Stepper({
     <View className="flex-1">
       <Label>{label}</Label>
       <View
-        className="bg-white border border-line rounded-2xl flex-row items-center justify-between px-1.5 py-1.5"
+        className="bg-tile rounded-2xl flex-row items-center justify-between px-1.5 py-1.5"
       >
         <Pressable
           onPress={() => setValue(String(Math.max(0, n - 1)))}
@@ -1019,7 +1005,7 @@ function Summary({
       className="flex-row items-center justify-between py-1.5"
       style={{
         borderBottomWidth: last ? 0 : 0.5,
-        borderBottomColor: "#ece6df",
+        borderBottomColor: "#e3e7df",
         paddingBottom: last ? 0 : 8,
       }}
     >

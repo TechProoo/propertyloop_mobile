@@ -1,21 +1,12 @@
 import { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Switch,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Switch, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -60,38 +51,24 @@ export default function ListingDefaultsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Listing defaults"
+      big="Listing *defaults*"
+      right={<Pressable onPress={onSave} hitSlop={8}>
+            <Text className="text-[13px] font-sans-bold text-[#a3e635]">Save</Text>
+          </Pressable>}
+      body="These pre-fill every new listing you publish and govern how buyers see your availability. Per-listing overrides still win."
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-          <Pressable
-            onPress={() => router.back()}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name="chevron-back" size={18} color={INK_2} />
-          </Pressable>
-          <Text className="text-[15px] font-sans-bold text-ink">
-            Listing defaults
-          </Text>
-          <Pressable onPress={onSave} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-primary">Save</Text>
-          </Pressable>
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          <Text className="text-[13px] text-ink-2 mt-2 leading-5">
-            These pre-fill every new listing you publish and govern how buyers
-            see your availability. Per-listing overrides still win.
-          </Text>
-
           {/* Response time */}
           <Label className="mt-6">Stated response time</Label>
           <View className="gap-2 mt-2">
@@ -103,9 +80,9 @@ export default function ListingDefaultsScreen() {
                   onPress={() => setResponseTime(r.id)}
                   className="flex-row items-center gap-3 rounded-2xl px-3.5 py-3"
                   style={{
-                    backgroundColor: on ? "#e3efe7" : "#ffffff",
+                    backgroundColor: on ? "#e3efe7" : "#f1f4ee",
                     borderWidth: on ? 1.5 : 1,
-                    borderColor: on ? PRIMARY : "#e1dcd3",
+                    borderColor: on ? PRIMARY : "transparent",
                   }}
                 >
                   <View
@@ -113,7 +90,7 @@ export default function ListingDefaultsScreen() {
                     style={{
                       backgroundColor: on ? PRIMARY : "transparent",
                       borderWidth: on ? 0 : 1.5,
-                      borderColor: "#d3cdc1",
+                      borderColor: "#cfd5ca",
                     }}
                   >
                     {on && (
@@ -142,7 +119,7 @@ export default function ListingDefaultsScreen() {
             autoCapitalize="words"
             placeholder="e.g. Lekki Phase 1, Lagos"
             placeholderTextColor={INK_3}
-            className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+            className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
           />
           <Text className="text-[11.5px] text-ink-3 mt-1.5">
             Pre-selected when you start a new listing.
@@ -155,7 +132,7 @@ export default function ListingDefaultsScreen() {
             onChangeText={setHours}
             placeholder="e.g. 9:00 AM – 6:00 PM"
             placeholderTextColor={INK_3}
-            className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+            className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
           />
 
           {/* Open days */}
@@ -170,9 +147,7 @@ export default function ListingDefaultsScreen() {
                   className="rounded-xl items-center justify-center"
                   style={{
                     width: 44, height: 44,
-                    backgroundColor: on ? INK : "#ffffff",
-                    borderWidth: on ? 0 : 1,
-                    borderColor: "#e1dcd3",
+                    backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                   }}
                 >
                   <Text
@@ -188,8 +163,7 @@ export default function ListingDefaultsScreen() {
 
           {/* Auto-reply */}
           <View
-            className="mt-6 bg-white rounded-2xl px-4 py-3 flex-row items-center gap-3 border-line"
-            style={{ borderWidth: 1 }}
+            className="mt-6 bg-tile rounded-2xl px-4 py-3 flex-row items-center gap-3"
           >
             <View
               className="w-10 h-10 rounded-xl items-center justify-center"
@@ -220,15 +194,14 @@ export default function ListingDefaultsScreen() {
               textAlignVertical="top"
               placeholder="Your auto-reply message"
               placeholderTextColor={INK_3}
-              className="bg-white border border-line rounded-2xl px-4 py-3 text-ink text-[14px] mt-2"
+              className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px] mt-2"
               style={{ minHeight: 90 }}
             />
           )}
 
           {/* Verified only */}
           <View
-            className="mt-3 bg-white rounded-2xl px-4 py-3 flex-row items-center gap-3 border-line"
-            style={{ borderWidth: 1 }}
+            className="mt-3 bg-tile rounded-2xl px-4 py-3 flex-row items-center gap-3"
           >
             <View
               className="w-10 h-10 rounded-xl items-center justify-center"
@@ -251,7 +224,7 @@ export default function ListingDefaultsScreen() {
               thumbColor="#ffffff"
             />
           </View>
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky CTA */}
         <View
@@ -274,13 +247,13 @@ export default function ListingDefaultsScreen() {
           </Pressable>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}>
+    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

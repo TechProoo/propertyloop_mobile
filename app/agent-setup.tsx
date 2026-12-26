@@ -1,20 +1,12 @@
 import { useMemo, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
-import { SafeAreaView } from "react-native-safe-area-context";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const SPECIALTIES = [
   "Sales",
@@ -125,39 +117,22 @@ export default function AgentSetupScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
+      <Stage
+        title="Agent setup"
+        big="Tell us about *your practice*"
+        body="This information appears on your public agent profile. Buyers and renters see it before they reach out."
+        bottom
+      >
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : undefined}
-          className="flex-1"
+          style={{ flex: 1 }}
         >
-          {/* Top bar — back / centred title / step counter */}
-          <View className="flex-row items-center justify-between px-5 pt-2">
-            <Pressable
-              onPress={() => router.back()}
-              hitSlop={12}
-              className="w-9 h-9 rounded-full bg-white/70 items-center justify-center"
-            >
-              <Text className="text-ink-2 text-xl">‹</Text>
-            </Pressable>
-            <Text className="text-ink font-sans-semibold text-sm">
-              Agent setup
-            </Text>
-            <View className="w-9" />
-          </View>
-
-          <ScrollView
-            contentContainerClassName="px-5 pb-32"
+          <StageScroll
+            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 128 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
             {/* Heading */}
-            <Text className="text-ink font-serif text-3xl mt-6 leading-[36px]">
-              Tell us about <Text className="font-serif-italic">your practice</Text>
-            </Text>
-            <Text className="text-ink-3 text-sm mt-2 leading-5">
-              This information appears on your public agent profile. Buyers and
-              renters see it before they reach out.
-            </Text>
 
             {/* Profile photo */}
             <View className="flex-row items-center gap-3 mt-7">
@@ -221,7 +196,7 @@ export default function AgentSetupScreen() {
                 placeholder="e.g. F1234 (NIESV) or BN1234567 (CAC)"
                 placeholderTextColor="#7f857f"
                 autoCapitalize="characters"
-                className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
               />
             </View>
 
@@ -277,8 +252,8 @@ export default function AgentSetupScreen() {
                         selected
                           ? "bg-slate-900 border-slate-900"
                           : disabled
-                            ? "bg-white border-line opacity-40"
-                            : "bg-white border-line"
+                            ? "bg-tile border-transparent opacity-40"
+                            : "bg-tile border-transparent"
                       } active:opacity-80`}
                     >
                       <Text
@@ -307,7 +282,7 @@ export default function AgentSetupScreen() {
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
-                className="bg-white border border-line rounded-2xl px-4 py-3 text-ink text-base min-h-[110px]"
+                className="bg-tile rounded-2xl px-4 py-3 text-ink text-base min-h-[110px]"
               />
             </View>
 
@@ -315,7 +290,7 @@ export default function AgentSetupScreen() {
               Listed agents must not act as buyer — we verify both ends to keep
               negotiations honest.
             </Text>
-          </ScrollView>
+          </StageScroll>
 
           {/* Sticky CTA */}
           <View className="absolute bottom-0 left-0 right-0 px-5 pb-6 pt-3 bg-cream">
@@ -335,7 +310,7 @@ export default function AgentSetupScreen() {
             />
           </View>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }
@@ -351,7 +326,7 @@ function Field({ label, ...inputProps }: FieldProps) {
       <TextInput
         {...inputProps}
         placeholderTextColor="#7f857f"
-        className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-base"
+        className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
       />
     </View>
   );

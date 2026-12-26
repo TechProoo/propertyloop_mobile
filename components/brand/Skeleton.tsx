@@ -34,7 +34,7 @@ export function Skeleton({
 
   return (
     <Animated.View
-      style={[{ backgroundColor: "#ece6df", borderRadius: radius, opacity }, style]}
+      style={[{ backgroundColor: "#e3e7df", borderRadius: radius, opacity }, style]}
     />
   );
 }

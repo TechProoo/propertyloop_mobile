@@ -23,7 +23,7 @@ type UpdateRow = {
 const TONE_BG: Record<UpdateTone, string> = {
   primary: "#e3efe7",
   accent: "#f5ead4",
-  neutral: "#f0f0f0",
+  neutral: "#eceee9",
 };
 const TONE_FG: Record<UpdateTone, string> = {
   primary: PRIMARY_INK,
@@ -112,7 +112,7 @@ export default function WelcomeBackScreen() {
             }}
           >
             <Text
-              className="text-[11px] font-sans-bold tracking-widest uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: PRIMARY_INK, letterSpacing: 1.3 }}
             >
               Signed in
@@ -130,7 +130,7 @@ export default function WelcomeBackScreen() {
         </View>
 
         {/* Updates */}
-        <Text className="px-5 pt-5 text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase">
+        <Text className="px-5 pt-5 text-[15px] font-sans-bold text-ink">
           Since 2 days ago
         </Text>
         <View className="px-4 pt-2.5 gap-2">
@@ -140,7 +140,7 @@ export default function WelcomeBackScreen() {
         </View>
 
         {/* Pick up where you left off */}
-        <Text className="px-5 pt-4 text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase">
+        <Text className="px-5 pt-4 text-[15px] font-sans-bold text-ink">
           Pick up where you left off
         </Text>
         <ScrollView
@@ -170,7 +170,7 @@ export default function WelcomeBackScreen() {
                 <View
                   className="absolute top-2 left-2 bg-white px-2 py-1 rounded-full"
                 >
-                  <Text className="text-[10px] font-sans-bold text-ink tracking-widest uppercase">
+                  <Text className="text-[11px] font-sans-bold text-ink">
                     {c.tag}
                   </Text>
                 </View>
@@ -204,7 +204,7 @@ export default function WelcomeBackScreen() {
       <View
         className="absolute left-0 right-0 bottom-0 border-line"
         style={{
-          backgroundColor: "rgba(245,240,235,0.96)",
+          backgroundColor: "rgba(255,255,255,0.97)",
           borderTopWidth: 0.5,
           paddingHorizontal: 16,
           paddingTop: 14,
@@ -229,8 +229,7 @@ function UpdateRowView({ update }: { update: UpdateRow }) {
   return (
     <Pressable
       onPress={() => router.push(update.href as Href)}
-      className="flex-row items-center gap-3 px-3.5 py-3 bg-white rounded-2xl border-line active:opacity-90"
-      style={{ borderWidth: 0.5 }}
+      className="flex-row items-center gap-3 px-3.5 py-3 bg-tile rounded-2xl active:opacity-90"
     >
       <View
         className="w-9 h-9 rounded-[10px] items-center justify-center"

@@ -8,8 +8,9 @@ import {
 } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, useLocalSearchParams } from "expo-router";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import viewingsService from "@/api/services/viewings";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -163,43 +164,25 @@ export default function RescheduleViewingScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Reschedule"
+      close
+      big={`New slot for *${buyer}*`}
+      body={`${listing} · pick a day and time that works.`}
+    >
       <Stack.Screen options={{ headerShown: false }} />
 
       {/* Drag handle */}
-      <View className="items-center pt-2 pb-1">
-        <View
-          style={{ width: 38, height: 4, borderRadius: 2, backgroundColor: "#d3cdc1" }}
-        />
-      </View>
 
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-2 pb-2">
-        <Pressable onPress={() => router.back()} hitSlop={8}>
-          <Text className="text-[13px] font-sans-bold text-ink-2">Cancel</Text>
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Reschedule</Text>
-        <View style={{ width: 50 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Context */}
-        <Text
-          className="font-serif text-ink mt-2"
-          style={{ fontSize: 24, letterSpacing: -0.5, lineHeight: 26 }}
-        >
-          New slot for <Text className="font-serif-italic">{buyer}</Text>
-        </Text>
-        <Text className="text-[13px] text-ink-2 mt-1.5 leading-5">
-          {listing} · pick a day and time that works.
-        </Text>
 
         {/* Day strip */}
         <View className="flex-row items-center justify-between mt-6 mb-2">
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+          <Text className="text-[15px] font-sans-bold text-ink">
             Day
           </Text>
           {loading && (
@@ -231,14 +214,12 @@ export default function RescheduleViewingScreen() {
                 style={{
                   width: 64,
                   paddingVertical: 12,
-                  backgroundColor: on ? INK : full ? "#f0f0f0" : "#ffffff",
-                  borderWidth: on ? 0 : 1,
-                  borderColor: "#e1dcd3",
+                  backgroundColor: on ? "#0b1d13" : full ? "#eceee9" : "#f1f4ee",
                   opacity: full ? 0.5 : 1,
                 }}
               >
                 <Text
-                  className="text-[10.5px] font-sans-bold tracking-wider uppercase"
+                  className="text-[11px] font-sans-bold"
                   style={{ color: on ? "rgba(255,255,255,0.7)" : INK_3 }}
                 >
                   {WEEKDAYS[d.getDay()]}
@@ -263,7 +244,7 @@ export default function RescheduleViewingScreen() {
         </ScrollView>
 
         {/* Time slots */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
           Time
         </Text>
         {availableCountFor(selectedDay) === 0 ? (
@@ -283,9 +264,7 @@ export default function RescheduleViewingScreen() {
                   style={{
                     paddingHorizontal: 16,
                     paddingVertical: 10,
-                    backgroundColor: on ? PRIMARY : s.off ? "#f0f0f0" : "#ffffff",
-                    borderWidth: on ? 0 : 1,
-                    borderColor: "#e1dcd3",
+                    backgroundColor: on ? PRIMARY : s.off ? "#eceee9" : "#f1f4ee",
                     opacity: s.off ? 0.5 : 1,
                   }}
                 >
@@ -302,7 +281,7 @@ export default function RescheduleViewingScreen() {
         )}
 
         {/* Note */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
           Note · optional
         </Text>
         <TextInput
@@ -312,10 +291,10 @@ export default function RescheduleViewingScreen() {
           textAlignVertical="top"
           placeholder='"Apologies for the change — heavier traffic that afternoon than expected."'
           placeholderTextColor={INK_3}
-          className="bg-white border border-line rounded-2xl px-4 py-3 text-ink text-[14px]"
+          className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px]"
           style={{ minHeight: 80 }}
         />
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -342,6 +321,6 @@ export default function RescheduleViewingScreen() {
           </Text>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }

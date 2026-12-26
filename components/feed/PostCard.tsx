@@ -98,7 +98,7 @@ export function PostCard({
         <View className="flex-row items-center gap-1.5 mt-3.5">
           <Ionicons name={tag.icon} size={13} color={tag.color} />
           <Text
-            className="text-[11px] font-sans-bold uppercase"
+            className="text-[11px] font-sans-bold"
             style={{ color: tag.color, letterSpacing: 0.4 }}
           >
             {tag.label}
@@ -301,7 +301,7 @@ export function PostCard({
       {/* Actions */}
       <View
         className="flex-row items-center gap-1 mt-4 pt-3.5"
-        style={{ borderTopWidth: 1, borderTopColor: "#ece6df" }}
+        style={{ borderTopWidth: 1, borderTopColor: "#e3e7df" }}
       >
         <Action
           icon={post.viewer.liked ? "heart" : "heart-outline"}

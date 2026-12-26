@@ -11,13 +11,12 @@ import {
 import { Alert } from "@/lib/dialog";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import paymentsService, { type Bank } from "@/api/services/payments";
-import OnboardingProgress from "@/components/onboarding/OnboardingProgress";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -72,31 +71,16 @@ export default function VendorPayoutSetupScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1">
-          {/* Top bar */}
-          <View className="flex-row items-center justify-between px-5 pt-2">
-            <Pressable onPress={() => router.back()} hitSlop={12} className="w-9 h-9 rounded-full bg-white/70 items-center justify-center">
-              <Text className="text-ink-2 text-xl">‹</Text>
-            </Pressable>
-            <Text className="text-ink font-sans-bold text-sm">Payout account</Text>
-            <View style={{ width: 36 }} />
-          </View>
-          <OnboardingProgress step={4} total={4} className="px-5 mt-3" />
-
-          <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-            <View className="w-14 h-14 rounded-2xl items-center justify-center mt-5" style={{ backgroundColor: "#e3efe7" }}>
-              <Ionicons name="business-outline" size={26} color={PRIMARY_INK} />
-            </View>
-            <Text className="font-serif text-ink mt-4" style={{ fontSize: 26, lineHeight: 28, letterSpacing: -0.5 }}>
-              Where should we <Text className="font-serif-italic">pay you</Text>?
-            </Text>
-            <Text className="text-[13px] text-ink-2 mt-1.5 leading-5">
-              Escrow releases land here, usually within 24 hours of a confirmed job.
-            </Text>
-
+      <Stage
+        title="Payout account"
+        step={[4, 4]}
+        big="Where should we *pay you*?"
+        body="Escrow releases land here, usually within 24 hours of a confirmed job."
+      >
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
+          <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             <Label className="mt-6">Bank</Label>
-            <View className="bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5 border-line mt-1.5" style={{ borderWidth: 1 }}>
+            <View className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5 mt-1.5">
               <Ionicons name="search" size={16} color={INK_3} />
               <TextInput value={query} onChangeText={setQuery} placeholder="Search banks" placeholderTextColor={INK_3} className="flex-1 text-[14px] text-ink" style={{ paddingVertical: 0 }} />
             </View>
@@ -108,7 +92,7 @@ export default function VendorPayoutSetupScreen() {
                     key={b.code}
                     onPress={() => { setBankName(b.name); setBankCode(b.code); }}
                     className="rounded-full"
-                    style={{ paddingHorizontal: 14, paddingVertical: 10, backgroundColor: on ? "#1a2120" : "#ffffff", borderWidth: on ? 0 : 1, borderColor: "#e1dcd3" }}
+                    style={{ paddingHorizontal: 14, paddingVertical: 10, backgroundColor: on ? "#0b1d13" : "#f1f4ee" }}
                   >
                     <Text className="text-[12.5px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
                   </Pressable>
@@ -123,7 +107,7 @@ export default function VendorPayoutSetupScreen() {
               keyboardType="number-pad"
               placeholder="10 digits"
               placeholderTextColor={INK_3}
-              className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px] font-sans-bold mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] font-sans-bold mt-1.5"
               style={{ letterSpacing: 2 }}
             />
 
@@ -134,7 +118,7 @@ export default function VendorPayoutSetupScreen() {
               placeholder="As shown by your bank"
               placeholderTextColor={INK_3}
               autoCapitalize="words"
-              className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
             />
 
             <View className="flex-row items-center justify-center gap-1.5 mt-5">
@@ -143,7 +127,7 @@ export default function VendorPayoutSetupScreen() {
                 Bank details secured by <Text className="font-sans-bold text-ink-2">Paystack</Text>
               </Text>
             </View>
-          </ScrollView>
+          </StageScroll>
 
           <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}>
             <OnboardingCta
@@ -160,14 +144,14 @@ export default function VendorPayoutSetupScreen() {
             />
           </View>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}>
+    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

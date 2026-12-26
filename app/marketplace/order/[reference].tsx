@@ -5,22 +5,21 @@ import {
   Modal,
   Platform,
   Pressable,
-  ScrollView,
   Text,
   TextInput,
   View,
 } from "react-native";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { Appear, PressableScale } from "@/components/anim";
+import { PressableScale } from "@/components/anim";
 import { tapLight } from "@/lib/haptics";
 import { Alert } from "@/lib/dialog";
 import { naira } from "@/lib/money";
 import marketplaceService, {
   type MarketplaceOrder,
 } from "@/api/services/marketplace";
+import { Stage, StageScroll, goBack } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 
@@ -93,56 +92,23 @@ export default function OrderConfirmationScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: 40 }}
-        >
-          {/* Status hero */}
-          <View className="items-center px-6 pt-8 pb-4">
-            <Appear from="fade">
-              <View
-                className="rounded-full items-center justify-center"
-                style={{
-                  width: 76,
-                  height: 76,
-                  backgroundColor: paid ? "#e3efe7" : "#fdf3e3",
-                }}
-              >
-                <Ionicons
-                  name={paid ? "checkmark-circle" : "time-outline"}
-                  size={40}
-                  color={paid ? PRIMARY : "#b9842c"}
-                />
-              </View>
-            </Appear>
-            <Appear delay={120}>
-              <Text className="font-serif text-ink text-[26px] mt-4 text-center">
-                {paid ? (
-                  <>
-                    Order <Text className="font-serif-italic">confirmed</Text>
-                  </>
-                ) : (
-                  "Payment pending"
-                )}
-              </Text>
-              <Text className="text-ink-2 text-[13.5px] text-center mt-2 leading-5">
-                {paid
-                  ? "Thank you. The store has been notified and will prepare your items for delivery."
-                  : "We haven't confirmed your payment yet. If you were charged, it will update shortly."}
-              </Text>
-              <Text className="text-ink-3 text-[12px] text-center mt-2">
-                Order {order.orderNumber}
-              </Text>
-            </Appear>
-          </View>
-
+      <Stage
+        title="Your order"
+        big={paid ? "Order *confirmed*" : "Payment *pending*"}
+        body={`${
+          paid
+            ? "Thank you. The store has been notified and will prepare your items for delivery."
+            : "We haven't confirmed your payment yet. If you were charged, it will update shortly."
+        }\nOrder ${order.orderNumber}`}
+        onBack={() => goBack("/marketplace")}
+      >
+        <StageScroll contentContainerStyle={{ paddingBottom: 40 }}>
           {/* Items */}
           <View className="px-5 mt-2">
             <Text className="text-ink text-[14px] font-sans-bold mb-2.5">
               {order.items.length} item{order.items.length === 1 ? "" : "s"}
             </Text>
-            <View className="rounded-2xl bg-white border border-line overflow-hidden">
+            <View className="rounded-2xl bg-tile overflow-hidden">
               {order.items.map((it, i) => (
                 <View
                   key={it.productId + i}
@@ -170,7 +136,7 @@ export default function OrderConfirmationScreen() {
           </View>
 
           {/* Totals */}
-          <View className="mx-5 mt-4 rounded-2xl bg-white border border-line p-4">
+          <View className="mx-5 mt-4 rounded-2xl bg-tile p-4">
             <Row label="Subtotal" value={naira(order.subtotal)} />
             <Row
               label="Delivery"
@@ -182,7 +148,7 @@ export default function OrderConfirmationScreen() {
           </View>
 
           {/* Delivery address */}
-          <View className="mx-5 mt-4 rounded-2xl bg-white border border-line p-4">
+          <View className="mx-5 mt-4 rounded-2xl bg-tile p-4">
             <View className="flex-row items-center gap-2 mb-1.5">
               <Ionicons name="location-outline" size={15} color={PRIMARY} />
               <Text className="text-ink text-[13px] font-sans-bold">Deliver to</Text>
@@ -244,8 +210,8 @@ export default function OrderConfirmationScreen() {
               </Text>
             </Pressable>
           </View>
-        </ScrollView>
-      </SafeAreaView>
+        </StageScroll>
+      </Stage>
 
       <DisputeModal
         visible={disputeOpen}
@@ -349,7 +315,7 @@ function DisputeModal({
                     key={r}
                     onPress={() => setReason(r)}
                     className={`rounded-full border px-3.5 py-2 ${
-                      active ? "bg-primary border-primary" : "bg-white border-line"
+                      active ? "bg-primary border-primary" : "bg-tile border-transparent"
                     }`}
                   >
                     <Text
@@ -373,7 +339,7 @@ function DisputeModal({
               multiline
               placeholder="Describe what happened."
               placeholderTextColor="#7f857f"
-              className="rounded-xl bg-white border border-line px-3.5 py-3 text-[14px] text-ink"
+              className="rounded-xl bg-tile px-3.5 py-3 text-[14px] text-ink"
               style={{ minHeight: 96, textAlignVertical: "top" }}
             />
 

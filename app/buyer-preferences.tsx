@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import OnboardingProgress from "@/components/onboarding/OnboardingProgress";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 type Intent = "RENTING" | "BUYING" | "BROWSING";
 
@@ -100,13 +100,9 @@ export default function BuyerPreferencesScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-2">
-          <Pressable onPress={() => router.back()} hitSlop={12}>
-            <Text className="text-ink-2 text-xl">‹</Text>
-          </Pressable>
-          <Pressable
+      <Stage
+        title="Your preferences"
+        right={<Pressable
             onPress={() =>
               router.push({
                 pathname: "/signup",
@@ -115,22 +111,17 @@ export default function BuyerPreferencesScreen() {
             }
             hitSlop={12}
           >
-            <Text className="text-ink-2 text-sm font-sans-medium">Skip</Text>
-          </Pressable>
-        </View>
-        <OnboardingProgress step={2} total={3} className="px-5 mt-3" />
-
-        <ScrollView
+            <Text className="text-white/70 text-sm font-sans-medium">Skip</Text>
+          </Pressable>}
+        step={[2, 3]}
+        big="What brings *you* here?"
+        body="We'll tailor your home feed. You can change this any time."
+      >
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: footerH + 24 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Heading */}
-          <Text className="text-ink font-serif text-3xl mt-6 leading-[36px]">
-            What brings <Text className="font-serif-italic">you</Text> here?
-          </Text>
-          <Text className="text-ink-3 text-sm mt-2 leading-5">
-            We'll tailor your home feed. You can change this any time.
-          </Text>
 
           {/* Intent cards */}
           <View className="mt-6 gap-3">
@@ -147,7 +138,7 @@ export default function BuyerPreferencesScreen() {
                   className={`rounded-3xl p-4 flex-row items-center gap-3 border-2 active:opacity-80 ${
                     selected
                       ? "bg-primary-soft border-primary"
-                      : "bg-white border-line"
+                      : "bg-tile border-transparent"
                   }`}
                 >
                   <View
@@ -173,7 +164,7 @@ export default function BuyerPreferencesScreen() {
                     className={`w-6 h-6 rounded-full border-2 items-center justify-center ${
                       selected
                         ? "bg-primary border-primary"
-                        : "border-line"
+                        : "border-cream-3"
                     }`}
                   >
                     {selected && (
@@ -210,10 +201,10 @@ export default function BuyerPreferencesScreen() {
                     disabled={disabled}
                     className={`px-4 py-2 rounded-full border ${
                       selected
-                        ? "bg-slate-900 border-slate-900"
+                        ? "bg-stage border-stage"
                         : disabled
-                          ? "bg-white border-line opacity-40"
-                          : "bg-white border-line"
+                          ? "bg-tile border-transparent opacity-40"
+                          : "bg-tile border-transparent"
                     } active:opacity-80`}
                   >
                     <Text
@@ -247,8 +238,8 @@ export default function BuyerPreferencesScreen() {
                       onPress={() => setBudget(selected ? null : b)}
                       className={`px-4 py-2 rounded-full border ${
                         selected
-                          ? "bg-slate-900 border-slate-900"
-                          : "bg-white border-line"
+                          ? "bg-stage border-stage"
+                          : "bg-tile border-transparent"
                       } active:opacity-80`}
                     >
                       <Text
@@ -264,7 +255,7 @@ export default function BuyerPreferencesScreen() {
               </View>
             </View>
           )}
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky bottom CTA — bottom padding tracks the safe-area inset so the
             button clears the Android nav bar / gesture area (edge-to-edge). */}
@@ -280,7 +271,7 @@ export default function BuyerPreferencesScreen() {
             getMissing={() => ["at least one area you like"]}
           />
         </View>
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }

@@ -14,7 +14,6 @@ import { Stack, router, useLocalSearchParams } from "expo-router";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Alert } from "@/lib/dialog";
 import feedService, {
   type CreateFeedPostPayload,
@@ -31,6 +30,8 @@ import {
 } from "@/components/feed/FeedPrimitives";
 import { tapLight, tapMedium } from "@/lib/haptics";
 import { queueCreatedPost } from "@/components/feed/feedSync";
+import { Stage } from "@/components/stage/Stage";
+import { LIME, LIME_INK } from "@/components/deck/theme";
 
 /** Same five composer modes as the web ComposerModal. */
 const TYPES = [
@@ -237,41 +238,33 @@ export default function FeedComposeScreen() {
   const visibleTypes = TYPES.filter((t) => t !== "Listing" || isAgent);
 
   return (
-    <View className="flex-1 bg-white">
-      <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
-        <View
-          className="flex-row items-center justify-between px-5 py-3"
-          style={{ borderBottomWidth: 1, borderBottomColor: "#ece6df" }}
+    <Stage
+      title="New post"
+      slim
+      close
+      bottom
+      right={
+        <Pressable
+          onPress={submit}
+          disabled={posting || uploading}
+          className="items-center justify-center rounded-full px-5"
+          style={{ height: 40, backgroundColor: LIME, opacity: posting || uploading ? 0.5 : 1 }}
+          accessibilityRole="button"
         >
-          <Pressable onPress={() => router.back()} hitSlop={12}>
-            <Text className="text-ink-2 text-[15px] font-sans-semibold">
-              Cancel
+          {posting ? (
+            <ActivityIndicator color={LIME_INK} size="small" />
+          ) : (
+            <Text className="text-[13.5px] font-sans-bold" style={{ color: LIME_INK }}>
+              Post
             </Text>
-          </Pressable>
-          <Text className="text-ink text-[17px] font-sans-bold">New post</Text>
-          <Pressable
-            onPress={submit}
-            disabled={posting || uploading}
-            className="px-4 py-1.5 rounded-full"
-            style={{
-              backgroundColor: PRIMARY,
-              opacity: posting || uploading ? 0.5 : 1,
-            }}
-          >
-            {posting ? (
-              <ActivityIndicator color="#ffffff" size="small" />
-            ) : (
-              <Text className="text-white text-[13.5px] font-sans-bold">
-                Post
-              </Text>
-            )}
-          </Pressable>
-        </View>
-
+          )}
+        </Pressable>
+      }
+    >
+      <Stack.Screen options={{ headerShown: false }} />
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : undefined}
-          className="flex-1"
+          style={{ flex: 1 }}
         >
           <ScrollView
             contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
@@ -296,8 +289,8 @@ export default function FeedComposeScreen() {
                     className="px-4 py-2 rounded-full"
                     style={{
                       borderWidth: 1,
-                      borderColor: active ? "#1a2120" : LINE,
-                      backgroundColor: active ? "#1a2120" : "#ffffff",
+                      borderColor: "transparent",
+                      backgroundColor: active ? "#0b1d13" : "#f1f4ee",
                     }}
                   >
                     <Text
@@ -564,7 +557,7 @@ export default function FeedComposeScreen() {
                           className="flex-row items-center gap-3 rounded-2xl p-2.5"
                           style={{
                             borderWidth: 1,
-                            borderColor: active ? PRIMARY : LINE,
+                            borderColor: active ? PRIMARY : "transparent",
                           }}
                         >
                           <Image
@@ -602,8 +595,7 @@ export default function FeedComposeScreen() {
             )}
           </ScrollView>
         </KeyboardAvoidingView>
-      </SafeAreaView>
-    </View>
+    </Stage>
   );
 }
 

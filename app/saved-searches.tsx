@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { router, Stack, useFocusEffect, type Href } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { useAuth } from "@/context/auth";
@@ -12,6 +11,7 @@ import savedSearchesService, {
   describeSavedSearch,
   type SavedSearch,
 } from "@/api/services/savedSearches";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 export default function SavedSearchesScreen() {
   const { status, user, requireAuth } = useAuth();
@@ -95,25 +95,13 @@ export default function SavedSearchesScreen() {
     );
   }
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Saved searches"
+      body="Your location, budget and preferences, ready to reopen on any device."
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <View className="flex-row items-center gap-3 px-5 pb-3 pt-2">
-        <Pressable
-          onPress={() => router.back()}
-          accessibilityLabel="Back"
-          accessibilityRole="button"
-          className="h-10 w-10 items-center justify-center rounded-full bg-cream-2"
-        >
-          <Ionicons name="chevron-back" size={20} color="#4d524f" />
-        </Pressable>
-        <Text className="text-[17px] font-sans-bold text-ink">
-          Saved searches
-        </Text>
-      </View>
-      <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
-        <Text className="text-[13px] leading-5 text-ink-3">
-          Your location, budget and preferences, ready to reopen on any device.
-        </Text>
+      
+      <StageScroll contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
         {status !== "authed" ? (
           <View className="items-center py-14">
             <Ionicons name="bookmark-outline" size={32} color="#1f6f43" />
@@ -168,7 +156,7 @@ export default function SavedSearchesScreen() {
             {items.map((item) => (
               <View
                 key={item.id}
-                className="rounded-3xl border border-line bg-white p-5"
+                className="rounded-3xl bg-tile p-5"
               >
                 <Text className="text-[18px] font-sans-bold text-ink">
                   {item.location || item.search || "All locations"}
@@ -204,7 +192,7 @@ export default function SavedSearchesScreen() {
             ))}
           </View>
         )}
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }

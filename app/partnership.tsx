@@ -1,6 +1,5 @@
 import { useCallback, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, Share, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Pressable, RefreshControl, Share, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect, type Href } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
@@ -13,13 +12,13 @@ import type {
   PartnerMe,
   PartnerStatus,
 } from "@/api/services/partners";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
 const GOLD = "#b9842c";
 
 const PARTNER_SIGNUP_URL = "https://propertyloop.ng/realtors/partners";
@@ -31,7 +30,7 @@ const STATUS_UI: Record<PartnerStatus, { label: string; bg: string; fg: string }
   CONTACTED: { label: "In progress", bg: "#dfeaf8", fg: "#1b4576" },
   VERIFIED: { label: "Verified", bg: "#d7f0ef", fg: "#0a5352" },
   ACTIVE: { label: "Active", bg: "#e3efe7", fg: PRIMARY_INK },
-  DORMANT: { label: "Dormant", bg: "#f0f0f0", fg: INK_2 },
+  DORMANT: { label: "Dormant", bg: "#eceee9", fg: INK_2 },
   REJECTED: { label: "Not approved", bg: "#fbe2df", fg: "#7d2820" },
 };
 
@@ -91,32 +90,20 @@ export default function Partnership() {
 
   if (loading) {
     return (
-      <SafeAreaView className="flex-1 items-center justify-center" style={{ backgroundColor: "#f5f7f5" }}>
+      <Stage title="My partnership">
+<View className="flex-1 items-center justify-center">
         <BouncyLoader />
-      </SafeAreaView>
+      </View>
+</Stage>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1" style={{ backgroundColor: "#f5f7f5" }}>
-      <View
-        className="flex-row items-center gap-2 px-4 py-3"
-        style={{ borderBottomWidth: 1, borderBottomColor: LINE }}
-      >
-        <Pressable
-          onPress={() => router.back()}
-          hitSlop={10}
-          className="w-9 h-9 rounded-full items-center justify-center"
-          style={{ backgroundColor: "#ffffff" }}
-        >
-          <Ionicons name="chevron-back" size={20} color={INK} />
-        </Pressable>
-        <Text className="font-sans-bold text-[16px]" style={{ color: INK }}>
-          My partnership
-        </Text>
-      </View>
-
-      <ScrollView
+    <Stage
+      title="My partnership"
+      bottom
+    >
+      <StageScroll
         contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
         refreshControl={
           <RefreshControl
@@ -153,7 +140,7 @@ export default function Partnership() {
 
             <Appear delay={140} from="fade">
               <Text
-                className="text-[11px] font-sans-bold tracking-widest uppercase mt-6 mb-2.5 px-1"
+                className="text-[11px] font-sans-bold mt-6 mb-2.5 px-1"
                 style={{ color: INK_3 }}
               >
                 Commission
@@ -163,8 +150,7 @@ export default function Partnership() {
             {partner.commissions.length === 0 ? (
               <Appear delay={160} from="fade">
                 <View
-                  className="bg-white rounded-2xl p-6 items-center"
-                  style={{ borderWidth: 1, borderColor: LINE }}
+                  className="bg-tile rounded-2xl p-6 items-center"
                 >
                   <Ionicons name="cash-outline" size={26} color={INK_3} />
                   <Text
@@ -193,8 +179,8 @@ export default function Partnership() {
             )}
           </>
         )}
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
@@ -218,7 +204,7 @@ function StatusCard({ partner }: { partner: PartnerMe }) {
         <View className="flex-row items-start justify-between">
           <View>
             <Text
-              className="text-[10px] font-sans-bold tracking-widest uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: "#fcd34d" }}
             >
               Partner number
@@ -235,7 +221,7 @@ function StatusCard({ partner }: { partner: PartnerMe }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[10.5px] font-sans-bold tracking-wider uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: meta.fg }}
             >
               {meta.label}
@@ -295,8 +281,7 @@ function ReferralCard({
 }) {
   return (
     <View
-      className="bg-white rounded-2xl p-4 mt-3"
-      style={{ borderWidth: 1, borderColor: LINE }}
+      className="bg-tile rounded-2xl p-4 mt-3"
     >
       <Text className="text-[13.5px] font-sans-bold" style={{ color: INK }}>
         Your referral link
@@ -381,8 +366,7 @@ function CommissionRow({ commission }: { commission: PartnerCommission }) {
   const meta = COMMISSION_UI[commission.status];
   return (
     <View
-      className="bg-white rounded-2xl p-3.5"
-      style={{ borderWidth: 1, borderColor: LINE }}
+      className="bg-tile rounded-2xl p-3.5"
     >
       <View className="flex-row items-start justify-between gap-3">
         <View className="flex-1">
@@ -416,7 +400,7 @@ function CommissionRow({ commission }: { commission: PartnerCommission }) {
         style={{ backgroundColor: meta.bg }}
       >
         <Text
-          className="text-[10.5px] font-sans-bold tracking-wider uppercase"
+          className="text-[11px] font-sans-bold"
           style={{ color: meta.fg }}
         >
           {meta.label}
@@ -434,7 +418,7 @@ function NotAPartner() {
     >
       <View className="p-6">
         <Text
-          className="text-[10.5px] font-sans-bold tracking-widest uppercase"
+          className="text-[11px] font-sans-bold"
           style={{ color: "#fcd34d" }}
         >
           Agent Partner Programme

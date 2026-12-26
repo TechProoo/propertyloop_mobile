@@ -1,14 +1,14 @@
 import { useCallback, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
-import { Stack, router, useFocusEffect } from "expo-router";
+import { Stack, useFocusEffect } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Image } from "expo-image";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
-import { Appear, PressableScale, RevealScrollView } from "@/components/anim";
+import { Appear, PressableScale } from "@/components/anim";
 import blocksService, { type BlockedUser } from "@/api/services/blocks";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -65,21 +65,12 @@ export default function BlockedUsersScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Blocked users"
+      body="People you block can’t message you."
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Blocked users</Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <RevealScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
@@ -118,8 +109,7 @@ export default function BlockedUsersScreen() {
             {items.map((u) => (
               <View
                 key={u.id}
-                className="flex-row items-center gap-3 bg-white rounded-2xl p-3"
-                style={{ borderWidth: 0.5, borderColor: "#e1dcd3" }}
+                className="flex-row items-center gap-3 bg-tile rounded-2xl p-3"
               >
                 {u.avatarUrl ? (
                   <Image
@@ -143,7 +133,7 @@ export default function BlockedUsersScreen() {
                   onPress={() => unblock(u)}
                   disabled={working === u.id}
                   className="px-3.5 py-2 rounded-full"
-                  style={{ backgroundColor: "#f0f0f0" }}
+                  style={{ backgroundColor: "#eceee9" }}
                 >
                   <Text className="text-[12px] font-sans-bold text-ink-2">
                     {working === u.id ? "…" : "Unblock"}
@@ -153,7 +143,7 @@ export default function BlockedUsersScreen() {
             ))}
           </View>
         )}
-      </RevealScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }

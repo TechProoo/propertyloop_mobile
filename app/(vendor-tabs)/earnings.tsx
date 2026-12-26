@@ -4,16 +4,15 @@ import { Alert } from "@/lib/dialog";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import vendorEarningsService, {
   type EarningsSummary,
   type VendorEarning,
 } from "@/api/services/vendorEarnings";
-import { TabScrollView } from "@/components/tabs/chrome";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { LIME, LIME_INK } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK = "#1a2120";
 const INK_3 = "#7f857f";
 
 function naira(n: number) {
@@ -103,18 +102,9 @@ export default function VendorEarningsScreen() {
   const inEscrow = (summary?.pending ?? 0) + (summary?.processing ?? 0);
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <TabScrollView contentContainerStyle={{ paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
-        <View className="px-5 pt-1">
-          <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">Earnings</Text>
-          <Text className="font-serif text-ink mt-1" style={{ fontSize: 28, letterSpacing: -0.6, lineHeight: 30 }}>
-            Your <Text className="font-serif-italic">money</Text>
-          </Text>
-        </View>
-
-        {/* Balance hero — available to withdraw */}
-        <View className="mx-4 mt-4 rounded-2xl px-5 py-4" style={{ backgroundColor: INK }}>
-          <Text className="text-[11px] font-sans-bold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.6)" }}>
+    <Stage title="Earnings" big="Your *money*" noBack extra={
+        <View style={{ marginTop: 2 }}>
+          <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.6)" }}>
             Available to withdraw
           </Text>
           <Text className="font-serif text-white mt-1" style={{ fontSize: 36, letterSpacing: -0.8 }}>
@@ -126,7 +116,7 @@ export default function VendorEarningsScreen() {
             className="mt-3 rounded-full items-center justify-center flex-row gap-2"
             style={{
               backgroundColor: available > 0
-                ? PRIMARY
+                ? LIME
                 : isProcessing
                   ? "rgba(240,201,142,0.16)"
                   : "rgba(255,255,255,0.12)",
@@ -174,12 +164,12 @@ export default function VendorEarningsScreen() {
             <DarkStat label="Total" value={naira(summary?.total ?? 0)} />
           </View>
         </View>
-
+      }>
+      <StageScroll contentContainerStyle={{ paddingBottom: 28 }}>
         {/* Payout account */}
         <Pressable
           onPress={() => router.push("/payout-bank" as Href)}
-          className="mx-4 mt-3 bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-3 border-line active:opacity-90"
-          style={{ borderWidth: 0.5 }}
+          className="mx-4 mt-3 bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
         >
           <View className="w-9 h-9 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
             <Ionicons name="wallet-outline" size={16} color={PRIMARY} />
@@ -243,8 +233,8 @@ export default function VendorEarningsScreen() {
                       className="bg-white rounded-2xl px-3 py-3 flex-row items-center gap-3"
                       style={{
                         borderWidth: disputed ? 1 : 0.5,
-                        borderColor: disputed ? "#e4a87e" : "#e1dcd3",
-                        backgroundColor: disputed ? "#fdf3eb" : "#ffffff",
+                        borderColor: disputed ? "#e4a87e" : "#e3e7df",
+                        backgroundColor: disputed ? "#fdf3eb" : "#f1f4ee",
                       }}
                     >
                       <View
@@ -301,12 +291,12 @@ export default function VendorEarningsScreen() {
             {paid.length === 0 ? (
               <Text className="px-5 pt-2 text-[12.5px] text-ink-3">No payouts yet.</Text>
             ) : (
-              <View className="mx-4 mt-2 bg-white rounded-2xl overflow-hidden border-line" style={{ borderWidth: 0.5 }}>
+              <View className="mx-4 mt-2 bg-tile rounded-2xl overflow-hidden">
                 {paid.map((p, i, arr) => (
                   <View
                     key={p.id}
                     className="flex-row items-center gap-3 px-3.5 py-3"
-                    style={{ borderBottomWidth: i === arr.length - 1 ? 0 : 0.5, borderBottomColor: "#ece6df" }}
+                    style={{ borderBottomWidth: i === arr.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
                   >
                     <View className="w-8 h-8 rounded-lg items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
                       <Ionicons name="checkmark" size={14} color={PRIMARY_INK} />
@@ -324,15 +314,15 @@ export default function VendorEarningsScreen() {
             )}
           </>
         )}
-      </TabScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
 function DarkStat({ label, value }: { label: string; value: string }) {
   return (
     <View className="flex-1 rounded-xl px-3 py-2.5" style={{ backgroundColor: "rgba(255,255,255,0.08)" }}>
-      <Text className="text-[10px] font-sans-bold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.55)" }}>
+      <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.55)" }}>
         {label}
       </Text>
       <Text className="font-serif text-white mt-0.5" style={{ fontSize: 17 }}>{value}</Text>

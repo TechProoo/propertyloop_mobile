@@ -7,17 +7,17 @@ import {
   View,
 } from "react-native";
 import { Image } from "expo-image";
-import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
+import { Stack, router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Appear, stagger } from "@/components/anim";
 import { ProductCard } from "@/components/marketplace/ProductCard";
 import { useCartCount } from "@/lib/storeCart";
-import { tapLight } from "@/lib/haptics";
 import marketplaceService, {
   type Storefront,
   type ProductWithStore,
 } from "@/api/services/marketplace";
+import { CartButton, GlassButton } from "@/components/marketplace/CartButton";
 
 const PRIMARY = "#1f6f43";
 const ACCENT = "#b9842c";
@@ -87,33 +87,8 @@ export default function StorefrontScreen() {
       {/* Floating header controls over the banner */}
       <SafeAreaView edges={["top"]} className="absolute left-0 right-0 z-10">
         <View className="flex-row items-center justify-between px-5 pt-2">
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            className="h-9 w-9 rounded-full items-center justify-center bg-black/35"
-          >
-            <Ionicons name="chevron-back" size={22} color="#ffffff" />
-          </Pressable>
-          <Pressable
-            onPress={() => {
-              tapLight();
-              router.push("/marketplace/cart" as Href);
-            }}
-            hitSlop={12}
-            className="h-9 w-9 rounded-full items-center justify-center bg-black/35 relative"
-          >
-            <Ionicons name="cart-outline" size={20} color="#ffffff" />
-            {cartCount > 0 && (
-              <View
-                className="absolute -right-1.5 -top-1 rounded-full items-center justify-center px-1"
-                style={{ minWidth: 17, height: 17, backgroundColor: ACCENT }}
-              >
-                <Text className="text-white text-[10px] font-sans-bold">
-                  {cartCount}
-                </Text>
-              </View>
-            )}
-          </Pressable>
+          <GlassButton icon="chevron-back" label="Back" onPress={() => router.back()} />
+          <CartButton count={cartCount} glass />
         </View>
       </SafeAreaView>
 
@@ -198,7 +173,7 @@ export default function StorefrontScreen() {
             {store.policies.map((p) => (
               <View
                 key={p.label}
-                className="flex-row items-center gap-1.5 rounded-full bg-white border border-line px-3 py-1.5"
+                className="flex-row items-center gap-1.5 rounded-full bg-tile px-3 py-1.5"
               >
                 <Ionicons
                   name={POLICY_ICON[p.icon] ?? "ellipse-outline"}

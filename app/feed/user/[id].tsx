@@ -16,7 +16,6 @@ import {
   type Href,
 } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import feedService, {
   type FeedPost,
   type FeedUserProfile,
@@ -35,6 +34,7 @@ import {
 } from "@/components/feed/FeedPrimitives";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { drainFeedSync } from "@/components/feed/feedSync";
+import { Stage } from "@/components/stage/Stage";
 
 const PAGE_SIZE = 10;
 
@@ -191,22 +191,8 @@ export default function FeedUserScreen() {
     : "";
 
   return (
-    <View className="flex-1 bg-cream-2">
+    <Stage title={profile?.name ?? "Profile"} slim background="#eceee9">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        <View className="flex-row items-center gap-3 px-5 pt-2 pb-1">
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            className="w-9 h-9 rounded-full bg-white items-center justify-center"
-          >
-            <Ionicons name="chevron-back" size={20} color="#4d524f" />
-          </Pressable>
-          <Text numberOfLines={1} className="text-ink font-sans-bold text-base">
-            {profile?.name ?? "Profile"}
-          </Text>
-        </View>
-
         <FlatList
           data={posts}
           keyExtractor={(p) => p.id}
@@ -404,7 +390,6 @@ export default function FeedUserScreen() {
             ) : null
           }
         />
-      </SafeAreaView>
 
       <FeedToast message={feed.toast} />
 
@@ -414,7 +399,7 @@ export default function FeedUserScreen() {
         initialIndex={lightbox?.index ?? 0}
         onClose={() => setLightbox(null)}
       />
-    </View>
+    </Stage>
   );
 }
 

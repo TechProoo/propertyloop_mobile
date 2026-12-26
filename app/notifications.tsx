@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import notificationsService, {
   type AppNotification,
 } from "@/api/services/notifications";
 import { useAuth } from "@/context/auth";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StageTabs } from "@/components/stage/StageTabs";
+import { LIME, STAGE_TEXT_2 } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -29,7 +26,7 @@ type Tone = "primary" | "accent" | "neutral";
 const TONE_BG: Record<Tone, string> = {
   primary: "#e3efe7",
   accent: "#f5ead4",
-  neutral: "#f0f0f0",
+  neutral: "#eceee9",
 };
 const TONE_FG: Record<Tone, string> = {
   primary: PRIMARY_INK,
@@ -155,60 +152,28 @@ export default function NotificationsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Notifications</Text>
+    <Stage
+      title="Notifications"
+      fixed
+      right={
         <Pressable onPress={markAll} hitSlop={8} disabled={unreadCount === 0}>
           <Text
-            className="text-[12px] font-sans-bold"
-            style={{ color: unreadCount === 0 ? INK_3 : PRIMARY }}
+            className="text-[13px] font-sans-bold"
+            style={{ color: unreadCount === 0 ? STAGE_TEXT_2 : LIME }}
           >
-            Mark all
+            Mark all read
           </Text>
         </Pressable>
-      </View>
-
-      {/* Tabs */}
-      <View
-        className="flex-row gap-5 px-5 pt-2 border-line"
-        style={{ borderBottomWidth: 0.5 }}
-      >
-        {TABS.map((t) => {
-          const isOn = tab === t;
-          const count = t === "Unread" ? unreadCount : items.length;
-          return (
-            <Pressable
-              key={t}
-              onPress={() => setTab(t)}
-              style={{
-                paddingBottom: 12,
-                marginBottom: -1,
-                borderBottomWidth: isOn ? 2 : 0,
-                borderBottomColor: "#1a2120",
-              }}
-            >
-              <Text
-                className={`text-[13px] ${
-                  isOn
-                    ? "font-sans-bold text-ink"
-                    : "font-sans-semibold text-ink-3"
-                }`}
-              >
-                {t} · {count}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      }
+      extra={
+        <StageTabs
+          tabs={TABS.map((t) => ({ id: t, label: t, count: t === "Unread" ? unreadCount : items.length }))}
+          value={tab}
+          onChange={setTab}
+        />
+      }
+    >
+      <Stack.Screen options={{ headerShown: false }} />
 
       <SwipeArea
         index={TABS.indexOf(tab)}
@@ -221,14 +186,13 @@ export default function NotificationsScreen() {
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : (
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 14, gap: 8 }}
           showsVerticalScrollIndicator={false}
         >
           {error ? (
             <View
-              className="bg-white rounded-2xl py-10 items-center border-line"
-              style={{ borderWidth: 0.5 }}
+              className="bg-tile rounded-2xl py-10 items-center"
             >
               <Ionicons name="cloud-offline-outline" size={26} color={INK_3} />
               <Text className="text-[13px] font-sans-bold text-ink mt-2">
@@ -239,7 +203,7 @@ export default function NotificationsScreen() {
                   setLoading(true);
                   load();
                 }}
-                className="mt-3 px-4 py-2 rounded-full bg-ink active:opacity-80"
+                className="mt-3 px-4 py-2 rounded-full bg-stage active:opacity-80"
               >
                 <Text className="text-white text-[12px] font-sans-bold">
                   Try again
@@ -248,8 +212,7 @@ export default function NotificationsScreen() {
             </View>
           ) : filtered.length === 0 ? (
             <View
-              className="bg-white rounded-2xl py-10 items-center border-line"
-              style={{ borderWidth: 0.5 }}
+              className="bg-tile rounded-2xl py-10 items-center"
             >
               <Ionicons name="checkmark-done" size={28} color={PRIMARY} />
               <Text className="text-[13px] font-sans-bold text-ink mt-2">
@@ -267,11 +230,10 @@ export default function NotificationsScreen() {
                 <Pressable
                   key={n.id}
                   onPress={() => onTap(n)}
-                  className="bg-white rounded-2xl px-3.5 py-3 flex-row gap-3 border-line active:opacity-90"
+                  className="bg-tile rounded-2xl px-3.5 py-3 flex-row gap-3 active:opacity-90"
                   style={{
-                    borderWidth: 0.5,
                     borderLeftWidth: unread ? 3 : 0.5,
-                    borderLeftColor: unread ? PRIMARY : "#e1dcd3",
+                    borderLeftColor: unread ? PRIMARY : "#e3e7df",
                   }}
                 >
                   <View
@@ -300,9 +262,9 @@ export default function NotificationsScreen() {
               );
             })
           )}
-        </ScrollView>
+        </StageScroll>
       )}
       </SwipeArea>
-    </SafeAreaView>
+    </Stage>
   );
 }

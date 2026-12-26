@@ -8,6 +8,7 @@ import 'react-native-reanimated';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import '../global.css';
 import { useEffect, useRef, useState } from 'react';
+import { Platform } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { AuthProvider, useAuth, roleHome } from '@/context/auth';
 import vendorsService from '@/api/services/vendors';
@@ -40,6 +41,15 @@ SplashScreen.setOptions({ duration: 260, fade: true });
 export const unstable_settings = {
   anchor: 'welcome',
 };
+
+const PUSH = Platform.OS === "android" ? "ios_from_right" : "default";
+const SHEET = {
+  headerShown: false,
+  presentation: "modal",
+  animation: Platform.OS === "android" ? "slide_from_bottom" : "default",
+} as const;
+/** Arriving somewhere new, like the home screen after signing in. */
+const FADE = { headerShown: false, animation: "fade" } as const;
 
 export default function RootLayout() {
   return maintenance.enabled ? <MaintenanceScreen /> : <ApplicationLayout />;
@@ -80,54 +90,57 @@ function ApplicationLayout() {
         <Stack
           initialRouteName="welcome"
           screenOptions={{
-            // App-wide push feel: cards slide in from the right with the
-            // platform's native gesture-driven back-swipe. Modal screens opt
-            // into their own `presentation: 'modal'` per-screen below.
-            animation: "slide_from_right",
-            animationDuration: 280,
+            // Pushes run the platform's own slide, with the screen behind
+            // drifting along; Android gets the iOS one. All native, so they
+            // hold their frame rate while the new screen is still loading.
+            // Sheets rise from the bottom instead (see SHEET).
+            headerShown: false,
+            animation: PUSH,
             gestureEnabled: true,
+            // Screens underneath stop re-rendering until you come back.
+            freezeOnBlur: Platform.OS !== "web",
             contentStyle: { backgroundColor: "#ffffff" },
           }}
         >
-        <Stack.Screen name="welcome" options={{ headerShown: false }} />
+        <Stack.Screen name="welcome" options={FADE} />
         <Stack.Screen name="intro" options={{ headerShown: false }} />
         <Stack.Screen name="role-select" options={{ headerShown: false }} />
         <Stack.Screen name="buyer-preferences" options={{ headerShown: false }} />
         <Stack.Screen name="agent-setup" options={{ headerShown: false }} />
         <Stack.Screen name="agent-billing" options={{ headerShown: false }} />
         <Stack.Screen name="signup" options={{ headerShown: false }} />
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" options={FADE} />
         {/* Buyer flow — modal-style sheets pushed from the listing detail */}
-        <Stack.Screen name="book-viewing" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="make-offer" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="book-viewing" options={SHEET} />
+        <Stack.Screen name="make-offer" options={SHEET} />
         {/* Buyer dashboard tributary screens (B4, B5) */}
         <Stack.Screen name="offers" options={{ headerShown: false }} />
         <Stack.Screen name="purchase-progress" options={{ headerShown: false }} />
         {/* Shortlet + rental flow (B7, B8, B9) */}
         <Stack.Screen name="shortlet/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="shortlet-request" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="rental-application" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="shortlet-request" options={SHEET} />
+        <Stack.Screen name="rental-application" options={SHEET} />
         {/* Service Loop (B10, B11) */}
         <Stack.Screen name="services" options={{ headerShown: false }} />
-        <Stack.Screen name="book-service" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="book-service" options={SHEET} />
         {/* Returning user login (R1, R2) */}
         <Stack.Screen name="login" options={{ headerShown: false }} />
         {/* Email verification — "check your inbox" after signup / blocked login */}
         <Stack.Screen name="verify-email-sent" options={{ headerShown: false }} />
         {/* Deep-link landing after Paystack in-app checkout returns to the app */}
-        <Stack.Screen name="payment-callback" options={{ headerShown: false }} />
-        <Stack.Screen name="forgot-password" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="payment-callback" options={FADE} />
+        <Stack.Screen name="forgot-password" options={SHEET} />
         {/* Inbox thread */}
         {/* Community feed — one shared stack for buyers, agents and vendors;
             the list is readable by guests (GET /feed is optional-auth). */}
         <Stack.Screen name="feed/index" options={{ headerShown: false }} />
         <Stack.Screen
           name="feed/compose"
-          options={{ headerShown: false, presentation: "modal" }}
+          options={SHEET}
         />
         <Stack.Screen
           name="feed/comments/[postId]"
-          options={{ headerShown: false, presentation: "modal" }}
+          options={SHEET}
         />
         <Stack.Screen name="feed/user/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="conversation/[id]" options={{ headerShown: false }} />
@@ -135,37 +148,37 @@ function ApplicationLayout() {
         <Stack.Screen name="welcome-back" options={{ headerShown: false }} />
         {/* Linked detail screens (X1–X6) */}
         <Stack.Screen name="service-job/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="offer-action" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="logbook-info" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="offer-action" options={SHEET} />
+        <Stack.Screen name="logbook-info" options={SHEET} />
         <Stack.Screen name="search-results" options={{ headerShown: false }} />
         <Stack.Screen name="homes/[kind]" options={{ headerShown: false }} />
         <Stack.Screen name="saved-searches" options={{ headerShown: false }} />
-        <Stack.Screen name="escrow-info" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="advertise-info" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="facility-management" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="escrow-info" options={SHEET} />
+        <Stack.Screen name="advertise-info" options={SHEET} />
+        <Stack.Screen name="facility-management" options={SHEET} />
         {/* Buyer extras — notifications, filters, settings, payment, logbook, KYC, help */}
         <Stack.Screen name="notifications" options={{ headerShown: false }} />
-        <Stack.Screen name="filters" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="filters" options={SHEET} />
         <Stack.Screen name="settings" options={{ headerShown: false }} />
         <Stack.Screen name="logbook/[propertyId]" options={{ headerShown: false }} />
         <Stack.Screen name="help" options={{ headerShown: false }} />
         {/* Polish-pass screens */}
         <Stack.Screen name="edit-profile" options={{ headerShown: false }} />
         <Stack.Screen name="notification-settings" options={{ headerShown: false }} />
-        <Stack.Screen name="add-card" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="add-card" options={SHEET} />
         <Stack.Screen name="comps" options={{ headerShown: false }} />
-        <Stack.Screen name="new-message" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="new-message" options={SHEET} />
         <Stack.Screen name="terms" options={{ headerShown: false }} />
         <Stack.Screen name="privacy" options={{ headerShown: false }} />
         <Stack.Screen name="blocked-users" options={{ headerShown: false }} />
         {/* Agent journey */}
-        <Stack.Screen name="(agent-tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(agent-tabs)" options={FADE} />
         <Stack.Screen name="agent-offers" options={{ headerShown: false }} />
-        <Stack.Screen name="create-listing" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="create-listing" options={SHEET} />
         <Stack.Screen name="agent-listing/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="agent-profile/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="top-agents" options={{ headerShown: false }} />
-        <Stack.Screen name="reschedule-viewing" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="reschedule-viewing" options={SHEET} />
         <Stack.Screen name="payout-bank" options={{ headerShown: false }} />
         <Stack.Screen name="listing-defaults" options={{ headerShown: false }} />
         {/* Vendor (Service Loop) journey */}
@@ -174,7 +187,7 @@ function ApplicationLayout() {
         <Stack.Screen name="vendor-first-service" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-payout-setup" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-submitted" options={{ headerShown: false }} />
-        <Stack.Screen name="(vendor-tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(vendor-tabs)" options={FADE} />
         <Stack.Screen name="vendor-request/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-active-job/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-job-done" options={{ headerShown: false }} />
@@ -184,8 +197,8 @@ function ApplicationLayout() {
         <Stack.Screen name="vendor-availability" options={{ headerShown: false }} />
         <Stack.Screen name="vendor/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-edit-profile" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-reply" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="vendor-blackout" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen name="vendor-reply" options={SHEET} />
+        <Stack.Screen name="vendor-blackout" options={SHEET} />
         {/* Product marketplace (config/features.ts) */}
         <Stack.Screen name="marketplace/index" options={{ headerShown: false }} />
         <Stack.Screen name="marketplace/store/[slug]" options={{ headerShown: false }} />

@@ -1,27 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Image } from "expo-image";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import offersService from "@/api/services/offers";
 import type { Listing } from "@/api/types";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
 
 const QUICK_ADJUSTMENTS = [
   { label: "-₦1M", delta: -1_000_000 },
@@ -110,27 +102,17 @@ export default function MakeOfferScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Make an offer"
+      big="Make an *offer*"
+      close
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        {/* Top bar */}
-        <View className="flex-row items-center gap-2.5 px-5 pt-3 pb-3">
-          <Pressable
-            onPress={() => router.back()}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name="close" size={18} color={INK_2} />
-          </Pressable>
-          <Text className="flex-1 text-center text-[15px] font-sans-bold text-ink">
-            Make an offer
-          </Text>
-          <View style={{ width: 36 }} />
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
           showsVerticalScrollIndicator={false}
         >
@@ -151,7 +133,7 @@ export default function MakeOfferScreen() {
               />
             )}
             <View className="flex-1">
-              <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">
+              <Text className="text-[12.5px] font-sans-bold text-primary">
                 For sale
               </Text>
               <Text
@@ -167,7 +149,7 @@ export default function MakeOfferScreen() {
           </View>
 
           {/* Your offer */}
-          <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase mt-6 mb-2">
+          <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
             Your offer
           </Text>
           <View
@@ -212,8 +194,7 @@ export default function MakeOfferScreen() {
 
           {/* Manual amount entry */}
           <View
-            className="mt-2.5 bg-white rounded-2xl px-3.5 border-line"
-            style={{ borderWidth: 1 }}
+            className="mt-2.5 bg-tile rounded-2xl px-3.5"
           >
             <TextInput
               value={amount ? String(amount) : ""}
@@ -229,7 +210,7 @@ export default function MakeOfferScreen() {
           </View>
 
           {/* Financing */}
-          <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase mt-5 mb-2">
+          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
             How you&apos;ll pay the seller
           </Text>
           <View className="gap-2">
@@ -251,7 +232,7 @@ export default function MakeOfferScreen() {
 
           {/* Note */}
           <View className="flex-row items-baseline gap-1 mt-5 mb-2">
-            <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase">
+            <Text className="text-[15px] font-sans-bold text-ink">
               Note to seller
             </Text>
             <Text className="text-[13px] font-sans-medium text-ink-3 tracking-wider">
@@ -271,7 +252,7 @@ export default function MakeOfferScreen() {
             }}
             textAlignVertical="top"
           />
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky CTA */}
         <View
@@ -302,7 +283,7 @@ export default function MakeOfferScreen() {
           </Text>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -323,11 +304,11 @@ function FinancingOption({
     <Pressable
       onPress={onPress}
       className={`flex-row items-center gap-3 rounded-2xl px-3.5 py-3.5 ${
-        selected ? "bg-primary-soft" : "bg-white"
+        selected ? "bg-primary-soft" : "bg-tile"
       }`}
       style={{
-        borderWidth: selected ? 1.5 : 1,
-        borderColor: selected ? PRIMARY : LINE,
+        borderWidth: 1.5,
+        borderColor: selected ? PRIMARY : "transparent",
       }}
     >
       <View
@@ -346,7 +327,7 @@ function FinancingOption({
         style={{
           backgroundColor: selected ? PRIMARY : "transparent",
           borderWidth: selected ? 0 : 1.5,
-          borderColor: LINE,
+          borderColor: "#cfd5ca",
         }}
       >
         {selected && (

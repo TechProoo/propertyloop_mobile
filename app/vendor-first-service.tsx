@@ -1,25 +1,16 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { VENDOR_DURATIONS } from "@/mocks/vendor";
 import vendorServicesService from "@/api/services/vendorServices";
-import OnboardingProgress from "@/components/onboarding/OnboardingProgress";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -110,44 +101,20 @@ export default function VendorFirstServiceScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
+      <Stage
+        title="Your service"
+        big={mode === "edit" ? "Edit *service*" : mode === "add" ? "New *service*" : "Your first *service*"}
+        step={mode === "onboarding" ? [3, 4] : undefined}
+      >
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : undefined}
-          className="flex-1"
+          style={{ flex: 1 }}
         >
-          {/* Top bar */}
-          <View className="flex-row items-center justify-between px-5 pt-2">
-            <Pressable
-              onPress={() => router.back()}
-              hitSlop={12}
-              className="w-9 h-9 rounded-full bg-white/70 items-center justify-center"
-            >
-              <Text className="text-ink-2 text-xl">‹</Text>
-            </Pressable>
-            <Text className="text-ink font-sans-bold text-sm">{title}</Text>
-            <View style={{ width: 36 }} />
-          </View>
-          {mode === "onboarding" && (
-            <OnboardingProgress step={3} total={4} className="px-5 mt-3" />
-          )}
-
-          <ScrollView
+          <StageScroll
             contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <Text
-              className="font-serif text-ink mt-6"
-              style={{ fontSize: 26, lineHeight: 28, letterSpacing: -0.5 }}
-            >
-              {mode === "edit" ? (
-                <>Edit <Text className="font-serif-italic">service</Text></>
-              ) : mode === "add" ? (
-                <>New <Text className="font-serif-italic">service</Text></>
-              ) : (
-                <>Your first <Text className="font-serif-italic">service</Text></>
-              )}
-            </Text>
             <Text className="text-[13px] text-ink-2 mt-1.5 leading-5">
               {mode === "onboarding"
                 ? "List one thing you offer. You can build out the full menu after you're live."
@@ -161,7 +128,7 @@ export default function VendorFirstServiceScreen() {
               placeholder="e.g. Standard home clean"
               placeholderTextColor={INK_3}
               autoCapitalize="words"
-              className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
             />
 
             <Label className="mt-4">What's included</Label>
@@ -172,7 +139,7 @@ export default function VendorFirstServiceScreen() {
               textAlignVertical="top"
               placeholder="What does the customer get for this price?"
               placeholderTextColor={INK_3}
-              className="bg-white border border-line rounded-2xl px-4 py-3 text-ink-2 text-[14px] mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px] mt-1.5"
               style={{ minHeight: 90, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             />
 
@@ -187,7 +154,7 @@ export default function VendorFirstServiceScreen() {
                     onPress={() => setPriceMode(m)}
                     className="flex-1 rounded-xl items-center py-2.5"
                     style={{
-                      backgroundColor: on ? INK : "#f0f0f0",
+                      backgroundColor: on ? "#0b1d13" : "#eceee9",
                       borderWidth: 0,
                     }}
                   >
@@ -199,8 +166,7 @@ export default function VendorFirstServiceScreen() {
               })}
             </View>
             <View
-              className="mt-2.5 bg-white rounded-2xl px-4 py-3.5 flex-row items-baseline gap-1.5"
-              style={{ borderWidth: 1.5, borderColor: INK }}
+              className="mt-2.5 bg-tile rounded-2xl px-4 py-3.5 flex-row items-center gap-1.5"
             >
               <Text className="text-[18px] font-sans-bold text-ink-3">₦</Text>
               <TextInput
@@ -210,7 +176,7 @@ export default function VendorFirstServiceScreen() {
                 placeholder="0"
                 placeholderTextColor={INK_3}
                 className="flex-1 font-serif text-ink"
-                style={{ fontSize: 26, padding: 0, letterSpacing: -0.4 }}
+                style={{ flex: 1, minWidth: 0, fontSize: 26, padding: 0, letterSpacing: -0.4 }}
               />
               <Text className="text-[11px] font-sans-semibold text-ink-3">
                 You keep ₦{net.toLocaleString()} after 10% fee
@@ -229,9 +195,7 @@ export default function VendorFirstServiceScreen() {
                     className="flex-1 rounded-full items-center"
                     style={{
                       paddingVertical: 11,
-                      backgroundColor: on ? PRIMARY : "#ffffff",
-                      borderWidth: on ? 0 : 1,
-                      borderColor: "#e1dcd3",
+                      backgroundColor: on ? PRIMARY : "#f1f4ee",
                     }}
                   >
                     <Text className="text-[12px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
@@ -258,7 +222,7 @@ export default function VendorFirstServiceScreen() {
                 </Text>
               </View>
             </View>
-          </ScrollView>
+          </StageScroll>
 
           <View
             className="absolute left-0 right-0 bottom-0 bg-cream border-line"
@@ -279,14 +243,14 @@ export default function VendorFirstServiceScreen() {
             />
           </View>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}>
+    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

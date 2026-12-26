@@ -19,6 +19,8 @@ import type { Listing } from "@/api/types";
 import { RevealFlatList } from "@/components/anim";
 import { Glide } from "@/components/anim/Glide";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { LIME, LIME_INK, STAGE, STAGE_LINE, STAGE_SOFT } from "@/components/deck/theme";
 import { HOME_KINDS, type HomeKind } from "@/components/listings/kinds";
 import {
   CARD_GAP,
@@ -38,6 +40,7 @@ const PAGE = 12;
 const BAR = 56;
 const STRIP = 52;
 const HEAD = 96;
+const CURVE = 26;
 
 const SORTS: { label: string; value: NonNullable<ListListingsParams["sort"]> }[] = [
   { label: "Newest", value: "newest" },
@@ -54,7 +57,7 @@ export default function HomesScreen() {
   // A list is created the first time it's shown, then kept.
   const [opened, setOpened] = useState([at]);
   const kind = HOME_KINDS[at];
-  const top = insets.top + BAR + STRIP;
+  const top = insets.top + BAR + STRIP + CURVE;
   // Scroll position of the list on show.
   const offset = useSharedValue(0);
 
@@ -63,9 +66,6 @@ export default function HomesScreen() {
     setOpened((all) => (all.includes(i) ? all : [...all, i]));
   };
 
-  const line = useAnimatedStyle(() => ({
-    opacity: interpolate(offset.value, [4, 30], [0, 1], "clamp"),
-  }));
   const smallTitle = useAnimatedStyle(() => ({
     opacity: interpolate(offset.value, [26, 54], [0, 1], "clamp"),
     transform: [{ translateY: interpolate(offset.value, [26, 54], [10, 0], "clamp") }],
@@ -74,6 +74,7 @@ export default function HomesScreen() {
   return (
     <View className="flex-1 bg-white">
       <Stack.Screen options={{ headerShown: false }} />
+      <StageStatusBar />
       <SwipeArea index={at} count={HOME_KINDS.length} onChange={show} style={{ flex: 1 }}>
         {opened.map((i) => (
           <View
@@ -99,8 +100,17 @@ export default function HomesScreen() {
 
       {/* Stays put while the lists slide underneath */}
       <View
-        className="bg-white"
-        style={{ position: "absolute", left: 0, right: 0, top: 0, height: top, paddingTop: insets.top }}
+        style={{
+          position: "absolute",
+          left: 0,
+          right: 0,
+          top: 0,
+          height: top,
+          paddingTop: insets.top,
+          backgroundColor: STAGE,
+          borderBottomLeftRadius: 26,
+          borderBottomRightRadius: 26,
+        }}
       >
         <View className="flex-row items-center px-4" style={{ height: BAR }}>
           <BarButton icon="chevron-back" label="Go back" onPress={() => router.back()} />
@@ -108,7 +118,7 @@ export default function HomesScreen() {
             pointerEvents="none"
             style={[{ flex: 1, alignItems: "center", paddingHorizontal: 8 }, smallTitle]}
           >
-            <Text className="text-[15.5px] font-sans-bold text-ink" numberOfLines={1}>
+            <Text className="text-[15.5px] font-sans-bold text-white" numberOfLines={1}>
               {kind.title}
             </Text>
           </Animated.View>
@@ -141,25 +151,19 @@ export default function HomesScreen() {
                   tapSelection();
                   show(i);
                 }}
-                className={`h-10 items-center justify-center rounded-full px-[18px] ${on ? "bg-ink" : "bg-cream-2"}`}
+                className={`h-10 items-center justify-center rounded-full px-[18px] `}
+                style={{ backgroundColor: on ? LIME : STAGE_SOFT }}
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={k.title}
               >
-                <Text className={`text-[13.5px] font-sans-bold ${on ? "text-white" : "text-ink-3"}`}>
+                <Text className="text-[13.5px] font-sans-bold" style={{ color: on ? LIME_INK : "#ffffff" }}>
                   {k.mode}
                 </Text>
               </Pressable>
             );
           })}
         </SideScrollView>
-        <Animated.View
-          pointerEvents="none"
-          style={[
-            { position: "absolute", left: 0, right: 0, bottom: 0, height: 0.5, backgroundColor: "#d6d1c7" },
-            line,
-          ]}
-        />
       </View>
     </View>
   );
@@ -348,11 +352,12 @@ function BarButton({
   return (
     <Pressable
       onPress={onPress}
-      className="h-[42px] w-[42px] items-center justify-center rounded-full bg-cream-2 active:opacity-70"
+      className="h-[42px] w-[42px] items-center justify-center rounded-full active:opacity-70"
+      style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
       accessibilityRole="button"
       accessibilityLabel={label}
     >
-      <Ionicons name={icon} size={19} color="#1a2120" />
+      <Ionicons name={icon} size={19} color="#ffffff" />
     </Pressable>
   );
 }
@@ -378,7 +383,7 @@ function Message({
       {action ? (
         <Pressable
           onPress={onAction}
-          className="mt-4 rounded-full bg-ink px-5 py-3 active:opacity-80"
+          className="mt-4 rounded-full bg-stage px-5 py-3 active:opacity-80"
           accessibilityRole="button"
         >
           <Text className="text-[13px] font-sans-bold text-white">{action}</Text>

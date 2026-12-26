@@ -1,20 +1,16 @@
 import { useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, type Href } from "expo-router";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { LIME, LIME_INK, STAGE } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK_2 = "#4d524f";
 
 const STEPS = [
   {
@@ -61,28 +57,21 @@ export default function LogbookInfoScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Property Logbook"
+      close
+      big="Every home, *an honest record*"
+      body="A permanent digital service history that travels with the property, tracking repairs, inspections, service providers, and costs."
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="close" size={18} color={INK_2} />
-        </Pressable>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 140 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Hero with concentric rings */}
         <View
-          className="bg-primary-soft rounded-3xl items-center justify-center"
-          style={{ height: 180, overflow: "hidden" }}
+          className="rounded-3xl items-center justify-center"
+          style={{ height: 180, overflow: "hidden", backgroundColor: STAGE }}
         >
           {[88, 64, 40].map((s, i) => (
             <View
@@ -93,7 +82,7 @@ export default function LogbookInfoScreen() {
                 height: s * 2,
                 borderRadius: s,
                 borderWidth: 1.5,
-                borderColor: PRIMARY,
+                borderColor: LIME,
                 opacity: 0.18 + i * 0.1,
               }}
             />
@@ -103,31 +92,14 @@ export default function LogbookInfoScreen() {
               width: 64,
               height: 64,
               borderRadius: 18,
-              backgroundColor: PRIMARY,
+              backgroundColor: LIME,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <Ionicons name="document-text" size={28} color="#ffffff" />
+            <Ionicons name="document-text" size={28} color={LIME_INK} />
           </View>
         </View>
-
-        <Text
-          className="text-[11px] font-sans-bold text-primary tracking-widest uppercase mt-4"
-        >
-          Property Logbook
-        </Text>
-        <Text
-          className="font-serif text-ink mt-2"
-          style={{ fontSize: 30, letterSpacing: -0.6, lineHeight: 33 }}
-        >
-          Every home,{" "}
-          <Text className="font-serif-italic">an honest record</Text>
-        </Text>
-        <Text className="text-[13.5px] text-ink-2 mt-2 leading-5">
-          A permanent digital service history that travels with the property,
-          tracking repairs, inspections, service providers, and costs.
-        </Text>
 
         {/* Steps */}
         <View className="mt-6 gap-4">
@@ -158,10 +130,9 @@ export default function LogbookInfoScreen() {
 
         {/* Verified vs self-reported */}
         <View
-          className="mt-6 bg-white rounded-2xl px-4 py-3.5 border-line"
-          style={{ borderWidth: 0.5 }}
+          className="mt-6 bg-tile rounded-2xl px-4 py-3.5"
         >
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-wider uppercase mb-3">
+          <Text className="text-[15px] font-sans-bold text-ink mb-3">
             Two kinds of entry
           </Text>
           <View className="flex-row items-center gap-2.5 mb-2.5">
@@ -184,9 +155,9 @@ export default function LogbookInfoScreen() {
                 width: 10,
                 height: 10,
                 borderRadius: 5,
-                backgroundColor: "#f0f0f0",
+                backgroundColor: "#eceee9",
                 borderWidth: 2,
-                borderColor: "#d3cdc1",
+                borderColor: "#cfd5ca",
               }}
             />
             <Text className="flex-1 text-[12.5px] text-ink-3">
@@ -195,7 +166,7 @@ export default function LogbookInfoScreen() {
             </Text>
           </View>
         </View>
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -217,6 +188,6 @@ export default function LogbookInfoScreen() {
           )}
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }

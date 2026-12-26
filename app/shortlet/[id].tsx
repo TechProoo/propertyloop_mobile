@@ -95,7 +95,7 @@ export default function ShortletDetailScreen() {
         </Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-5 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -248,7 +248,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
                     height: 6,
                     borderRadius: 3,
                     backgroundColor:
-                      i === activePhoto ? "#ffffff" : "rgba(255,255,255,0.55)",
+                      i === activePhoto ? "#a3e635" : "rgba(255,255,255,0.55)",
                   }}
                 />
               ))}
@@ -267,7 +267,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               className="px-2 py-1 rounded-full"
               style={{ backgroundColor: SHORTLET_PURPLE }}
             >
-              <Text className="text-[10px] font-sans-bold text-white tracking-widest uppercase">
+              <Text className="text-[11px] font-sans-bold text-white">
                 Shortlet
               </Text>
             </View>
@@ -275,7 +275,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               <View className="bg-primary-soft px-2 py-1 rounded-full flex-row items-center gap-1">
                 <Ionicons name="shield-checkmark" size={10} color={PRIMARY} />
                 <Text
-                  className="text-[10px] font-sans-bold tracking-widest uppercase"
+                  className="text-[11px] font-sans-bold"
                   style={{ color: PRIMARY_INK }}
                 >
                   Verified
@@ -307,8 +307,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
 
           {/* Booking widget */}
           <View
-            className="mt-4 bg-white rounded-[18px] p-3.5 border-line"
-            style={{ borderWidth: 0.5 }}
+            className="mt-4 bg-tile rounded-[18px] p-3.5"
           >
             <View className="flex-row items-baseline gap-1.5">
               <Text
@@ -328,7 +327,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             </View>
 
             <View className="mt-2 bg-cream-2 rounded-xl px-3 py-2.5 flex-row items-center gap-2">
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+              <Text className="text-[15px] font-sans-bold text-ink">
                 Guests
               </Text>
               <Text className="text-[13px] font-sans-bold text-ink">
@@ -358,8 +357,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             Hosted by
           </Text>
           <View
-            className="bg-white rounded-2xl p-3 flex-row items-center gap-3 border-line"
-            style={{ borderWidth: 0.5 }}
+            className="bg-tile rounded-2xl p-3 flex-row items-center gap-3"
           >
             <PLAvatar
               initials={initialsOf(agent?.name)}
@@ -392,12 +390,11 @@ function ShortletDetail({ listing }: { listing: Listing }) {
                 {features.map((f) => (
                   <View
                     key={f}
-                    className="bg-white rounded-xl border-line flex-row items-center gap-2.5"
+                    className="bg-tile rounded-xl flex-row items-center gap-2.5"
                     style={{
                       width: "48%",
                       paddingHorizontal: 12,
                       paddingVertical: 11,
-                      borderWidth: 0.5,
                     }}
                   >
                     <Ionicons name="checkmark-circle-outline" size={18} color={PRIMARY} />
@@ -428,7 +425,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       >
         <View className="flex-row items-center gap-3">
           <View className="flex-1">
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+            <Text className="text-[15px] font-sans-bold text-ink">
               {NIGHTS} nights total
             </Text>
             <Text
@@ -462,7 +459,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
 function DatePick({ label, value }: { label: string; value: string }) {
   return (
     <View className="flex-1 bg-cream-2 rounded-xl px-3 py-2.5">
-      <Text className="text-[10px] font-sans-bold text-ink-3 tracking-widest uppercase">
+      <Text className="text-[11px] font-sans-bold text-ink-3">
         {label}
       </Text>
       <Text className="text-[13px] font-sans-bold text-ink mt-0.5">
@@ -476,8 +473,7 @@ function QtyBtn({ glyph, onPress }: { glyph: string; onPress: () => void }) {
   return (
     <Pressable
       onPress={onPress}
-      className="w-[26px] h-[26px] rounded-full bg-white border-line items-center justify-center"
-      style={{ borderWidth: 1 }}
+      className="w-[26px] h-[26px] rounded-full bg-tile items-center justify-center"
     >
       <Text className="font-sans-bold text-ink" style={{ fontSize: 14, lineHeight: 16 }}>
         {glyph}

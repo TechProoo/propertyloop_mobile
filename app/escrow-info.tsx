@@ -1,10 +1,10 @@
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Stack, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 const AMBER_BG = "#f5ead4";
@@ -39,49 +39,18 @@ const STEPS = [
 export default function EscrowInfoScreen() {
   const insets = useSafeAreaInsets();
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="How escrow works"
+      close
+      big="Your money, *held safe*"
+      body="When you hire a vendor, you don't pay them directly. PropertyLoop holds the money until you confirm the job's done — so it's safe to hire someone you've never met."
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="close" size={18} color={INK_2} />
-        </Pressable>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 140 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Shield emblem */}
-        <View
-          style={{
-            width: 60,
-            height: 60,
-            borderRadius: 18,
-            backgroundColor: INK,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <Ionicons name="shield-checkmark" size={30} color="#7ad296" />
-        </View>
-
-        <Text
-          className="font-serif text-ink mt-5"
-          style={{ fontSize: 30, letterSpacing: -0.6, lineHeight: 33 }}
-        >
-          Your money, <Text className="font-serif-italic">held safe</Text>
-        </Text>
-        <Text className="text-[13.5px] text-ink-2 mt-2 leading-5">
-          When you hire a vendor, you don't pay them directly. PropertyLoop
-          holds the money until you confirm the job's done — so it's safe to
-          hire someone you've never met.
-        </Text>
 
         {/* Flow */}
         <View className="mt-6">
@@ -96,7 +65,7 @@ export default function EscrowInfoScreen() {
                       width: 44,
                       height: 44,
                       borderRadius: 12,
-                      backgroundColor: active ? PRIMARY : "#f0f0f0",
+                      backgroundColor: active ? PRIMARY : "#eceee9",
                       alignItems: "center",
                       justifyContent: "center",
                     }}
@@ -112,7 +81,7 @@ export default function EscrowInfoScreen() {
                       style={{
                         flex: 1,
                         width: 2,
-                        backgroundColor: "#e1dcd3",
+                        backgroundColor: "#e3e7df",
                         marginVertical: 4,
                         minHeight: 18,
                       }}
@@ -160,7 +129,7 @@ export default function EscrowInfoScreen() {
             </Text>
           </View>
         </View>
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -175,7 +144,7 @@ export default function EscrowInfoScreen() {
           <Text className="text-white font-sans-bold text-[15px]">Got it</Text>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 

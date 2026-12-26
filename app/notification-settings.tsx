@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
-import { Pressable, ScrollView, Switch, Text, View } from "react-native";
+import { Switch, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { Stack, router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Stack } from "expo-router";
 import usersService, { type UserSettings } from "@/api/services/users";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
 type Key = keyof Pick<
@@ -49,17 +47,12 @@ export default function NotificationSettingsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Notifications"
+      big="What we *tell you*"
+      body="Choose how PropertyLoop reaches you. In-app notifications always stay on."
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable onPress={() => router.back()} className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center">
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Notifications</Text>
-        <View style={{ width: 36 }} />
-      </View>
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
@@ -70,16 +63,13 @@ export default function NotificationSettingsScreen() {
           <Text className="text-[14px] font-sans-bold text-ink">Couldn’t load settings</Text>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
-          <Text className="text-[12.5px] text-ink-3 px-1 mb-3 leading-5">
-            Choose how PropertyLoop reaches you. In-app notifications always stay on.
-          </Text>
-          <View className="bg-white rounded-2xl overflow-hidden border-line" style={{ borderWidth: 0.5 }}>
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
+          <View className="bg-tile rounded-2xl overflow-hidden">
             {ROWS.map((r, i) => (
               <View
                 key={r.key}
                 className="flex-row items-center gap-3 px-3.5 py-3.5"
-                style={{ borderBottomWidth: i === ROWS.length - 1 ? 0 : 0.5, borderBottomColor: "#ece6df" }}
+                style={{ borderBottomWidth: i === ROWS.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
               >
                 <View className="flex-1">
                   <Text className="text-[13.5px] font-sans-bold text-ink">{r.title}</Text>
@@ -97,8 +87,8 @@ export default function NotificationSettingsScreen() {
           <Text className="text-[11px] text-ink-3 px-1 mt-3 leading-4" style={{ color: INK_3 }}>
             Changes save automatically.
           </Text>
-        </ScrollView>
+        </StageScroll>
       )}
-    </SafeAreaView>
+    </Stage>
   );
 }

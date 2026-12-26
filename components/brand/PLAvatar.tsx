@@ -15,7 +15,7 @@ type Tone = "primary" | "accent" | "neutral";
 const TONE_BG: Record<Tone, string> = {
   primary: "#e3efe7",
   accent: "#f5ead4",
-  neutral: "#f0f0f0",
+  neutral: "#eceee9",
 };
 
 const TONE_FG: Record<Tone, string> = {

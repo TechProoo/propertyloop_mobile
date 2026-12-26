@@ -10,17 +10,18 @@ import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import agentsService from "@/api/services/agents";
 import messagesService, { type ConversationRole } from "@/api/services/messages";
 import { useAuth } from "@/context/auth";
 import { blockUser, reportContent } from "@/lib/moderation";
+import { LIME, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const ACCENT = "#b9842c";
-const INK_2 = "#4d524f";
 
 function initialsOf(name?: string | null) {
   if (!name) return "PL";
@@ -69,21 +70,25 @@ export default function PublicAgentProfileScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Agent profile" slim>
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
   if (!agent) {
     return (
-      <SafeAreaView className="flex-1 bg-cream items-center justify-center px-8" edges={["top"]}>
+      <Stage title="Agent profile" slim>
+<View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-[15px] font-sans-bold text-ink">Agent not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
-      </SafeAreaView>
+      </View>
+</Stage>
     );
   }
 
@@ -93,15 +98,51 @@ export default function PublicAgentProfileScreen() {
   const hasUsefulBio = (agent.bio ?? "").trim().length > 12;
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <Stack.Screen options={{ headerShown: false }} />
-
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable onPress={() => router.back()} className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center">
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Agent profile</Text>
-        <Pressable
+    <Stage
+      title="Agent profile"
+      big={`*${agent.name}*`}
+      body={agent.agency || undefined}
+      aside={
+        <View className="rounded-full p-[3px]" style={{ backgroundColor: LIME }}>
+          {agent.avatarUrl ? (
+            <Image
+              source={agent.avatarUrl}
+              style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: "#ffffff" }}
+              contentFit="cover"
+            />
+          ) : (
+            <PLAvatar initials={initialsOf(agent.name)} size={72} tone="primary" />
+          )}
+        </View>
+      }
+      extra={
+        <>
+          <View className="flex-row flex-wrap items-center gap-2">
+            <TopPill
+              icon={agent.verified ? "shield-checkmark" : "person-outline"}
+              label={agent.verified ? "Verified agent" : "PropertyLoop agent"}
+            />
+            {/* Hidden until the agent has reviews, so nobody shows "0". */}
+            {reviews.length > 0 && (
+              <TopPill
+                icon="star"
+                label={`${agent.rating} · ${reviews.length} ${reviews.length === 1 ? "review" : "reviews"}`}
+              />
+            )}
+          </View>
+          {/* Only what the agent has earned; a "0" would read as a negative. */}
+          {((agent.yearsExperience ?? 0) > 0 ||
+            (agent.soldRentedCount ?? 0) > 0 ||
+            (agent.listingsCount ?? 0) > 0) && (
+            <View className="flex-row gap-2 mt-3.5">
+              {(agent.listingsCount ?? 0) > 0 && <Stat n={`${agent.listingsCount}`} l="Listings" />}
+              {(agent.soldRentedCount ?? 0) > 0 && <Stat n={`${agent.soldRentedCount}`} l="Closed" />}
+              {(agent.yearsExperience ?? 0) > 0 && <Stat n={`${agent.yearsExperience}y`} l="Experience" />}
+            </View>
+          )}
+        </>
+      }
+      right={<Pressable
           onPress={() => {
             if (!id) return;
             Alert.alert(agent.name, undefined, [
@@ -117,109 +158,26 @@ export default function PublicAgentProfileScreen() {
               { text: "Cancel", style: "cancel" },
             ]);
           }}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
+          className="w-9 h-9 rounded-full bg-white/10 items-center justify-center"
           accessibilityRole="button"
           accessibilityLabel="Report or block"
         >
-          <Ionicons name="ellipsis-horizontal" size={16} color={INK_2} />
-        </Pressable>
-      </View>
-
-      <ScrollView contentContainerStyle={{ paddingBottom: 130 }} showsVerticalScrollIndicator={false}>
-        {/* Hero */}
-        <View
-          className="bg-primary-soft px-5 pt-5 pb-6 items-center"
-          style={{ borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}
-        >
-          {/* White ring lifts the avatar off the green and hides the seam on
-              logo-style headshots, which are rarely cropped to a circle. */}
-          <View className="rounded-full p-1" style={{ backgroundColor: "#ffffff" }}>
-            {agent.avatarUrl ? (
-              <Image
-                source={agent.avatarUrl}
-                style={{ width: 84, height: 84, borderRadius: 42 }}
-                contentFit="cover"
-              />
-            ) : (
-              <PLAvatar initials={initialsOf(agent.name)} size={84} tone="primary" />
-            )}
-          </View>
-
-          <Text
-            className="font-serif text-ink text-center mt-3"
-            style={{ fontSize: 23, lineHeight: 28, letterSpacing: -0.4 }}
-            numberOfLines={2}
-          >
-            {agent.name}
-          </Text>
-
-          {!!agent.agency && (
-            <Text
-              className="text-[12.5px] text-center mt-1 leading-4"
-              style={{ color: PRIMARY_INK }}
-              numberOfLines={2}
-            >
-              {agent.agency}
-            </Text>
-          )}
-
-          {/* One verification signal, not two — a shield sat beside the name as
-              well as inside this pill. */}
-          <View
-            className="mt-2.5 rounded-full px-2.5 py-1 flex-row items-center gap-1"
-            style={{ backgroundColor: "rgba(255,255,255,0.8)" }}
-          >
-            <Ionicons
-              name={agent.verified ? "shield-checkmark" : "person-outline"}
-              size={11}
-              color={PRIMARY}
-            />
-            <Text className="text-[10.5px] font-sans-bold" style={{ color: PRIMARY_INK }}>
-              {agent.verified ? "Verified agent" : "PropertyLoop agent"}
-            </Text>
-          </View>
-
-          {/* Rating line hidden until the agent has reviews — no "★ 0 · 0 reviews". */}
-          {reviews.length > 0 && (
-            <View className="flex-row items-center gap-1.5 mt-2">
-              <Ionicons name="star" size={12} color={ACCENT} />
-              <Text className="text-[12.5px] font-sans-bold text-ink">{agent.rating}</Text>
-              <Text className="text-[12.5px] text-ink-3">· {reviews.length} reviews</Text>
-            </View>
-          )}
-
-          {/* Only surface metrics the agent has actually earned; a "0" stat
-              reads as a negative rather than "just getting started". Centred
-              and fixed-width: these were flex-1, so an agent with one earned
-              stat got a full-bleed card with a small number in its corner. */}
-          {((agent.yearsExperience ?? 0) > 0 ||
-            (agent.soldRentedCount ?? 0) > 0 ||
-            (agent.listingsCount ?? 0) > 0) && (
-            <View className="flex-row justify-center gap-2 mt-5">
-              {(agent.listingsCount ?? 0) > 0 && (
-                <Stat n={`${agent.listingsCount}`} l="Listings" />
-              )}
-              {(agent.soldRentedCount ?? 0) > 0 && (
-                <Stat n={`${agent.soldRentedCount}`} l="Closed" />
-              )}
-              {(agent.yearsExperience ?? 0) > 0 && (
-                <Stat n={`${agent.yearsExperience}y`} l="Experience" />
-              )}
-            </View>
-          )}
-        </View>
-
+          <Ionicons name="ellipsis-horizontal" size={16} color={"#ffffff"} />
+        </Pressable>}
+    >
+      <Stack.Screen options={{ headerShown: false }} />
+      <StageScroll contentContainerStyle={{ paddingBottom: 130 }} showsVerticalScrollIndicator={false}>
         {/* Bio */}
-        <View className="px-5 pt-5">
+        <View className="px-5">
           {hasUsefulBio && (
             <>
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-2">About</Text>
+              <Text className="text-[15px] font-sans-bold text-ink mb-2">About</Text>
               <Text className="text-[13.5px] text-ink-2 leading-5">{agent.bio}</Text>
             </>
           )}
 
           {!hasUsefulBio && (
-            <View className="bg-white rounded-2xl border-line p-4" style={{ borderWidth: 0.5 }}>
+            <View className="bg-tile rounded-2xl p-4">
               <Text className="text-[13px] font-sans-bold text-ink">A local property specialist</Text>
               <Text className="text-[12px] text-ink-3 leading-5 mt-1">
                 Browse active listings or message {agent.name?.split(" ")[0] ?? "this agent"} to discuss your property search.
@@ -238,7 +196,7 @@ export default function PublicAgentProfileScreen() {
           )}
 
           {listings.length > 0 && (
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+            <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
               {listings.length} active listings
             </Text>
           )}
@@ -250,8 +208,8 @@ export default function PublicAgentProfileScreen() {
               <Pressable
                 key={l.id}
                 onPress={() => router.push(`/property/${l.id}` as Href)}
-                className="bg-white rounded-2xl overflow-hidden border-line active:opacity-90"
-                style={{ width: 210, borderWidth: 0.5 }}
+                className="bg-tile rounded-2xl overflow-hidden active:opacity-90"
+                style={{ width: 210, }}
               >
                 <Image source={l.coverImage} style={{ width: "100%", height: 136 }} contentFit="cover" />
                 <View className="px-3.5 py-3">
@@ -269,10 +227,10 @@ export default function PublicAgentProfileScreen() {
         {/* Reviews */}
         {reviews.length > 0 && (
           <View className="px-5 mt-6">
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-2">Recent reviews</Text>
+            <Text className="text-[15px] font-sans-bold text-ink mb-2">Recent reviews</Text>
             <View className="gap-2.5">
               {reviews.map((r, idx) => (
-                <View key={r.id ?? idx} className="bg-white rounded-2xl p-3.5 border-line" style={{ borderWidth: 0.5 }}>
+                <View key={r.id ?? idx} className="bg-tile rounded-2xl p-3.5">
                   <View className="flex-row items-center gap-2.5">
                     <PLAvatar initials={initialsOf(r.reviewerName ?? r.clientName)} size={32} tone="primary" />
                     <View className="flex-1">
@@ -292,7 +250,7 @@ export default function PublicAgentProfileScreen() {
             </View>
           </View>
         )}
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -317,22 +275,31 @@ export default function PublicAgentProfileScreen() {
           <Text className="text-white font-sans-bold text-[15px]">{starting ? "Opening…" : "Message agent"}</Text>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
 function Stat({ n, l }: { n: string; l: string }) {
   return (
-    <View
-      className="rounded-2xl items-center px-3.5 py-2.5"
-      style={{ minWidth: 94, backgroundColor: "rgba(255,255,255,0.85)" }}
-    >
-      <Text className="font-serif text-ink" style={{ fontSize: 19, letterSpacing: -0.3 }}>
+    <View className="flex-1 rounded-2xl items-center py-3" style={{ backgroundColor: STAGE_SOFT }}>
+      <Text className="font-serif" style={{ fontSize: 21, letterSpacing: -0.3, color: LIME }}>
         {n}
       </Text>
-      <Text className="text-[9.5px] font-sans-bold text-ink-3 tracking-widest uppercase mt-0.5">
+      <Text className="text-[11.5px] font-sans-semibold mt-0.5" style={{ color: STAGE_TEXT_2 }}>
         {l}
       </Text>
+    </View>
+  );
+}
+
+function TopPill({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label: string }) {
+  return (
+    <View
+      className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5"
+      style={{ backgroundColor: STAGE_SOFT }}
+    >
+      <Ionicons name={icon} size={12} color={LIME} />
+      <Text className="text-[12px] font-sans-bold text-white">{label}</Text>
     </View>
   );
 }

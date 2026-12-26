@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useListings } from "@/api/hooks/useListings";
 import type { ListListingsParams } from "@/api/services/listings";
 import {
@@ -19,9 +18,20 @@ import {
   setSelectedLocation,
   useSelectedLocation,
 } from "@/lib/location";
-import type { Listing, ListingType } from "@/api/types";
+import type { ListingType } from "@/api/types";
 import { Reveal, RevealFlatList } from "@/components/anim";
 import { AdSlot } from "@/components/AdSlot";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { StageSegments } from "@/components/deck/StageSegments";
+import {
+  LIME,
+  LIME_INK,
+  STAGE,
+  STAGE_LINE,
+  STAGE_SOFT,
+  STAGE_TEXT_2,
+} from "@/components/deck/theme";
+import { ListingCard, ListingCardSkeleton } from "@/components/listings/ListingCard";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { LocationSheet } from "@/components/LocationSheet";
 import { tapLight, tapSelection } from "@/lib/haptics";
@@ -33,13 +43,7 @@ const PRIMARY_SOFT = "#e3efe7";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
-
-const TYPE_TAG: Record<Listing["type"], string> = {
-  SALE: "For sale",
-  RENT: "For rent",
-  SHORTLET: "Shortlet",
-};
+const LINE = "#e3e7df";
 
 // Same order and words as Explore, so the two screens teach one vocabulary.
 const TYPE_CHIPS: { label: string; value?: ListingType }[] = [
@@ -63,16 +67,6 @@ const SORTS: {
   { label: "Top rated", short: "Top rated", value: "top_rated", icon: "star-outline" },
 ];
 
-/** "24 homes for rent" — the count says what was filtered, not just how many. */
-function headline(total: number, type?: ListingType) {
-  const n = total.toLocaleString("en-NG");
-  if (type === "SHORTLET") return `${n} shortlet${total === 1 ? "" : "s"}`;
-  const homes = `home${total === 1 ? "" : "s"}`;
-  if (type === "SALE") return `${n} ${homes} for sale`;
-  if (type === "RENT") return `${n} ${homes} for rent`;
-  return `${n} ${homes}`;
-}
-
 /**
  * Search and filter results — and nothing else.
  *
@@ -84,6 +78,7 @@ function headline(total: number, type?: ListingType) {
  */
 export default function SearchResultsScreen() {
   const params = useLocalSearchParams<{ q?: string; focus?: string; savedSearchId?: string; sort?: Sort }>();
+  const insets = useSafeAreaInsets();
   const [query, setQuery] = useState(params.q ?? "");
   // What's actually queried: follows typing after a pause (as Explore does) and
   // jumps straight away on the keyboard's search key.
@@ -168,9 +163,9 @@ export default function SearchResultsScreen() {
     .join(" · ");
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <View className="flex-1 bg-white">
       <Stack.Screen options={{ headerShown: false }} />
-      <SaveSearchButton filters={{ ...filters, location: location || undefined, search: query.trim() || undefined, sort }} />
+      <StageStatusBar />
 
       {/* Tap-away layer for the sort menu: above the list, below the menu. */}
       {sortOpen && (
@@ -181,20 +176,30 @@ export default function SearchResultsScreen() {
         />
       )}
 
+      <View
+        style={{
+          backgroundColor: STAGE,
+          paddingTop: insets.top + 8,
+          paddingBottom: 16,
+          borderBottomLeftRadius: 30,
+          borderBottomRightRadius: 30,
+        }}
+      >
       {/* Search header */}
-      <View className="px-4 pt-1 pb-1">
+      <View className="px-4 pb-3">
         <View className="flex-row items-center gap-2">
           <Pressable
             onPress={() => router.back()}
-            className="w-10 h-10 rounded-full bg-cream-2 items-center justify-center"
+            className="w-12 h-12 rounded-full items-center justify-center active:opacity-70"
+            style={{ backgroundColor: STAGE_SOFT }}
             accessibilityRole="button"
             accessibilityLabel="Back"
           >
-            <Ionicons name="chevron-back" size={18} color={INK_2} />
+            <Ionicons name="chevron-back" size={19} color="#ffffff" />
           </Pressable>
           <View
-            className="flex-1 bg-white rounded-full px-3.5 flex-row items-center gap-2"
-            style={{ height: 44, borderWidth: 1, borderColor: LINE }}
+            className="flex-1 bg-white rounded-full px-4 flex-row items-center gap-2"
+            style={{ height: 48 }}
           >
             <Ionicons name="search" size={16} color={INK_2} />
             <TextInput
@@ -229,12 +234,12 @@ export default function SearchResultsScreen() {
                 `/filters?from=results&q=${encodeURIComponent(search)}` as Href,
               );
             }}
-            className="w-10 h-10 rounded-full items-center justify-center"
-            style={{ backgroundColor: INK }}
+            className="w-12 h-12 rounded-full items-center justify-center active:opacity-70"
+            style={{ backgroundColor: LIME }}
             accessibilityRole="button"
             accessibilityLabel={`Filters${hasFilters ? `, ${applied.length} applied` : ""}`}
           >
-            <Ionicons name="options-outline" size={17} color="#ffffff" />
+            <Ionicons name="options-outline" size={19} color={LIME_INK} />
             {hasFilters && (
               <View
                 style={{
@@ -249,7 +254,7 @@ export default function SearchResultsScreen() {
                   justifyContent: "center",
                   paddingHorizontal: 3,
                   borderWidth: 1.5,
-                  borderColor: "#fffbf4",
+                  borderColor: STAGE,
                 }}
               >
                 <Text className="text-white font-sans-bold" style={{ fontSize: 9 }}>
@@ -261,44 +266,14 @@ export default function SearchResultsScreen() {
         </View>
       </View>
 
-      {/* Listing type — always visible, one tap to switch. flexGrow 0 stops a
-          horizontal ScrollView from swallowing the column's spare height. */}
-      <ScrollView
-        horizontal
-        style={{ flexGrow: 0 }}
-        keyboardShouldPersistTaps="handled"
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 8 }}
-      >
-        {TYPE_CHIPS.map((chip) => {
-          const active =
-            filters.type === chip.value || (!filters.type && !chip.value);
-          return (
-            <Pressable
-              key={chip.label}
-              onPress={() => {
-                tapSelection();
-                patchSearchFilters({ type: chip.value });
-              }}
-              className="h-9 px-4 rounded-full items-center justify-center"
-              style={{
-                backgroundColor: active ? INK : "#ffffff",
-                borderWidth: active ? 0 : 1,
-                borderColor: LINE,
-              }}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-            >
-              <Text
-                className="text-[13px] font-sans-bold"
-                style={{ color: active ? "#ffffff" : INK_2 }}
-              >
-                {chip.label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+      <StageSegments
+        labels={TYPE_CHIPS.map((c) => c.label)}
+        at={typeAt}
+        onSelect={(i) => {
+          tapSelection();
+          patchSearchFilters({ type: TYPE_CHIPS[i].value });
+        }}
+      />
 
       {/* Everything else in force: area, then each filter as a removable chip. */}
       <ScrollView
@@ -309,8 +284,7 @@ export default function SearchResultsScreen() {
         contentContainerStyle={{
           gap: 8,
           paddingHorizontal: 16,
-          paddingTop: 10,
-          paddingBottom: 2,
+          paddingTop: 12,
           alignItems: "center",
         }}
       >
@@ -319,24 +293,20 @@ export default function SearchResultsScreen() {
             tapLight();
             setLocationOpen(true);
           }}
-          className="h-8 pl-2.5 pr-3 rounded-full flex-row items-center gap-1"
-          style={{
-            backgroundColor: location ? PRIMARY_SOFT : "#ffffff",
-            borderWidth: location ? 0 : 1,
-            borderColor: LINE,
-          }}
+          className="h-9 pl-3 pr-3.5 rounded-full flex-row items-center gap-1.5"
+          style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: location ? LIME : STAGE_LINE }}
           accessibilityRole="button"
           accessibilityLabel={`Area: ${labelForLocation(location)}. Change area`}
         >
-          <Ionicons name="location" size={12} color={location ? PRIMARY : INK_2} />
+          <Ionicons name="location" size={13} color={LIME} />
           <Text
             className="text-[12px] font-sans-bold"
-            style={{ color: location ? PRIMARY_INK : INK_2 }}
+            style={{ color: "#ffffff" }}
             numberOfLines={1}
           >
             {labelForLocation(location)}
           </Text>
-          <Ionicons name="chevron-down" size={11} color={location ? PRIMARY : INK_3} />
+          <Ionicons name="chevron-down" size={11} color={STAGE_TEXT_2} />
         </Pressable>
 
         {chips.map((c) => (
@@ -346,7 +316,7 @@ export default function SearchResultsScreen() {
               tapLight();
               removeFilter(c.key);
             }}
-            className="h-8 pl-3 pr-2 rounded-full flex-row items-center gap-1"
+            className="h-9 pl-3.5 pr-2.5 rounded-full flex-row items-center gap-1"
             style={{ backgroundColor: PRIMARY_SOFT }}
             accessibilityRole="button"
             accessibilityLabel={`Remove filter: ${c.label}`}
@@ -366,19 +336,20 @@ export default function SearchResultsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Clear all filters"
           >
-            <Text className="text-[12px] font-sans-bold text-primary">Clear all</Text>
+            <Text className="text-[12px] font-sans-bold" style={{ color: LIME }}>Clear all</Text>
           </Pressable>
         )}
       </ScrollView>
+      </View>
 
       {/* Result summary + sort. zIndex lifts the sort menu over the list. */}
       <View
-        className="px-4 pt-3 pb-2.5 flex-row items-center"
-        style={{ zIndex: 20, borderBottomWidth: 0.5, borderBottomColor: LINE }}
+        className="px-4 pt-4 pb-1 flex-row items-center gap-2"
+        style={{ zIndex: 20 }}
       >
-        <View className="flex-1 pr-3">
-          <Text className="text-[14.5px] font-sans-bold text-ink" numberOfLines={1}>
-            {loading ? "Searching…" : headline(total, filters.type)}
+        <View className="flex-1">
+          <Text className="text-[15.5px] font-sans-bold text-ink" numberOfLines={1}>
+            {loading ? "Searching…" : `${total.toLocaleString()} ${total === 1 ? "home" : "homes"}`}
           </Text>
           {!!context && (
             <Text className="text-[11.5px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
@@ -387,6 +358,9 @@ export default function SearchResultsScreen() {
           )}
         </View>
 
+        <SaveSearchButton
+          filters={{ ...filters, location: location || undefined, search: query.trim() || undefined, sort }}
+        />
         <View style={{ position: "relative" }}>
           <Pressable
             onPress={() => {
@@ -456,8 +430,9 @@ export default function SearchResultsScreen() {
         style={{ flex: 1 }}
       >
       {loading ? (
-        <View className="flex-1 items-center justify-center">
-          <BouncyLoader color={PRIMARY} />
+        <View style={{ padding: 16, gap: 14 }}>
+          <ListingCardSkeleton />
+          <ListingCardSkeleton />
         </View>
       ) : error ? (
         <Empty
@@ -495,7 +470,7 @@ export default function SearchResultsScreen() {
         <RevealFlatList
           data={items}
           keyExtractor={(l) => l.id}
-          contentContainerStyle={{ padding: 16, paddingBottom: 32, gap: 14 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 32, gap: 14 }}
           showsVerticalScrollIndicator={false}
           keyboardDismissMode="on-drag"
           onEndReached={loadMore}
@@ -505,7 +480,7 @@ export default function SearchResultsScreen() {
               {/* Sponsored card after the 3rd result — renders nothing when
                   no campaign is live for this slot. */}
               {index === 3 && <AdSlot placement="SEARCH_INLINE" style={{ marginBottom: 14 }} />}
-              <ResultCard listing={item} />
+              <ListingCard listing={item} />
             </Reveal>
           )}
           ListFooterComponent={
@@ -527,83 +502,6 @@ export default function SearchResultsScreen() {
         selected={location}
         onClose={() => setLocationOpen(false)}
       />
-    </SafeAreaView>
-  );
-}
-
-function ResultCard({ listing }: { listing: Listing }) {
-  return (
-    <Pressable
-      onPress={() => router.push(`/property/${listing.id}` as Href)}
-      className="bg-white rounded-2xl overflow-hidden border-line active:opacity-90"
-      style={{ borderWidth: 0.5 }}
-    >
-      <View style={{ height: 170 }} className="relative">
-        <Image
-          source={listing.coverImage}
-          style={{ width: "100%", height: "100%" }}
-          contentFit="cover"
-        />
-        <View className="absolute top-3 left-3 bg-white px-2.5 py-1 rounded-full">
-          <Text className="text-[10.5px] font-sans-bold text-ink tracking-wider uppercase">
-            {TYPE_TAG[listing.type]}
-          </Text>
-        </View>
-        {listing.verified && (
-          <View className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 items-center justify-center">
-            <Ionicons name="shield-checkmark" size={15} color={PRIMARY} />
-          </View>
-        )}
-      </View>
-      <View className="px-3.5 py-3">
-        <View className="flex-row items-baseline justify-between">
-          <Text
-            className="font-serif text-ink"
-            style={{ fontSize: 20, letterSpacing: -0.4 }}
-          >
-            {listing.priceLabel}
-            <Text style={{ fontSize: 12 }}>{listing.period ?? ""}</Text>
-          </Text>
-          {(listing.rating ?? 0) > 0 && (
-            <View className="flex-row items-center gap-1">
-              <Ionicons name="star" size={12} color="#b9842c" />
-              <Text className="text-[11px] font-sans-bold text-ink-2">
-                {listing.rating}
-              </Text>
-            </View>
-          )}
-        </View>
-        <Text className="text-[14px] font-sans-bold text-ink mt-0.5">
-          {listing.title}
-        </Text>
-        <Text className="text-[11.5px] text-ink-3 mt-0.5">
-          {listing.location}
-        </Text>
-        <View className="flex-row gap-3 mt-2">
-          <Stat icon="bed-outline" value={`${listing.beds} bed`} />
-          <Stat icon="water-outline" value={`${listing.baths} bath`} />
-          {!!listing.sqft && (
-            <Stat icon="resize-outline" value={`${listing.sqft} m²`} />
-          )}
-        </View>
-      </View>
-    </Pressable>
-  );
-}
-
-function Stat({
-  icon,
-  value,
-}: {
-  icon: keyof typeof Ionicons.glyphMap;
-  value: string;
-}) {
-  return (
-    <View className="flex-row items-center gap-1">
-      <Ionicons name={icon} size={13} color={INK_2} />
-      <Text className="text-[11.5px] font-sans-semibold text-ink-2">
-        {value}
-      </Text>
     </View>
   );
 }
@@ -635,7 +533,7 @@ function Empty({
       {actionLabel && onAction && (
         <Pressable
           onPress={onAction}
-          className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">
             {actionLabel}

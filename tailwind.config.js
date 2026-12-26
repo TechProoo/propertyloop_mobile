@@ -24,20 +24,29 @@ module.exports = {
         cream: {
           // Page surface flipped from warm cream (#f5f0eb) to white to match
           // the redesigned home. `2` is the secondary surface (chips, fills) —
-          // now the cool grey used by the home search field. `3` stays warm.
+          // a cool grey-green.
           DEFAULT: "#ffffff",
-          2: "#f0f0f0",
-          3: "#ddd5c9",
+          2: "#eceee9",
+          3: "#cfd5ca",
         },
+        // Soft fill for cards and fields, in place of thin outlines.
+        tile: "#f1f4ee",
+        // The dark green tops and selected chips.
+        stage: "#0b1d13",
         ink: {
           DEFAULT: "#1a2120",
           2: "#4d524f",
           3: "#7f857f",
         },
         line: {
-          DEFAULT: "#e1dcd3",
-          2: "#ece6df",
+          DEFAULT: "#e3e7df",
+          2: "#e3e7df",
         },
+      },
+      borderRadius: {
+        xl: "14px",
+        "2xl": "22px",
+        "3xl": "28px",
       },
       fontFamily: {
         // Default sans / weights — call font-bold via the family, not the

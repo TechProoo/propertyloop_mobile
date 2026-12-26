@@ -17,7 +17,6 @@ import {
   useHeaderTransform,
   stagger,
 } from "@/components/anim";
-import { useStaggeredEntrance } from "@/hooks/useStaggeredEntrance";
 import { useAuth } from "@/context/auth";
 import { NotificationBell } from "@/components/brand/NotificationBell";
 import agentsService, { type AgentStats } from "@/api/services/agents";
@@ -26,6 +25,8 @@ import offersService from "@/api/services/offers";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
 import notificationsService from "@/api/services/notifications";
 import type { Listing } from "@/api/types";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { LIME, STAGE } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -48,10 +49,10 @@ function initialsOf(name?: string | null) {
 const STATUS_UI: Record<string, { label: string; bg: string; fg: string }> = {
   ACTIVE: { label: "Live", bg: "#e3efe7", fg: PRIMARY_INK },
   PENDING_REVIEW: { label: "In review", bg: "#f5ead4", fg: "#6b4a16" },
-  PAUSED: { label: "Paused", bg: "#f0f0f0", fg: "#4d524f" },
+  PAUSED: { label: "Paused", bg: "#eceee9", fg: "#4d524f" },
   SOLD: { label: "Sold", bg: "#1a2120", fg: "#ffffff" },
   RENTED: { label: "Rented", bg: "#1a2120", fg: "#ffffff" },
-  ARCHIVED: { label: "Archived", bg: "#f0f0f0", fg: "#7f857f" },
+  ARCHIVED: { label: "Archived", bg: "#eceee9", fg: "#7f857f" },
 };
 
 type UpNextTag = "Offers" | "Leads" | "Viewings" | "Listings" | "Vendors";
@@ -62,7 +63,7 @@ const UPNEXT_UI: Record<
   Offers: { icon: "pricetag", bg: "#f5ead4", fg: "#6b4a16" },
   Leads: { icon: "people", bg: "#e3efe7", fg: PRIMARY_INK },
   Viewings: { icon: "calendar", bg: "#e3efe7", fg: PRIMARY_INK },
-  Listings: { icon: "home", bg: "#f0f0f0", fg: INK_2 },
+  Listings: { icon: "home", bg: "#eceee9", fg: INK_2 },
   Vendors: { icon: "construct", bg: "#f5ead4", fg: "#6b4a16" },
 };
 
@@ -72,7 +73,7 @@ const JOB_UI: Record<
   string,
   { label: string; bg: string; fg: string; action?: boolean }
 > = {
-  PENDING: { label: "Awaiting vendor", bg: "#f0f0f0", fg: INK_2 },
+  PENDING: { label: "Awaiting vendor", bg: "#eceee9", fg: INK_2 },
   ACCEPTED: { label: "Accepted", bg: "#e3efe7", fg: PRIMARY_INK },
   IN_PROGRESS: { label: "In progress", bg: "#e3efe7", fg: PRIMARY_INK },
   COMPLETED: { label: "Confirm & pay", bg: "#f5ead4", fg: "#6b4a16", action: true },
@@ -215,6 +216,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
 
   return (
     <View className="flex-1 bg-cream">
+      <StageStatusBar />
       <RevealScrollView
         onScroll={handleScroll}
         scrollEventThrottle={16}
@@ -232,9 +234,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
         {/* Hero — full-bleed emerald gradient */}
         <Appear from="fade" delay={0}>
           <LinearGradient
-          colors={["#247a4b", PRIMARY, "#13502f"]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
+          colors={[STAGE, "#14361f"]}
           style={{
             paddingTop: embedded ? 14 : insets.top + 10,
             paddingHorizontal: 20,
@@ -265,8 +265,8 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             </Pressable>
             <View className="flex-1">
               <Text
-                className="text-[11px] font-sans-bold uppercase"
-                style={{ color: "rgba(255,255,255,0.78)", letterSpacing: 1.2 }}
+                className="text-[11px] font-sans-bold"
+                style={{ color: "rgba(255,255,255,0.78)" }}
               >
                 {greeting}
               </Text>
@@ -279,7 +279,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                   lineHeight: 30,
                 }}
               >
-                <Text className="font-serif-italic">{firstName}</Text>
+                <Text className="font-serif-italic" style={{ color: LIME }}>{firstName}</Text>
               </Text>
               <Text
                 className="font-sans-medium mt-1"
@@ -291,7 +291,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             <NotificationBell
               count={unread}
               onPress={() => router.push("/notifications" as Href)}
-              badgeBorderColor={PRIMARY}
+              badgeBorderColor={STAGE}
             />
           </View>
 
@@ -388,7 +388,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                           </View>
                           <View className="flex-1">
                             <Text
-                              className="text-[10px] font-sans-bold uppercase"
+                              className="text-[11px] font-sans-bold"
                               style={{ color: ui.fg, letterSpacing: 1 }}
                             >
                               {u.tag}
@@ -559,7 +559,7 @@ function Divider() {
       style={{
         width: 1,
         marginVertical: 4,
-        backgroundColor: "#ece6df",
+        backgroundColor: "#e3e7df",
       }}
     />
   );
@@ -588,7 +588,7 @@ function StatColumn({
         className="font-serif text-ink mt-1"
         style={{ fontSize: 24, letterSpacing: -0.5 }}
       />
-      <Text className="text-[10px] font-sans-bold text-ink-3 uppercase mt-0.5" style={{ letterSpacing: 0.8 }}>
+      <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5" style={{ letterSpacing: 0.8 }}>
         {label}
       </Text>
     </PressableScale>
@@ -604,7 +604,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[13px] font-sans-bold text-ink-2 uppercase ${className ?? ""}`}
+      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
       style={{ letterSpacing: 0.8 }}
     >
       {children}
@@ -698,7 +698,7 @@ function JobRow({ job }: { job: VendorJob }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[9.5px] font-sans-bold uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: meta.fg, letterSpacing: 0.6 }}
             >
               {meta.label}
@@ -755,7 +755,7 @@ function ListingRow({ listing }: { listing: Listing }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[9.5px] font-sans-bold uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: meta.fg, letterSpacing: 0.6 }}
             >
               {meta.label}

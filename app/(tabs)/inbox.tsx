@@ -1,19 +1,27 @@
 import { useCallback, useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSharedValue } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { Appear, PressableScale, stagger } from "@/components/anim/motion";
 import messagesService, { type Conversation } from "@/api/services/messages";
 import { useAuth } from "@/context/auth";
-import { TabScrollView } from "@/components/tabs/chrome";
+import { RevealScrollView } from "@/components/anim";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import {
+  LIME,
+  LIME_INK,
+  STAGE,
+  STAGE_LINE,
+  STAGE_SOFT,
+  STAGE_TEXT_2,
+} from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
-const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
 
 type Tone = "primary" | "accent" | "neutral";
 
@@ -78,110 +86,115 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
 
   const unreadTotal = items.reduce((n, c) => n + (c.unread > 0 ? 1 : 0), 0);
 
+  const guest = status !== "authed";
+  const insets = useSafeAreaInsets();
+  const offset = useSharedValue(0);
+  const stage = useSharedValue(0);
+
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <TabScrollView
+    <View className="flex-1 bg-white">
+      <StageStatusBar offset={offset} until={stage} />
+      <RevealScrollView
+        offset={offset}
         contentContainerStyle={{ paddingBottom: 24 }}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
-        {/* Header */}
-        <Appear from="down">
-          <View className="px-5 pt-1 flex-row items-end justify-between">
-            <View className="flex-1 pr-3">
+        <View
+          onLayout={(e) => {
+            stage.value = e.nativeEvent.layout.height;
+          }}
+          style={{
+            backgroundColor: STAGE,
+            paddingTop: insets.top + 14,
+            paddingBottom: 22,
+            borderBottomLeftRadius: 30,
+            borderBottomRightRadius: 30,
+          }}
+        >
+          <View className="flex-row items-end gap-3 px-5">
+            <View className="flex-1">
               <Text
-                className="text-[11px] font-sans-bold text-ink-3 uppercase"
-                style={{ letterSpacing: 1.3 }}
+                className="font-serif text-white"
+                style={{ fontSize: 32, lineHeight: 38, letterSpacing: -0.7 }}
               >
-                Inbox
-              </Text>
-              <Text
-                className="font-serif text-ink mt-1.5"
-                style={{ fontSize: 28, lineHeight: 32, letterSpacing: -0.7 }}
-              >
-                {vendor && items.length === 0 ? (
-                  <Text className="font-serif-italic">Conversations</Text>
-                ) : (
-                  <>
-                    Your{" "}
-                    <Text className="font-serif-italic">conversations</Text>
-                  </>
-                )}
-              </Text>
-              {unreadTotal > 0 ? (
-                <Text className="text-[12px] font-sans-semibold text-primary mt-1">
-                  {unreadTotal} unread
+                Your{" "}
+                <Text className="font-serif-italic" style={{ color: LIME }}>
+                  chats
                 </Text>
-              ) : null}
+              </Text>
+              <Text className="mt-1.5 text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+                {unreadTotal > 0
+                  ? `${unreadTotal} unread`
+                  : guest || vendor
+                    ? "Every conversation in one place."
+                    : items.length > 0
+                      ? "You’re all caught up."
+                      : "Talk to agents about any home."}
+              </Text>
             </View>
-            <PressableScale
-              onPress={() => {
-                if (!requireAuth("start a new conversation")) return;
-                router.push("/new-message" as Href);
-              }}
-              activeScale={0.9}
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: 22,
-                alignItems: "center",
-                justifyContent: "center",
-                backgroundColor: PRIMARY,
-                shadowColor: PRIMARY,
-                shadowOpacity: 0.28,
-                shadowRadius: 10,
-                shadowOffset: { width: 0, height: 4 },
-                elevation: 3,
-              }}
-            >
-              <Ionicons name="create-outline" size={20} color="#ffffff" />
-            </PressableScale>
+            {guest ? null : (
+              <PressableScale
+                onPress={() => {
+                  if (!requireAuth("start a new conversation")) return;
+                  router.push("/new-message" as Href);
+                }}
+                activeScale={0.9}
+                style={{
+                  width: 48,
+                  height: 48,
+                  borderRadius: 24,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: LIME,
+                }}
+                accessibilityRole="button"
+                accessibilityLabel="New message"
+              >
+                <Ionicons name="create-outline" size={21} color={LIME_INK} />
+              </PressableScale>
+            )}
           </View>
-        </Appear>
 
-        {/* Search */}
-        <Appear delay={60} from="down">
-          <View className="px-5 pt-4">
+          {/* Only once there's something to search */}
+          {!guest && items.length > 0 ? (
             <View
-              className="bg-white rounded-full px-4 py-3 flex-row items-center gap-2.5"
-              style={{
-                borderWidth: 1,
-                borderColor: "#ece6df",
-                shadowColor: "#1a2120",
-                shadowOpacity: 0.04,
-                shadowRadius: 8,
-                shadowOffset: { width: 0, height: 2 },
-                elevation: 1,
-              }}
+              className="mx-4 mt-4 flex-row items-center gap-2.5 rounded-full px-4"
+              style={{ height: 48, backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
             >
-              <Ionicons name="search" size={17} color={INK_2} />
+              <Ionicons name="search" size={17} color={STAGE_TEXT_2} />
               <TextInput
                 value={query}
                 onChangeText={setQuery}
-                placeholder="Search messages"
-                placeholderTextColor={INK_3}
-                className="flex-1 text-[14px] text-ink font-sans-medium"
+                placeholder="Search by name"
+                placeholderTextColor={STAGE_TEXT_2}
+                className="flex-1 text-[14px] font-sans-medium text-white"
                 style={{ paddingVertical: 0 }}
+                accessibilityLabel="Search conversations"
               />
               {query.length > 0 ? (
-                <Ionicons
-                  name="close-circle"
-                  size={17}
-                  color={INK_3}
+                <Pressable
                   onPress={() => setQuery("")}
-                />
+                  hitSlop={10}
+                  accessibilityRole="button"
+                  accessibilityLabel="Clear search"
+                >
+                  <Ionicons name="close-circle" size={18} color={STAGE_TEXT_2} />
+                </Pressable>
               ) : null}
             </View>
-          </View>
-        </Appear>
+          ) : null}
+        </View>
 
         {/* List */}
-        {status !== "authed" ? (
-          <Empty
-            icon="chatbubbles-outline"
-            title="Sign in to message agents"
-            body="Create a free account to chat with agents about a listing."
-            actionLabel="Sign in"
-            onAction={() => router.push("/login" as Href)}
+        {guest ? (
+          <ChatIntro
+            title="Ask before you visit"
+            body="Message agents straight from a listing. You just need a free account."
+            action="Create a free account"
+            onAction={() => router.push("/intro" as Href)}
+            second="I already have an account"
+            onSecond={() => router.push("/login" as Href)}
           />
         ) : loading ? (
           <View className="py-20 items-center">
@@ -198,6 +211,13 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
               load();
             }}
           />
+        ) : items.length === 0 && !vendor ? (
+          <ChatIntro
+            title="No chats yet"
+            body="Open a home you like and tap the message button. The agent’s replies land here."
+            action="Browse homes"
+            onAction={() => router.push("/(tabs)/explore" as Href)}
+          />
         ) : filtered.length === 0 ? (
           <Empty
             icon="chatbubbles-outline"
@@ -205,18 +225,114 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
             body={
               query
                 ? "Try a different name."
-                : "Message an agent from a listing to start a conversation."
+                : "Messages from your clients will show up here."
             }
           />
         ) : (
-          <View className="px-3 pt-3">
+          <View className="px-2.5 pt-3.5">
             {filtered.map((c, i) => (
               <ConversationRow key={c.id} conv={c} index={i} />
             ))}
           </View>
         )}
-      </TabScrollView>
-    </SafeAreaView>
+      </RevealScrollView>
+    </View>
+  );
+}
+
+/** Before there's anything here: what a chat looks like, and the way in. */
+function ChatIntro({
+  title,
+  body,
+  action,
+  onAction,
+  second,
+  onSecond,
+}: {
+  title: string;
+  body: string;
+  action: string;
+  onAction: () => void;
+  second?: string;
+  onSecond?: () => void;
+}) {
+  return (
+    <View style={{ paddingHorizontal: 20, paddingTop: 26 }}>
+      <View
+        aria-hidden
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={{ borderRadius: 30, backgroundColor: "#f4f4f1", padding: 18, gap: 10 }}
+      >
+        <Appear delay={80}>
+          <Bubble mine>Is this home still available?</Bubble>
+        </Appear>
+        <Appear delay={260}>
+          <Bubble>Yes, it is. Would you like to see it?</Bubble>
+        </Appear>
+        <Appear delay={440}>
+          <Bubble mine>Saturday morning works for me</Bubble>
+        </Appear>
+      </View>
+      <Appear delay={160}>
+        <Text
+          className="mt-7 text-center font-serif text-ink"
+          style={{ fontSize: 28, lineHeight: 34, letterSpacing: -0.7 }}
+        >
+          {title}
+        </Text>
+        <Text
+          className="mt-2 self-center text-center text-[14px] font-sans-medium text-ink-3"
+          style={{ lineHeight: 21, maxWidth: 300 }}
+        >
+          {body}
+        </Text>
+        <PressableScale
+          onPress={onAction}
+          style={{
+            marginTop: 22,
+            height: 56,
+            borderRadius: 28,
+            backgroundColor: PRIMARY,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+          accessibilityRole="button"
+        >
+          <Text className="text-[15px] font-sans-bold text-white">{action}</Text>
+        </PressableScale>
+        {second ? (
+          <Pressable
+            onPress={onSecond}
+            className="mt-1 h-12 items-center justify-center active:opacity-60"
+            accessibilityRole="button"
+          >
+            <Text className="text-[14px] font-sans-bold text-primary">{second}</Text>
+          </Pressable>
+        ) : null}
+      </Appear>
+    </View>
+  );
+}
+
+function Bubble({ children, mine = false }: { children: string; mine?: boolean }) {
+  return (
+    <View
+      style={{
+        alignSelf: mine ? "flex-end" : "flex-start",
+        maxWidth: "82%",
+        paddingHorizontal: 15,
+        paddingVertical: 11,
+        borderRadius: 22,
+        borderBottomRightRadius: mine ? 6 : 22,
+        borderBottomLeftRadius: mine ? 22 : 6,
+        backgroundColor: mine ? PRIMARY : "#f1f4ee",
+      }}
+    >
+      <Text className="text-[14px] font-sans-medium" style={{ color: mine ? "#ffffff" : INK }}>
+        {children}
+      </Text>
+    </View>
   );
 }
 
@@ -353,7 +469,7 @@ function Empty({
               paddingHorizontal: 20,
               paddingVertical: 11,
               borderRadius: 999,
-              backgroundColor: INK,
+              backgroundColor: "#0b1d13",
             }}
           >
             <Text className="text-white text-[13px] font-sans-bold">

@@ -9,9 +9,8 @@ import {
 } from "react-native";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { Appear, PressableScale, Reveal, RevealScrollView, stagger } from "@/components/anim";
+import { Appear, PressableScale, Reveal, stagger } from "@/components/anim";
 import { SideScrollView } from "@/components/tabs/chrome";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { ProductCard } from "@/components/marketplace/ProductCard";
@@ -21,9 +20,10 @@ import marketplaceService, {
   type ProductWithStore,
   type StoreTeaser,
 } from "@/api/services/marketplace";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { CartButton } from "@/components/marketplace/CartButton";
 
 const PRIMARY = "#1f6f43";
-const ACCENT = "#b9842c";
 
 const CATEGORIES = [
   { label: "All", icon: "grid-outline" as const },
@@ -80,68 +80,43 @@ export default function MarketplaceHubScreen() {
   }
 
   return (
-    <View className="flex-1 bg-cream">
+    <Stage
+      title="Marketplace"
+      big="Make it *home*"
+      body="Furniture, materials and décor from trusted stores."
+      right={<CartButton count={cartCount} />}
+      extra={
+        <View className="flex-row items-center gap-2.5 rounded-full bg-white px-4" style={{ height: 50 }}>
+          <Ionicons name="search" size={18} color="#4d524f" />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            onSubmitEditing={submitSearch}
+            returnKeyType="search"
+            placeholder="Stores, categories or products"
+            placeholderTextColor="#7f857f"
+            className="flex-1 text-[14px] font-sans-medium text-ink"
+            style={{ paddingVertical: 0 }}
+          />
+          {query.length > 0 && (
+            <Pressable
+              onPress={() => {
+                setQuery("");
+                setLoading(true);
+                load();
+              }}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+            >
+              <Ionicons name="close-circle" size={18} color="#7f857f" />
+            </Pressable>
+          )}
+        </View>
+      }
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        {/* Header */}
-        <View className="flex-row items-center gap-3 px-5 pt-2 pb-3">
-          <Pressable onPress={() => router.back()} hitSlop={12}>
-            <Ionicons name="chevron-back" size={24} color="#1a2120" />
-          </Pressable>
-          <Text className="flex-1 font-serif text-ink text-[22px]">
-            Marketplace
-          </Text>
-          <Pressable
-            onPress={() => {
-              tapLight();
-              router.push("/marketplace/cart" as Href);
-            }}
-            hitSlop={12}
-            className="relative"
-          >
-            <Ionicons name="cart-outline" size={24} color="#1a2120" />
-            {cartCount > 0 && (
-              <View
-                className="absolute -right-2 -top-1.5 rounded-full items-center justify-center px-1"
-                style={{ minWidth: 18, height: 18, backgroundColor: ACCENT }}
-              >
-                <Text className="text-white text-[10px] font-sans-bold">
-                  {cartCount}
-                </Text>
-              </View>
-            )}
-          </Pressable>
-        </View>
-
-        {/* Search */}
-        <View className="px-5">
-          <View className="flex-row items-center gap-2 rounded-2xl bg-cream-2 px-4 py-3">
-            <Ionicons name="search" size={18} color="#7f857f" />
-            <TextInput
-              value={query}
-              onChangeText={setQuery}
-              onSubmitEditing={submitSearch}
-              returnKeyType="search"
-              placeholder="Search stores, categories or products"
-              placeholderTextColor="#7f857f"
-              className="flex-1 text-[14px] text-ink"
-            />
-            {query.length > 0 && (
-              <Pressable
-                onPress={() => {
-                  setQuery("");
-                  setLoading(true);
-                  load();
-                }}
-                hitSlop={10}
-              >
-                <Ionicons name="close-circle" size={18} color="#7f857f" />
-              </Pressable>
-            )}
-          </View>
-        </View>
-
-        <RevealScrollView
+        <StageScroll
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{ paddingBottom: 40 }}
           refreshControl={
@@ -174,7 +149,7 @@ export default function MarketplaceHubScreen() {
                   className={`flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 ${
                     active
                       ? "bg-primary border-primary"
-                      : "bg-white border-line"
+                      : "bg-tile border-transparent"
                   }`}
                 >
                   <Ionicons
@@ -253,9 +228,8 @@ export default function MarketplaceHubScreen() {
             )}
           </View>
           </SwipeArea>
-        </RevealScrollView>
-      </SafeAreaView>
-    </View>
+        </StageScroll>
+    </Stage>
   );
 }
 
@@ -266,7 +240,7 @@ function StoreChip({ store }: { store: StoreTeaser }) {
         tapLight();
         router.push(`/marketplace/store/${store.slug}` as Href);
       }}
-      className="w-44 rounded-3xl overflow-hidden border border-line bg-white"
+      className="w-44 rounded-3xl overflow-hidden bg-tile"
     >
       <View style={{ height: 84, backgroundColor: store.accent }}>
         {store.banner ? (

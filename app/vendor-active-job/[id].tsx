@@ -1,12 +1,5 @@
 import { useCallback, useState } from "react";
-import {
-  Linking,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Linking, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
@@ -20,10 +13,11 @@ import {
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
 import vendorsService from "@/api/services/vendors";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -141,21 +135,25 @@ export default function VendorActiveJobScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Job">
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
   if (!job) {
     return (
-      <SafeAreaView className="flex-1 bg-cream items-center justify-center px-8" edges={["top"]}>
+      <Stage title="Job">
+<View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-[15px] font-sans-bold text-ink">Job not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
-      </SafeAreaView>
+      </View>
+</Stage>
     );
   }
 
@@ -169,21 +167,14 @@ export default function VendorActiveJobScreen() {
   const escrowFunded = job.escrowStatus === "LOCKED";
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Job"
+      big="Your *job*"
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable onPress={() => router.back()} className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center">
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Job</Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }} showsVerticalScrollIndicator={false}>
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }} showsVerticalScrollIndicator={false}>
         {/* Customer */}
-        <View className="bg-white rounded-2xl p-3 flex-row items-center gap-3 border-line" style={{ borderWidth: 0.5 }}>
+        <View className="bg-tile rounded-2xl p-3 flex-row items-center gap-3">
           <PLAvatar initials={initialsOf(job.clientName)} size={44} tone="primary" />
           <View className="flex-1">
             <Text className="text-[14px] font-sans-bold text-ink">{job.clientName ?? "Client"}</Text>
@@ -209,8 +200,8 @@ export default function VendorActiveJobScreen() {
         {/* Your earnings — the vendor keeps 90%; PropertyLoop's 10% commission
             comes out of the job price. Shown plainly so the vendor understands
             why they receive ₦180 on a ₦200 job (never surprised at payout). */}
-        <View className="bg-white rounded-2xl px-4 py-3.5 mt-4 border-line" style={{ borderWidth: 0.5 }}>
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+        <View className="bg-tile rounded-2xl px-4 py-3.5 mt-4">
+          <Text className="text-[15px] font-sans-bold text-ink">
             Your earnings
           </Text>
           <View className="flex-row items-center justify-between mt-2.5">
@@ -247,7 +238,7 @@ export default function VendorActiveJobScreen() {
                   <View
                     style={{
                       width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center",
-                      backgroundColor: isDisputeNode ? DISPUTE : done ? PRIMARY : active ? "#ffffff" : "#f0f0f0",
+                      backgroundColor: isDisputeNode ? DISPUTE : done ? PRIMARY : active ? "#ffffff" : "#eceee9",
                       borderWidth: active && !isDisputeNode ? 2 : 0, borderColor: PRIMARY,
                     }}
                   >
@@ -260,7 +251,7 @@ export default function VendorActiveJobScreen() {
                     )}
                   </View>
                   {i < arr.length - 1 && (
-                    <View style={{ flex: 1, width: 2, backgroundColor: done ? PRIMARY : "#e1dcd3", marginVertical: 2, minHeight: 16 }} />
+                    <View style={{ flex: 1, width: 2, backgroundColor: done ? PRIMARY : "#e3e7df", marginVertical: 2, minHeight: 16 }} />
                   )}
                 </View>
                 <View className="flex-1 pb-4">
@@ -280,7 +271,7 @@ export default function VendorActiveJobScreen() {
         {canComplete && (
           <>
             <View className="flex-row items-baseline justify-between mt-2 mb-2">
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+              <Text className="text-[15px] font-sans-bold text-ink">
                 Photos of finished work
               </Text>
               <Text className="text-[11px] font-sans-semibold text-ink-3">{photos.length} added</Text>
@@ -293,7 +284,7 @@ export default function VendorActiveJobScreen() {
                     onPress={() => setPhotos((p) => p.filter((u) => u !== uri))}
                     className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white items-center justify-center"
                     hitSlop={6}
-                    style={{ borderWidth: 1, borderColor: "#e1dcd3" }}
+                    style={{ borderWidth: 1, borderColor: "#e3e7df" }}
                   >
                     <Ionicons name="close" size={10} color={INK_2} />
                   </Pressable>
@@ -303,14 +294,14 @@ export default function VendorActiveJobScreen() {
                 <Pressable
                   onPress={pickPhotos}
                   className="items-center justify-center"
-                  style={{ width: "23.5%", aspectRatio: 1, borderRadius: 10, borderWidth: 1.5, borderStyle: "dashed", borderColor: "#d3cdc1" }}
+                  style={{ width: "23.5%", aspectRatio: 1, borderRadius: 10, borderWidth: 1.5, borderStyle: "dashed", borderColor: "#cfd5ca" }}
                 >
                   <Ionicons name="add" size={18} color={INK_2} />
                 </Pressable>
               )}
             </View>
 
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-5 mb-2">
+            <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
               Note for customer
             </Text>
             <TextInput
@@ -320,7 +311,7 @@ export default function VendorActiveJobScreen() {
               textAlignVertical="top"
               placeholder="All done — a quick note about what you tackled."
               placeholderTextColor={INK_3}
-              className="bg-white border border-line rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
+              className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
               style={{ minHeight: 70 }}
             />
           </>
@@ -352,7 +343,7 @@ export default function VendorActiveJobScreen() {
             </Text>
           </View>
         ) : null}
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       <View
@@ -369,7 +360,7 @@ export default function VendorActiveJobScreen() {
               <Text className="text-white font-sans-bold text-[15px]">Start job</Text>
             </Pressable>
           ) : (
-            <View className="rounded-full items-center" style={{ paddingVertical: 13, backgroundColor: "#f0f0f0" }}>
+            <View className="rounded-full items-center" style={{ paddingVertical: 13, backgroundColor: "#eceee9" }}>
               <View className="flex-row items-center gap-2">
                 <Ionicons name="lock-closed" size={15} color={INK_2} />
                 <Text className="font-sans-bold text-[13.5px]" style={{ color: INK_2 }}>
@@ -406,6 +397,6 @@ export default function VendorActiveJobScreen() {
             : "Customer confirms → your share released from escrow"}
         </Text>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }

@@ -7,7 +7,7 @@ import {
 import { Alert } from "@/lib/dialog";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, type Edge } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import {
@@ -20,15 +20,14 @@ import {
   useHeaderTransform,
   stagger,
 } from "@/components/anim";
-import { useStaggeredEntrance } from "@/hooks/useStaggeredEntrance";
 import { useAuth } from "@/context/auth";
 import vendorsService, { type VendorStats } from "@/api/services/vendors";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
 import vendorServicesService from "@/api/services/vendorServices";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { LIME, LIME_INK, STAGE, STAGE_SOFT } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
-const PRIMARY_INK = "#134a2d";
-const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -62,6 +61,7 @@ function whenOf(iso?: string) {
  */
 export default function VendorDashboard({ embedded = false }: { embedded?: boolean }) {
   const { user } = useAuth();
+  const insets = useSafeAreaInsets();
   const { scrollOffset, handleScroll } = useHeaderTransform();
   const [stats, setStats] = useState<VendorStats | null>(null);
   const [jobs, setJobs] = useState<VendorJob[]>([]);
@@ -115,7 +115,8 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
   const processing = stats?.earnings.processing ?? 0;
   const isProcessing = withdrawable <= 0 && processing > 0;
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={embedded ? [] : (["top"] as Edge[])}>
+    <View className="flex-1 bg-cream">
+      <StageStatusBar />
       <RevealScrollView
         onScroll={handleScroll}
         scrollEventThrottle={16}
@@ -124,8 +125,17 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
       >
         {/* Top bar */}
         <Appear from="fade" delay={0}>
-          <View className="flex-row items-center justify-between px-5 pt-1">
-          <View className="flex-row items-center gap-2.5">
+          <View
+            className="flex-row items-center justify-between px-5"
+            style={{
+              backgroundColor: STAGE,
+              paddingTop: embedded ? 14 : insets.top + 14,
+              paddingBottom: 26,
+              borderBottomLeftRadius: 30,
+              borderBottomRightRadius: 30,
+            }}
+          >
+          <View className="flex-1 flex-row items-center gap-2.5 pr-3">
             <Pressable
               onPress={() => router.push("/(vendor-tabs)/profile" as Href)}
               hitSlop={6}
@@ -134,27 +144,34 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
             >
               <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={40} tone="primary" />
             </Pressable>
-            <View>
-              <Text className="text-[11px] font-sans-bold text-ink-3">Hi, {displayName(user?.name)}</Text>
-              <Text className="text-[16px] font-sans-bold text-ink">Your business at a glance</Text>
+            <View className="flex-1">
+              <Text className="text-[11px] font-sans-bold text-white/70">Hi, {displayName(user?.name)}</Text>
+              <Text
+                className="font-serif text-white"
+                style={{ fontSize: 22, lineHeight: 28, letterSpacing: -0.4 }}
+                numberOfLines={1}
+              >
+                Your <Text className="font-serif-italic" style={{ color: LIME }}>business</Text>
+              </Text>
             </View>
           </View>
           <View className="flex-row items-center gap-2">
             <Pressable
               onPress={toggleAvailable}
               className="flex-row items-center gap-1.5 px-2.5 py-1.5 rounded-full"
-              style={{ backgroundColor: available ? "#e3efe7" : "#f0f0f0" }}
+              style={{ backgroundColor: available ? LIME : STAGE_SOFT }}
             >
               <View style={{ width: 8, height: 8, borderRadius: 8, backgroundColor: available ? PRIMARY : INK_3 }} />
-              <Text className="text-[11px] font-sans-bold" style={{ color: available ? PRIMARY_INK : INK_2 }}>
+              <Text className="text-[11px] font-sans-bold" style={{ color: available ? LIME_INK : "#ffffff" }}>
                 {available ? "Available" : "Off"}
               </Text>
             </Pressable>
             <Pressable
               onPress={() => router.push("/notifications" as Href)}
-              className="w-10 h-10 rounded-full bg-cream-2 items-center justify-center"
+              className="w-10 h-10 rounded-full items-center justify-center"
+              style={{ backgroundColor: STAGE_SOFT }}
             >
-              <Ionicons name="notifications-outline" size={18} color={INK} />
+              <Ionicons name="notifications-outline" size={18} color="#ffffff" />
             </Pressable>
           </View>
           </View>
@@ -196,11 +213,11 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
 
         {/* Balance hero — available-to-withdraw front and centre */}
         <Appear delay={stagger(0, 200)} style={{ marginHorizontal: 16, marginTop: 16 }}>
-        <View className="rounded-2xl px-5 py-4" style={{ backgroundColor: INK }}>
+        <View className="rounded-2xl px-5 py-4" style={{ backgroundColor: "#0b1d13" }}>
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-1.5">
               <Ionicons name="wallet" size={13} color="#7ad296" />
-              <Text className="text-[11px] font-sans-bold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.7)" }}>
+              <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.7)" }}>
                 Available balance
               </Text>
             </View>
@@ -241,7 +258,7 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
           </Text>
           <View className="flex-row gap-3.5 mt-3.5">
             <View className="flex-1">
-              <Text className="text-[10px] font-sans-bold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.55)" }}>
                 In escrow
               </Text>
               <CountUp
@@ -253,7 +270,7 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
             </View>
             <View style={{ width: 1, backgroundColor: "rgba(255,255,255,0.12)" }} />
             <View className="flex-1">
-              <Text className="text-[10px] font-sans-bold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.55)" }}>
                 This month
               </Text>
               <CountUp
@@ -265,7 +282,7 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
             </View>
             <View style={{ width: 1, backgroundColor: "rgba(255,255,255,0.12)" }} />
             <View className="flex-1">
-              <Text className="text-[10px] font-sans-bold tracking-widest uppercase" style={{ color: "rgba(255,255,255,0.55)" }}>
+              <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.55)" }}>
                 Rating · jobs
               </Text>
               <View className="flex-row items-center gap-1 mt-0.5">
@@ -346,7 +363,7 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
           </>
         )}
       </RevealScrollView>
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -364,7 +381,7 @@ function VendorEmptyState({
   onPress: () => void;
 }) {
   return (
-    <View className="mx-4 mt-2 rounded-2xl bg-white p-4 border-line" style={{ borderWidth: 0.5 }}>
+    <View className="mx-4 mt-2 rounded-2xl bg-tile p-4">
       <View className="flex-row items-start gap-3">
         <View className="w-10 h-10 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
           <Ionicons name={icon} size={18} color={PRIMARY} />
@@ -414,7 +431,7 @@ function RequestCard({ job, onChanged }: { job: VendorJob; onChanged: () => void
             <Text className="text-[11px] font-sans-semibold text-ink-3">{whenOf(job.scheduledFor)}</Text>
           </View>
           <View className="px-2 py-0.5 rounded-full" style={{ backgroundColor: PRIMARY }}>
-            <Text className="text-[9.5px] font-sans-bold text-white tracking-widest uppercase">New</Text>
+            <Text className="text-[11px] font-sans-bold text-white">New</Text>
           </View>
         </View>
         <View className="flex-row items-baseline justify-between mt-2.5">
@@ -433,11 +450,11 @@ function RequestCard({ job, onChanged }: { job: VendorJob; onChanged: () => void
         )}
       </Pressable>
       {busy ? (
-        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : (
-        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <ActionBtn label="Decline" tone="ghost" onPress={() => act(() => vendorJobsService.decline(job.id), "Decline")} />
           <ActionBtn label="Details" tone="ghost" onPress={open} />
           <ActionBtn label="Accept" tone="primary" onPress={() => act(() => vendorJobsService.accept(job.id), "Accept")} />
@@ -454,7 +471,7 @@ function ActionBtn({ label, tone, onPress }: { label: string; tone: "ghost" | "p
     <Pressable
       onPress={onPress}
       className="flex-1 items-center justify-center active:opacity-80"
-      style={{ backgroundColor: bg, paddingVertical: 12, borderRightWidth: tone === "primary" ? 0 : 0.5, borderRightColor: "#ece6df" }}
+      style={{ backgroundColor: bg, paddingVertical: 12, borderRightWidth: tone === "primary" ? 0 : 0.5, borderRightColor: "#e3e7df" }}
     >
       <Text className="text-[13px] font-sans-bold" style={{ color: fg }}>{label}</Text>
     </Pressable>
@@ -467,18 +484,18 @@ function JobMini({ job }: { job: VendorJob }) {
     <PressableScale
       onPress={() => router.push(`/vendor-active-job/${job.id}` as Href)}
       activeScale={0.975}
-      className="flex-row items-center gap-3 p-3 bg-white rounded-2xl"
-      style={{ borderWidth: inProgress ? 1.5 : 0.5, borderColor: inProgress ? PRIMARY : "#e1dcd3" }}
+      className="flex-row items-center gap-3 p-3 bg-tile rounded-2xl"
+      style={{ borderWidth: inProgress ? 1.5 : 0.5, borderColor: inProgress ? PRIMARY : "transparent" }}
     >
       <Text className="font-serif text-ink text-center" style={{ fontSize: 15, letterSpacing: -0.3, width: 52 }}>
         {timeOf(job.scheduledFor)}
       </Text>
-      <View style={{ width: 1, alignSelf: "stretch", backgroundColor: "#e1dcd3" }} />
+      <View style={{ width: 1, alignSelf: "stretch", backgroundColor: "#e3e7df" }} />
       <View className="flex-1">
         <Text className="text-[13.5px] font-sans-bold text-ink" numberOfLines={1}>{job.clientName ?? job.title}</Text>
         <Text className="text-[11.5px] text-ink-3" numberOfLines={1}>{job.address ?? job.title}</Text>
       </View>
-      <View className="px-2.5 py-1 rounded-full" style={{ backgroundColor: inProgress ? PRIMARY : "#f0f0f0" }}>
+      <View className="px-2.5 py-1 rounded-full" style={{ backgroundColor: inProgress ? PRIMARY : "#eceee9" }}>
         <Text className="text-[11px] font-sans-bold" style={{ color: inProgress ? "#ffffff" : INK_2 }}>
           {inProgress ? "In progress" : "Open"}
         </Text>

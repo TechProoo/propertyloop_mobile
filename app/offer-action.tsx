@@ -9,9 +9,9 @@ import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import offersService, { type Offer } from "@/api/services/offers";
 import { useAuth } from "@/context/auth";
+import { Stage } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -80,16 +80,18 @@ export default function OfferActionScreen() {
 
   if (!offer) {
     return (
-      <SafeAreaView className="flex-1 bg-cream items-center justify-center px-8" edges={["top", "bottom"]}>
+      <Stage title="Offer" slim close>
+        <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-[15px] font-sans-bold text-ink">Offer not found</Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
-      </SafeAreaView>
+        </View>
+      </Stage>
     );
   }
 
@@ -118,25 +120,15 @@ export default function OfferActionScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top", "bottom"]}>
+    <Stage
+      title="Counter offer"
+      big="Make your *counter*"
+      body={`${otherParty} is at ${theirCounter} for ${offer.listing?.title ?? "this property"}.`}
+      close
+      bottom
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Drag handle */}
-      <View className="items-center pt-2 pb-1">
-        <View style={{ width: 38, height: 4, borderRadius: 2, backgroundColor: "#d3cdc1" }} />
-      </View>
-
-      <View className="px-5 pt-3">
-        <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">
-          Counter offer
-        </Text>
-        <Text className="text-[14px] font-sans-bold text-ink mt-1.5">
-          {offer.listing?.title ?? "Property"}
-        </Text>
-        <Text className="text-[11.5px] text-ink-3 mt-0.5">
-          {otherParty} is at {theirCounter}
-        </Text>
-
+      <View className="px-5 pt-1">
         {/* Counter input */}
         <View
           className="mt-5 bg-cream-2 rounded-2xl px-4 py-4 flex-row items-baseline gap-1.5"
@@ -160,8 +152,7 @@ export default function OfferActionScreen() {
         <View className="flex-row gap-2 mt-3">
           <Pressable
             onPress={() => setCounter(fmt(String(offer.currentAmountNaira)))}
-            className="px-3.5 py-2 rounded-full bg-white border-line active:opacity-80"
-            style={{ borderWidth: 1 }}
+            className="px-3.5 py-2 rounded-full bg-tile active:opacity-80"
           >
             <Text className="text-[12px] font-sans-bold text-ink-2">
               Match {theirCounter}
@@ -169,15 +160,14 @@ export default function OfferActionScreen() {
           </Pressable>
           <Pressable
             onPress={() => setCounter(fmt(String(counterAmount + 1_000_000)))}
-            className="px-3.5 py-2 rounded-full bg-white border-line active:opacity-80"
-            style={{ borderWidth: 1 }}
+            className="px-3.5 py-2 rounded-full bg-tile active:opacity-80"
           >
             <Text className="text-[12px] font-sans-bold text-ink-2">+₦1M</Text>
           </Pressable>
         </View>
 
         {/* Ladder */}
-        <View className="mt-4 bg-white rounded-2xl px-4 py-3 border-line" style={{ borderWidth: 0.5 }}>
+        <View className="mt-4 bg-tile rounded-2xl px-4 py-3">
           <LadderRow label="Asking" value={offer.listing?.priceLabel ?? "—"} />
           <LadderRow label="On the table" value={theirCounter} />
           <LadderRow label="Your counter" value={`₦${counter || "0"}`} highlight />
@@ -253,7 +243,7 @@ export default function OfferActionScreen() {
           </Text>
         </View>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -273,7 +263,7 @@ function LadderRow({
   return (
     <View
       className="flex-row items-center justify-between py-2"
-      style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#ece6df" }}
+      style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
     >
       <Text className="text-[11.5px] font-sans-semibold text-ink-3">{label}</Text>
       <Text

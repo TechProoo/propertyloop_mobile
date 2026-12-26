@@ -1,25 +1,17 @@
 import { useEffect, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router } from "expo-router";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
 import usersService from "@/api/services/users";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
 function initialsOf(name?: string | null) {
@@ -140,31 +132,21 @@ export default function EditProfileScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Edit profile"
+      big="Your *profile*"
+      right={<Pressable onPress={onSave} hitSlop={8} disabled={saving}>
+            <Text className="text-[13px] font-sans-bold text-[#a3e635]">
+              {saving ? "Saving…" : "Save"}
+            </Text>
+          </Pressable>}
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-          <Pressable
-            onPress={() => router.back()}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name="chevron-back" size={18} color={INK_2} />
-          </Pressable>
-          <Text className="text-[15px] font-sans-bold text-ink">
-            Edit profile
-          </Text>
-          <Pressable onPress={onSave} hitSlop={8} disabled={saving}>
-            <Text className="text-[13px] font-sans-bold text-primary">
-              {saving ? "Saving…" : "Save"}
-            </Text>
-          </Pressable>
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
@@ -188,7 +170,7 @@ export default function EditProfileScreen() {
                 <Ionicons name="camera" size={15} color="#ffffff" />
               </View>
             </Pressable>
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-3">
+            <Text className="text-[15px] font-sans-bold text-ink mt-3">
               Profile photo
             </Text>
           </View>
@@ -197,7 +179,7 @@ export default function EditProfileScreen() {
           <View className="mt-6 gap-4">
             <Field label="Full name" value={name} onChangeValue={setName} autoCapitalize="words" />
             <View>
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-1.5">
+              <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
                 Email
               </Text>
               <View className="bg-cream-2 border border-line rounded-2xl px-4 py-3.5">
@@ -208,7 +190,7 @@ export default function EditProfileScreen() {
             <Field label="Location" value={location} onChangeValue={setLocation} placeholder="e.g. Lekki, Lagos" autoCapitalize="words" />
 
             <View>
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-1.5">
+              <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
                 About you · optional
               </Text>
               <TextInput
@@ -218,7 +200,7 @@ export default function EditProfileScreen() {
                 textAlignVertical="top"
                 placeholder="A short intro — what you're looking for, when you'd like to move."
                 placeholderTextColor={INK_3}
-                className="bg-white border border-line rounded-2xl px-4 py-3 text-ink text-[14px]"
+                className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px]"
                 style={{ minHeight: 100 }}
               />
               <Text className="text-[11px] text-ink-3 mt-1.5">
@@ -226,7 +208,7 @@ export default function EditProfileScreen() {
               </Text>
             </View>
           </View>
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky CTA */}
         <View
@@ -245,7 +227,7 @@ export default function EditProfileScreen() {
           </Pressable>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -258,14 +240,14 @@ type FieldProps = {
 function Field({ label, value, onChangeValue, ...rest }: FieldProps) {
   return (
     <View>
-      <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-1.5">
+      <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
         {label}
       </Text>
       <TextInput
         value={value}
         onChangeText={onChangeValue}
         placeholderTextColor={INK_3}
-        className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px]"
+        className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px]"
         {...rest}
       />
     </View>

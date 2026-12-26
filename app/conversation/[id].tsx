@@ -31,14 +31,16 @@ import messagesService, {
   type Message,
 } from "@/api/services/messages";
 import { getChatSocket } from "@/api/socket";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { LIME, STAGE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
-const CREAM_2 = "#efeae1";
+const LINE = "#e3e7df";
+const CREAM_2 = "#eceee9";
 const ONLINE = "#34c759";
 const READ_TICK = "#9be8b7"; // read ✓✓ on the green bubble
 
@@ -577,26 +579,33 @@ export default function ConversationScreen() {
           : 0) + 10;
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <SafeAreaView className="flex-1" style={{ backgroundColor: STAGE }} edges={["top"]}>
+      <StageStatusBar />
       <Stack.Screen options={{ headerShown: false }} />
-      <KeyboardAvoidingView behavior="padding" className="flex-1">
+      <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: "#ffffff" }}>
         {/* Header */}
         <View
-          className="flex-row items-center gap-2.5 px-4 pt-1 pb-3 bg-cream"
-          style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}
+          className="flex-row items-center gap-2.5 px-4 pt-2 pb-4"
+          style={{
+            backgroundColor: STAGE,
+            borderBottomLeftRadius: 26,
+            borderBottomRightRadius: 26,
+          }}
         >
           <PressableScale
             onPress={() => router.back()}
             activeScale={0.85}
             hitSlop={6}
             style={{
-              width: 36,
-              height: 36,
+              width: 42,
+              height: 42,
+              borderRadius: 21,
+              backgroundColor: STAGE_SOFT,
               alignItems: "center",
               justifyContent: "center",
             }}
           >
-            <Ionicons name="chevron-back" size={22} color={INK} />
+            <Ionicons name="chevron-back" size={18} color="#ffffff" />
           </PressableScale>
           <View>
             {conv?.avatar ? (
@@ -620,7 +629,7 @@ export default function ConversationScreen() {
                   borderRadius: 7,
                   backgroundColor: otherOnline ? ONLINE : "#b9b3a8",
                   borderWidth: 2.5,
-                  borderColor: "#fffbf4",
+                  borderColor: STAGE,
                 }}
               />
             )}
@@ -628,13 +637,13 @@ export default function ConversationScreen() {
           <View className="flex-1">
             <View className="flex-row items-center gap-1">
               <Text
-                className="text-[15px] font-sans-bold text-ink"
+                className="text-[15px] font-sans-bold text-white"
                 numberOfLines={1}
               >
                 {title}
               </Text>
               {conv?.role === "AGENT" || conv?.role === "VENDOR" ? (
-                <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />
+                <Ionicons name="shield-checkmark" size={13} color={LIME} />
               ) : null}
             </View>
             {subtitle ? (
@@ -642,10 +651,10 @@ export default function ConversationScreen() {
                 className="text-[11.5px] font-sans-semibold mt-0.5"
                 style={{
                   color: otherTyping
-                    ? PRIMARY
+                    ? LIME
                     : otherOnline
-                      ? ONLINE
-                      : INK_3,
+                      ? LIME
+                      : STAGE_TEXT_2,
                 }}
               >
                 {subtitle}
@@ -658,15 +667,17 @@ export default function ConversationScreen() {
               activeScale={0.85}
               hitSlop={8}
               style={{
-                width: 36,
-                height: 36,
+                width: 42,
+                height: 42,
+                borderRadius: 21,
+                backgroundColor: STAGE_SOFT,
                 alignItems: "center",
                 justifyContent: "center",
               }}
               accessibilityRole="button"
               accessibilityLabel="Report or block"
             >
-              <Ionicons name="ellipsis-horizontal" size={20} color={INK_3} />
+              <Ionicons name="ellipsis-horizontal" size={18} color="#ffffff" />
             </PressableScale>
           ) : null}
         </View>
@@ -860,7 +871,7 @@ export default function ConversationScreen() {
                     width: 20,
                     height: 20,
                     borderRadius: 10,
-                    backgroundColor: INK,
+                    backgroundColor: "#0b1d13",
                     alignItems: "center",
                     justifyContent: "center",
                   }}
@@ -879,7 +890,7 @@ export default function ConversationScreen() {
                   borderRadius: 12,
                   borderWidth: 1.5,
                   borderStyle: "dashed",
-                  borderColor: "#d3cdc1",
+                  borderColor: "#cfd5ca",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -921,9 +932,7 @@ export default function ConversationScreen() {
             className="flex-1 rounded-3xl px-4 py-2.5"
             style={{
               maxHeight: 120,
-              backgroundColor: "#ffffff",
-              borderWidth: 1,
-              borderColor: "#ece6df",
+              backgroundColor: "#f1f4ee",
             }}
           >
             <TextInput

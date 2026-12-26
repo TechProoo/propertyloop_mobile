@@ -2,21 +2,18 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   AppState,
-  Image,
   Pressable,
-  ScrollView,
   Text,
   View,
 } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
-import { StatusBar } from "expo-status-bar";
 import { Redirect, router, useFocusEffect, type Href } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
-import { SafeAreaView } from "react-native-safe-area-context";
 import agentsService, { type AgentSubscription } from "@/api/services/agents";
 import { useAuth } from "@/context/auth";
 import { Alert } from "@/lib/dialog";
+import { Stage, StageButton, StageScroll } from "@/components/stage/Stage";
 
 const RETURN_URL = "propertyloopmobile://agent-billing";
 const INK = "#172b22";
@@ -140,7 +137,7 @@ export default function AgentBillingScreen() {
     router.replace("/welcome" as Href);
   }
 
-  const amount = ((subscription?.amountKobo ?? 5_000_000) / 100).toLocaleString(
+  const amount = ((subscription?.amountKobo ?? 500_000) / 100).toLocaleString(
     "en-NG",
   );
   const renewalOff = active && subscription?.status === "CANCELLED";
@@ -158,44 +155,17 @@ export default function AgentBillingScreen() {
   const settings = () => router.push("/settings" as Href);
 
   return (
-    <SafeAreaView className="flex-1 bg-[#f3f5ee]">
-      <StatusBar style="dark" />
-      <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1,
-          paddingHorizontal: 20,
-          paddingBottom: 28,
-        }}
-      >
+    <Stage
+      title="Agent subscription"
+      body="One subscription gives you agent access on the app and website."
+      noBack
+      bottom
+      aside={
+        <StageButton icon="settings-outline" label="Account settings" onPress={() => (busy ? undefined : settings())} />
+      }
+    >
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 28 }}>
         <View className="mx-auto w-full max-w-[500px]">
-          <View className="mb-6 flex-row items-center justify-between border-b border-[#dce5db] pb-3 pt-1">
-            <Image
-              source={require("../assets/images/logo.png")}
-              accessibilityLabel="PropertyLoop"
-              style={{ width: 114, height: 48 }}
-              resizeMode="contain"
-            />
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Account settings"
-              disabled={busy}
-              onPress={settings}
-              className="h-11 w-11 items-center justify-center rounded-full border border-[#dce5db] bg-[#fcfdf9] active:bg-[#e6eee3]"
-            >
-              <Ionicons name="settings-outline" size={19} color={GREEN} />
-            </Pressable>
-          </View>
-
-          <Text
-            accessibilityRole="header"
-            className="font-sans-bold text-[30px] leading-9 tracking-tight text-[#172b22]"
-          >
-            Agent subscription
-          </Text>
-          <Text className="mb-5 mt-1.5 font-sans text-[14px] leading-5 text-[#53645b]">
-            One subscription gives you agent access on the app and website.
-          </Text>
-
           <LinearGradient
             colors={["#285941", "#143b2d"]}
             start={{ x: 1, y: 0 }}
@@ -229,7 +199,7 @@ export default function AgentBillingScreen() {
               accessibilityRole="button"
               accessibilityState={{ disabled: busy || !subscription, busy }}
               disabled={busy || !subscription}
-              className="min-h-[50px] flex-row items-center justify-between gap-3 rounded-xl bg-[#ebf3d9] px-4 py-3 active:bg-[#f7faee] disabled:opacity-70"
+              className="min-h-[50px] flex-row items-center justify-between gap-3 rounded-xl bg-[#a3e635] px-4 py-3 active:opacity-80 disabled:opacity-70"
               onPress={
                 active
                   ? () => router.replace("/(agent-tabs)" as Href)
@@ -269,7 +239,7 @@ export default function AgentBillingScreen() {
             </View>
           ) : null}
 
-          <View className="mt-4 rounded-2xl border border-[#dce5db] bg-[#fcfdf9] px-4 py-3.5">
+          <View className="mt-4 rounded-2xl bg-tile px-4 py-3.5">
             <Text
               accessibilityRole="header"
               className="mb-1 font-sans-bold text-[15px] text-[#172b22]"
@@ -311,8 +281,8 @@ export default function AgentBillingScreen() {
             />
           </View>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 

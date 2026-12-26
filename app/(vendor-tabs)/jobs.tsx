@@ -7,21 +7,20 @@ import {
 import { Alert } from "@/lib/dialog";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import vendorJobsService, {
   type JobStatus,
   type VendorJob,
 } from "@/api/services/vendorJobs";
-import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StageTabs } from "@/components/stage/StageTabs";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
 
 const TABS = [
   { id: "upcoming", label: "Upcoming" },
@@ -87,44 +86,28 @@ export default function VendorJobsScreen() {
   const at = TABS.findIndex((t) => t.id === tab);
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <View className="px-5 pt-1">
-        <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">
-          Schedule
-        </Text>
-        <Text className="font-serif text-ink mt-1" style={{ fontSize: 28, letterSpacing: -0.6, lineHeight: 30 }}>
-          Your <Text className="font-serif-italic">jobs</Text>
-        </Text>
-      </View>
-
-      <View className="mt-3.5" style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}>
-        <SideScrollView at={at / (TABS.length - 1)} showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 18 }}>
-          {TABS.map((t) => {
-            const on = tab === t.id;
-            return (
-              <Pressable
-                key={t.id}
-                onPress={() => setTab(t.id)}
-                style={{ paddingBottom: 12, paddingTop: 4, borderBottomWidth: on ? 2 : 0, borderBottomColor: "#1a2120" }}
-              >
-                <Text className={`text-[12.5px] ${on ? "font-sans-bold text-ink" : "font-sans-semibold text-ink-3"}`}>
-                  {t.label} · {counts[t.id]}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </SideScrollView>
-      </View>
-
+    <Stage
+      title="Jobs"
+      big="Your *jobs*"
+      noBack
+      fixed
+      extra={
+        <StageTabs
+          tabs={TABS.map((t) => ({ ...t, count: counts[t.id] }))}
+          value={tab}
+          onChange={setTab}
+        />
+      }
+    >
       <SwipeArea index={at} count={TABS.length} onChange={(i) => setTab(TABS[i].id)} style={{ flex: 1 }}>
       {loading ? (
         <View className="py-16 items-center">
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : (
-        <TabScrollView contentContainerStyle={{ padding: 16, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
+        <StageScroll contentContainerStyle={{ padding: 16, paddingBottom: 24 }} showsVerticalScrollIndicator={false}>
           {filtered.length === 0 ? (
-            <View className="bg-white rounded-2xl py-12 items-center border-line" style={{ borderWidth: 0.5 }}>
+            <View className="bg-tile rounded-2xl py-12 items-center">
               <Ionicons name="calendar-outline" size={26} color={INK_3} />
               <Text className="text-[13px] font-sans-bold text-ink mt-2">Nothing here</Text>
               <Text className="text-[11.5px] text-ink-3 mt-1">No {tab} jobs right now.</Text>
@@ -136,10 +119,10 @@ export default function VendorJobsScreen() {
               ))}
             </View>
           )}
-        </TabScrollView>
+        </StageScroll>
       )}
       </SwipeArea>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -164,10 +147,10 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
 
   return (
     <View
-      className="bg-white rounded-2xl overflow-hidden"
+      className="bg-tile rounded-2xl overflow-hidden"
       style={{
-        borderWidth: disputed || highlight ? 1.5 : 0.5,
-        borderColor: disputed ? "#e4a87e" : highlight ? PRIMARY : "#e1dcd3",
+        borderWidth: 1.5,
+        borderColor: disputed ? "#e4a87e" : highlight ? PRIMARY : "transparent",
       }}
     >
       <Pressable onPress={open} className="flex-row gap-3 p-3 active:opacity-90">
@@ -182,7 +165,7 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
           {disputed && (
             <View className="flex-row items-center gap-1 mt-1.5 self-start px-2 py-0.5 rounded-full" style={{ backgroundColor: "#f6dcc6" }}>
               <Ionicons name="alert-circle" size={11} color="#c05a1f" />
-              <Text className="text-[10px] font-sans-bold tracking-wide uppercase" style={{ color: "#7a3a13" }}>
+              <Text className="text-[11px] font-sans-bold" style={{ color: "#7a3a13" }}>
                 Under dispute · payment held
               </Text>
             </View>
@@ -202,28 +185,28 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
       </Pressable>
 
       {busy ? (
-        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : job.status === "PENDING" ? (
-        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <ActionBtn label="Decline" tone="ghost" onPress={() => act(() => vendorJobsService.decline(job.id), "Decline")} />
           <ActionBtn label="Accept" tone="primary" onPress={() => act(() => vendorJobsService.accept(job.id), "Accept")} />
         </View>
       ) : job.status === "ACCEPTED" ? (
-        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <ActionBtn label="Details" tone="ghost" onPress={open} />
           <ActionBtn label="Start job" tone="primary" onPress={() => act(() => vendorJobsService.start(job.id), "Start")} />
         </View>
       ) : job.status === "IN_PROGRESS" ? (
-        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+        <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <ActionBtn label="Mark complete" tone="primary" onPress={open} />
         </View>
       ) : disputed ? (
         <Pressable
           onPress={open}
           className="items-center justify-center active:opacity-80"
-          style={{ backgroundColor: "#c05a1f", paddingVertical: 11, borderTopWidth: 0.5, borderTopColor: "#ece6df" }}
+          style={{ backgroundColor: "#c05a1f", paddingVertical: 11, borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
         >
           <Text className="text-[12.5px] font-sans-bold text-white">Respond to dispute</Text>
         </Pressable>
@@ -239,7 +222,7 @@ function ActionBtn({ label, tone, onPress }: { label: string; tone: "ghost" | "p
     <Pressable
       onPress={onPress}
       className="flex-1 items-center justify-center active:opacity-80"
-      style={{ backgroundColor: bg, paddingVertical: 11, borderRightWidth: tone === "primary" ? 0 : 0.5, borderRightColor: "#ece6df" }}
+      style={{ backgroundColor: bg, paddingVertical: 11, borderRightWidth: tone === "primary" ? 0 : 0.5, borderRightColor: "#e3e7df" }}
     >
       <Text className="text-[12.5px] font-sans-bold" style={{ color: fg }}>{label}</Text>
     </Pressable>

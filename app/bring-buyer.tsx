@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { Text, TextInput, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { Appear, PressableScale } from "@/components/anim";
 import { Alert } from "@/lib/dialog";
 import partnersService from "@/api/services/partners";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StageDone } from "@/components/stage/StageDone";
+import { LIME, LIME_INK } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
 const GOLD = "#b9842c";
 
 /** 11 local digits (08031234567) or +234 followed by 10. */
@@ -71,68 +71,41 @@ export default function BringBuyer() {
 
   if (done) {
     return (
-      <SafeAreaView className="flex-1" style={{ backgroundColor: "#f5f7f5" }}>
-        <View className="flex-1 items-center justify-center px-6">
-          <Appear from="fade">
-            <View className="items-center">
-              <View
-                className="w-20 h-20 rounded-full items-center justify-center mb-5"
-                style={{ backgroundColor: "#e3efe7" }}
-              >
-                <Ionicons name="checkmark" size={40} color={PRIMARY} />
-              </View>
-              <Text
-                className="font-serif text-center"
-                style={{ fontSize: 24, color: INK, letterSpacing: -0.4 }}
-              >
-                {done.duplicate ? "Already recorded" : "Buyer recorded"}
-              </Text>
-              <Text
-                className="text-[13.5px] text-center mt-2.5"
-                style={{ color: INK_2, lineHeight: 20 }}
-              >
-                {done.duplicate
-                  ? `You had already introduced ${name.trim()} to this property. The original introduction still stands — you have not lost it, and nobody has taken it.`
-                  : `${name.trim()} is now on record as your introduction. If this sale closes, the commission is attributed to you.`}
-              </Text>
-
-              <PressableScale
-                onPress={() => router.back()}
-                className="rounded-2xl mt-7 px-7 py-3.5"
-                style={{ backgroundColor: PRIMARY }}
-              >
-                <Text className="text-white font-sans-bold text-[14px]">
-                  Back to stock
-                </Text>
-              </PressableScale>
-            </View>
-          </Appear>
-        </View>
-      </SafeAreaView>
+      <StageDone
+        title={done.duplicate ? "Already *recorded*" : "Buyer *recorded*"}
+        body={
+          done.duplicate
+            ? `You had already introduced ${name.trim()} to this property. The original introduction still stands — you have not lost it, and nobody has taken it.`
+            : `${name.trim()} is now on record as your introduction. If this sale closes, the commission is attributed to you.`
+        }
+      >
+        <PressableScale
+          onPress={() => router.back()}
+          style={{
+            marginTop: 28,
+            height: 56,
+            borderRadius: 28,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: LIME,
+          }}
+          accessibilityRole="button"
+        >
+          <Text className="text-[15.5px] font-sans-bold" style={{ color: LIME_INK }}>
+            Back to stock
+          </Text>
+        </PressableScale>
+      </StageDone>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1" style={{ backgroundColor: "#f5f7f5" }}>
-      {/* Header */}
-      <View
-        className="flex-row items-center gap-2 px-4 py-3"
-        style={{ borderBottomWidth: 1, borderBottomColor: LINE }}
-      >
-        <Pressable
-          onPress={() => router.back()}
-          hitSlop={10}
-          className="w-9 h-9 rounded-full items-center justify-center"
-          style={{ backgroundColor: "#ffffff" }}
-        >
-          <Ionicons name="chevron-back" size={20} color={INK} />
-        </Pressable>
-        <Text className="font-sans-bold text-[16px]" style={{ color: INK }}>
-          Bring a buyer
-        </Text>
-      </View>
-
-      <ScrollView
+    <Stage
+      title="Bring a buyer"
+      big="Bring a *buyer*"
+      bottom
+    >
+      <StageScroll
         contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
         keyboardShouldPersistTaps="handled"
       >
@@ -144,7 +117,7 @@ export default function BringBuyer() {
               style={{ backgroundColor: PRIMARY_INK }}
             >
               <Text
-                className="text-[10px] font-sans-bold tracking-widest uppercase"
+                className="text-[11px] font-sans-bold"
                 style={{ color: "#fcd34d" }}
               >
                 PropertyLoop stock
@@ -242,8 +215,8 @@ export default function BringBuyer() {
             {submitting ? "Recording…" : "Record this introduction"}
           </Text>
         </PressableScale>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
@@ -264,7 +237,7 @@ function Field({
     <View className="mb-4">
       <View className="flex-row items-center gap-1.5 mb-1.5">
         <Text
-          className="text-[11px] font-sans-bold tracking-wider uppercase"
+          className="text-[11px] font-sans-bold"
           style={{ color: INK_3 }}
         >
           {label}
@@ -309,10 +282,10 @@ function Input({
       keyboardType={keyboardType ?? "default"}
       autoCapitalize={keyboardType === "email-address" ? "none" : "words"}
       multiline={multiline}
-      className="bg-white rounded-2xl px-4 text-[14px]"
+      className="bg-tile rounded-2xl px-4 text-[14px]"
       style={{
         borderWidth: 1,
-        borderColor: invalid ? "#d99a8e" : LINE,
+        borderColor: invalid ? "#d99a8e" : "transparent",
         color: INK,
         paddingVertical: multiline ? 12 : 13,
         minHeight: multiline ? 88 : undefined,

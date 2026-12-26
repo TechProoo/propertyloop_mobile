@@ -13,11 +13,12 @@ import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import rentalsService from "@/api/services/rentals";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -118,35 +119,26 @@ export default function RentalApplicationScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Apply to rent">
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Apply to rent"
+      big="Apply to *rent*"
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        {/* Top bar */}
-        <View className="flex-row items-center gap-2.5 px-5 pt-3 pb-3">
-          <Pressable
-            onPress={() => router.back()}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name="chevron-back" size={18} color={INK_2} />
-          </Pressable>
-          <Text className="flex-1 text-center text-[15px] font-sans-bold text-ink">
-            Apply to rent
-          </Text>
-          <View style={{ width: 36 }} />
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 150 }}
           showsVerticalScrollIndicator={false}
         >
@@ -176,8 +168,7 @@ export default function RentalApplicationScreen() {
                 <Pressable
                   key={opt}
                   onPress={() => setLease(opt)}
-                  className={`px-4 py-2.5 rounded-full ${on ? "bg-ink" : "bg-white"}`}
-                  style={{ borderWidth: on ? 0 : 1, borderColor: "#e1dcd3" }}
+                  className={`px-4 py-2.5 rounded-full ${on ? "bg-stage" : "bg-tile"}`}
                 >
                   <Text
                     className="text-[13px] font-sans-bold"
@@ -203,11 +194,11 @@ export default function RentalApplicationScreen() {
                 <Pressable
                   key={d.toISOString()}
                   onPress={() => setDateIdx(i)}
-                  className={`rounded-2xl items-center border-line ${on ? "bg-ink" : "bg-white"}`}
-                  style={{ width: 60, paddingVertical: 9, borderWidth: on ? 0 : 1 }}
+                  className={`rounded-2xl items-center ${on ? "bg-stage" : "bg-tile"}`}
+                  style={{ width: 60, paddingVertical: 9 }}
                 >
                   <Text
-                    className={`text-[10px] font-sans-bold tracking-wider uppercase ${on ? "text-white/70" : "text-ink/60"}`}
+                    className={`text-[11px] font-sans-bold ${on ?"text-white/70" : "text-ink/60"}`}
                   >
                     {MONTHS[d.getMonth()]}
                   </Text>
@@ -225,14 +216,13 @@ export default function RentalApplicationScreen() {
           {/* Cost breakdown */}
           <SectionLabel className="mt-5">Move-in costs</SectionLabel>
           <View
-            className="mt-2 bg-white rounded-2xl px-4 py-3.5 border-line"
-            style={{ borderWidth: 0.5 }}
+            className="mt-2 bg-tile rounded-2xl px-4 py-3.5"
           >
             <PriceLine label="Annual rent (deposit)" value={naira(deposit)} />
             <PriceLine label="Agency fee (10%)" value={naira(agencyFee)} />
             <PriceLine label="Legal fee (10%)" value={naira(legalFee)} />
             <PriceLine label="Service fee (5%)" value={naira(serviceFee)} />
-            <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e1dcd3" }} />
+            <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
             <View className="flex-row items-baseline justify-between">
               <Text className="text-[14px] font-sans-bold text-ink">Total · NGN</Text>
               <Text className="font-serif text-ink" style={{ fontSize: 22, letterSpacing: -0.4 }}>
@@ -250,7 +240,7 @@ export default function RentalApplicationScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-white border border-line rounded-2xl px-3.5 py-3.5 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-3.5 py-3.5 text-ink text-[15px] mt-2"
               />
             </>
           )}
@@ -265,13 +255,13 @@ export default function RentalApplicationScreen() {
               landlord contacts you directly.
             </Text>
           </View>
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky CTA */}
         <View
           className="absolute left-0 right-0 bottom-0 border-line"
           style={{
-            backgroundColor: "rgba(245,240,235,0.96)",
+            backgroundColor: "rgba(255,255,255,0.97)",
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
             paddingTop: 14,
@@ -293,7 +283,7 @@ export default function RentalApplicationScreen() {
           </Text>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -306,7 +296,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase ${className ?? ""}`}
+      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
     >
       {children}
     </Text>

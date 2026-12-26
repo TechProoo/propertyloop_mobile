@@ -1,20 +1,15 @@
 import { useEffect, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import offersService, {
   type PropertyPurchase,
   type PurchaseStep,
 } from "@/api/services/offers";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -56,16 +51,19 @@ export default function PurchaseProgressScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Your purchase">
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
 
   if (!purchase) {
     return (
-      <SafeAreaView className="flex-1 bg-cream items-center justify-center px-8" edges={["top"]}>
+      <Stage title="Your purchase">
+<View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="home-outline" size={36} color={INK_3} />
         <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
@@ -76,11 +74,12 @@ export default function PurchaseProgressScreen() {
         </Text>
         <Pressable
           onPress={() => router.replace("/offers" as Href)}
-          className="mt-5 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Your offers</Text>
         </Pressable>
-      </SafeAreaView>
+      </View>
+</Stage>
     );
   }
 
@@ -92,30 +91,21 @@ export default function PurchaseProgressScreen() {
   const progressPct = totalSteps ? doneCount / totalSteps : 0;
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Your purchase"
+      right={<Pressable onPress={() => router.push("/help" as Href)} hitSlop={8}>
+          <Text className="text-[13px] font-sans-bold text-[#a3e635]">Help</Text>
+        </Pressable>}
+      big={`Step *${Math.max(1, stepNumber)} of ${totalSteps}*`}
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Pressable onPress={() => router.push("/help" as Href)} hitSlop={8}>
-          <Text className="text-[13px] font-sans-bold text-primary">Help</Text>
-        </Pressable>
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Property header */}
         <View
-          className="flex-row gap-3 p-3 bg-white rounded-2xl items-center border-line"
-          style={{ borderWidth: 0.5 }}
+          className="flex-row gap-3 p-3 bg-tile rounded-2xl items-center"
         >
           <Image
             source={purchase.listing?.coverImage}
@@ -123,7 +113,7 @@ export default function PurchaseProgressScreen() {
             contentFit="cover"
           />
           <View className="flex-1">
-            <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">
+            <Text className="text-[12.5px] font-sans-bold text-primary">
               {purchase.status === "COMPLETED" ? "Completed" : "In progress"}
             </Text>
             <Text className="text-[14px] font-sans-bold text-ink mt-0.5" numberOfLines={1}>
@@ -136,15 +126,7 @@ export default function PurchaseProgressScreen() {
         </View>
 
         {/* Step headline */}
-        <Text
-          className="font-serif text-ink mt-6"
-          style={{ fontSize: 28, lineHeight: 30, letterSpacing: -0.6 }}
-        >
-          Step{" "}
-          <Text className="font-serif-italic">
-            {Math.max(1, stepNumber)} of {totalSteps}
-          </Text>
-        </Text>
+        
         {activeStep && (
           <Text className="text-[13.5px] text-ink-2 mt-1 leading-5">
             {activeStep.detail}
@@ -177,12 +159,11 @@ export default function PurchaseProgressScreen() {
         {/* Team */}
         {purchase.agent && (
           <>
-            <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase mt-6 mb-2.5">
+            <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2.5">
               Your agent
             </Text>
             <View
-              className="flex-row items-center gap-3 p-3 bg-white rounded-2xl border-line"
-              style={{ borderWidth: 0.5 }}
+              className="flex-row items-center gap-3 p-3 bg-tile rounded-2xl"
             >
               <PLAvatar initials={initialsOf(purchase.agent.name)} size={38} tone="primary" />
               <View className="flex-1">
@@ -204,8 +185,8 @@ export default function PurchaseProgressScreen() {
             </View>
           </>
         )}
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
@@ -221,7 +202,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
         borderRadius: 16,
         alignItems: "center",
         justifyContent: "center",
-        backgroundColor: done ? PRIMARY : active ? "#ffffff" : "#f0f0f0",
+        backgroundColor: done ? PRIMARY : active ? "#ffffff" : "#eceee9",
         borderWidth: active ? 2 : 0,
         borderColor: PRIMARY,
       }}
@@ -248,7 +229,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
             style={{
               flex: 1,
               width: 2,
-              backgroundColor: done ? PRIMARY : "#e1dcd3",
+              backgroundColor: done ? PRIMARY : "#e3e7df",
               marginTop: 2,
               marginBottom: 2,
             }}
@@ -267,7 +248,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
           {step.eta ? (
             <View className="bg-primary-soft px-1.5 py-0.5 rounded-full">
               <Text
-                className="text-[10px] font-sans-bold tracking-widest uppercase"
+                className="text-[11px] font-sans-bold"
                 style={{ color: PRIMARY_INK }}
               >
                 ETA {step.eta}

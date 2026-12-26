@@ -2,8 +2,8 @@ import { Pressable, Text, View } from "react-native";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { LIME, LIME_INK, STAGE } from "@/components/deck/theme";
 
-const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -21,7 +21,7 @@ export default function VendorSubmittedScreen() {
           {/* Hero */}
           <View
             className="rounded-3xl items-center justify-center"
-            style={{ height: 220, backgroundColor: "#e3efe7", overflow: "hidden" }}
+            style={{ height: 220, backgroundColor: STAGE, overflow: "hidden" }}
           >
             {[100, 72, 44].map((s, i) => (
               <View
@@ -29,7 +29,7 @@ export default function VendorSubmittedScreen() {
                 style={{
                   position: "absolute",
                   width: s * 2, height: s * 2, borderRadius: s,
-                  borderWidth: 1.5, borderColor: PRIMARY,
+                  borderWidth: 1.5, borderColor: LIME,
                   opacity: 0.18 + i * 0.1,
                 }}
               />
@@ -37,11 +37,11 @@ export default function VendorSubmittedScreen() {
             <View
               style={{
                 width: 64, height: 64, borderRadius: 18,
-                backgroundColor: PRIMARY,
+                backgroundColor: LIME,
                 alignItems: "center", justifyContent: "center",
               }}
             >
-              <Ionicons name="shield-checkmark" size={30} color="#ffffff" />
+              <Ionicons name="shield-checkmark" size={30} color={LIME_INK} />
             </View>
           </View>
 
@@ -51,7 +51,7 @@ export default function VendorSubmittedScreen() {
               claim an ID/skill-proof review and a 24h approval — neither is
               real, and it left vendors waiting instead of working. */}
           <Text
-            className="text-[11px] font-sans-bold text-primary tracking-widest uppercase mt-6"
+            className="text-[12.5px] font-sans-bold text-primary mt-6"
           >
             Setup complete
           </Text>
@@ -68,10 +68,9 @@ export default function VendorSubmittedScreen() {
           </Text>
 
           <View
-            className="mt-5 rounded-2xl p-4 border-line"
-            style={{ borderWidth: 0.5, backgroundColor: "#ffffff" }}
+            className="mt-5 rounded-2xl p-4 bg-tile"
           >
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-3">
+            <Text className="text-[15px] font-sans-bold text-ink mb-3">
               Next steps
             </Text>
             <View className="gap-3">
@@ -83,7 +82,7 @@ export default function VendorSubmittedScreen() {
                 >
                   <View
                     className="w-9 h-9 rounded-xl items-center justify-center"
-                    style={{ backgroundColor: "#f0f0f0" }}
+                    style={{ backgroundColor: "#eceee9" }}
                   >
                     <Ionicons name={w.icon} size={18} color={INK_2} />
                   </View>

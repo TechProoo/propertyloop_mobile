@@ -56,7 +56,7 @@ export function JoinPartnerPrompt() {
       >
         <View className="p-6">
           <Text
-            className="text-[10.5px] font-sans-bold tracking-widest uppercase"
+            className="text-[11px] font-sans-bold"
             style={{ color: "#fcd34d" }}
           >
             Agent Partner Programme
@@ -182,7 +182,7 @@ export function NoStockYet({
               <Ionicons name="business-outline" size={30} color="#fcd34d" />
             </View>
             <Text
-              className="text-[10.5px] font-sans-bold tracking-widest uppercase mt-4"
+              className="text-[11px] font-sans-bold mt-4"
               style={{ color: "#fcd34d" }}
             >
               Partner {partner.code}
@@ -214,7 +214,7 @@ export function NoStockYet({
 
         <View className="bg-white rounded-3xl p-5" style={card}>
           <Text
-            className="text-[11px] font-sans-bold tracking-widest uppercase"
+            className="text-[11px] font-sans-bold"
             style={{ color: INK_3 }}
           >
             How it works
@@ -286,7 +286,7 @@ export function StockIntro({
         >
           <View className="flex-1">
             <Text
-              className="text-[10.5px] font-sans-bold tracking-widest uppercase"
+              className="text-[11px] font-sans-bold"
               style={{ color: PRIMARY_INK }}
             >
               Partner {partner.code}
@@ -412,7 +412,7 @@ export function StockCard({
           {/* No rate: commission is negotiated per property, so a figure
               here would read as a promise. */}
           <Text
-            className="text-[10px] tracking-wider uppercase"
+            className="text-[11px]"
             style={{ color: INK_3 }}
           >
             You earn

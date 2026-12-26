@@ -13,14 +13,17 @@ import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import viewingsService, { type Viewing } from "@/api/services/viewings";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StageDone } from "@/components/stage/StageDone";
+import { LIME, LIME_INK, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { PressableScale } from "@/components/anim";
 
 const PRIMARY = "#1f6f43";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
 type Mode = "in-person" | "video";
@@ -137,34 +140,24 @@ export default function BookViewingScreen() {
   }
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Book a viewing"
+      close
+      big="When works *best for you*?"
+      body="Pick a day and time — the agent confirms from their side."
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        {/* Top bar */}
-        <View className="flex-row items-center gap-2.5 px-5 pt-3 pb-3">
-          <Pressable
-            onPress={() => router.back()}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name="close" size={18} color={INK_2} />
-          </Pressable>
-          <Text className="flex-1 text-center text-[15px] font-sans-bold text-ink">
-            Book a viewing
-          </Text>
-          <View style={{ width: 36 }} />
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Property mini-card */}
           <View
-            className="flex-row gap-3 p-2.5 bg-white rounded-2xl items-center border-line"
-            style={{ borderWidth: 0.5 }}
+            className="flex-row gap-3 p-2.5 bg-tile rounded-2xl items-center"
           >
             <Image
               source={listing?.coverImage}
@@ -195,18 +188,9 @@ export default function BookViewingScreen() {
           )}
 
           {/* Heading */}
-          <Text
-            className="font-serif text-ink"
-            style={{ fontSize: 26, lineHeight: 28, marginTop: 22 }}
-          >
-            When works <Text className="font-serif-italic">best for you</Text>?
-          </Text>
-          <Text className="text-[13px] text-ink-2 mt-1 leading-5">
-            Pick a day and time — the agent confirms from their side.
-          </Text>
 
           {/* Date row */}
-          <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase mt-5 mb-2">
+          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
             {MONTHS[selectedDate.getMonth()]} {selectedDate.getFullYear()}
           </Text>
           <ScrollView
@@ -220,18 +204,17 @@ export default function BookViewingScreen() {
                 <Pressable
                   key={d.toISOString()}
                   onPress={() => setDateIdx(i)}
-                  className={`rounded-2xl items-center border-line ${
-                    selected ? "bg-ink" : "bg-white"
+                  className={`rounded-2xl items-center ${
+                    selected ? "bg-stage" : "bg-tile"
                   }`}
                   style={{
                     width: 56,
                     paddingVertical: 9,
-                    borderWidth: selected ? 0 : 1,
                   }}
                 >
                   <Text
-                    className={`text-[10px] font-sans-bold tracking-wider uppercase ${
-                      selected ? "text-white/70" : "text-ink/60"
+                    className={`text-[11px] font-sans-bold ${
+                      selected ?"text-white/70" : "text-ink/60"
                     }`}
                   >
                     {WEEKDAYS[d.getDay()]}
@@ -248,7 +231,7 @@ export default function BookViewingScreen() {
           </ScrollView>
 
           {/* Slots */}
-          <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase mt-5 mb-2.5">
+          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2.5">
             Available times
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -258,13 +241,12 @@ export default function BookViewingScreen() {
                 <Pressable
                   key={s}
                   onPress={() => setSlot(s)}
-                  className={`rounded-xl items-center border-line ${
-                    selected ? "bg-primary" : "bg-white"
+                  className={`rounded-xl items-center ${
+                    selected ? "bg-primary" : "bg-tile"
                   }`}
                   style={{
                     width: "30.5%",
                     paddingVertical: 11,
-                    borderWidth: selected ? 0 : 1,
                   }}
                 >
                   <Text
@@ -280,7 +262,7 @@ export default function BookViewingScreen() {
           </View>
 
           {/* Mode */}
-          <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase mt-5 mb-2.5">
+          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2.5">
             How would you like to view?
           </Text>
           <View className="flex-row gap-2">
@@ -298,9 +280,9 @@ export default function BookViewingScreen() {
             />
           </View>
 
-          <View className="bg-white rounded-2xl border-line p-3.5 mt-5" style={{ borderWidth: 0.5 }}>
+          <View className="bg-tile rounded-2xl p-3.5 mt-5">
             <View className="flex-row items-center justify-between">
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">Your request</Text>
+              <Text className="text-[15px] font-sans-bold text-ink">Your request</Text>
               <Ionicons name="checkmark-circle" size={16} color={PRIMARY} />
             </View>
             <Text className="text-[13.5px] font-sans-bold text-ink mt-2" numberOfLines={2}>
@@ -318,7 +300,7 @@ export default function BookViewingScreen() {
           {/* Phone (only if profile has none) */}
           {needsPhone && (
             <>
-              <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase mt-5 mb-2">
+              <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
                 Your phone number
               </Text>
               <TextInput
@@ -327,14 +309,14 @@ export default function BookViewingScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-white border border-line rounded-2xl px-3.5 py-3.5 text-ink text-[15px]"
+                className="bg-tile rounded-2xl px-3.5 py-3.5 text-ink text-[15px]"
               />
             </>
           )}
 
           {/* Note */}
           <View className="flex-row items-baseline gap-1 mt-5 mb-2">
-            <Text className="text-[13px] font-sans-bold text-ink-2 tracking-wider uppercase">
+            <Text className="text-[15px] font-sans-bold text-ink">
               Note to agent
             </Text>
             <Text className="text-[13px] font-sans-medium text-ink-3 tracking-wider">
@@ -347,17 +329,17 @@ export default function BookViewingScreen() {
             multiline
             placeholder='"Bringing my partner. Could we see the rooftop too?"'
             placeholderTextColor={INK_3}
-            className="bg-white border border-line rounded-2xl px-3.5 py-3 text-ink text-[14px]"
+            className="bg-tile rounded-2xl px-3.5 py-3 text-ink text-[14px]"
             style={{ minHeight: 70, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             textAlignVertical="top"
           />
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky CTA */}
         <View
           className="absolute left-0 right-0 bottom-0 border-line"
           style={{
-            backgroundColor: "rgba(245,240,235,0.96)",
+            backgroundColor: "rgba(255,255,255,0.97)",
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
             paddingTop: 14,
@@ -386,7 +368,7 @@ export default function BookViewingScreen() {
           </Text>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -405,11 +387,11 @@ function ModeCard({
     <Pressable
       onPress={onPress}
       className={`flex-1 rounded-2xl px-3 py-3 ${
-        selected ? "bg-primary-soft" : "bg-white"
+        selected ? "bg-primary-soft" : "bg-tile"
       }`}
       style={{
-        borderWidth: selected ? 1.5 : 1,
-        borderColor: selected ? PRIMARY : "#e1dcd3",
+        borderWidth: 1.5,
+        borderColor: selected ? PRIMARY : "transparent",
       }}
     >
       <Text className="text-[13px] font-sans-bold text-ink">{label}</Text>
@@ -428,43 +410,54 @@ function ViewingRequestedScreen({
   const when = new Date(viewing.scheduledFor);
   const whenLabel = `${WEEKDAYS[when.getDay()]}, ${when.getDate()} ${MONTHS[when.getMonth()]} · ${when.toLocaleTimeString("en-NG", { hour: "2-digit", minute: "2-digit" })}`;
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <StageDone
+      title="Viewing *requested*"
+      body="The agent will confirm your appointment shortly."
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <View className="flex-1 px-5 items-center justify-center">
-        <View className="w-20 h-20 rounded-full items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
-          <Ionicons name="checkmark" size={40} color={PRIMARY} />
-        </View>
-        <Text className="font-serif text-ink text-center mt-6" style={{ fontSize: 31, lineHeight: 34 }}>
-          Viewing <Text className="font-serif-italic">requested</Text>
+      <View className="mt-7 rounded-3xl p-5" style={{ backgroundColor: STAGE_SOFT }}>
+        <Text className="text-[15px] font-sans-bold text-white" numberOfLines={2}>
+          {listing?.title ?? "Property viewing"}
         </Text>
-        <Text className="text-[14px] text-ink-2 text-center leading-5 mt-3 px-3">
-          Your request has been sent successfully. The agent will confirm your appointment shortly.
+        <Text className="mt-1.5 text-[13.5px] font-sans-semibold" style={{ color: LIME }}>
+          {whenLabel}
         </Text>
-        <View className="w-full bg-white rounded-2xl border-line p-4 mt-7" style={{ borderWidth: 0.5 }}>
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">Appointment details</Text>
-          <Text className="text-[14px] font-sans-bold text-ink mt-2" numberOfLines={2}>{listing?.title ?? "Property viewing"}</Text>
-          <Text className="text-[12.5px] text-ink-2 mt-1">{whenLabel}</Text>
-          <Text className="text-[12px] text-ink-3 mt-1">
-            {viewing.notes?.startsWith("Video tour") ? "Video tour" : "In-person viewing"}
-            {viewing.agent?.name ? ` · ${viewing.agent.name}` : ""}
-          </Text>
-          {!!listing?.location && (
-            <View className="flex-row items-center gap-1.5 mt-3">
-              <Ionicons name="location-outline" size={14} color={INK_2} />
-              <Text className="text-[12px] text-ink-2">Address shared after agent confirmation</Text>
-            </View>
-          )}
-        </View>
-        <Pressable
-          onPress={() => router.replace("/(tabs)/account")}
-          className="w-full mt-5 bg-primary rounded-full py-4 items-center active:opacity-85"
-        >
-          <Text className="text-[14px] font-sans-bold text-white">Back to my account</Text>
-        </Pressable>
-        <Pressable onPress={() => router.back()} className="mt-4 py-2" hitSlop={8}>
-          <Text className="text-[13px] font-sans-bold text-primary">View property</Text>
-        </Pressable>
+        <Text className="mt-1 text-[12.5px]" style={{ color: STAGE_TEXT_2 }}>
+          {viewing.notes?.startsWith("Video tour") ? "Video tour" : "In-person viewing"}
+          {viewing.agent?.name ? ` · ${viewing.agent.name}` : ""}
+        </Text>
+        {!!listing?.location && (
+          <View className="flex-row items-center gap-1.5 mt-3">
+            <Ionicons name="location-outline" size={14} color={STAGE_TEXT_2} />
+            <Text className="text-[12.5px]" style={{ color: STAGE_TEXT_2 }}>
+              Address shared after agent confirmation
+            </Text>
+          </View>
+        )}
       </View>
-    </SafeAreaView>
+      <PressableScale
+          onPress={() => router.replace("/(tabs)/account")}
+          style={{
+            marginTop: 28,
+            height: 56,
+            borderRadius: 28,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: LIME,
+          }}
+          accessibilityRole="button"
+        >
+          <Text className="text-[15.5px] font-sans-bold" style={{ color: LIME_INK }}>
+            Back to my account
+          </Text>
+        </PressableScale>
+      <Pressable
+        onPress={() => router.back()}
+        className="mt-2 h-12 items-center justify-center active:opacity-60"
+        accessibilityRole="button"
+      >
+        <Text className="text-[14px] font-sans-bold text-white">View property</Text>
+      </Pressable>
+    </StageDone>
   );
 }

@@ -1,28 +1,19 @@
 import { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { LANGUAGES } from "@/mocks/vendor";
 import vendorsService from "@/api/services/vendors";
-import OnboardingProgress from "@/components/onboarding/OnboardingProgress";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -108,40 +99,21 @@ export default function VendorSetupScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
+      <Stage
+        title="Vendor setup"
+        step={[1, 4]}
+        big="Set up your *trade profile*"
+        body="This is what customers see before they hire you. Make it count."
+      >
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : undefined}
-          className="flex-1"
+          style={{ flex: 1 }}
         >
-          {/* Top bar */}
-          <View className="flex-row items-center justify-between px-5 pt-2">
-            <Pressable
-              onPress={() => router.back()}
-              hitSlop={12}
-              className="w-9 h-9 rounded-full bg-white/70 items-center justify-center"
-            >
-              <Text className="text-ink-2 text-xl">‹</Text>
-            </Pressable>
-            <Text className="text-ink font-sans-bold text-sm">Vendor setup</Text>
-            <View style={{ width: 36 }} />
-          </View>
-          <OnboardingProgress step={1} total={4} className="px-5 mt-3" />
-
-          <ScrollView
+          <StageScroll
             contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <Text
-              className="font-serif text-ink mt-6"
-              style={{ fontSize: 28, lineHeight: 30, letterSpacing: -0.6 }}
-            >
-              Set up your <Text className="font-serif-italic">trade profile</Text>
-            </Text>
-            <Text className="text-[13.5px] text-ink-2 mt-2 leading-5">
-              This is what customers see before they hire you. Make it count.
-            </Text>
-
             {/* Avatar */}
             <View className="flex-row items-center gap-3.5 mt-6">
               <Pressable onPress={pickPhoto} className="relative active:opacity-90">
@@ -155,7 +127,7 @@ export default function VendorSetupScreen() {
                   <PLAvatar initials={initials} size={68} tone="primary" />
                 )}
                 <View
-                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-ink items-center justify-center"
+                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-stage items-center justify-center"
                   style={{ borderWidth: 3, borderColor: "#ffffff" }}
                 >
                   <Ionicons name="add" size={14} color="#ffffff" />
@@ -194,7 +166,7 @@ export default function VendorSetupScreen() {
               textAlignVertical="top"
               placeholder="Who you are, what you do, who you serve."
               placeholderTextColor={INK_3}
-              className="bg-white border border-line rounded-2xl px-4 py-3 text-ink-2 text-[14px] mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px] mt-1.5"
               style={{ minHeight: 90, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             />
 
@@ -229,9 +201,7 @@ export default function VendorSetupScreen() {
                     onPress={() => toggleLang(l)}
                     className="px-3.5 py-2 rounded-full"
                     style={{
-                      backgroundColor: on ? INK : "#ffffff",
-                      borderWidth: on ? 0 : 1,
-                      borderColor: "#e1dcd3",
+                      backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                     }}
                   >
                     <Text className="text-[13px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
@@ -241,7 +211,7 @@ export default function VendorSetupScreen() {
                 );
               })}
             </View>
-          </ScrollView>
+          </StageScroll>
 
           <View
             className="absolute left-0 right-0 bottom-0 bg-cream border-line"
@@ -255,7 +225,7 @@ export default function VendorSetupScreen() {
             />
           </View>
         </KeyboardAvoidingView>
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }
@@ -266,14 +236,14 @@ function Field({
   return (
     <View className="mt-4">
       <View className="flex-row items-center justify-between">
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+        <Text className="text-[15px] font-sans-bold text-ink">
           {label}
         </Text>
         {trail}
       </View>
       <TextInput
         placeholderTextColor={INK_3}
-        className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+        className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
         {...rest}
       />
     </View>
@@ -282,7 +252,7 @@ function Field({
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}>
+    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

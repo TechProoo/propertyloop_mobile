@@ -1,23 +1,13 @@
 import { useState } from "react";
 import { ARTISAN_CORNER } from '@/config/features';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth, roleHome } from "@/context/auth";
 import vendorsService from "@/api/services/vendors";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const INK = "#1a2120";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
 export default function LoginScreen() {
@@ -69,26 +59,20 @@ export default function LoginScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Sign in"
+      big="Welcome *back*"
+      body="Sign in to pick up where you left off."
+      right={<Pressable onPress={() => router.push("/help" as Href)} hitSlop={8}>
+            <Text className="text-[13px] font-sans-bold text-white/70">Help</Text>
+          </Pressable>}
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-1">
-          <Pressable
-            onPress={() => router.back()}
-            className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-          >
-            <Ionicons name="chevron-back" size={18} color={INK_2} />
-          </Pressable>
-          <Pressable onPress={() => router.push("/help" as Href)} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-ink-3">Help</Text>
-          </Pressable>
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{
             paddingHorizontal: 24,
             paddingTop: 36,
@@ -97,27 +81,11 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Header */}
-          <View className="flex-row items-center gap-3.5">
-            <PLAvatar initials="PL" size={60} tone="primary" />
-            <View className="flex-1">
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
-                Welcome back
-              </Text>
-              <Text
-                className="font-serif text-ink mt-0.5"
-                style={{ fontSize: 28, letterSpacing: -0.6, lineHeight: 30 }}
-              >
-                Sign <Text className="font-serif-italic">in</Text>
-              </Text>
-            </View>
-          </View>
-
           {/* Email */}
           <Text className="text-xs font-sans-bold text-ink-2 mt-7">Email</Text>
           <View
-            className="mt-2 bg-white rounded-2xl px-3.5 flex-row items-center"
-            style={{ borderWidth: 1, borderColor: "#e1dcd3", height: 52 }}
+            className="mt-2 bg-tile rounded-2xl px-3.5 flex-row items-center"
+            style={{ height: 52 }}
           >
             <Ionicons name="mail-outline" size={18} color={INK_3} />
             <TextInput
@@ -198,8 +166,7 @@ export default function LoginScreen() {
               {submitting ? "Signing in…" : "Sign in"}
             </Text>
           </Pressable>
-
-        </ScrollView>
+        </StageScroll>
 
         {/* Footer */}
         <View className="px-6 pb-8 flex-row items-center justify-center">
@@ -214,6 +181,6 @@ export default function LoginScreen() {
           </Pressable>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }

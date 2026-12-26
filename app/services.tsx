@@ -3,7 +3,6 @@ import {
   Platform,
   Pressable,
   RefreshControl,
-  ScrollView,
   Text,
   TextInput,
   View,
@@ -14,13 +13,14 @@ import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { SERVICE_CATEGORIES_GRID } from "@/mocks/services";
 import vendorsService from "@/api/services/vendors";
 import bookmarksService from "@/api/services/bookmarks";
 import { useAuth } from "@/context/auth";
 import { tapLight } from "@/lib/haptics";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const ACCENT = "#b9842c";
@@ -159,11 +159,38 @@ export default function ServicesScreen() {
   }, [vendors, selected, query]);
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Find a professional"
+      big="Hire *trusted* professionals"
+      body="Every booking is held in escrow. You pay only when the work is done."
+      extra={
+        <View className="flex-row items-center gap-2.5 rounded-full bg-white px-4" style={{ height: 50 }}>
+          <Ionicons name="search" size={18} color={INK_2} />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search by trade or company name"
+            placeholderTextColor={INK_3}
+            className="flex-1 text-[14px] text-ink font-sans-medium"
+            style={{ paddingVertical: 0 }}
+            returnKeyType="search"
+          />
+          {query.length > 0 && (
+            <Pressable
+              onPress={() => setQuery("")}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel="Clear search"
+            >
+              <Ionicons name="close-circle" size={18} color={INK_3} />
+            </Pressable>
+          )}
+        </View>
+      }
+    >
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView
-        contentContainerStyle={{ paddingBottom: bottomPad }}
-        showsVerticalScrollIndicator={false}
+      <StageScroll
+        contentContainerStyle={{ paddingBottom: bottomPad, paddingTop: 4 }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
@@ -173,59 +200,6 @@ export default function ServicesScreen() {
           />
         }
       >
-        {/* Header */}
-        <View className="px-5 pt-1">
-          <Text
-            className="text-[11px] font-sans-bold text-primary tracking-widest uppercase"
-            style={{ letterSpacing: 1.3 }}
-          >
-            Service Loop
-          </Text>
-          <Text
-            className="font-serif text-ink mt-1"
-            style={{ fontSize: 28, letterSpacing: -0.6, lineHeight: 32 }}
-          >
-            Hire <Text className="font-serif-italic">trusted</Text> professionals.
-          </Text>
-          <Text className="text-[12.5px] text-ink-2 mt-1.5 leading-5">
-            Hire verified artisans and professionals with secure escrow payment.
-          </Text>
-          <View className="mt-4 rounded-2xl px-3.5 py-3 flex-row items-center gap-3" style={{ backgroundColor: "#e3efe7", borderWidth: 0.5, borderColor: "#cfe5d8" }}>
-            <View className="w-10 h-10 rounded-xl items-center justify-center" style={{ backgroundColor: PRIMARY }}>
-              <Ionicons name="shield-checkmark" size={19} color="#ffffff" />
-            </View>
-            <View className="flex-1">
-              <Text className="text-[12.5px] font-sans-bold text-ink">Pay only when the work is done</Text>
-              <Text className="text-[11.5px] text-ink-2 mt-0.5 leading-4">Every booking is protected by PropertyLoop escrow.</Text>
-            </View>
-            <Ionicons name="lock-closed" size={15} color={PRIMARY} />
-          </View>
-        </View>
-
-        {/* Search */}
-        <View className="px-5 pt-3.5">
-          <View
-            className="bg-white rounded-full px-3.5 py-3 flex-row items-center gap-2.5 border-line"
-            style={{ borderWidth: 1 }}
-          >
-            <Ionicons name="search" size={17} color={INK_2} />
-            <TextInput
-              value={query}
-              onChangeText={setQuery}
-              placeholder="Search by trade or company name"
-              placeholderTextColor={INK_3}
-              className="flex-1 text-[14px] text-ink font-sans-medium"
-              style={{ paddingVertical: 0 }}
-              returnKeyType="search"
-            />
-            {query.length > 0 && (
-              <Pressable onPress={() => setQuery("")} hitSlop={8}>
-                <Ionicons name="close-circle" size={18} color={INK_3} />
-              </Pressable>
-            )}
-          </View>
-        </View>
-
         {/* Category filter chips — horizontal, with live counts */}
         <SideScrollView
           at={FILTERS.findIndex((c) => c.id === selected) / (FILTERS.length - 1)}
@@ -241,12 +215,10 @@ export default function ServicesScreen() {
                 key={c.id}
                 onPress={() => setSelected(c.id)}
                 className={`flex-row items-center gap-1.5 rounded-full px-3.5 ${
-                  isOn ? "bg-ink" : "bg-white"
+                  isOn ? "bg-stage" : "bg-tile"
                 }`}
                 style={{
                   height: 38,
-                  borderWidth: isOn ? 0 : 1,
-                  borderColor: "#e1dcd3",
                 }}
               >
                 <Ionicons
@@ -318,7 +290,7 @@ export default function ServicesScreen() {
             <Text className="text-[12.5px] text-ink-3 mt-1 text-center leading-5">
               {query.trim()
                 ? `Nothing matches “${query.trim()}”.`
-                : `No ${selectedFilter.label.toLowerCase()} vendors are available yet.`}
+                : `No ${selected === "all" ? "" : `${selectedFilter.label.toLowerCase()} `}vendors are available yet.`}
             </Text>
             {(selected !== "all" || !!query.trim()) && (
               <Pressable
@@ -326,7 +298,7 @@ export default function ServicesScreen() {
                   setSelected("all");
                   setQuery("");
                 }}
-                className="mt-4 bg-ink rounded-full px-5 py-2.5 active:opacity-90"
+                className="mt-4 bg-stage rounded-full px-5 py-2.5 active:opacity-90"
               >
                 <Text className="text-white font-sans-bold text-[12.5px]">
                   View all services
@@ -383,7 +355,7 @@ export default function ServicesScreen() {
         {/* Escrow trust strip */}
         <Pressable
           onPress={() => router.push("/escrow-info" as Href)}
-          className="mx-4 mt-3.5 bg-ink rounded-2xl px-3.5 py-3.5 flex-row items-center gap-3 active:opacity-90"
+          className="mx-4 mt-3.5 bg-stage rounded-2xl px-3.5 py-3.5 flex-row items-center gap-3 active:opacity-90"
         >
           <View
             className="w-9 h-9 rounded-[10px] items-center justify-center"
@@ -404,8 +376,8 @@ export default function ServicesScreen() {
           </View>
           <Ionicons name="chevron-forward" size={14} color="#ffffff" />
         </Pressable>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
@@ -429,8 +401,8 @@ function VendorCard({
   return (
     <Pressable
       onPress={goToProfile}
-      className="bg-white rounded-[20px] border-line active:opacity-95"
-      style={{ borderWidth: 0.5, padding: 13 }}
+      className="bg-tile rounded-[20px] active:opacity-95"
+      style={{ padding: 13 }}
     >
       {/* Top row — avatar, name/category, favourite heart */}
       <View className="flex-row gap-3">
@@ -527,11 +499,13 @@ function VendorCard({
       </View>
 
       {/* Footer — price + View profile CTA */}
-      <View className="flex-row items-center justify-between mt-3 pt-3" style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}>
+      <View className="flex-row items-center justify-between mt-3 pt-3" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
         {priceLabel ? (
           <View>
-            <Text className="text-[10px] font-sans-bold text-ink-3 tracking-wider uppercase">From</Text>
-            <Text className="text-[14px] font-sans-bold text-primary" numberOfLines={1}>{priceLabel}</Text>
+            <Text className="text-[11px] font-sans-bold text-ink-3">From</Text>
+            <Text className="text-[14px] font-sans-bold text-primary" numberOfLines={1}>
+              {String(priceLabel).replace(/^from\s+/i, "")}
+            </Text>
           </View>
         ) : (
           <View />

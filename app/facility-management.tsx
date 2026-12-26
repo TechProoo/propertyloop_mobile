@@ -9,18 +9,18 @@
 // Copy and figures come from Ultramodern's own corporate profile — nothing here
 // is invented. Photography streams from the website (see FacilityGallery).
 import { Linking, Pressable, ScrollView, Text, View } from "react-native";
-import { Stack, router } from "expo-router";
+import { Stack } from "expo-router";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Appear } from "@/components/anim";
 import { FacilityGallery } from "@/components/facility/FacilityGallery";
 import { tapLight } from "@/lib/haptics";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK_2 = "#4d524f";
 
 const CDN = "https://propertyloop.ng/ultramodern";
 
@@ -130,8 +130,7 @@ const STATS = [
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <Text
-      className="text-[11px] font-sans-bold text-primary tracking-widest uppercase mt-8"
-      style={{ letterSpacing: 1.2 }}
+      className="text-[16px] font-sans-bold text-ink mt-8"
     >
       {children}
     </Text>
@@ -153,24 +152,13 @@ export default function FacilityManagementScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Facility management"
+      slim
+      close
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          hitSlop={8}
-          accessibilityRole="button"
-          accessibilityLabel="Close"
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="close" size={18} color={INK_2} />
-        </Pressable>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{
           paddingHorizontal: 20,
           paddingBottom: 150 + insets.bottom,
@@ -180,7 +168,7 @@ export default function FacilityManagementScreen() {
         {/* Hero */}
         <Appear>
           <View
-            className="rounded-3xl overflow-hidden bg-ink"
+            className="rounded-3xl overflow-hidden bg-stage"
             style={{ height: 230 }}
           >
             <Image
@@ -199,7 +187,7 @@ export default function FacilityManagementScreen() {
                 className="self-start rounded-full px-3 py-1.5 mb-2"
                 style={{ backgroundColor: "rgba(255,255,255,0.18)" }}
               >
-                <Text className="text-white font-sans-bold text-[10px] tracking-widest uppercase">
+                <Text className="text-white font-sans-bold text-[11px]">
                   Facility Management
                 </Text>
               </View>
@@ -251,8 +239,7 @@ export default function FacilityManagementScreen() {
         {/* Partner */}
         <SectionLabel>Delivered by</SectionLabel>
         <View
-          className="mt-2 bg-white rounded-2xl px-4 py-4 border-line"
-          style={{ borderWidth: 0.5 }}
+          className="mt-2 bg-tile rounded-2xl px-4 py-4"
         >
           <Image
             source={`${CDN}/logo.jpeg`}
@@ -271,7 +258,7 @@ export default function FacilityManagementScreen() {
               <View
                 key={s}
                 className="rounded-full px-2.5 py-1"
-                style={{ backgroundColor: "#f0f0f0" }}
+                style={{ backgroundColor: "#eceee9" }}
               >
                 <Text className="text-[10.5px] text-ink-2">{s}</Text>
               </View>
@@ -298,8 +285,7 @@ export default function FacilityManagementScreen() {
           {DISCIPLINES.map((d, i) => (
             <Appear key={d.name} delay={i * 50}>
               <View
-                className="bg-white rounded-2xl overflow-hidden border-line"
-                style={{ borderWidth: 0.5 }}
+                className="bg-tile rounded-2xl overflow-hidden"
               >
                 {/* Tinted ground so a slow or failed fetch reads as a panel
                     rather than a hole in the card. */}
@@ -454,8 +440,7 @@ export default function FacilityManagementScreen() {
         {/* Contact */}
         <SectionLabel>Talk to the team</SectionLabel>
         <View
-          className="mt-2 bg-white rounded-2xl px-4 py-4 border-line"
-          style={{ borderWidth: 0.5 }}
+          className="mt-2 bg-tile rounded-2xl px-4 py-4"
         >
           <Text className="text-[14px] font-sans-bold text-ink">
             Engr Oyewo Yinusa
@@ -496,7 +481,7 @@ export default function FacilityManagementScreen() {
             </Text>
           </View>
         </View>
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky call CTA */}
       <View
@@ -520,6 +505,6 @@ export default function FacilityManagementScreen() {
           </Text>
         </Pressable>
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }

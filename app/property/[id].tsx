@@ -18,6 +18,8 @@ import {
   RevealScrollView,
   PressableScale,
 } from "@/components/anim";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { useSharedValue } from "react-native-reanimated";
 import { PropertyStage } from "@/components/property/PropertyStage";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { RichText } from "@/lib/richText";
@@ -123,7 +125,7 @@ export default function ListingDetailScreen() {
         </Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-5 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -143,6 +145,8 @@ function ListingDetail({
 }) {
   const { user, requireAuth } = useAuth();
   const insets = useSafeAreaInsets();
+  const offset = useSharedValue(0);
+  const stage = useSharedValue(0);
   const [startingChat, setStartingChat] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [viewerIndex, setViewerIndex] = useState(0);
@@ -227,10 +231,17 @@ function ListingDetail({
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
+      <StageStatusBar offset={offset} until={stage} />
       <RevealScrollView
+        offset={offset}
         contentContainerStyle={{ paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
       >
+        <View
+          onLayout={(e) => {
+            stage.value = e.nativeEvent.layout.height;
+          }}
+        >
         <PropertyStage
           listing={listing}
           gallery={gallery}
@@ -244,6 +255,7 @@ function ListingDetail({
           onShare={handleShare}
           onMessage={messageAgent}
         />
+        </View>
 
         {/* ── Body ─────────────────────────────────────────────────── */}
         <View
@@ -303,8 +315,8 @@ function ListingDetail({
           )}
 
           {listing.type === "RENT" && (
-            <View className="bg-white rounded-2xl border-line p-4 mt-3.5" style={{ borderWidth: 0.5 }}>
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">Estimated move-in costs</Text>
+            <View className="bg-tile rounded-2xl p-4 mt-3.5">
+              <Text className="text-[15px] font-sans-bold text-ink">Estimated move-in costs</Text>
               <CostRow label="Rent" value={`${formatNaira(listing.priceNaira)} per year`} />
               <CostRow label="Agency fee · 10%" value={formatNaira(fees)} />
               <CostRow label="Legal fee · 10%" value={formatNaira(fees)} />
@@ -333,10 +345,10 @@ function ListingDetail({
             </Reveal>
           )}
 
-          <View className="bg-white rounded-2xl border-line p-4 mt-6" style={{ borderWidth: 0.5 }}>
+          <View className="bg-tile rounded-2xl p-4 mt-6">
             <View className="flex-row items-center justify-between">
               <View>
-                <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">Listing details</Text>
+                <Text className="text-[15px] font-sans-bold text-ink">Listing details</Text>
                 <Text className="text-[12px] text-ink-2 mt-1">ID {listing.id.slice(-8).toUpperCase()} · {listing.viewsCount.toLocaleString("en-NG")} views</Text>
                 <Text className="text-[12px] text-ink-3 mt-0.5">Listed {listedDays === 0 ? "today" : `${listedDays} days ago`}</Text>
               </View>
@@ -394,8 +406,7 @@ function ListingDetail({
                   onPress={() =>
                     router.push(`/agent-profile/${listing.agent!.id}` as Href)
                   }
-                  className="bg-white rounded-2xl p-3 flex-row items-center gap-3 border-line active:opacity-90"
-                  style={{ borderWidth: 1 }}
+                  className="bg-tile rounded-2xl p-3 flex-row items-center gap-3 active:opacity-90"
                 >
                   <PLAvatar initials={initialsOf(listing.agent.name)} size={46} tone="primary" />
                   <View className="flex-1">
@@ -462,7 +473,7 @@ function ListingDetail({
               router.push(`/agent-listing/${listing.id}` as Href);
             }}
             style={{ paddingVertical: 15 }}
-            className="bg-ink rounded-full flex-row items-center justify-center gap-1.5"
+            className="bg-stage rounded-full flex-row items-center justify-center gap-1.5"
             accessibilityRole="button"
             accessibilityLabel="Manage your listing"
           >
@@ -537,7 +548,7 @@ function CostRow({
   return (
     <View
       className="flex-row items-center justify-between py-2.5"
-      style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#ece6df" }}
+      style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
     >
       <Text className="text-[12.5px] text-ink-2">{label}</Text>
       <Text className="text-[12.5px] font-sans-bold text-ink">{value}</Text>

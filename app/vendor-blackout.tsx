@@ -1,18 +1,11 @@
 import { useMemo, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import vendorsService from "@/api/services/vendors";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -103,48 +96,32 @@ export default function VendorBlackoutScreen() {
   }, [days]);
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Block time off"
+      close
+      right={<Pressable onPress={onSave} hitSlop={8}>
+            <Text className="text-[13px] font-sans-bold text-[#a3e635]">Save</Text>
+          </Pressable>}
+      big="Pick days *you can't work*"
+      body="Tap any day to block it. Customers won't see you for those dates."
+    >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : undefined}
-        className="flex-1"
+        style={{ flex: 1 }}
       >
         {/* Drag handle */}
-        <View className="items-center pt-2 pb-1">
-          <View style={{ width: 38, height: 4, borderRadius: 2, backgroundColor: "#d3cdc1" }} />
-        </View>
 
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-2 pb-2">
-          <Pressable onPress={() => router.back()} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-ink-2">Cancel</Text>
-          </Pressable>
-          <Text className="text-[15px] font-sans-bold text-ink">Block time off</Text>
-          <Pressable onPress={onSave} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-primary">Save</Text>
-          </Pressable>
-        </View>
-
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 160 }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <Text
-            className="font-serif text-ink mt-2"
-            style={{ fontSize: 24, letterSpacing: -0.5, lineHeight: 26 }}
-          >
-            Pick days <Text className="font-serif-italic">you can't work</Text>
-          </Text>
-          <Text className="text-[13px] text-ink-2 mt-1.5 leading-5">
-            Tap any day to block it. Customers won't see you for those dates.
-          </Text>
-
           {/* Weekday header */}
           <View className="flex-row mt-5">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((wd) => (
               <View key={wd} style={{ flex: 1 }} className="items-center">
-                <Text className="text-[10px] font-sans-bold text-ink-3 tracking-widest uppercase">
+                <Text className="text-[11px] font-sans-bold text-ink-3">
                   {wd}
                 </Text>
               </View>
@@ -164,9 +141,9 @@ export default function VendorBlackoutScreen() {
                       className="flex-1 items-center justify-center rounded-xl"
                       style={{
                         aspectRatio: 1,
-                        backgroundColor: on ? INK : "#ffffff",
+                        backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                         borderWidth: on ? 0 : 0.5,
-                        borderColor: "#e1dcd3",
+                        borderColor: "#e3e7df",
                       }}
                     >
                       <Text
@@ -194,8 +171,8 @@ export default function VendorBlackoutScreen() {
           </View>
 
           {/* Summary */}
-          <View className="mt-5 rounded-2xl px-4 py-3" style={{ backgroundColor: "#f0f0f0" }}>
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">
+          <View className="mt-5 rounded-2xl px-4 py-3" style={{ backgroundColor: "#eceee9" }}>
+            <Text className="text-[15px] font-sans-bold text-ink">
               Blocking
             </Text>
             <Text className="font-serif text-ink mt-1" style={{ fontSize: 18, letterSpacing: -0.3 }}>
@@ -206,7 +183,7 @@ export default function VendorBlackoutScreen() {
           </View>
 
           {/* Optional reason */}
-          <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-5 mb-2">
+          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
             Reason · optional
           </Text>
           <TextInput
@@ -214,9 +191,9 @@ export default function VendorBlackoutScreen() {
             onChangeText={setReason}
             placeholder="e.g. Out of state for a wedding"
             placeholderTextColor={INK_3}
-            className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-[14px]"
+            className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[14px]"
           />
-        </ScrollView>
+        </StageScroll>
 
         <View
           className="absolute left-0 right-0 bottom-0 bg-cream border-line"
@@ -234,7 +211,7 @@ export default function VendorBlackoutScreen() {
           </Pressable>
         </View>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+    </Stage>
   );
 }
 

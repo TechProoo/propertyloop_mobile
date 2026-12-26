@@ -6,10 +6,12 @@ import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService, { type LogbookEntry } from "@/api/services/listings";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
+import { Stage, StageButton, StageScroll } from "@/components/stage/Stage";
+import { StageTabs } from "@/components/stage/StageTabs";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -101,22 +103,12 @@ export default function LogbookScreen() {
         : entries;
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Logbook"
+      big="Property *logbook*"
+      right={<StageButton icon="information" label="About the logbook" onPress={() => router.push("/logbook-info" as Href)} />}
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Logbook</Text>
-        <Pressable onPress={() => router.push("/logbook-info" as Href)} hitSlop={8}>
-          <Ionicons name="information-circle-outline" size={20} color={INK_2} />
-        </Pressable>
-      </View>
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
@@ -133,21 +125,20 @@ export default function LogbookScreen() {
           </Text>
           <Pressable
             onPress={() => router.back()}
-            className="mt-5 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+            className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
           >
             <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
           </Pressable>
         </View>
       ) : (
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingBottom: isOwner ? 110 : 40 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Property hero */}
           <View className="px-5 pt-1">
             <View
-              className="bg-white rounded-2xl overflow-hidden flex-row gap-3 p-3 border-line"
-              style={{ borderWidth: 0.5 }}
+              className="bg-tile rounded-2xl overflow-hidden flex-row gap-3 p-3"
             >
               <Image
                 source={listing.coverImage}
@@ -156,7 +147,7 @@ export default function LogbookScreen() {
               />
               <View className="flex-1">
                 <Text
-                  className="text-[11px] font-sans-bold tracking-widest uppercase"
+                  className="text-[11px] font-sans-bold"
                   style={{ color: PRIMARY_INK }}
                 >
                   Property Logbook
@@ -179,34 +170,8 @@ export default function LogbookScreen() {
             </View>
           </View>
 
-          {/* Tabs */}
-          <View
-            className="flex-row gap-5 px-5 mt-5 border-line"
-            style={{ borderBottomWidth: 0.5 }}
-          >
-            {TABS.map((t) => {
-              const on = tab === t;
-              return (
-                <Pressable
-                  key={t}
-                  onPress={() => setTab(t)}
-                  style={{
-                    paddingBottom: 12,
-                    marginBottom: -1,
-                    borderBottomWidth: on ? 2 : 0,
-                    borderBottomColor: "#1a2120",
-                  }}
-                >
-                  <Text
-                    className={`text-[13px] ${
-                      on ? "font-sans-bold text-ink" : "font-sans-semibold text-ink-3"
-                    }`}
-                  >
-                    {t}
-                  </Text>
-                </Pressable>
-              );
-            })}
+          <View className="px-5 mt-5">
+            <StageTabs light tabs={TABS.map((t) => ({ id: t, label: t }))} value={tab} onChange={setTab} />
           </View>
 
           <SwipeArea
@@ -238,7 +203,7 @@ export default function LogbookScreen() {
             )}
           </View>
           </SwipeArea>
-        </ScrollView>
+        </StageScroll>
       )}
 
       {/* Owner-only: log a piece of work manually. */}
@@ -274,7 +239,7 @@ export default function LogbookScreen() {
           await reloadEntries();
         }}
       />
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -347,7 +312,7 @@ function AddEntryModal({
         >
           {/* Handle + header */}
           <View className="items-center pt-2.5 pb-1">
-            <View style={{ width: 38, height: 4, borderRadius: 2, backgroundColor: "#d3cdc1" }} />
+            <View style={{ width: 38, height: 4, borderRadius: 2, backgroundColor: "#cfd5ca" }} />
           </View>
           <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
             <Text className="text-[15px] font-sans-bold text-ink">Log work</Text>
@@ -404,7 +369,7 @@ function AddEntryModal({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <View className="mt-3.5">
-      <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mb-1.5">
+      <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
         {label}
       </Text>
       {children}
@@ -416,7 +381,7 @@ function Input(props: React.ComponentProps<typeof TextInput>) {
   return (
     <TextInput
       placeholderTextColor={INK_3}
-      className="bg-white border border-line rounded-2xl px-4 py-3 text-ink text-[14px]"
+      className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px]"
       style={props.multiline ? { minHeight: 70, textAlignVertical: "top" } : undefined}
       {...props}
     />
@@ -426,10 +391,9 @@ function Input(props: React.ComponentProps<typeof TextInput>) {
 function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   return (
     <View
-      className="flex-1 rounded-xl border-line px-2 py-2.5"
+      className="flex-1 rounded-2xl px-3 py-2.5"
       style={{
-        borderWidth: 0.5,
-        backgroundColor: tone === "primary" ? "#e3efe7" : "#ffffff",
+        backgroundColor: tone === "primary" ? "#e3efe7" : "#f1f4ee",
       }}
     >
       <Text
@@ -442,7 +406,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
       >
         {n}
       </Text>
-      <Text className="text-[10px] font-sans-bold text-ink-3 tracking-widest uppercase mt-0.5">
+      <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5">
         {l}
       </Text>
     </View>
@@ -459,9 +423,9 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
             width: 22,
             height: 22,
             borderRadius: 11,
-            backgroundColor: event.verified ? PRIMARY : "#f0f0f0",
+            backgroundColor: event.verified ? PRIMARY : "#eceee9",
             borderWidth: event.verified ? 0 : 1.5,
-            borderColor: "#d3cdc1",
+            borderColor: "#cfd5ca",
             alignItems: "center",
             justifyContent: "center",
           }}
@@ -473,7 +437,7 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
             style={{
               flex: 1,
               width: 2,
-              backgroundColor: "#e1dcd3",
+              backgroundColor: "#e3e7df",
               marginVertical: 4,
               minHeight: 16,
             }}
@@ -483,12 +447,12 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
 
       {/* Card */}
       <View
-        className="flex-1 bg-white rounded-2xl px-3.5 py-3 border-line"
-        style={{ borderWidth: 0.5, marginBottom: last ? 0 : 12 }}
+        className="flex-1 bg-tile rounded-2xl px-3.5 py-3"
+        style={{ marginBottom: last ? 0 : 12 }}
       >
         <View className="flex-row items-baseline justify-between gap-2">
           <Text
-            className="text-[10.5px] font-sans-bold tracking-widest uppercase"
+            className="text-[11px] font-sans-bold"
             style={{ color: event.verified ? PRIMARY_INK : ACCENT_INK }}
           >
             {event.category}

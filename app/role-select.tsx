@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { ARTISAN_CORNER } from '@/config/features';
-import { Pressable, ScrollView, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { Stack, router, type Href } from "expo-router";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
 } from "react-native-reanimated";
-import OnboardingProgress from "@/components/onboarding/OnboardingProgress";
 import { Appear, PressableScale, stagger } from "@/components/anim";
 import { tapSelection, tapMedium } from "@/lib/haptics";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 type Role = "BUYER" | "AGENT" | "VENDOR";
 
@@ -76,7 +76,7 @@ const CARDS = ARTISAN_CORNER
 
 const badgeClasses: Record<RoleCard["badgeTone"], string> = {
   emerald: "bg-primary",
-  slate: "bg-slate-900",
+  slate: "bg-stage",
   amber: "bg-amber-500",
 };
 
@@ -100,33 +100,17 @@ export default function RoleSelectScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        {/* Top bar + progress */}
-        <View className="flex-row items-center px-5 pt-2">
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            className="w-9 h-9 rounded-full bg-white/70 items-center justify-center"
-          >
-            <Text className="text-ink-2 text-xl">‹</Text>
-          </Pressable>
-        </View>
-        <OnboardingProgress step={1} total={3} className="px-5 mt-3" />
-
-        <ScrollView
-          contentContainerClassName="px-5 pb-32"
+      <Stage
+        title="Get started"
+        big="How will you use *PropertyLoop*?"
+        body="Pick one to start. You can add other roles later from settings."
+        step={[1, 3]}
+      >
+        <StageScroll
+          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 128 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Heading */}
-          <Appear delay={60}>
-            <Text className="text-ink font-serif text-3xl mt-6 leading-[36px]">
-              How will you use{"\n"}
-              <Text className="font-serif-italic">propertyloop</Text>?
-            </Text>
-            <Text className="text-ink-3 text-sm mt-2 leading-5">
-              Pick one to start — you can add other roles later from settings.
-            </Text>
-          </Appear>
 
           {/* Role cards */}
           <View className="mt-6 gap-4">
@@ -143,7 +127,7 @@ export default function RoleSelectScreen() {
               </Appear>
             ))}
           </View>
-        </ScrollView>
+        </StageScroll>
 
         {/* Sticky CTA — bottom padding tracks the safe-area inset so the button
             clears the Android nav bar / gesture area (the app is edge-to-edge). */}
@@ -163,7 +147,7 @@ export default function RoleSelectScreen() {
             </Text>
           </PressableScale>
         </View>
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }
@@ -197,13 +181,13 @@ function RoleCardView({
       className={`rounded-3xl p-5 border-2 ${
         selected
           ? "bg-primary-soft border-primary"
-          : "bg-white border-line"
+          : "bg-tile border-transparent"
       }`}
     >
       {/* Top row: badge pill (left) + check circle (right) */}
       <View className="flex-row items-start justify-between">
         <View className={`${badgeClasses[card.badgeTone]} px-3 py-1 rounded-full`}>
-          <Text className="text-white text-[10px] font-sans-bold tracking-wider">
+          <Text className="text-white text-[11px] font-sans-bold">
             {card.badge}
           </Text>
         </View>
@@ -211,7 +195,7 @@ function RoleCardView({
           className={`w-6 h-6 rounded-full border-2 items-center justify-center ${
             selected
               ? "bg-primary border-primary"
-              : "bg-white border-line"
+              : "bg-white border-cream-3"
           }`}
         >
           <Animated.Text style={checkStyle} className="text-white text-xs font-sans-bold">

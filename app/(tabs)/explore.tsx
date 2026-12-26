@@ -9,7 +9,7 @@ import {
 import { Image } from "expo-image";
 import { router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useListings } from "@/api/hooks/useListings";
 import type { ListListingsParams } from "@/api/services/listings";
 import type { Listing, ListingType } from "@/api/types";
@@ -30,9 +30,7 @@ import {
   PressableScale,
   SaveHeart,
 } from "@/components/anim";
-import { Skeleton } from "@/components/brand/Skeleton";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { PLAvatar } from "@/components/brand/PLAvatar";
 import {
   PropertyMap,
   type MapLayer,
@@ -40,15 +38,25 @@ import {
 } from "@/components/explore/PropertyMap";
 import { tapLight, tapSelection } from "@/lib/haptics";
 import { SideScrollView, TabScrollView, useNoTabSwipe, useTabSpace } from "@/components/tabs/chrome";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { StageSegments } from "@/components/deck/StageSegments";
+import {
+  LIME,
+  LIME_INK,
+  STAGE,
+  STAGE_LINE,
+  STAGE_SOFT,
+  STAGE_TEXT_2,
+} from "@/components/deck/theme";
+import { ListingCard, ListingCardSkeleton } from "@/components/listings/ListingCard";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 
 const PRIMARY = "#1f6f43";
-const ACCENT = "#b9842c";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const CREAM_2 = "#f0f0f0";
-const LINE = "#e1dcd3";
+const CREAM_2 = "#eceee9";
+const LINE = "#e3e7df";
 
 type ViewMode = "list" | "map";
 type Sort = NonNullable<ListListingsParams["sort"]>;
@@ -94,17 +102,6 @@ const SORTS: { label: string; value: Sort; icon: keyof typeof Ionicons.glyphMap 
   { label: "Price: high to low", value: "price_desc", icon: "arrow-down-outline" },
   { label: "Top rated", value: "top_rated", icon: "star-outline" },
 ];
-
-function initialsOf(name?: string | null) {
-  if (!name) return "PL";
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toUpperCase();
-}
 
 export default function ExploreScreen() {
   const [search, setSearch] = useState("");
@@ -206,7 +203,8 @@ export default function ExploreScreen() {
   useNoTabSwipe(view === "map");
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <View className="flex-1 bg-white">
+      <StageStatusBar />
       <ExploreHeader
         search={search}
         onSearchChange={setSearch}
@@ -239,8 +237,8 @@ export default function ExploreScreen() {
       ) : null}
 
       <View
-        className="px-5 py-2.5 flex-row items-center border-line"
-        style={{ borderBottomWidth: 0.5, zIndex: 20, elevation: 20 }}
+        className="px-5 pb-1 pt-3 flex-row items-center"
+        style={{ zIndex: 20 }}
       >
         <View className="flex-1">
           <Text className="text-[13.5px] font-sans-bold text-ink">
@@ -347,7 +345,7 @@ export default function ExploreScreen() {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <Reveal>
-              <ExploreListCard listing={item} onPress={() => openListing(item.id)} />
+              <ListingCard listing={item} />
             </Reveal>
           )}
           contentContainerStyle={LIST_STYLE}
@@ -392,7 +390,7 @@ export default function ExploreScreen() {
         selected={location}
         onClose={() => setLocationSheetOpen(false)}
       />
-    </SafeAreaView>
+    </View>
   );
 }
 
@@ -417,20 +415,29 @@ function ExploreHeader({
   onSetType: (type?: ListingType) => void;
   onSetPropertyType: (type?: string) => void;
 }) {
+  const insets = useSafeAreaInsets();
   return (
-    <View className="bg-cream pt-1 pb-2">
+    <View
+      style={{
+        backgroundColor: STAGE,
+        paddingTop: insets.top + 8,
+        paddingBottom: 16,
+        borderBottomLeftRadius: 30,
+        borderBottomRightRadius: 30,
+      }}
+    >
       <View className="px-5 flex-row items-center gap-2.5">
-        <Text className="font-serif text-ink flex-1" style={{ fontSize: 29, letterSpacing: -0.8 }}>
+        <Text className="font-serif text-white flex-1" style={{ fontSize: 31, letterSpacing: -0.8 }}>
           Explore
         </Text>
         <Pressable
           onPress={onOpenLocation}
           className="h-11 max-w-[150px] px-3 flex-row items-center gap-1.5 rounded-full"
-          style={{ backgroundColor: INK }}
+          style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
           accessibilityRole="button"
           accessibilityLabel={`Location: ${locationLabel}`}
         >
-          <Ionicons name="location" size={13} color="#ffffff" />
+          <Ionicons name="location" size={13} color={LIME} />
           <Text className="text-white text-[11px] font-sans-bold flex-shrink" numberOfLines={1}>
             {locationLabel}
           </Text>
@@ -445,11 +452,11 @@ function ExploreHeader({
             );
           }}
           className="w-11 h-11 rounded-full items-center justify-center"
-          style={{ backgroundColor: INK }}
+          style={{ backgroundColor: LIME }}
           accessibilityRole="button"
           accessibilityLabel={`Filters${filterCount ? `, ${filterCount} active` : ""}`}
         >
-          <Ionicons name="options-outline" size={18} color="#ffffff" />
+          <Ionicons name="options-outline" size={18} color={LIME_INK} />
           {filterCount > 0 ? (
             <View
               className="absolute items-center justify-center"
@@ -462,7 +469,7 @@ function ExploreHeader({
                 borderRadius: 9,
                 backgroundColor: PRIMARY,
                 borderWidth: 1.5,
-                borderColor: "#ffffff",
+                borderColor: STAGE,
               }}
             >
               <Text className="text-white font-sans-bold" style={{ fontSize: 9 }}>
@@ -473,7 +480,7 @@ function ExploreHeader({
         </Pressable>
       </View>
 
-      <View className="mx-5 mt-3 h-[50px] rounded-2xl bg-cream-2 px-4 flex-row items-center gap-2.5">
+      <View className="mx-4 mb-3 mt-3 h-[50px] rounded-full bg-white px-4 flex-row items-center gap-2.5">
         <Ionicons name="search" size={18} color={INK_2} />
         <TextInput
           value={search}
@@ -498,28 +505,16 @@ function ExploreHeader({
         ) : null}
       </View>
 
-      <SideScrollView
-        keyboardShouldPersistTaps="handled"
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingTop: 12 }}
-      >
-        {TYPE_CHIPS.map((chip) => {
-          const active = filters.type === chip.value || (!filters.type && !chip.value);
-          return (
-            <FilterChip
-              key={chip.label}
-              label={chip.label}
-              active={active}
-              onPress={() => onSetType(chip.value)}
-            />
-          );
-        })}
-      </SideScrollView>
+      <StageSegments
+        labels={TYPE_CHIPS.map((c) => c.label)}
+        at={Math.max(TYPE_CHIPS.findIndex((c) => c.value === filters.type), 0)}
+        onSelect={(i) => onSetType(TYPE_CHIPS[i].value)}
+      />
 
       <SideScrollView
         keyboardShouldPersistTaps="handled"
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingHorizontal: 20, paddingTop: 9, paddingBottom: 2 }}
+        contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 12 }}
       >
         {PROPERTY_CHIPS.map((chip) => {
           const active =
@@ -539,26 +534,6 @@ function ExploreHeader({
   );
 }
 
-function FilterChip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      className="h-9 px-4 rounded-full items-center justify-center"
-      style={{
-        backgroundColor: active ? INK : "#ffffff",
-        borderWidth: active ? 0 : 1,
-        borderColor: LINE,
-      }}
-      accessibilityRole="button"
-      accessibilityState={{ selected: active }}
-    >
-      <Text className="text-[12.5px] font-sans-bold" style={{ color: active ? "#ffffff" : INK_2 }}>
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
-
 function PropertyChip({
   label,
   icon,
@@ -574,12 +549,12 @@ function PropertyChip({
     <Pressable
       onPress={onPress}
       className="h-9 px-3.5 rounded-full flex-row items-center gap-1.5"
-      style={{ backgroundColor: active ? "#e3efe7" : CREAM_2 }}
+      style={{ backgroundColor: active ? "#ffffff" : STAGE_SOFT }}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
     >
-      <Ionicons name={icon} size={13} color={active ? PRIMARY : INK_2} />
-      <Text className="text-[11.5px] font-sans-bold" style={{ color: active ? "#134a2d" : INK_2 }}>
+      <Ionicons name={icon} size={13} color={active ? LIME_INK : STAGE_TEXT_2} />
+      <Text className="text-[12px] font-sans-bold" style={{ color: active ? LIME_INK : STAGE_TEXT_2 }}>
         {label}
       </Text>
     </Pressable>
@@ -639,104 +614,13 @@ function ViewToggle({
     <Pressable
       onPress={onPress}
       className="w-11 h-11 rounded-full items-center justify-center"
-      style={{ backgroundColor: active ? INK : "transparent" }}
+      style={{ backgroundColor: active ? "#0b1d13" : "transparent" }}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ selected: active }}
     >
       <Ionicons name={icon} size={15} color={active ? "#ffffff" : INK_3} />
     </Pressable>
-  );
-}
-
-function ExploreListCard({ listing, onPress }: { listing: Listing; onPress: () => void }) {
-  const agent = listing.agent;
-  return (
-    <PressableScale
-      onPress={onPress}
-      activeScale={0.985}
-      className="bg-white rounded-3xl overflow-hidden"
-      style={{ borderWidth: 0.5, borderColor: LINE }}
-      accessibilityRole="button"
-      accessibilityLabel={`${listing.title}, ${listing.priceLabel}, ${listing.location}`}
-    >
-      <View style={{ height: 194 }}>
-        <Image
-          source={listing.coverImage}
-          style={{ width: "100%", height: "100%", backgroundColor: CREAM_2 }}
-          contentFit="cover"
-          transition={180}
-          cachePolicy="memory-disk"
-          accessibilityLabel={listing.title}
-        />
-        <View className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white">
-          <Text className="text-[9.5px] font-sans-bold text-ink tracking-wider uppercase">
-            {TYPE_TAG[listing.type]}
-          </Text>
-        </View>
-        <View
-          className="absolute top-3 right-3 w-9 h-9 rounded-full items-center justify-center"
-          style={{ backgroundColor: "rgba(20,26,24,0.76)" }}
-        >
-          <SaveHeart id={listing.id} size={18} hitSlop={8} />
-        </View>
-        {listing.verified ? (
-          <View
-            className="absolute left-3 bottom-3 px-2.5 py-1.5 rounded-full flex-row items-center gap-1"
-            style={{ backgroundColor: "rgba(255,255,255,0.92)" }}
-          >
-            <Ionicons name="shield-checkmark" size={12} color={PRIMARY} />
-            <Text className="text-[9.5px] font-sans-bold text-primary">Verified home</Text>
-          </View>
-        ) : null}
-      </View>
-
-      <View className="px-4 pt-3.5 pb-3.5">
-        <View className="flex-row items-start gap-2">
-          <ListingPrice listing={listing} size={22} periodSize={11} />
-          {(listing.rating ?? 0) > 0 ? (
-            <View className="flex-row items-center gap-1 pt-1.5">
-              <Ionicons name="star" size={12} color={ACCENT} />
-              <Text className="text-[11px] font-sans-bold text-ink-2">{listing.rating}</Text>
-            </View>
-          ) : null}
-        </View>
-
-        <Text className="text-[14px] font-sans-bold text-ink mt-0.5" numberOfLines={1}>
-          {listing.title}
-        </Text>
-        <View className="flex-row items-center gap-1 mt-1">
-          <Ionicons name="location-outline" size={12} color={INK_3} />
-          <Text className="flex-1 text-[11.5px] font-sans-medium text-ink-3" numberOfLines={1}>
-            {listing.location}
-          </Text>
-        </View>
-
-        <View className="flex-row items-center gap-3.5 mt-3">
-          <Stat icon="bed-outline" value={`${listing.beds} bed`} />
-          <Stat icon="water-outline" value={`${listing.baths} bath`} />
-          {listing.sqft ? <Stat icon="resize-outline" value={`${listing.sqft} m²`} /> : null}
-        </View>
-
-        {agent ? (
-          <View className="mt-3 pt-3 flex-row items-center gap-2.5 border-line" style={{ borderTopWidth: 0.5 }}>
-            <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl} size={30} />
-            <View className="flex-1">
-              <View className="flex-row items-center gap-1">
-                <Text className="text-[11.5px] font-sans-bold text-ink" numberOfLines={1}>
-                  {agent.name}
-                </Text>
-                {agent.verified ? <Ionicons name="checkmark-circle" size={12} color={PRIMARY} /> : null}
-              </View>
-              <Text className="text-[9.5px] font-sans-medium text-ink-3" numberOfLines={1}>
-                {agent.agency || "PropertyLoop agent"}
-              </Text>
-            </View>
-            <Ionicons name="chevron-forward" size={14} color={INK_3} />
-          </View>
-        ) : null}
-      </View>
-    </PressableScale>
   );
 }
 
@@ -893,7 +777,7 @@ function ExploreMapCard({
         width: 286,
         height: 112,
         borderWidth: selected ? 2 : 0.5,
-        borderColor: selected ? PRIMARY : LINE,
+        borderColor: selected ? PRIMARY : "transparent",
         shadowColor: "#000000",
         shadowOpacity: 0.12,
         shadowRadius: 14,
@@ -982,15 +866,8 @@ const LIST_STYLE = { padding: 16, gap: 15 };
 function ExploreSkeleton() {
   return (
     <TabScrollView contentContainerStyle={{ padding: 16, gap: 15 }} showsVerticalScrollIndicator={false}>
-      {[0, 1, 2].map((key) => (
-        <View key={key} className="bg-white rounded-3xl overflow-hidden border-line" style={{ borderWidth: 0.5 }}>
-          <Skeleton style={{ width: "100%", height: 194 }} radius={0} />
-          <View className="p-4 gap-9">
-            <Skeleton style={{ width: "48%", height: 23 }} radius={7} />
-            <Skeleton style={{ width: "72%", height: 14 }} radius={5} />
-          </View>
-        </View>
-      ))}
+      <ListingCardSkeleton />
+      <ListingCardSkeleton />
     </TabScrollView>
   );
 }

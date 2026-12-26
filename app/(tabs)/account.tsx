@@ -3,7 +3,8 @@ import { ARTISAN_CORNER } from '@/config/features';
 import { Pressable, Text, View } from "react-native";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { useSharedValue } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
@@ -14,7 +15,16 @@ import offersService, {
   type PropertyPurchase,
 } from "@/api/services/offers";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
-import { TabScrollView } from "@/components/tabs/chrome";
+import { GuestAccount } from "@/components/account/GuestAccount";
+import { RevealScrollView } from "@/components/anim";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import {
+  LIME,
+  STAGE,
+  STAGE_LINE,
+  STAGE_SOFT,
+  STAGE_TEXT_2,
+} from "@/components/deck/theme";
 
 type IonName = keyof typeof Ionicons.glyphMap;
 type UpNextTone = "primary" | "accent" | "neutral";
@@ -37,7 +47,7 @@ const INK_2 = "#4d524f";
 const TONE_BG: Record<UpNextTone, string> = {
   primary: "#e3efe7",
   accent: "#f5ead4",
-  neutral: "#f0f0f0",
+  neutral: "#eceee9",
 };
 const TONE_FG: Record<UpNextTone, string> = {
   primary: PRIMARY_INK,
@@ -125,6 +135,9 @@ export default function AccountScreen() {
     }, [load, status]),
   );
 
+  const insets = useSafeAreaInsets();
+  const offset = useSharedValue(0);
+  const stage = useSharedValue(0);
   const firstName = displayName(user?.name);
 
   const upcomingViewings = useMemo(
@@ -245,20 +258,30 @@ export default function AccountScreen() {
   // Browsing without an account has nowhere else to land on this tab — show
   // a sign-in prompt instead of a dashboard with nothing in it.
   if (status !== "authed") {
-    return <GuestAccountView />;
+    return <GuestAccount />;
   }
 
   return (
-    <View className="flex-1 bg-cream">
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        <TabScrollView
-          contentContainerStyle={{ paddingBottom: 104 }}
+    <View className="flex-1 bg-white">
+      <StageStatusBar offset={offset} until={stage} />
+        <RevealScrollView
+          offset={offset}
+          contentContainerStyle={{ paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Hero */}
           <View
-            className="bg-primary-soft px-5 pt-4 pb-5"
-            style={{ borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}
+            className="px-5"
+            onLayout={(e) => {
+              stage.value = e.nativeEvent.layout.height;
+            }}
+            style={{
+              backgroundColor: STAGE,
+              paddingTop: insets.top + 16,
+              paddingBottom: 22,
+              borderBottomLeftRadius: 34,
+              borderBottomRightRadius: 34,
+            }}
           >
             <View className="flex-row items-center gap-3.5">
               <PLAvatar
@@ -269,39 +292,35 @@ export default function AccountScreen() {
               />
               <View className="flex-1">
                 <Text
-                  className="text-[11px] font-sans-bold tracking-widest uppercase"
-                  style={{ color: PRIMARY_INK }}
+                  className="text-[13px] font-sans-medium"
+                  style={{ color: STAGE_TEXT_2 }}
                 >
                   Hi, {firstName}
                 </Text>
                 <Text
                   className="font-serif mt-0.5"
                   style={{
-                    fontSize: 24,
-                    color: "#1a2120",
+                    fontSize: 28,
+                    color: "#ffffff",
                     letterSpacing: -0.5,
-                    lineHeight: 26,
+                    lineHeight: 34,
                   }}
                 >
                   Your{" "}
-                  <Text className="font-serif-italic">search at a glance</Text>
+                  <Text className="font-serif-italic" style={{ color: LIME }}>
+                    search
+                  </Text>
                 </Text>
               </View>
               <Pressable
                 onPress={() => router.push("/settings" as Href)}
-                className="flex-row items-center gap-1.5 rounded-full bg-white px-3 py-2"
+                className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
+                style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
                 hitSlop={6}
                 accessibilityRole="button"
                 accessibilityLabel="Open Settings"
               >
-                <Ionicons
-                  name="settings-outline"
-                  size={18}
-                  color={PRIMARY_INK}
-                />
-                <Text className="text-[11px] font-sans-bold" style={{ color: PRIMARY_INK }}>
-                  Settings
-                </Text>
+                <Ionicons name="settings-outline" size={19} color="#ffffff" />
               </Pressable>
             </View>
 
@@ -325,8 +344,7 @@ export default function AccountScreen() {
             <>
               <SectionLabel className="px-5 pt-5">Get started</SectionLabel>
               <View
-                className="mx-4 mt-2.5 rounded-2xl bg-white border-line overflow-hidden"
-                style={{ borderWidth: 0.5 }}
+                className="mx-4 mt-2.5 rounded-2xl bg-tile overflow-hidden"
               >
                 <StartRow
                   icon="compass-outline"
@@ -392,88 +410,12 @@ export default function AccountScreen() {
             </>
           )}
 
-        </TabScrollView>
-      </SafeAreaView>
+        </RevealScrollView>
     </View>
   );
 }
 
 // ─── Subcomponents ───────────────────────────────────────────
-
-/**
- * What a guest sees on the Account tab instead of the personal dashboard —
- * everything here (bookmarks, viewings, offers, jobs) is account-based, so
- * there's nothing to show. Offers a way in, plus the handful of genuinely
- * non-account screens (Terms, Privacy, Help) that should stay reachable
- * without registering.
- */
-function GuestAccountView() {
-  return (
-    <View className="flex-1 bg-cream">
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        <TabScrollView
-          contentContainerStyle={{ paddingBottom: 104 }}
-          showsVerticalScrollIndicator={false}
-        >
-          <View className="bg-primary-soft px-5 pt-6 pb-8 items-center">
-            <View
-              className="w-16 h-16 rounded-full items-center justify-center"
-              style={{ backgroundColor: "#ffffff" }}
-            >
-              <Ionicons name="person-outline" size={28} color={PRIMARY_INK} />
-            </View>
-            <Text className="text-[19px] font-sans-bold text-ink mt-3.5">
-              You're browsing as a guest
-            </Text>
-            <Text className="text-[13px] text-ink-3 mt-1 text-center leading-5 max-w-[280px]">
-              Create a free account to save homes, message agents
-              and track viewings and offers.
-            </Text>
-            <Pressable
-              onPress={() => router.push("/intro" as Href)}
-              className="mt-5 self-stretch rounded-full py-3.5 items-center"
-              style={{ backgroundColor: PRIMARY }}
-            >
-              <Text className="text-white text-[14px] font-sans-bold">
-                Create a free account
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => router.push("/login" as Href)}
-              className="mt-2.5 py-2"
-            >
-              <Text className="text-[13px] font-sans-bold" style={{ color: PRIMARY_INK }}>
-                I already have an account
-              </Text>
-            </Pressable>
-          </View>
-
-          <SectionLabel className="px-5 pt-5 pb-2">Legal &amp; help</SectionLabel>
-          <View className="mx-4 rounded-2xl bg-white border-line overflow-hidden" style={{ borderWidth: 0.5 }}>
-            {[
-              { label: "Terms of service", icon: "reader-outline" as const, href: "/terms" as Href },
-              { label: "Privacy policy", icon: "shield-checkmark-outline" as const, href: "/privacy" as Href },
-              { label: "Help & support", icon: "help-circle-outline" as const, href: "/help" as Href },
-            ].map((row, i, arr) => (
-              <Pressable
-                key={row.label}
-                onPress={() => router.push(row.href)}
-                className="flex-row items-center gap-3 px-4 py-3.5 active:opacity-70"
-                style={i < arr.length - 1 ? { borderBottomWidth: 0.5, borderColor: "#ece6df" } : undefined}
-              >
-                <Ionicons name={row.icon} size={18} color={INK_2} />
-                <Text className="flex-1 text-[13.5px] font-sans-semibold text-ink">
-                  {row.label}
-                </Text>
-                <Ionicons name="chevron-forward" size={16} color={INK_2} />
-              </Pressable>
-            ))}
-          </View>
-        </TabScrollView>
-      </SafeAreaView>
-    </View>
-  );
-}
 
 function StatBox({
   n,
@@ -493,25 +435,25 @@ function StatBox({
       <Text
         className="font-serif"
         style={{
-          fontSize: 21,
+          fontSize: 24,
           letterSpacing: -0.4,
-          color: empty ? "#a7ada7" : "#1a2120",
+          color: empty ? "rgba(255,255,255,0.45)" : LIME,
         }}
       >
         {n}
       </Text>
       <Text
-        className="font-sans-bold text-ink-3 uppercase mt-1"
+        className="font-sans-medium mt-1"
         numberOfLines={1}
-        style={{ fontSize: 9, letterSpacing: 0.8 }}
+        style={{ fontSize: 11.5, color: STAGE_TEXT_2 }}
       >
         {l}
       </Text>
     </View>
   );
-  const boxClass = "flex-1 bg-white rounded-2xl border-line";
+  const boxClass = "flex-1 rounded-[20px]";
   const boxStyle = {
-    borderWidth: 0.5,
+    backgroundColor: STAGE_SOFT,
     paddingHorizontal: 4,
     paddingVertical: 12,
   } as const;
@@ -543,7 +485,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}
+      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
     >
       {children}
     </Text>
@@ -568,8 +510,7 @@ function EmptyActionCard({
   return (
     <Pressable
       onPress={onPress}
-      className="mx-4 mt-2.5 rounded-2xl bg-white p-3.5 border-line flex-row items-center gap-3 active:opacity-80"
-      style={{ borderWidth: 0.5 }}
+      className="mx-4 mt-2.5 rounded-2xl bg-tile p-3.5 flex-row items-center gap-3 active:opacity-80"
     >
       <View
         className="w-10 h-10 rounded-xl items-center justify-center"
@@ -609,7 +550,7 @@ function StartRow({
     <Pressable
       onPress={onPress}
       className="flex-row items-center gap-3 px-3.5 py-3.5 active:opacity-70"
-      style={divider ? { borderBottomWidth: 0.5, borderColor: "#ece6df" } : undefined}
+      style={divider ? { borderBottomWidth: 0.5, borderColor: "#e3e7df" } : undefined}
     >
       <View
         className="w-10 h-10 rounded-xl items-center justify-center"
@@ -630,8 +571,7 @@ function UpNextRow({ item }: { item: UpNextItem }) {
   return (
     <Pressable
       onPress={() => router.push(item.href as Href)}
-      className="bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-3 border-line active:opacity-90"
-      style={{ borderWidth: 0.5 }}
+      className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
     >
       <View
         className="w-[38px] h-[38px] rounded-[10px] items-center justify-center"
@@ -641,7 +581,7 @@ function UpNextRow({ item }: { item: UpNextItem }) {
       </View>
       <View className="flex-1">
         <Text
-          className="text-[10px] font-sans-bold tracking-widest uppercase"
+          className="text-[11px] font-sans-bold"
           style={{ color: TONE_FG[item.tone] }}
         >
           {item.tag}
@@ -685,8 +625,7 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
   return (
     <Pressable
       onPress={() => router.push(`/service-job/${job.id}` as Href)}
-      className="bg-white rounded-2xl px-3 py-3 flex-row items-center gap-3 border-line active:opacity-90"
-      style={{ borderWidth: 0.5 }}
+      className="bg-tile rounded-2xl px-3 py-3 flex-row items-center gap-3 active:opacity-90"
     >
       <PLAvatar initials={initials || "SV"} size={36} tone="primary" />
       <View className="flex-1">
@@ -708,7 +647,7 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
               backgroundColor: meta.dot,
             }}
           />
-          <Text className="text-[10px] font-sans-bold text-ink-2 tracking-widest uppercase">
+          <Text className="text-[11px] font-sans-bold text-ink-2">
             {meta.label}
           </Text>
         </View>

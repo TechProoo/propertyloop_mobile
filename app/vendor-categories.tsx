@@ -1,25 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { VENDOR_CATEGORIES } from "@/mocks/vendor";
 import vendorsService from "@/api/services/vendors";
-import OnboardingProgress from "@/components/onboarding/OnboardingProgress";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 
@@ -155,39 +148,16 @@ export default function VendorCategoriesScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        {/* Top bar */}
-        <View className="flex-row items-center justify-between px-5 pt-2">
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            className="w-9 h-9 rounded-full bg-white/70 items-center justify-center"
-          >
-            <Text className="text-ink-2 text-xl">‹</Text>
-          </Pressable>
-          <Text className="text-ink font-sans-bold text-sm">
-            {isManage ? "Service category" : "Category & verification"}
-          </Text>
-          <View style={{ width: 36 }} />
-        </View>
-        {!isManage && (
-          <OnboardingProgress step={2} total={4} className="px-5 mt-3" />
-        )}
-
-        <ScrollView
+      <Stage
+        title="Service category"
+        step={!isManage ? [2, 4] : undefined}
+        big="What do you *do*?"
+        body="Pick your main trade. You can change it later."
+      >
+        <StageScroll
           contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }}
           showsVerticalScrollIndicator={false}
         >
-          <Text
-            className="font-serif text-ink mt-6"
-            style={{ fontSize: 26, lineHeight: 28, letterSpacing: -0.5 }}
-          >
-            What do you <Text className="font-serif-italic">do</Text>?
-          </Text>
-          <Text className="text-[13px] text-ink-2 mt-1.5 leading-5">
-            Pick your main trade. You can change it later.
-          </Text>
-
           {/* Categories */}
           <View className="flex-row flex-wrap gap-2 mt-4">
             {VENDOR_CATEGORIES.map((c) => {
@@ -198,9 +168,7 @@ export default function VendorCategoriesScreen() {
                   onPress={() => select(c.id)}
                   className="flex-row items-center gap-1.5 rounded-full px-3.5 py-2"
                   style={{
-                    backgroundColor: on ? INK : "#ffffff",
-                    borderWidth: on ? 0 : 1,
-                    borderColor: "#e1dcd3",
+                    backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                   }}
                 >
                   <Ionicons name={c.icon} size={14} color={on ? "#ffffff" : INK_2} />
@@ -220,9 +188,7 @@ export default function VendorCategoriesScreen() {
                   onPress={() => select("other")}
                   className="flex-row items-center gap-1.5 rounded-full px-3.5 py-2"
                   style={{
-                    backgroundColor: on ? INK : "#ffffff",
-                    borderWidth: on ? 0 : 1,
-                    borderColor: "#e1dcd3",
+                    backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                   }}
                 >
                   <Ionicons name="add-outline" size={14} color={on ? "#ffffff" : INK_2} />
@@ -243,16 +209,14 @@ export default function VendorCategoriesScreen() {
               placeholderTextColor={INK_3}
               autoCapitalize="words"
               maxLength={60}
-              className="mt-3 bg-white rounded-2xl px-3.5 py-3 text-[14px] font-sans-bold text-ink border-line"
-              style={{ borderWidth: 1 }}
+              className="mt-3 bg-tile rounded-2xl px-3.5 py-3 text-[14px] font-sans-bold text-ink"
             />
           )}
 
           {/* Service area */}
           <Label className="mt-6">Service area</Label>
           <View
-            className="mt-2 bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5 border-line"
-            style={{ borderWidth: 1 }}
+            className="mt-2 bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5"
           >
             <Ionicons name="location-outline" size={16} color={PRIMARY} />
             <Text className="flex-1 text-[14px] font-sans-bold text-ink">{area}</Text>
@@ -278,7 +242,7 @@ export default function VendorCategoriesScreen() {
                   onPress={() => setSamples((p) => p.filter((u) => u !== uri))}
                   className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-white items-center justify-center"
                   hitSlop={6}
-                  style={{ borderWidth: 1, borderColor: "#e1dcd3" }}
+                  style={{ borderWidth: 1, borderColor: "#e3e7df" }}
                 >
                   <Ionicons name="close" size={10} color={INK_2} />
                 </Pressable>
@@ -294,7 +258,7 @@ export default function VendorCategoriesScreen() {
                   borderRadius: 10,
                   borderWidth: 1.5,
                   borderStyle: "dashed",
-                  borderColor: "#d3cdc1",
+                  borderColor: "#cfd5ca",
                 }}
               >
                 <Ionicons name="add" size={18} color={INK_2} />
@@ -303,7 +267,7 @@ export default function VendorCategoriesScreen() {
           </View>
           </>
           )}
-        </ScrollView>
+        </StageScroll>
 
         <View
           className="absolute left-0 right-0 bottom-0 bg-cream border-line"
@@ -327,14 +291,14 @@ export default function VendorCategoriesScreen() {
             }}
           />
         </View>
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase ${className ?? ""}`}>
+    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

@@ -5,6 +5,7 @@ import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { Stage } from "@/components/stage/Stage";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { Alert } from "@/lib/dialog";
@@ -83,13 +84,15 @@ export default function PublicVendorProfileScreen() {
   }
   if (!vendor) {
     return (
-      <SafeAreaView className="flex-1 bg-cream items-center justify-center px-8" edges={["top"]}>
+      <Stage title="Vendor" slim>
+        <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-[15px] font-sans-bold text-ink">Vendor not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
-      </SafeAreaView>
+      </View>
+      </Stage>
     );
   }
 
@@ -111,7 +114,7 @@ export default function PublicVendorProfileScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }} showsVerticalScrollIndicator={false}>
         {/* Cover */}
-        <View style={{ height: 170, backgroundColor: "#e1dcd3" }} className="relative">
+        <View style={{ height: 190, backgroundColor: "#0b1d13", borderBottomLeftRadius: 26, borderBottomRightRadius: 26, overflow: "hidden" }} className="relative">
           {!!vendor.bannerImage && (
             <Image source={vendor.bannerImage} style={{ width: "100%", height: "100%" }} contentFit="cover" />
           )}
@@ -158,7 +161,7 @@ export default function PublicVendorProfileScreen() {
           </View>
 
           <View className="flex-row items-center gap-1.5 mt-2.5">
-            <Text className="text-[21px] font-sans-bold text-ink">{vendor.name}</Text>
+            <Text className="font-serif text-ink shrink" style={{ fontSize: 27, lineHeight: 33, letterSpacing: -0.5 }}>{vendor.name}</Text>
             {vendor.verified && <Ionicons name="shield-checkmark" size={16} color={PRIMARY} />}
           </View>
           {!!vendor.category && (
@@ -176,7 +179,7 @@ export default function PublicVendorProfileScreen() {
           </View>
 
           {/* Stat strip */}
-          <View className="mt-4 rounded-2xl overflow-hidden border-line flex-row" style={{ borderWidth: 0.5, backgroundColor: "#ffffff" }}>
+          <View className="mt-4 rounded-2xl overflow-hidden bg-tile flex-row">
             {[
               // Only show a star + score once the vendor actually has a rating;
               // a bare "★ 0" reads as a bad score rather than "not yet rated".
@@ -184,26 +187,26 @@ export default function PublicVendorProfileScreen() {
                 ? { n: `${vendor.rating}`, l: "Rating", star: true }
                 : { n: "New", l: "Rating", star: false },
               { n: (vendor.jobsCount ?? 0) > 0 ? `${vendor.jobsCount}` : "—", l: "Jobs" },
-              { n: `${vendor.yearsExperience ?? 0} yr`, l: "Exp." },
+              { n: `${String(vendor.yearsExperience ?? 0).replace(/\s*(years?|yrs?)$/i, "")} yr`, l: "Exp." },
             ].map((s, i) => (
-              <View key={s.l} className="flex-1 items-center py-3" style={{ borderLeftWidth: i > 0 ? 0.5 : 0, borderLeftColor: "#ece6df" }}>
+              <View key={s.l} className="flex-1 items-center py-3" style={{ borderLeftWidth: i > 0 ? 0.5 : 0, borderLeftColor: "#e3e7df" }}>
                 <View className="flex-row items-center gap-1">
                   {s.star && <Ionicons name="star" size={11} color={ACCENT} />}
                   <Text className="font-serif text-ink" style={{ fontSize: 17 }}>{s.n}</Text>
                 </View>
-                <Text className="text-[10px] font-sans-bold text-ink-3 tracking-widest uppercase mt-0.5">{s.l}</Text>
+                <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5">{s.l}</Text>
               </View>
             ))}
           </View>
 
           {/* Empty profile — vendor hasn't finished setting up */}
           {profileEmpty && (
-            <View className="rounded-3xl px-5 py-7 items-center mt-4" style={{ backgroundColor: "#f5ead4", borderWidth: 1, borderColor: "#e7d4a8" }}>
-              <View className="w-14 h-14 rounded-2xl items-center justify-center mb-3" style={{ backgroundColor: "#eccf91" }}>
-                <Ionicons name="construct-outline" size={24} color="#6b4a16" />
+            <View className="rounded-3xl px-5 py-7 items-center mt-4" style={{ backgroundColor: "#f1f4ee" }}>
+              <View className="w-14 h-14 rounded-2xl items-center justify-center mb-3" style={{ backgroundColor: "#e3efe7" }}>
+                <Ionicons name="construct-outline" size={24} color={PRIMARY} />
               </View>
-              <Text className="text-[15px] font-sans-bold" style={{ color: "#6b4a16" }}>This profile is being prepared</Text>
-              <Text className="text-[12.5px] mt-1.5 text-center leading-5" style={{ color: "#7a5a25" }}>
+              <Text className="text-[15px] font-sans-bold text-ink">This profile is being prepared</Text>
+              <Text className="text-[12.5px] mt-1.5 text-center leading-5 text-ink-3">
                 {vendor.name?.split(/\s+/)[0] ?? "This vendor"} is finalising services and availability. Send an enquiry to discuss your needs now.
               </Text>
             </View>
@@ -212,7 +215,7 @@ export default function PublicVendorProfileScreen() {
           {/* Bio */}
           {!!vendor.bio && (
             <>
-              <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-5 mb-2">About this provider</Text>
+              <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">About this provider</Text>
               <Text className="text-[13.5px] text-ink-2 leading-5">{vendor.bio}</Text>
             </>
           )}
@@ -223,7 +226,7 @@ export default function PublicVendorProfileScreen() {
               <Text className="text-[16px] font-sans-bold text-ink mt-5 mb-2">Services</Text>
               <View className="gap-2">
                 {services.map((s) => (
-                  <View key={s.id} className="bg-white rounded-2xl px-3.5 py-3.5 flex-row items-center gap-3 border-line" style={{ borderWidth: 0.5 }}>
+                  <View key={s.id} className="bg-tile rounded-2xl px-3.5 py-3.5 flex-row items-center gap-3">
                     <View className="flex-1">
                       <Text className="text-[13.5px] font-sans-bold text-ink">{s.name}</Text>
                       {!!s.duration && <Text className="text-[11px] text-ink-3 mt-0.5">{s.duration}</Text>}
@@ -253,7 +256,7 @@ export default function PublicVendorProfileScreen() {
         {firstReview && (
           <View className="px-5 mt-5">
             <Text className="text-[16px] font-sans-bold text-ink mb-2">Reviews · {reviews.length}</Text>
-            <View className="bg-white rounded-2xl p-3.5 border-line" style={{ borderWidth: 0.5 }}>
+            <View className="bg-tile rounded-2xl p-3.5">
               <View className="flex-row items-center gap-2">
                 <PLAvatar initials={initialsOf(firstReview.clientName)} size={30} tone="primary" />
                 <Text className="flex-1 text-[13px] font-sans-bold text-ink">{firstReview.clientName ?? "Customer"}</Text>
@@ -280,7 +283,7 @@ export default function PublicVendorProfileScreen() {
             <View className="flex-1">
               {services.length > 0 ? (
                 <>
-                  <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase">From</Text>
+                  <Text className="text-[15px] font-sans-bold text-ink">From</Text>
                   {/* priceLabel may already start with "from " (FROM price mode);
                       strip it so the eyebrow doesn't read "From from ₦20,000". */}
                   <Text className="font-serif text-ink" style={{ fontSize: 20, letterSpacing: -0.4 }}>

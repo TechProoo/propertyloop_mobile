@@ -1,13 +1,5 @@
 import { useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -30,6 +22,7 @@ import {
 } from "@/lib/money";
 import { useAuth } from "@/context/auth";
 import marketplaceService from "@/api/services/marketplace";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 export default function CartScreen() {
   const lines = useCart();
@@ -112,14 +105,9 @@ export default function CartScreen() {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top"]}>
-        {/* Header */}
-        <View className="flex-row items-center gap-3 px-5 pt-2 pb-3">
-          <Pressable onPress={() => router.back()} hitSlop={12}>
-            <Ionicons name="chevron-back" size={24} color="#1a2120" />
-          </Pressable>
-          <Text className="flex-1 font-serif text-ink text-[22px]">Your cart</Text>
-          {lines.length > 0 && (
+      <Stage
+        title="Your cart"
+        right={lines.length > 0 && (
             <Pressable
               onPress={() => {
                 tapLight();
@@ -130,10 +118,10 @@ export default function CartScreen() {
               }}
               hitSlop={10}
             >
-              <Text className="text-ink-3 text-[13px] font-sans-medium">Clear</Text>
+              <Text className="text-white/70 text-[13px] font-sans-medium">Clear</Text>
             </Pressable>
           )}
-        </View>
+      >
 
         {lines.length === 0 ? (
           <View className="flex-1 items-center justify-center px-10">
@@ -156,9 +144,9 @@ export default function CartScreen() {
         ) : (
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : undefined}
-            className="flex-1"
+            style={{ flex: 1 }}
           >
-            <ScrollView
+            <StageScroll
               showsVerticalScrollIndicator={false}
               contentContainerStyle={{ paddingBottom: 170 }}
               keyboardShouldPersistTaps="handled"
@@ -208,7 +196,7 @@ export default function CartScreen() {
               </View>
 
               {/* Summary */}
-              <View className="mx-5 mt-6 rounded-2xl bg-white border border-line p-4">
+              <View className="mx-5 mt-6 rounded-2xl bg-tile p-4">
                 <SummaryRow label="Subtotal" value={naira(subtotal)} />
                 <SummaryRow
                   label="Delivery (est.)"
@@ -222,7 +210,7 @@ export default function CartScreen() {
                   your order is delivered.
                 </Text>
               </View>
-            </ScrollView>
+            </StageScroll>
 
             {/* Sticky checkout */}
             <SafeAreaView
@@ -245,14 +233,14 @@ export default function CartScreen() {
             </SafeAreaView>
           </KeyboardAvoidingView>
         )}
-      </SafeAreaView>
+      </Stage>
     </View>
   );
 }
 
 function CartRow({ line }: { line: CartLine }) {
   return (
-    <View className="flex-row gap-3 rounded-2xl bg-white border border-line p-3">
+    <View className="flex-row gap-3 rounded-2xl bg-tile p-3">
       <Image
         source={{ uri: line.image }}
         style={{ width: 68, height: 68, borderRadius: 12 }}
@@ -346,7 +334,7 @@ function Field({
 }) {
   return (
     <View>
-      <Text className="text-ink-3 text-[11px] font-sans-semibold uppercase tracking-wide mb-1">
+      <Text className="text-ink-2 text-[13px] font-sans-semibold mb-1">
         {label}
       </Text>
       <TextInput
@@ -355,7 +343,7 @@ function Field({
         keyboardType={keyboardType}
         multiline={multiline}
         autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"}
-        className="rounded-xl bg-white border border-line px-3.5 py-3 text-[14px] text-ink"
+        className="rounded-xl bg-tile px-3.5 py-3 text-[14px] text-ink"
         style={multiline ? { minHeight: 64, textAlignVertical: "top" } : undefined}
       />
     </View>

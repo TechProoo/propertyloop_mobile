@@ -5,15 +5,14 @@ import { useCallback, useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { PressableScale, Reveal, RevealFlatList } from "@/components/anim";
 import { tapLight } from "@/lib/haptics";
 import agentsService, { type PublicAgent } from "@/api/services/agents";
+import { Stage } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
 const ACCENT = "#b9842c";
 
@@ -75,19 +74,10 @@ export default function TopAgentsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Top agents"
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center gap-2.5 px-4 pt-1 pb-3">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Top agents</Text>
-      </View>
 
       {loading ? (
         <View className="flex-1 items-center justify-center">
@@ -101,7 +91,7 @@ export default function TopAgentsScreen() {
           </Text>
           <Pressable
             onPress={() => fetchPage(1, true)}
-            className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+            className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
           >
             <Text className="text-white text-[13px] font-sans-bold">Try again</Text>
           </Pressable>
@@ -110,7 +100,7 @@ export default function TopAgentsScreen() {
         <RevealFlatList
           data={items}
           keyExtractor={(a) => a.id}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32, gap: 10 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32, gap: 10 }}
           showsVerticalScrollIndicator={false}
           onEndReached={loadMore}
           onEndReachedThreshold={0.4}
@@ -134,7 +124,7 @@ export default function TopAgentsScreen() {
           }
         />
       )}
-    </SafeAreaView>
+    </Stage>
   );
 }
 
@@ -155,8 +145,7 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
         router.push(`/agent-profile/${agent.id}` as Href);
       }}
       activeScale={0.98}
-      className="bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-3 border-line"
-      style={{ borderWidth: 0.5 }}
+      className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3"
     >
       <View>
         <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl ?? undefined} size={50} tone="primary" />

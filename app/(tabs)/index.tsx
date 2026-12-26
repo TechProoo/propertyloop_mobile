@@ -50,6 +50,7 @@ import {
   shortPeriod,
 } from "@/components/listings/ListingCard";
 import { SideScrollView } from "@/components/tabs/chrome";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { HomeDeck } from "@/components/deck/HomeDeck";
 
 // The minimal shape the horizontal rail cards render — satisfied by both a full
@@ -117,6 +118,7 @@ export default function HomeScreen() {
   const listTop = useSharedValue(0);
   const scroller = useAnimatedRef<Animated.ScrollView>();
   const scrollY = useSharedValue(0);
+  const stage = useSharedValue(0);
   const insets = useSafeAreaInsets();
 
   // Tabs hold different numbers of homes, so start the new one from its top
@@ -204,6 +206,7 @@ export default function HomeScreen() {
 
   return (
     <View className="flex-1 bg-white">
+      <StageStatusBar offset={scrollY} until={stage} />
       <RevealScrollView
         scroller={scroller}
         offset={scrollY}
@@ -212,7 +215,13 @@ export default function HomeScreen() {
         keyboardDismissMode="on-drag"
       >
         {/* Swipe to save. Fills the first screen; the feed starts below. */}
-        <HomeDeck />
+        <View
+          onLayout={(e) => {
+            stage.value = e.nativeEvent.layout.height;
+          }}
+        >
+          <HomeDeck />
+        </View>
         <QuickActions />
 
         {/* Put the shopping experience in the first home-feed section so it is
@@ -293,7 +302,7 @@ export default function HomeScreen() {
                 marginHorizontal: 16,
                 height: 54,
                 borderRadius: 27,
-                backgroundColor: "#1a2120",
+                backgroundColor: "#0b1d13",
                 flexDirection: "row",
                 alignItems: "center",
                 justifyContent: "center",
@@ -339,7 +348,6 @@ export default function HomeScreen() {
           </Reveal>
         )}
       </RevealScrollView>
-
     </View>
   );
 }
@@ -366,7 +374,7 @@ function ModeChips({
               onSelect(c);
             }}
             className={`px-[18px] rounded-full items-center justify-center ${
-              isOn ? "bg-ink" : "bg-cream-2"
+              isOn ? "bg-stage" : "bg-cream-2"
             }`}
             style={{ height: 40 }}
             accessibilityRole="button"
@@ -510,7 +518,7 @@ function QuickTile({ action }: { action: QuickAction }) {
         width: 118,
         backgroundColor: "#ffffff",
         borderWidth: 1,
-        borderColor: "#e1dcd3",
+        borderColor: "#e3e7df",
       }}
       accessibilityRole="button"
       accessibilityLabel={action.a11y}
@@ -761,7 +769,7 @@ function EmptyState({ mode }: { mode: Mode }) {
             tapLight();
             shareWithAgent();
           }}
-          className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80 flex-row items-center gap-2"
+          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80 flex-row items-center gap-2"
         >
           <Ionicons name="share-social-outline" size={15} color="#ffffff" />
           <Text className="text-white text-[13px] font-sans-bold">Share with an agent</Text>
@@ -803,7 +811,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
       </Text>
       <Pressable
         onPress={onRetry}
-        className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80"
+        className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
       >
         <Text className="text-white text-[13px] font-sans-bold">Try again</Text>
       </Pressable>
@@ -859,7 +867,7 @@ function MarketplaceSection() {
           <View className="h-7 w-7 items-center justify-center rounded-full bg-[#e2eddc]">
             <Ionicons name="storefront-outline" size={15} color="#1f6f43" />
           </View>
-          <Text className="text-[10px] font-sans-bold uppercase tracking-[1.6px] text-[#57705c]">
+          <Text className="text-[11px] font-sans-bold text-[#57705c]">
             PropertyLoop Marketplace
           </Text>
         </View>
@@ -926,7 +934,7 @@ function MarketplaceSection() {
         />
         <View className="h-full w-[60%] justify-center px-4 py-4">
           <View className="self-start rounded-full bg-white/15 px-2.5 py-1">
-            <Text className="text-[9px] font-sans-bold uppercase tracking-[1.2px] text-[#d6e9bd]">
+            <Text className="text-[11px] font-sans-bold text-[#d6e9bd]">
               The home edit
             </Text>
           </View>

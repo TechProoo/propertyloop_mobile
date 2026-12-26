@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { Linking, Pressable, ScrollView, Text, View } from "react-native";
+import { Linking, Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { HELP_CONTACT, HELP_FAQ } from "@/mocks/buyer-extra";
 import messagesService from "@/api/services/messages";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -69,40 +69,19 @@ export default function HelpScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Help centre"
+      big="How can we *help*?"
+      body="Search articles, browse a topic, or reach our team directly."
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Help centre</Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero */}
-        <Text
-          className="font-serif text-ink mt-3"
-          style={{ fontSize: 28, lineHeight: 30, letterSpacing: -0.6 }}
-        >
-          How can we <Text className="font-serif-italic">help</Text>?
-        </Text>
-        <Text className="text-[13px] text-ink-2 mt-2 leading-5">
-          Search articles, browse a topic, or reach our team directly.
-        </Text>
-
         {/* Search */}
         <View
-          className="mt-4 bg-white rounded-full px-4 py-3 flex-row items-center gap-2.5 border-line"
-          style={{ borderWidth: 1 }}
+          className="mt-4 bg-tile rounded-full px-4 py-3 flex-row items-center gap-2.5"
         >
           <Ionicons name="search" size={16} color={INK_2} />
           <Text className="flex-1 text-[13.5px] text-ink-3 font-sans-medium">
@@ -111,23 +90,22 @@ export default function HelpScreen() {
         </View>
 
         {/* Topic tiles */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
           Browse by topic
         </Text>
-        <View className="flex-row flex-wrap gap-2">
+        <View className="flex-row flex-wrap justify-between" style={{ rowGap: 10 }}>
           {TOPICS.map((t) => (
             <Pressable
               key={t.id}
               onPress={() => router.push(t.href as Href)}
-              className="bg-white items-center justify-center gap-1.5 rounded-2xl border-line active:opacity-90"
+              className="bg-tile flex-row items-center justify-center gap-2.5 rounded-2xl active:opacity-90"
               style={{
-                width: "23.5%",
-                paddingVertical: 14,
-                borderWidth: 1,
+                width: "48.5%",
+                paddingVertical: 15,
               }}
             >
               <Ionicons name={t.icon} size={20} color={PRIMARY} />
-              <Text className="text-[11px] font-sans-bold text-ink">
+              <Text className="text-[13px] font-sans-bold text-ink">
                 {t.label}
               </Text>
             </Pressable>
@@ -135,12 +113,11 @@ export default function HelpScreen() {
         </View>
 
         {/* FAQ */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
           Frequently asked
         </Text>
         <View
-          className="bg-white rounded-2xl overflow-hidden border-line"
-          style={{ borderWidth: 0.5 }}
+          className="bg-tile rounded-2xl overflow-hidden"
         >
           {HELP_FAQ.map((f, i) => {
             const open = openId === f.q;
@@ -149,7 +126,7 @@ export default function HelpScreen() {
                 key={f.q}
                 style={{
                   borderBottomWidth: i === HELP_FAQ.length - 1 ? 0 : 0.5,
-                  borderBottomColor: "#ece6df",
+                  borderBottomColor: "#e3e7df",
                 }}
               >
                 <Pressable
@@ -176,7 +153,7 @@ export default function HelpScreen() {
         </View>
 
         {/* Contact strip */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
           Still need help?
         </Text>
         <View className="gap-2">
@@ -205,8 +182,8 @@ export default function HelpScreen() {
             onPress={openSupport}
           />
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
@@ -224,8 +201,7 @@ function ContactRow({
   return (
     <Pressable
       onPress={onPress}
-      className="bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-3 border-line active:opacity-90"
-      style={{ borderWidth: 0.5 }}
+      className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
     >
       <View
         className="w-10 h-10 rounded-xl items-center justify-center"

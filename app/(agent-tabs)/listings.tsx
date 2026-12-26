@@ -11,7 +11,6 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { Appear, PressableScale, stagger } from "@/components/anim";
 import listingsService from "@/api/services/listings";
 import partnersService from "@/api/services/partners";
@@ -24,23 +23,26 @@ import {
 } from "@/components/agent/PartnerStock";
 import { useAuth } from "@/context/auth";
 import type { Listing, ListingType } from "@/api/types";
-import { SideScrollView, TabScrollView } from "@/components/tabs/chrome";
+import { SideScrollView } from "@/components/tabs/chrome";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StageTabs } from "@/components/stage/StageTabs";
+import { StageSegments } from "@/components/deck/StageSegments";
+import { LIME, LIME_INK } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#7f857f";
-const LINE = "#e1dcd3";
 
 const STATUS_UI: Record<string, { label: string; bg: string; fg: string }> = {
   ACTIVE: { label: "Live", bg: "#e3efe7", fg: PRIMARY_INK },
   PENDING_REVIEW: { label: "In review", bg: "#f5ead4", fg: "#6b4a16" },
-  PAUSED: { label: "Paused", bg: "#f0f0f0", fg: INK_2 },
+  PAUSED: { label: "Paused", bg: "#eceee9", fg: INK_2 },
   SOLD: { label: "Sold", bg: "#1a2120", fg: "#ffffff" },
   RENTED: { label: "Rented", bg: "#1a2120", fg: "#ffffff" },
-  ARCHIVED: { label: "Archived", bg: "#f0f0f0", fg: INK_3 },
+  ARCHIVED: { label: "Archived", bg: "#eceee9", fg: INK_3 },
 };
 
 type Scope = "mine" | "all" | "stock";
@@ -214,144 +216,61 @@ export default function AgentListingsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
-      <TabScrollView
-        contentContainerStyle={{ paddingBottom: 100 }}
-        showsVerticalScrollIndicator={false}
-        stickyHeaderIndices={[1]}
-        keyboardShouldPersistTaps="handled"
-      >
-        {/* Header */}
-        <View className="px-5 pt-1 pb-3 bg-cream">
-          <View className="flex-row items-end justify-between">
-            <View className="flex-1">
-              <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase">
-                {scope === "mine"
-                  ? "Your portfolio"
-                  : scope === "all"
-                    ? "The marketplace"
-                    : "Sell for PropertyLoop"}
-              </Text>
-              <Text
-                className="font-serif text-ink mt-1"
-                style={{ fontSize: 30, letterSpacing: -0.7, lineHeight: 32 }}
-              >
-                {scope === "mine" ? (
-                  <>
-                    Your <Text className="font-serif-italic">listings</Text>
-                  </>
-                ) : scope === "stock" ? (
-                  <>
-                    PropertyLoop <Text className="font-serif-italic">stock</Text>
-                  </>
-                ) : (
-                  <>
-                    All <Text className="font-serif-italic">listings</Text>
-                  </>
-                )}
-              </Text>
-            </View>
-            <PressableScale
-              onPress={() => router.push("/create-listing" as Href)}
-              activeScale={0.9}
-              style={{
-                width: 46,
-                height: 46,
-                borderRadius: 23,
-                backgroundColor: PRIMARY,
-                alignItems: "center",
-                justifyContent: "center",
-                shadowColor: PRIMARY,
-                shadowOpacity: 0.3,
-                shadowRadius: 10,
-                shadowOffset: { width: 0, height: 4 },
-                elevation: 3,
-              }}
-            >
-              <Ionicons name="add" size={23} color="#ffffff" />
-            </PressableScale>
+    <Stage
+      title="Listings"
+      big={scope === "mine" ? "Your *listings*" : scope === "stock" ? "PropertyLoop *stock*" : "All *listings*"}
+      body={
+        scope === "mine" && !loadingMine && mine.length > 0
+          ? `${counts.ACTIVE} live · ${mine.reduce((sum, l) => sum + (l.viewsCount ?? 0), 0).toLocaleString("en-NG")} total views`
+          : undefined
+      }
+      noBack
+      fixed
+      aside={
+        <PressableScale
+          onPress={() => router.push("/create-listing" as Href)}
+          activeScale={0.9}
+          style={{
+            width: 48,
+            height: 48,
+            borderRadius: 24,
+            backgroundColor: LIME,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+          accessibilityRole="button"
+          accessibilityLabel="Add a listing"
+        >
+          <Ionicons name="add" size={24} color={LIME_INK} />
+        </PressableScale>
+      }
+      extra={
+        <View style={{ gap: 12 }}>
+          <View style={{ marginHorizontal: -16 }}>
+            <StageSegments
+              labels={SCOPES.map((s) => s.label)}
+              at={SCOPES.findIndex((s) => s.id === scope)}
+              onSelect={(i) => setScope(SCOPES[i].id)}
+            />
           </View>
-          {scope === "mine" && !loadingMine && mine.length > 0 && (
-            <View className="mt-3 self-start rounded-full px-3 py-1.5 flex-row items-center gap-1.5" style={{ backgroundColor: "#e3efe7" }}>
-              <Ionicons name="pulse-outline" size={13} color={PRIMARY} />
-              <Text className="text-[11px] font-sans-bold" style={{ color: PRIMARY_INK }}>
-                {counts.ACTIVE} live · {mine.reduce((sum, l) => sum + (l.viewsCount ?? 0), 0).toLocaleString("en-NG")} total views
-              </Text>
-            </View>
-          )}
+          {scope === "mine" ? (
+            <StageTabs
+              tabs={TABS.map((t) => ({ ...t, count: counts[t.id] ?? 0 }))}
+              value={tab}
+              onChange={setTab}
+            />
+          ) : null}
         </View>
-
-        {/* Sticky controls: scope toggle + scope-specific filters */}
-        <View className="bg-cream px-5 pt-1 pb-2" style={{ borderBottomWidth: 0.5, borderBottomColor: LINE }}>
-          {/* Scope toggle */}
-          <View className="flex-row rounded-full p-1" style={{ backgroundColor: "#ece6df" }}>
-            {SCOPES.map((s) => {
-              const on = scope === s.id;
-              return (
-                <Pressable
-                  key={s.id}
-                  onPress={() => setScope(s.id)}
-                  className="flex-1 rounded-full items-center"
-                  style={{
-                    paddingVertical: 9,
-                    backgroundColor: on ? PRIMARY : "transparent",
-                    shadowColor: PRIMARY,
-                    shadowOpacity: on ? 0.25 : 0,
-                    shadowRadius: 8,
-                    shadowOffset: { width: 0, height: 3 },
-                    elevation: on ? 2 : 0,
-                  }}
-                >
-                  <Text
-                    className="text-[13px]"
-                    style={{
-                      fontFamily: "Inter_700Bold",
-                      color: on ? "#ffffff" : INK_2,
-                    }}
-                  >
-                    {s.label}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
-
-          {/* Mine: status tabs */}
-          {scope === "mine" && (
-            <SideScrollView
-              at={TABS.findIndex((t) => t.id === tab) / (TABS.length - 1)}
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={{ gap: 18, paddingTop: 12, paddingBottom: 2 }}
-            >
-              {TABS.map((t) => {
-                const on = tab === t.id;
-                return (
-                  <Pressable
-                    key={t.id}
-                    onPress={() => setTab(t.id)}
-                    style={{
-                      paddingBottom: 6,
-                      borderBottomWidth: on ? 2 : 0,
-                      borderBottomColor: INK,
-                    }}
-                  >
-                    <Text
-                      className={`text-[13px] ${on ? "font-sans-bold text-ink" : "font-sans-semibold text-ink-3"}`}
-                    >
-                      {t.label} · {counts[t.id] ?? 0}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </SideScrollView>
-          )}
-
+      }
+    >
+      <StageScroll contentContainerStyle={{ paddingBottom: 100, paddingTop: 6 }}>
+        <View className="px-4">
           {/* All: search + type chips */}
           {scope === "all" && (
             <View style={{ paddingTop: 12 }}>
               <View
-                className="flex-row items-center bg-white rounded-full px-3.5 border-line"
-                style={{ borderWidth: 0.5, height: 40 }}
+                className="flex-row items-center bg-tile rounded-full px-3.5"
+                style={{ height: 40 }}
               >
                 <Ionicons name="search" size={16} color={INK_3} />
                 <TextInput
@@ -381,9 +300,7 @@ export default function AgentListingsScreen() {
                       onPress={() => setTypeFilter(f.id)}
                       className="px-3.5 py-1.5 rounded-full"
                       style={{
-                        backgroundColor: on ? INK : "#ffffff",
-                        borderWidth: on ? 0 : 1,
-                        borderColor: LINE,
+                        backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                       }}
                     >
                       <Text
@@ -493,8 +410,8 @@ export default function AgentListingsScreen() {
             </View>
           ))}
         </SwipeArea>
-      </TabScrollView>
-    </SafeAreaView>
+      </StageScroll>
+    </Stage>
   );
 }
 
@@ -575,7 +492,7 @@ function PortfolioCard({ listing }: { listing: Listing }) {
         style={{ backgroundColor: meta.bg }}
       >
         <Text
-          className="text-[10.5px] font-sans-bold tracking-widest uppercase"
+          className="text-[11px] font-sans-bold"
           style={{ color: meta.fg }}
         >
           {meta.label}
@@ -650,7 +567,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
           style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}
         />
         {/* Price */}
-        <View className="absolute left-3 bottom-3 bg-ink/90 rounded-full px-3 py-1.5">
+        <View className="absolute left-3 bottom-3 bg-stage/90 rounded-full px-3 py-1.5">
           <Text className="text-white font-sans-bold text-[13px]">
             {listing.priceLabel}
             {listing.period ? (
@@ -662,7 +579,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
         <View className="absolute right-3 top-3 flex-row gap-1.5">
           {mine && (
             <View className="bg-primary rounded-full px-2.5 py-1">
-              <Text className="text-white font-sans-bold text-[10px] tracking-widest uppercase">
+              <Text className="text-white font-sans-bold text-[11px]">
                 Yours
               </Text>
             </View>
@@ -706,7 +623,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
         {agent && (
           <View
             className="flex-row items-center gap-2 mt-3 pt-3"
-            style={{ borderTopWidth: 0.5, borderTopColor: "#ece6df" }}
+            style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
           >
             <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl} size={26} tone="primary" />
             <Text className="text-[12px] font-sans-semibold text-ink-2 flex-1" numberOfLines={1}>

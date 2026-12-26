@@ -16,7 +16,6 @@ import {
   type Href,
 } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import feedService, { type FeedComment } from "@/api/services/feed";
 import { useAuth } from "@/context/auth";
 import {
@@ -30,6 +29,7 @@ import {
 } from "@/components/feed/FeedPrimitives";
 import { tapLight } from "@/lib/haptics";
 import { queuePostPatch } from "@/components/feed/feedSync";
+import { Stage } from "@/components/stage/Stage";
 
 /**
  * Comments for one post. The web renders this as a right-hand drawer; on a
@@ -100,29 +100,11 @@ export default function FeedCommentsScreen() {
   };
 
   return (
-    <View className="flex-1 bg-white">
+    <Stage title={`Comments${comments ? ` · ${total}` : ""}`} slim close bottom>
       <Stack.Screen options={{ headerShown: false }} />
-      <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
-        <View
-          className="flex-row items-center justify-between px-5 py-3"
-          style={{ borderBottomWidth: 1, borderBottomColor: "#ece6df" }}
-        >
-          <Text className="text-ink text-[17px] font-sans-bold">
-            Comments{comments ? ` · ${total}` : ""}
-          </Text>
-          <Pressable
-            onPress={() => router.back()}
-            hitSlop={12}
-            className="w-9 h-9 rounded-full items-center justify-center"
-            style={{ backgroundColor: SURFACE_2 }}
-          >
-            <Ionicons name="close" size={18} color="#4d524f" />
-          </Pressable>
-        </View>
-
         <KeyboardAvoidingView
           behavior={Platform.OS === "ios" ? "padding" : undefined}
-          className="flex-1"
+          style={{ flex: 1 }}
         >
           <FlatList
             data={rows}
@@ -203,7 +185,7 @@ export default function FeedCommentsScreen() {
           {/* Composer */}
           <View
             className="px-4 pt-2 pb-2"
-            style={{ borderTopWidth: 1, borderTopColor: "#ece6df" }}
+            style={{ borderTopWidth: 1, borderTopColor: "#e3e7df" }}
           >
             {replyTo && (
               <View className="flex-row items-center gap-2 pb-2">
@@ -246,7 +228,6 @@ export default function FeedCommentsScreen() {
             </View>
           </View>
         </KeyboardAvoidingView>
-      </SafeAreaView>
-    </View>
+    </Stage>
   );
 }

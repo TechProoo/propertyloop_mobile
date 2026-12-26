@@ -11,10 +11,11 @@ import { Image } from "expo-image";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Stack, router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -82,42 +83,38 @@ export default function VendorRequestScreen() {
 
   if (loading) {
     return (
-      <View className="flex-1 bg-cream items-center justify-center">
+      <Stage title="Booking request">
+<View className="flex-1 items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <BouncyLoader color={PRIMARY} />
       </View>
+</Stage>
     );
   }
   if (!job) {
     return (
-      <SafeAreaView className="flex-1 bg-cream items-center justify-center px-8" edges={["top"]}>
+      <Stage title="Booking request">
+<View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-[15px] font-sans-bold text-ink">Request not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-ink active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
-      </SafeAreaView>
+      </View>
+</Stage>
     );
   }
 
   const isPending = job.status === "PENDING";
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Booking request"
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-        <Pressable onPress={() => router.back()} className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center">
-          <Ionicons name="chevron-back" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[15px] font-sans-bold text-ink">Booking request</Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }} showsVerticalScrollIndicator={false}>
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }} showsVerticalScrollIndicator={false}>
         {/* Customer */}
-        <View className="bg-white rounded-2xl p-3 flex-row items-center gap-3 border-line" style={{ borderWidth: 0.5 }}>
+        <View className="bg-tile rounded-2xl p-3 flex-row items-center gap-3">
           <PLAvatar initials={initialsOf(job.clientName)} size={48} tone="primary" />
           <View className="flex-1">
             <Text className="text-[14px] font-sans-bold text-ink">{job.clientName ?? "Client"}</Text>
@@ -132,7 +129,7 @@ export default function VendorRequestScreen() {
 
         {/* Amount hero */}
         <View className="mt-3 rounded-2xl px-4 py-4" style={{ backgroundColor: "#e3efe7" }}>
-          <Text className="text-[11px] font-sans-bold tracking-widest uppercase" style={{ color: PRIMARY_INK }}>You'll earn</Text>
+          <Text className="text-[11px] font-sans-bold" style={{ color: PRIMARY_INK }}>You'll earn</Text>
           <View className="flex-row items-baseline gap-2 mt-1">
             <Text className="font-serif" style={{ fontSize: 32, letterSpacing: -0.6, color: PRIMARY_INK }}>{naira(job.vendorFee)}</Text>
             <Text className="text-[12px] font-sans-bold" style={{ color: PRIMARY_INK, opacity: 0.7 }}>after 10% fee</Text>
@@ -143,8 +140,8 @@ export default function VendorRequestScreen() {
         </View>
 
         {/* Details */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">Job details</Text>
-        <View className="bg-white rounded-2xl overflow-hidden border-line" style={{ borderWidth: 0.5 }}>
+        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">Job details</Text>
+        <View className="bg-tile rounded-2xl overflow-hidden">
           <DetailRow label="Service" value={job.title} />
           <DetailRow label="When" value={whenOf(job.scheduledFor)} />
           <DetailRow label="Where" value={job.address ?? "—"} last />
@@ -153,8 +150,8 @@ export default function VendorRequestScreen() {
         {/* Note */}
         {!!job.description && (
           <>
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">Customer's note</Text>
-            <View className="bg-white rounded-2xl px-3.5 py-3 border-line" style={{ borderWidth: 0.5 }}>
+            <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">Customer's note</Text>
+            <View className="bg-tile rounded-2xl px-3.5 py-3">
               <Text className="font-serif-italic text-ink-2" style={{ fontSize: 14, lineHeight: 21 }}>&quot;{job.description}&quot;</Text>
             </View>
           </>
@@ -163,7 +160,7 @@ export default function VendorRequestScreen() {
         {/* Photos the customer attached — what needs fixing */}
         {!!job.attachments?.length && (
           <>
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-6 mb-2">
+            <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
               Photos · {job.attachments.length}
             </Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
@@ -184,7 +181,7 @@ export default function VendorRequestScreen() {
             </ScrollView>
           </>
         )}
-      </ScrollView>
+      </StageScroll>
 
       <PhotoViewer
         visible={viewerIndex !== null}
@@ -211,7 +208,7 @@ export default function VendorRequestScreen() {
             <Pressable
               onPress={() => act(() => vendorJobsService.decline(job.id), { title: "Decline?", message: "The customer will be notified and can book another vendor.", action: "Decline", destructive: true })}
               className="mt-2 rounded-full items-center active:opacity-80"
-              style={{ paddingVertical: 13, borderWidth: 1, borderColor: "#e1dcd3" }}
+              style={{ paddingVertical: 13, borderWidth: 1, borderColor: "#e3e7df" }}
             >
               <Text className="text-[12.5px] font-sans-bold text-ink-3">Decline</Text>
             </Pressable>
@@ -226,13 +223,13 @@ export default function VendorRequestScreen() {
           </Pressable>
         )}
       </View>
-    </SafeAreaView>
+    </Stage>
   );
 }
 
 function DetailRow({ label, value, sub, last }: { label: string; value: string; sub?: string; last?: boolean }) {
   return (
-    <View className="px-3.5 py-3" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#ece6df" }}>
+    <View className="px-3.5 py-3" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
       <View className="flex-row items-baseline justify-between">
         <Text className="text-[12px] font-sans-semibold text-ink-3">{label}</Text>
         <Text className="text-[13px] font-sans-bold text-ink text-right flex-1 ml-3" numberOfLines={2}>{value}</Text>

@@ -107,7 +107,7 @@ function SponsoredChip({ dark = false }: { dark?: boolean }) {
       style={{ backgroundColor: dark ? "rgba(8,16,11,0.6)" : "rgba(255,255,255,0.18)" }}
     >
       <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: MINT, marginRight: 5 }} />
-      <Text className="text-[9px] font-sans-bold text-white tracking-widest uppercase">
+      <Text className="text-[11px] font-sans-bold text-white">
         Sponsored
       </Text>
     </View>

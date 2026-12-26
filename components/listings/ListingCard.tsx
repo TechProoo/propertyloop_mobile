@@ -101,7 +101,7 @@ export const ListingCard = memo(function ListingCard({ listing }: { listing: Lis
         <View style={{ ...ROUND, backgroundColor: "rgba(250,250,248,0.94)" }}>
           <SaveHeart id={listing.id} home={listing} size={20} color={INK} hitSlop={12} />
         </View>
-        <View style={{ ...ROUND, backgroundColor: INK }}>
+        <View style={{ ...ROUND, backgroundColor: "#0b1d13" }}>
           <Ionicons
             name="arrow-forward"
             size={19}
@@ -114,7 +114,7 @@ export const ListingCard = memo(function ListingCard({ listing }: { listing: Lis
       <View style={{ position: "absolute", left: 16, right: 16, bottom: 16 }}>
         <View style={{ flexDirection: "row", gap: 6 }}>
           <Pill solid>
-            <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: INK }} />
+            <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: "#0b1d13" }} />
             <PillText>{TYPE_LABEL[listing.type]}</PillText>
           </Pill>
           {(listing.rating ?? 0) > 0 ? (

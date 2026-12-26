@@ -122,7 +122,7 @@ export function GuestLeadPrompt() {
                 autoCapitalize="words"
                 autoComplete="name"
                 textContentType="name"
-                className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
               />
             </View>
             <View>
@@ -141,7 +141,7 @@ export function GuestLeadPrompt() {
                 autoComplete="email"
                 keyboardType="email-address"
                 textContentType="emailAddress"
-                className="bg-white border border-line rounded-2xl px-4 py-3.5 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
               />
             </View>
             {error && <Text className="text-red-600 text-xs">{error}</Text>}

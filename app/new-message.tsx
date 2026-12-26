@@ -1,15 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
-import {
-  Keyboard,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Keyboard, Pressable, Text, TextInput, View } from "react-native";
 import { Stack, router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { Appear, PressableScale, stagger } from "@/components/anim/motion";
@@ -17,6 +9,7 @@ import { useAuth } from "@/context/auth";
 import messagesService, { type ConversationRole } from "@/api/services/messages";
 import viewingsService from "@/api/services/viewings";
 import offersService from "@/api/services/offers";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -162,47 +155,19 @@ export default function NewMessageScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="New message"
+      big="Who would you like to *message*?"
+      slim
+      close
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <Appear from="down">
-        <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
-          <PressableScale
-            onPress={() => router.back()}
-            activeScale={0.88}
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: 18,
-              backgroundColor: "#f0f0f0",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <Ionicons name="close" size={18} color={INK_2} />
-          </PressableScale>
-          <Text className="text-[15px] font-sans-bold text-ink">
-            New message
-          </Text>
-          <View style={{ width: 36 }} />
-        </View>
-      </Appear>
 
       {/* Search */}
       <Appear delay={50} from="down">
-      <View className="px-5 pt-2">
+      <View className="px-4 pt-4">
         <View
-          className="bg-white rounded-full px-3.5 py-2.5 flex-row items-center gap-2.5"
-          style={{
-            borderWidth: 1,
-            borderColor: "#ece6df",
-            shadowColor: "#1a2120",
-            shadowOpacity: 0.04,
-            shadowRadius: 8,
-            shadowOffset: { width: 0, height: 2 },
-            elevation: 1,
-          }}
+          className="bg-tile rounded-full px-3.5 py-2.5 flex-row items-center gap-2.5"
         >
           <Ionicons name="search" size={16} color={INK_2} />
           <TextInput
@@ -248,7 +213,7 @@ export default function NewMessageScreen() {
         </View>
         </Appear>
       ) : (
-        <ScrollView
+        <StageScroll
           contentContainerStyle={{ paddingBottom: 32 }}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
@@ -296,15 +261,15 @@ export default function NewMessageScreen() {
               ))
             )}
           </View>
-        </ScrollView>
+        </StageScroll>
       )}
-    </SafeAreaView>
+    </Stage>
   );
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-5 mb-1.5 px-5">
+    <Text className="text-[13px] font-sans-semibold text-ink-2 mt-5 mb-1.5 px-5">
       {children}
     </Text>
   );
@@ -364,7 +329,7 @@ function ContactRow({
               width: 28,
               height: 28,
               borderRadius: 14,
-              backgroundColor: "#f0f0f0",
+              backgroundColor: "#eceee9",
               alignItems: "center",
               justifyContent: "center",
             }}

@@ -2,8 +2,8 @@ import { Pressable, ScrollView, Text, View } from "react-native";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { LIME, LIME_INK, STAGE } from "@/components/deck/theme";
 
-const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
 const MINT = "#7ad296";
 const ACCENT = "#e3b341";
@@ -28,7 +28,7 @@ export default function VendorJobDoneScreen() {
         {/* Hero */}
         <View
           className="rounded-3xl items-center justify-center"
-          style={{ height: 220, backgroundColor: "#e3efe7", overflow: "hidden" }}
+          style={{ height: 220, backgroundColor: STAGE, overflow: "hidden" }}
         >
           {[96, 68, 40].map((s, i) => (
             <View
@@ -36,7 +36,7 @@ export default function VendorJobDoneScreen() {
               style={{
                 position: "absolute",
                 width: s * 2, height: s * 2, borderRadius: s,
-                borderWidth: 1.5, borderColor: PRIMARY,
+                borderWidth: 1.5, borderColor: LIME,
                 opacity: 0.18 + i * 0.1,
               }}
             />
@@ -44,18 +44,18 @@ export default function VendorJobDoneScreen() {
           <View
             style={{
               width: 64, height: 64, borderRadius: 32,
-              backgroundColor: PRIMARY,
+              backgroundColor: LIME,
               alignItems: "center", justifyContent: "center",
-              shadowColor: PRIMARY, shadowOpacity: 0.35,
+              shadowColor: STAGE, shadowOpacity: 0.35,
               shadowRadius: 12, shadowOffset: { width: 0, height: 8 },
               elevation: 6,
             }}
           >
-            <Ionicons name="checkmark" size={32} color="#ffffff" />
+            <Ionicons name="checkmark" size={32} color={LIME_INK} />
           </View>
         </View>
 
-        <Text className="text-[11px] font-sans-bold text-primary tracking-widest uppercase mt-6">
+        <Text className="text-[12.5px] font-sans-bold text-primary mt-6">
           Job marked complete
         </Text>
         <Text
@@ -71,7 +71,7 @@ export default function VendorJobDoneScreen() {
         </Text>
 
         {/* Escrow status */}
-        <View className="mt-5 rounded-2xl px-5 pt-4 pb-5" style={{ backgroundColor: INK }}>
+        <View className="mt-5 rounded-2xl px-5 pt-4 pb-5" style={{ backgroundColor: "#0b1d13" }}>
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-1.5">
               <Ionicons name="shield-checkmark" size={15} color={MINT} />
@@ -94,7 +94,7 @@ export default function VendorJobDoneScreen() {
                   <View
                     key={label}
                     className="flex-row items-center"
-                    style={{ flex: i < arr.length - 1 ? 1 : 0 }}
+                    style={i < arr.length - 1 ? { flex: 1 } : undefined}
                   >
                     <View
                       style={{

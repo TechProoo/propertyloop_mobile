@@ -63,7 +63,7 @@ export function LocationSheet({ visible, selected, onClose }: Props) {
           <View className="items-center pt-3 pb-1">
             <View
               className="rounded-full"
-              style={{ width: 40, height: 4, backgroundColor: "#e1dcd3" }}
+              style={{ width: 40, height: 4, backgroundColor: "#e3e7df" }}
             />
           </View>
 

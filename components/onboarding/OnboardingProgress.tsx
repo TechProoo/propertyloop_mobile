@@ -1,7 +1,7 @@
 import { Text, View } from "react-native";
 
 const PRIMARY = "#1f6f43";
-const TRACK = "#e1dcd3";
+const TRACK = "#e3e7df";
 
 /**
  * Segmented progress bar for multi-step onboarding flows.

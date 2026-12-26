@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, Text } from "react-native";
 import { router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "@/context/auth";
@@ -32,33 +32,24 @@ export function SaveSearchButton({ filters }: { filters: SavedSearchFilters }) {
       setSaving(false);
     }
   }
+  // Nothing to save yet, or just saved: the button leads to the saved ones.
+  const browse = !narrowed || saved;
   return (
-    <View className="flex-row items-center justify-between gap-3 px-5 py-2">
-      <Pressable
-        onPress={save}
-        disabled={saving || saved || !narrowed}
-        accessibilityRole="button"
-        className="flex-row items-center gap-2 rounded-full border border-line bg-white px-4 py-2.5"
-        style={{ opacity: saving || !narrowed ? 0.5 : 1 }}
-      >
-        <Ionicons
-          name={saved ? "checkmark-circle" : "bookmark-outline"}
-          size={16}
-          color="#1f6f43"
-        />
-        <Text className="text-[12px] font-sans-bold text-primary">
-          {saving ? "Saving…" : saved ? "Search saved" : "Save this search"}
-        </Text>
-      </Pressable>
-      <Pressable
-        onPress={() => router.push("/saved-searches" as Href)}
-        accessibilityRole="button"
-        className="py-2"
-      >
-        <Text className="text-[12px] font-sans-semibold text-primary">
-          Saved searches
-        </Text>
-      </Pressable>
-    </View>
+    <Pressable
+      onPress={browse ? () => router.push("/saved-searches" as Href) : save}
+      disabled={saving}
+      accessibilityRole="button"
+      className="h-9 flex-row items-center gap-1.5 rounded-full px-3 active:opacity-70"
+      style={{ backgroundColor: "#e3efe7", opacity: saving ? 0.5 : 1 }}
+    >
+      <Ionicons
+        name={saved ? "checkmark-circle" : browse ? "bookmarks-outline" : "bookmark-outline"}
+        size={14}
+        color="#1f6f43"
+      />
+      <Text className="text-[12px] font-sans-bold text-primary">
+        {saving ? "Saving…" : saved ? "Search saved" : browse ? "My searches" : "Save search"}
+      </Text>
+    </Pressable>
   );
 }

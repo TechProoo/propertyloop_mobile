@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
-import { Platform, Pressable, ScrollView, Text, View } from "react-native";
-import { Stack, router } from "expo-router";
+import { Platform, Pressable, Text, View } from "react-native";
+import { Stack } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as WebBrowser from "expo-web-browser";
 import adsService, { type AdPricing } from "@/api/services/ads";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK_2 = "#4d524f";
 const ACCENT_BG = "#f5ead4";
 const ACCENT_FG = "#6b4a16";
 
@@ -65,22 +65,12 @@ export default function AdvertiseInfoScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-cream" edges={["top"]}>
+    <Stage
+      title="Advertise with us"
+      close
+    >
       <Stack.Screen options={{ headerShown: false }} />
-
-      {/* Top bar */}
-      <View className="flex-row items-center justify-between px-5 pt-3 pb-2">
-        <Pressable
-          onPress={() => router.back()}
-          className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="close" size={18} color={INK_2} />
-        </Pressable>
-        <Text className="text-[14px] font-sans-bold text-ink">Advertise with us</Text>
-        <View style={{ width: 36 }} />
-      </View>
-
-      <ScrollView
+      <StageScroll
         contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 150 }}
         showsVerticalScrollIndicator={false}
       >
@@ -106,15 +96,14 @@ export default function AdvertiseInfoScreen() {
         </View>
 
         {/* Placements */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-7 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-7 mb-2">
           Where your brand shows
         </Text>
         <View className="gap-2">
           {PLACEMENTS.map((p) => (
             <View
               key={p.title}
-              className="bg-white rounded-2xl px-3.5 py-3 flex-row items-center gap-3 border-line"
-              style={{ borderWidth: 0.5 }}
+              className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3"
             >
               <View
                 className="w-9 h-9 rounded-xl items-center justify-center"
@@ -132,14 +121,14 @@ export default function AdvertiseInfoScreen() {
 
         {showBooking && (
           <>
-            <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-7 mb-2">
+            <Text className="text-[15px] font-sans-bold text-ink mt-7 mb-2">
               Simple campaign pricing
             </Text>
-            <View className="bg-white rounded-2xl overflow-hidden border-line" style={{ borderWidth: 0.5 }}>
+            <View className="bg-tile rounded-2xl overflow-hidden">
               {PRICED.map((p, index) => {
                 const rate = pricing?.weeklyRates[p.rateKey!];
                 return (
-                  <View key={p.title} className="flex-row items-center justify-between px-4 py-3" style={{ borderBottomWidth: index === PRICED.length - 1 ? 0 : 0.5, borderBottomColor: "#ece6df" }}>
+                  <View key={p.title} className="flex-row items-center justify-between px-4 py-3" style={{ borderBottomWidth: index === PRICED.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
                     <View>
                       <Text className="text-[13px] font-sans-bold text-ink">{p.title}</Text>
                       <Text className="text-[11px] text-ink-3 mt-0.5">One-week placement</Text>
@@ -162,10 +151,10 @@ export default function AdvertiseInfoScreen() {
         </View>
 
         {/* How it works — on iOS the steps stay generic (no pricing/payment talk) */}
-        <Text className="text-[11px] font-sans-bold text-ink-3 tracking-widest uppercase mt-7 mb-2">
+        <Text className="text-[15px] font-sans-bold text-ink mt-7 mb-2">
           How it works
         </Text>
-        <View className="bg-white rounded-2xl px-4 py-3.5 border-line gap-3" style={{ borderWidth: 0.5 }}>
+        <View className="bg-tile rounded-2xl px-4 py-3.5 gap-3">
           {(showBooking
             ? [
                 "Pick a placement and how long it runs — simple flat weekly pricing.",
@@ -204,7 +193,7 @@ export default function AdvertiseInfoScreen() {
             </Text>
           </View>
         )}
-      </ScrollView>
+      </StageScroll>
 
       {/* Sticky CTA */}
       {showBooking && (
@@ -232,6 +221,6 @@ export default function AdvertiseInfoScreen() {
           </Text>
         </View>
       )}
-    </SafeAreaView>
+    </Stage>
   );
 }
