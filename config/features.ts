@@ -11,8 +11,9 @@
  * service escrow, and the vendor dashboard.
  *
  * Switched off on 5 October 2026 at the company's request. Everything stays
- * in the codebase and the API keeps working; only the ways in are hidden, so
- * nobody can reach it from the app. Existing vendor accounts remain, and
+ * in the codebase, but no buyer or agent can see a service vendor: the ways in
+ * are hidden here and the API has its own flag of the same name
+ * (src/common/service-vendors.ts), which must be turned back on with this one. Existing vendor accounts remain, and
  * their open jobs and payouts are settled off-platform.
  */
 export const ARTISAN_CORNER = false;

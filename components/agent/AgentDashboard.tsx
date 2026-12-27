@@ -1,3 +1,4 @@
+import { ARTISAN_CORNER } from "@/config/features";
 import { useCallback, useState } from "react";
 import { Pressable, RefreshControl, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
@@ -113,7 +114,10 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
         agentsService.getStats(),
         listingsService.listMine({ limit: 5 }),
         offersService.listReceived().catch(() => ({ items: [] as any[] })),
-        vendorJobsService.listMine({ limit: 20 }).catch(() => ({ items: [] as VendorJob[] })),
+        // Hired vendors are hidden with Artisan Corner (config/features.ts).
+        ARTISAN_CORNER
+          ? vendorJobsService.listMine({ limit: 20 }).catch(() => ({ items: [] as VendorJob[] }))
+          : { items: [] as VendorJob[] },
         notificationsService.unreadCount().catch(() => ({ unread: 0 })),
       ]);
       setStats(s);

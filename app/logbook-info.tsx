@@ -17,7 +17,7 @@ const STEPS = [
     n: "01",
     title: "Work gets logged",
     detail:
-      "Every Service Loop job is auto-added — vendor, date, cost, receipt and photos.",
+      "Repairs, maintenance and upgrades go in with the date, cost, receipt and photos.",
     icon: "shield-checkmark" as const,
   },
   {
@@ -61,7 +61,7 @@ export default function LogbookInfoScreen() {
       title="Property Logbook"
       close
       big="Every home, *an honest record*"
-      body="A permanent digital service history that travels with the property, tracking repairs, inspections, service providers, and costs."
+      body="A permanent digital record that travels with the property, tracking repairs, inspections and costs."
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
@@ -146,7 +146,7 @@ export default function LogbookInfoScreen() {
             />
             <Text className="flex-1 text-[12.5px] text-ink-3">
               <Text className="font-sans-bold text-ink">Verified </Text>—
-              done by a Service Loop vendor, receipt attached
+              from a job paid through PropertyLoop, receipt attached
             </Text>
           </View>
           <View className="flex-row items-center gap-2.5">

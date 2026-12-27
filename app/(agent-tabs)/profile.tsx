@@ -112,7 +112,9 @@ const GROUPS: { label: string; rows: LinkRow[] }[] = [
     label: "Support",
     rows: [
       { id: "help",    icon: "help-circle-outline",   title: "Help centre", href: "/help" },
-      { id: "escrow",  icon: "lock-closed-outline",   title: "How escrow works", href: "/escrow-info" },
+      ...(ARTISAN_CORNER
+        ? [{ id: "escrow" as const, icon: "lock-closed-outline" as const, title: "How escrow works", href: "/escrow-info" }]
+        : []),
       { id: "logbook", icon: "document-text-outline", title: "Using the Logbook", href: "/logbook-info" },
     ],
   },

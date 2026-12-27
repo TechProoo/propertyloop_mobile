@@ -1,8 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import Animated, {
+  FadeInDown,
+  FadeInLeft,
+  FadeInRight,
+  SlideInDown,
+  ZoomIn,
+  runOnUI,
+  scrollTo,
+  useAnimatedRef,
+  useAnimatedStyle,
+  withSpring,
+} from "react-native-reanimated";
 import { Alert } from "@/lib/dialog";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
@@ -21,10 +31,21 @@ import {
 } from "@/mocks/agent";
 import agentsService from "@/api/services/agents";
 import { useAuth } from "@/context/auth";
-import { AgencyField } from "@/components/profile/AgencyField";
 import listingsService from "@/api/services/listings";
 import type { DocumentType, ListingType } from "@/api/types";
-import { Stage } from "@/components/stage/Stage";
+import { Stage, StageScroll, StageWords } from "@/components/stage/Stage";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { LIME, LIME_INK, STAGE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { PressableScale, SPRING } from "@/components/anim";
+import { AddTile, Chip, FileRow, Group, Note, Segmented, Shake, Stepper } from "@/components/form/Controls";
+import { HouseLights } from "@/components/form/HouseLights";
+import { ListingPreview, type Draft } from "@/components/form/ListingPreview";
+import { LiveField } from "@/components/form/LiveField";
+import { PhotoPicker } from "@/components/form/PhotoPicker";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { tapLight, tapSelection, tapSuccess } from "@/lib/haptics";
+import { nairaWords, withCommas } from "@/lib/naira";
+import { INDEPENDENT_AGENT } from "@/lib/profileGaps";
 
 const TYPE_TO_ID: Record<string, string> = {
   SALE: "sale",
@@ -35,10 +56,16 @@ const TYPE_TO_ID: Record<string, string> = {
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
 
 const STEPS = ["Basics", "Media", "Details", "Publish"] as const;
 type Step = (typeof STEPS)[number];
+
+const TYPE_ICONS: Record<string, "home-outline" | "key-outline" | "moon-outline"> = {
+  sale: "home-outline",
+  rent: "key-outline",
+  shortlet: "moon-outline",
+};
+const TYPES = CREATE_LISTING_TYPES.map((t) => ({ ...t, icon: TYPE_ICONS[t.id] }));
 
 const MAX_PHOTOS = 8;
 const MAX_VIDEOS = 3;
@@ -123,6 +150,13 @@ export default function CreateListingScreen() {
   const [address, setAddress] = useState("");
   const [area, setArea] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  // What is being sent right now, e.g. "Sending photo 2 of 5".
+  const [sending, setSending] = useState("");
+  const [done, setDone] = useState<{ note: string } | null>(null);
+  // Goes up each time Continue is refused, so the fields at fault shake again.
+  const [tries, setTries] = useState(0);
+  const [forward, setForward] = useState(true);
+  const scroller = useAnimatedRef<Animated.ScrollView>();
   const [price, setPrice] = useState("");
   const [photos, setPhotos] = useState<string[]>([]);
   const [videos, setVideos] = useState<VideoItem[]>([]);
@@ -171,6 +205,7 @@ export default function CreateListingScreen() {
         setSqm(l.sqft ?? "");
         setYear(l.yearBuilt ?? "");
         setAmenities(l.features ?? []);
+        setExtras((l.features ?? []).filter((f) => !CREATE_LISTING_AMENITIES.includes(f)));
         setDescription(l.description ?? "");
         setPhotos(l.images?.length ? l.images : l.coverImage ? [l.coverImage] : []);
         setVideos((l.videoUrls ?? []).map((uri) => ({ uri })));
@@ -198,7 +233,8 @@ export default function CreateListingScreen() {
   // (intermittent connection resets), so one-at-a-time is far more reliable.
   const resolvePhotos = async () => {
     const urls: string[] = [];
-    for (const u of photos) {
+    for (const [i, u] of photos.entries()) {
+      setSending(`Sending photo ${i + 1} of ${photos.length}`);
       urls.push(u.startsWith("http") ? u : await listingsService.uploadPhoto(u));
     }
     return urls;
@@ -207,7 +243,8 @@ export default function CreateListingScreen() {
   // Same sequential strategy as photos — upload only newly-picked videos.
   const resolveVideos = async () => {
     const urls: string[] = [];
-    for (const v of videos) {
+    for (const [i, v] of videos.entries()) {
+      setSending(`Sending video ${i + 1} of ${videos.length}`);
       urls.push(
         v.uri.startsWith("http")
           ? v.uri
@@ -238,22 +275,47 @@ export default function CreateListingScreen() {
   };
 
   const stepIdx = STEPS.indexOf(step);
-  const progress = (stepIdx + 1) / STEPS.length;
+  const isLand = propertyType === "Land";
+  // Features added on the website that are not on the app's list.
+  const [extras, setExtras] = useState<string[]>([]);
+
+  const slideTo = (y: number, animated: boolean) =>
+    runOnUI(() => {
+      "worklet";
+      scrollTo(scroller, 0, y, animated);
+    })();
+
+  const show = (to: Step) => {
+    setForward(STEPS.indexOf(to) > stepIdx);
+    setTries(0);
+    setStep(to);
+    slideTo(0, false);
+  };
 
   const goBack = () => {
     if (stepIdx === 0) {
       router.back();
       return;
     }
-    setStep(STEPS[stepIdx - 1]);
+    show(STEPS[stepIdx - 1]);
   };
   const goNext = () => {
+    if (submitting) return;
+    if (!canNext) {
+      setTries((n) => n + 1);
+      // To the fields that are missing something.
+      if (step === "Publish") slideTo(560, true);
+      else if (step === "Media" || (step === "Basics" && !title.trim())) slideTo(0, true);
+      else if (step === "Basics" && !(address.trim() && area.trim())) slideTo(380, true);
+      else scroller.current?.scrollToEnd({ animated: true });
+      return;
+    }
     if (stepIdx === STEPS.length - 1) {
       if (isEdit) void saveEdit();
       else void publish();
       return;
     }
-    setStep(STEPS[stepIdx + 1]);
+    show(STEPS[stepIdx + 1]);
   };
 
   const pickPhotos = async () => {
@@ -266,11 +328,11 @@ export default function CreateListingScreen() {
       ...compatibleImageAssets,
       mediaTypes: ["images"],
       allowsMultipleSelection: true,
-      selectionLimit: 8 - photos.length,
+      selectionLimit: MAX_PHOTOS - photos.length,
       quality: 0.85,
     });
     if (!r.canceled) {
-      setPhotos((p) => [...p, ...r.assets.map((a) => a.uri)].slice(0, MAX_PHOTOS));
+      setPhotos((p) => [...new Set([...p, ...r.assets.map((a) => a.uri)])].slice(0, MAX_PHOTOS));
     }
   };
 
@@ -363,7 +425,6 @@ export default function CreateListingScreen() {
     .replace(/&[a-z#0-9]+;/gi, " ")
     .trim();
   const wordCount = descriptionText ? descriptionText.split(/\s+/).length : 0;
-  const wordsLeft = Math.max(0, MIN_WORDS - wordCount);
 
   const canNext =
     step === "Basics"
@@ -372,7 +433,7 @@ export default function CreateListingScreen() {
         !!title.trim() &&
         !!address.trim() &&
         !!area.trim() &&
-        !!price.trim()
+        Number(price) > 0
       : step === "Media"
         ? photos.length >= 1
         : step === "Details"
@@ -388,8 +449,8 @@ export default function CreateListingScreen() {
     period: PERIOD_MAP[type],
     address: address.trim(),
     location: area.trim(),
-    beds: Number(beds) || 0,
-    baths: Number(baths) || 0,
+    beds: isLand ? 0 : Number(beds) || 0,
+    baths: isLand ? 0 : Number(baths) || 0,
     sqft: sqm.trim() || undefined,
     yearBuilt: year.trim() || undefined,
     description: description.trim(),
@@ -419,6 +480,7 @@ export default function CreateListingScreen() {
         Alert.alert("Media upload failed", errText(e));
         return;
       }
+      setSending("Putting it live");
       const created = await listingsService.create(buildPayload(urls, videoUrls));
       // The listing is live even if a document fails — attach them after, and
       // only soften the success message if something didn't go through.
@@ -426,17 +488,15 @@ export default function CreateListingScreen() {
       try {
         await syncDocuments(created.id);
       } catch (e: any) {
-        docWarning = ` Some documents didn't upload (${errText(e)}) — add them again from the listing.`;
+        docWarning = `Some documents did not upload. Add them again from the listing. ${errText(e)}`;
       }
-      Alert.alert(
-        "Listing published",
-        `Your listing is now live for buyers in matching searches.${docWarning}`,
-        [{ text: "OK", onPress: () => router.replace("/(agent-tabs)/listings" as Href) }],
-      );
+      tapSuccess();
+      setDone({ note: docWarning });
     } catch (e: any) {
       Alert.alert("Publish failed", errText(e));
     } finally {
       setSubmitting(false);
+      setSending("");
     }
   };
 
@@ -453,521 +513,572 @@ export default function CreateListingScreen() {
         Alert.alert("Media upload failed", errText(e));
         return;
       }
+      setSending("Saving your changes");
       await listingsService.update(id, buildPayload(urls, videoUrls));
       let docWarning = "";
       try {
         await syncDocuments(id);
       } catch (e: any) {
-        docWarning = ` Some documents didn't update (${errText(e)}).`;
+        docWarning = `Some documents did not update. ${errText(e)}`;
       }
-      Alert.alert("Changes saved", `Your listing has been updated.${docWarning}`, [
-        { text: "OK", onPress: () => router.back() },
-      ]);
+      tapSuccess();
+      setDone({ note: docWarning });
     } catch (e: any) {
       Alert.alert("Save failed", errText(e));
     } finally {
       setSubmitting(false);
+      setSending("");
     }
+  };
+
+  const amount = Number(price) || 0;
+  const typeLabel = CREATE_LISTING_TYPES.find((t) => t.id === type)?.label ?? type;
+  const phoneOk = phone.replace(/\D/g, "").length >= 10;
+  const basicsOk = !!title.trim() && !!address.trim() && !!area.trim() && amount > 0;
+  const wrong = (bad: boolean) => (bad ? tries : 0);
+  const draft: Draft = {
+    photo: photos[0],
+    photoCount: photos.length,
+    status: typeLabel,
+    price: amount,
+    per: type === "rent" ? "/ year" : type === "shortlet" ? "/ night" : "",
+    title,
+    area,
+    beds: isLand ? 0 : Number(beds) || 0,
+    baths: isLand ? 0 : Number(baths) || 0,
+    size: sqm,
   };
 
   if (loadingEdit) {
     return (
-      <Stage title="Details" slim>
-<View className="flex-1 items-center justify-center">
+      <Stage title="Edit listing" slim>
         <Stack.Screen options={{ headerShown: false }} />
-        <BouncyLoader color={PRIMARY} />
-      </View>
-</Stage>
+        <View className="flex-1 items-center justify-center">
+          <BouncyLoader color={PRIMARY} />
+        </View>
+      </Stage>
     );
   }
 
+  if (done) {
+    return (
+      <Published
+        draft={draft}
+        note={done.note}
+        edited={isEdit}
+        onClose={() => {
+          if (isEdit) router.back();
+          else router.replace("/(agent-tabs)/listings" as Href);
+        }}
+      />
+    );
+  }
+
+  const heads: Record<Step, { big: string; body: string }> = {
+    Basics: { big: isEdit ? "Edit your *listing*" : "List your *property*", body: "Start with the basics." },
+    Media: { big: "Show it *off*", body: "Bright, level photos work best." },
+    Details: { big: "The *details*", body: "Help buyers picture living there." },
+    Publish: {
+      big: isEdit ? "Ready to *save*" : "Ready to *publish*",
+      body: "This is what buyers will see.",
+    },
+  };
+
   return (
     <Stage
-      title={`${isEdit ? "Edit listing" : "New listing"}`}
-      slim
+      title={isEdit ? "Edit listing" : "New listing"}
+      big={heads[step].big}
+      body={heads[step].body}
+      step={[stepIdx + 1, STEPS.length]}
+      aside={
+        <HouseLights
+          lit={[basicsOk, photos.length > 0, wordCount >= MIN_WORDS, step === "Publish" && canNext]}
+        />
+      }
+      close={stepIdx === 0}
       onBack={goBack}
-      close
-      right={<Text className="text-[11px] font-sans-bold text-white/70">
-            {stepIdx + 1}/{STEPS.length}
-          </Text>}
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <View className="flex-1">
-
-        {/* Progress bar */}
-        <View className="px-5 mt-2">
-          <View
-            className="bg-line rounded-full overflow-hidden"
-            style={{ height: 4 }}
-          >
-            <View
-              className="bg-primary"
-              style={{ width: `${progress * 100}%`, height: 4 }}
-            />
-          </View>
-          <Text className="text-[15px] font-sans-bold text-ink mt-2">
-            {step}
-          </Text>
-        </View>
-
-        <KeyboardAwareScrollView
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140, paddingTop: 12 }}
-          keyboardShouldPersistTaps="handled"
+      <View style={{ flex: 1 }}>
+        <StageScroll
+          scroller={scroller}
+          keyboardOffset={28}
+          style={{ flex: 1 }}
           keyboardDismissMode="interactive"
-          showsVerticalScrollIndicator={false}
-          bottomOffset={24}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 28 }}
         >
-          {step === "Basics" && (
-            <>
-              <Heading title="What are you listing" italic="?" />
-              <Label className="mt-5">Type</Label>
-              <View className="flex-row gap-2 mt-2">
-                {CREATE_LISTING_TYPES.map((t) => {
-                  const on = type === t.id;
-                  return (
-                    <Pressable
-                      key={t.id}
-                      onPress={() => setType(t.id)}
-                      className="flex-1 rounded-full items-center py-2.5"
-                      style={{
-                        backgroundColor: on ? "#0b1d13" : "#f1f4ee",
-                      }}
-                    >
-                      <Text
-                        className="text-[13px] font-sans-bold"
-                        style={{ color: on ? "#ffffff" : INK_2 }}
-                      >
-                        {t.label}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-
-              <Label className="mt-5">Property type</Label>
-              <View className="flex-row flex-wrap gap-2">
-                {PROPERTY_TYPES.map((p) => {
-                  const on = propertyType === p;
-                  return (
-                    <Pressable
-                      key={p}
-                      onPress={() => setPropertyType(p)}
-                      className="px-3.5 py-2 rounded-full"
-                      style={{
-                        backgroundColor: on ? "#e3efe7" : "#f1f4ee",
-                        borderWidth: 1,
-                        borderColor: on ? PRIMARY : "transparent",
-                      }}
-                    >
-                      <Text
-                        className="text-[12.5px] font-sans-bold"
-                        style={{ color: on ? "#134a2d" : INK_2 }}
-                      >
-                        {p}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-
-              <Label className="mt-5">Listing title</Label>
-              <Field value={title} onChangeText={setTitle} placeholder="e.g. Hibiscus House · 4-bed" autoCapitalize="words" />
-
-              <Label className="mt-4">Full address</Label>
-              <Field value={address} onChangeText={setAddress} placeholder="e.g. 12 Admiralty Way, Lekki Phase 1" autoCapitalize="words" />
-
-              <Label className="mt-4">Area</Label>
-              <Field value={area} onChangeText={setArea} placeholder="e.g. Lekki Phase 1" autoCapitalize="words" />
-              <Text className="text-[11.5px] text-ink-3 mt-1.5">
-                The neighbourhood buyers search by. The full address stays private until a viewing is booked.
-              </Text>
-
-              <Label className="mt-4">Asking price</Label>
-              <Field
-                value={price}
-                onChangeText={(t) => setPrice(t.replace(/[^0-9]/g, ""))}
-                placeholder={type === "sale" ? "₦78,000,000" : "₦4,800,000/yr"}
-                keyboardType="number-pad"
-              />
-              <Text className="text-[11.5px] text-ink-3 mt-1.5">
-                {type === "sale"
-                  ? "Total sale price in naira."
-                  : type === "rent"
-                    ? "Annual rent in naira."
-                    : "Nightly rate in naira."}
-              </Text>
-            </>
+          {step !== "Publish" && (
+            <View style={{ marginBottom: 26 }}>
+              <ListingPreview draft={draft} compact />
+            </View>
           )}
 
-          {step === "Media" && (
-            <>
-              <Heading title="Photos, video" italic=" & docs" />
-              <Text className="text-[13px] text-ink-2 mt-2 leading-5">
-                Bright, level photos taken in landscape. The first photo is the
-                cover. Video and documents are optional but build buyer trust.
-              </Text>
-
-              <Label className="mt-5">Photos</Label>
-              <View className="flex-row flex-wrap gap-2 mt-1">
-                {photos.map((uri, i) => (
-                  <View key={uri} className="relative" style={{ width: "31.5%" }}>
-                    <Image
-                      source={{ uri }}
-                      style={{ width: "100%", height: 100, borderRadius: 12 }}
-                      contentFit="cover"
-                    />
-                    {i === 0 && (
-                      <View className="absolute top-1 left-1 bg-stage px-1.5 py-0.5 rounded-full">
-                        <Text className="text-[11px] font-sans-bold text-white">
-                          Cover
-                        </Text>
-                      </View>
-                    )}
-                    <Pressable
-                      onPress={() => setPhotos((p) => p.filter((u) => u !== uri))}
-                      className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white items-center justify-center"
-                      hitSlop={6}
-                      style={{ borderWidth: 1, borderColor: "#e3e7df" }}
-                    >
-                      <Ionicons name="close" size={12} color={INK_2} />
-                    </Pressable>
+          <Animated.View
+            key={step}
+            entering={(forward ? FadeInRight : FadeInLeft).springify().damping(20).stiffness(150)}
+          >
+            {step === "Basics" && (
+              <>
+                <Group title="What are you listing?">
+                  <Segmented label="Listing type" options={TYPES} value={type} onChange={setType} />
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                    {PROPERTY_TYPES.map((p) => (
+                      <Chip key={p} label={p} on={propertyType === p} onPress={() => setPropertyType(p)} />
+                    ))}
                   </View>
-                ))}
-                {photos.length < MAX_PHOTOS && (
-                  <Pressable
-                    onPress={pickPhotos}
-                    className="items-center justify-center bg-white border-line"
-                    style={{
-                      width: "31.5%",
-                      height: 100,
-                      borderRadius: 12,
-                      borderWidth: 1.5,
-                      borderStyle: "dashed",
-                      borderColor: "#cfd5ca",
-                    }}
-                  >
-                    <Ionicons name="add" size={22} color={INK_2} />
-                    <Text className="text-[11px] font-sans-bold text-ink-2 mt-1">
-                      Add
-                    </Text>
-                  </Pressable>
-                )}
-              </View>
-              <Text className="text-[11.5px] text-ink-3 mt-2">
-                {photos.length}/{MAX_PHOTOS} added · the first is the cover
-              </Text>
-
-              <Label className="mt-6">
-                Video <Text className="text-ink-3">· optional</Text>
-              </Label>
-              <View className="flex-row flex-wrap gap-2 mt-1">
-                {videos.map((v) => (
-                  <View key={v.uri} className="relative" style={{ width: "31.5%" }}>
-                    <View
-                      className="items-center justify-center bg-stage"
-                      style={{ width: "100%", height: 100, borderRadius: 12 }}
-                    >
-                      <Ionicons name="play-circle" size={30} color="#ffffff" />
-                    </View>
-                    <Pressable
-                      onPress={() =>
-                        setVideos((p) => p.filter((x) => x.uri !== v.uri))
-                      }
-                      className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white items-center justify-center"
-                      hitSlop={6}
-                      style={{ borderWidth: 1, borderColor: "#e3e7df" }}
-                    >
-                      <Ionicons name="close" size={12} color={INK_2} />
-                    </Pressable>
-                  </View>
-                ))}
-                {videos.length < MAX_VIDEOS && (
-                  <Pressable
-                    onPress={pickVideos}
-                    className="items-center justify-center bg-white border-line"
-                    style={{
-                      width: "31.5%",
-                      height: 100,
-                      borderRadius: 12,
-                      borderWidth: 1.5,
-                      borderStyle: "dashed",
-                      borderColor: "#cfd5ca",
-                    }}
-                  >
-                    <Ionicons name="videocam-outline" size={22} color={INK_2} />
-                    <Text className="text-[11px] font-sans-bold text-ink-2 mt-1">
-                      Add
-                    </Text>
-                  </Pressable>
-                )}
-              </View>
-              <Text className="text-[11.5px] text-ink-3 mt-2">
-                {videos.length}/{MAX_VIDEOS} added · up to 50MB each
-              </Text>
-
-              <Label className="mt-6">
-                Documents <Text className="text-ink-3">· optional</Text>
-              </Label>
-              <Text className="text-[11.5px] text-ink-3 mb-2">
-                Title docs (C of O, survey plan, permits, receipts). Tap the tag
-                to set each one's type.
-              </Text>
-              {docs.map((d) => (
-                <View
-                  key={d.key}
-                  className="flex-row items-center bg-tile rounded-2xl px-3 py-2.5 mb-2"
-                >
-                  <Ionicons name="document-text-outline" size={20} color={INK_2} />
-                  <View className="flex-1 ml-2.5">
-                    <Text
-                      className="text-[13px] font-sans-bold text-ink"
-                      numberOfLines={1}
-                    >
-                      {d.name}
-                    </Text>
-                    <Pressable
-                      onPress={() => cycleDocType(d.key)}
-                      disabled={!!d.existingId}
-                      hitSlop={6}
-                      className="self-start mt-1 px-2 py-0.5 rounded-full"
-                      style={{ backgroundColor: "#e3efe7" }}
-                    >
-                      <Text
-                        className="text-[10.5px] font-sans-bold"
-                        style={{ color: "#134a2d" }}
-                      >
-                        {DOC_TYPE_LABELS[d.type]}
-                        {d.existingId ? "" : " ›"}
-                      </Text>
-                    </Pressable>
-                  </View>
-                  <Pressable
-                    onPress={() => removeDoc(d.key)}
-                    hitSlop={8}
-                    className="w-7 h-7 rounded-full bg-cream-2 items-center justify-center ml-2"
-                  >
-                    <Ionicons name="close" size={14} color={INK_2} />
-                  </Pressable>
-                </View>
-              ))}
-              {docs.length < MAX_DOCS && (
-                <Pressable
-                  onPress={pickDocuments}
-                  className="flex-row items-center justify-center bg-tile rounded-2xl py-3"
-                  style={{
-                    borderWidth: 1.5,
-                    borderStyle: "dashed",
-                    borderColor: "#cfd5ca",
-                  }}
-                >
-                  <Ionicons name="add" size={18} color={INK_2} />
-                  <Text className="text-[12.5px] font-sans-bold text-ink-2 ml-1">
-                    Add document
-                  </Text>
-                </Pressable>
-              )}
-            </>
-          )}
-
-          {step === "Details" && (
-            <>
-              <Heading title="The" italic=" specifics" />
-              <View className="flex-row gap-3 mt-5">
-                <Stepper label="Bedrooms" value={beds} setValue={setBeds} />
-                <Stepper label="Bathrooms" value={baths} setValue={setBaths} />
-              </View>
-
-              <View className="flex-row gap-3 mt-5">
-                <View className="flex-1">
-                  <Label>
-                    Area (m²) <Text className="text-ink-3">· optional</Text>
-                  </Label>
-                  <Field
-                    value={sqm}
-                    onChangeText={(t) => setSqm(t.replace(/[^0-9]/g, ""))}
-                    placeholder="e.g. 320"
-                    keyboardType="number-pad"
-                  />
-                </View>
-                <View className="flex-1">
-                  <Label>
-                    Year built <Text className="text-ink-3">· optional</Text>
-                  </Label>
-                  <Field
-                    value={year}
-                    onChangeText={(t) => setYear(t.replace(/[^0-9]/g, "").slice(0, 4))}
-                    placeholder="e.g. 2021"
-                    keyboardType="number-pad"
-                  />
-                </View>
-              </View>
-
-              <Label className="mt-5">Amenities</Label>
-              <View className="flex-row flex-wrap gap-2 mt-2">
-                {CREATE_LISTING_AMENITIES.map((a) => {
-                  const on = amenities.includes(a);
-                  return (
-                    <Pressable
-                      key={a}
-                      onPress={() => toggleAmenity(a)}
-                      className="px-3.5 py-2 rounded-full"
-                      style={{
-                        backgroundColor: on ? "#e3efe7" : "#f1f4ee",
-                        borderWidth: 1,
-                        borderColor: on ? PRIMARY : "transparent",
-                      }}
-                    >
-                      <Text
-                        className="text-[12.5px] font-sans-bold"
-                        style={{ color: on ? "#134a2d" : INK_2 }}
-                      >
-                        {a}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-
-              <Label className="mt-5">Description</Label>
-              <View
-                className="bg-tile border rounded-2xl mt-2 overflow-hidden"
-              >
-                {/* Formatting toolbar — bold / italic / lists, mirroring the
-                    website's Quill editor. Output is HTML, which both the web
-                    and the app's RichText renderer already display. */}
-                <RichToolbar
-                  editor={richRef}
-                  actions={[
-                    actions.setBold,
-                    actions.setItalic,
-                    actions.insertBulletsList,
-                    actions.insertOrderedList,
-                    actions.undo,
-                    actions.redo,
-                  ]}
-                  iconTint={INK_2}
-                  selectedIconTint={PRIMARY}
-                  style={{
-                    backgroundColor: "#f7f4ee",
-                    borderBottomWidth: 1,
-                    borderBottomColor: "#e3e7df",
-                  }}
-                />
-                <RichEditor
-                  ref={richRef}
-                  initialContentHTML={description}
-                  onChange={setDescription}
-                  placeholder="What makes this home special? Layout, neighbourhood, finishes."
-                  initialHeight={140}
-                  editorStyle={{
-                    backgroundColor: "#ffffff",
-                    color: INK,
-                    placeholderColor: INK_3,
-                    contentCSSText:
-                      "font-size:14px; line-height:1.5; padding:10px 12px;",
-                  }}
-                />
-              </View>
-              <Text
-                className="text-[11px] mt-1.5"
-                style={{ color: wordCount < MIN_WORDS ? "#b3261e" : INK_3 }}
-              >
-                {wordCount < MIN_WORDS
-                  ? `Add at least ${MIN_WORDS} words so buyers get the full picture — ${wordsLeft} more to go.`
-                  : `${wordCount} words · looks good`}
-              </Text>
-            </>
-          )}
-
-          {step === "Publish" && (
-            <>
-              <Heading title="Ready to" italic=" publish" />
-              <Text className="text-[13px] text-ink-2 mt-2 leading-5">
-                Review your listing summary. You can edit anything afterwards from
-                the listings tab.
-              </Text>
-              {(asks.phone || asks.agency) && (
-                <View className="mt-5 gap-4">
                   <View>
-                    <Text className="font-sans-bold text-[16px] text-ink">Before your first listing</Text>
-                    <Text className="mt-1 text-[13px] leading-5 text-ink-2">
-                      Buyers see these on your listings. You only add them once.
-                    </Text>
+                    <LiveField
+                      label="Title"
+                      icon="create-outline"
+                      value={title}
+                      valid={!!title.trim()}
+                      nudge={wrong(!title.trim())}
+                      onChangeText={setTitle}
+                      placeholder="Bright 4-bed duplex in Lekki"
+                      autoCapitalize="sentences"
+                    />
+                    <Note bad text={tries > 0 && !title.trim() && "Give it a title buyers will notice"} />
                   </View>
-                  {asks.phone && (
-                    <View>
-                      <Label>Phone number</Label>
-                      <Field
-                        value={phone}
-                        onChangeText={setPhone}
-                        placeholder="+234 80 1234 5678"
-                        keyboardType="phone-pad"
-                        autoComplete="tel"
-                        accessibilityLabel="Phone number"
+                </Group>
+                <Group title="Where is it?" at={1}>
+                  <View>
+                    <LiveField
+                      label="Full address"
+                      icon="location-outline"
+                      value={address}
+                      valid={!!address.trim()}
+                      nudge={wrong(!address.trim())}
+                      onChangeText={setAddress}
+                      placeholder="12 Admiralty Way"
+                      autoCapitalize="words"
+                    />
+                    <Note bad text={tries > 0 && !address.trim() && "Enter the address"} />
+                  </View>
+                  <View>
+                    <LiveField
+                      label="Area"
+                      icon="navigate-outline"
+                      value={area}
+                      valid={!!area.trim()}
+                      nudge={wrong(!area.trim())}
+                      onChangeText={setArea}
+                      placeholder="Lekki Phase 1, Lagos"
+                      autoCapitalize="words"
+                    />
+                    <Note bad text={tries > 0 && !area.trim() && "Enter the area buyers will search for"} />
+                  </View>
+                </Group>
+                <Group title="How much?" at={2}>
+                  <View>
+                    <LiveField
+                      label={
+                        type === "sale" ? "Price (₦)" : type === "rent" ? "Rent per year (₦)" : "Price per night (₦)"
+                      }
+                      icon="cash-outline"
+                      value={withCommas(price)}
+                      valid={amount > 0}
+                      nudge={wrong(!amount)}
+                      onChangeText={(t) => setPrice(t.replace(/\D/g, "").replace(/^0+/, ""))}
+                      placeholder={type === "sale" ? "78,000,000" : type === "rent" ? "4,800,000" : "85,000"}
+                      keyboardType="number-pad"
+                    />
+                    {amount ? (
+                      <Note text={nairaWords(amount)} />
+                    ) : (
+                      <Note bad text={tries > 0 && "Enter the price"} />
+                    )}
+                  </View>
+                </Group>
+              </>
+            )}
+
+            {step === "Media" && (
+              <>
+                <Group title="Photos" hint="The first one is the cover.">
+                  <View>
+                    <PhotoPicker
+                      photos={photos}
+                      max={MAX_PHOTOS}
+                      nudge={wrong(!photos.length)}
+                      wrong={tries > 0 && !photos.length}
+                      onAdd={pickPhotos}
+                      onChange={setPhotos}
+                    />
+                    {photos.length ? (
+                      <Note text={`${photos.length} of ${MAX_PHOTOS} added`} />
+                    ) : (
+                      <Note bad text={tries > 0 && "Add at least one photo"} />
+                    )}
+                  </View>
+                </Group>
+                <Group title="Video (optional)" at={1}>
+                  {videos.map((v, i) => (
+                    <FileRow
+                      key={v.uri}
+                      icon="play"
+                      name={`Video ${i + 1}`}
+                      onRemove={() => setVideos((p) => p.filter((x) => x.uri !== v.uri))}
+                    />
+                  ))}
+                  {videos.length < MAX_VIDEOS && (
+                    <AddTile
+                      icon="videocam-outline"
+                      label="Add a video"
+                      hint={`Up to ${MAX_VIDEOS}, 50MB each`}
+                      onPress={pickVideos}
+                    />
+                  )}
+                </Group>
+                <Group title="Documents (optional)" at={2}>
+                  {docs.map((d) => (
+                    <FileRow key={d.key} icon="document-text-outline" name={d.name} onRemove={() => removeDoc(d.key)}>
+                      <Pressable
+                        onPress={() => {
+                          tapSelection();
+                          cycleDocType(d.key);
+                        }}
+                        disabled={!!d.existingId}
+                        hitSlop={8}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${DOC_TYPE_LABELS[d.type]}. Tap to change`}
+                        style={{ alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 4, marginTop: 3 }}
+                      >
+                        <Text className="font-sans-semibold text-[13px] text-primary">{DOC_TYPE_LABELS[d.type]}</Text>
+                        {!d.existingId && <Ionicons name="swap-vertical" size={13} color={PRIMARY} />}
+                      </Pressable>
+                    </FileRow>
+                  ))}
+                  {docs.length < MAX_DOCS && (
+                    <AddTile
+                      icon="document-text-outline"
+                      label="Add a document"
+                      hint="C of O, survey plan, permits, receipts"
+                      onPress={pickDocuments}
+                    />
+                  )}
+                  <Note text={docs.some((d) => !d.existingId) && "Tap the green words to change what a document is"} />
+                </Group>
+              </>
+            )}
+
+            {step === "Details" && (
+              <>
+                <Group title="Size and rooms">
+                  {!isLand && (
+                    <>
+                      <Stepper label="Bedrooms" icon="bed-outline" value={Number(beds) || 0} onChange={(n) => setBeds(String(n))} />
+                      <Stepper label="Bathrooms" icon="water-outline" value={Number(baths) || 0} onChange={(n) => setBaths(String(n))} />
+                    </>
+                  )}
+                  <LiveField
+                    label="Size in m² (optional)"
+                    icon="expand-outline"
+                    value={sqm}
+                    valid={!!sqm}
+                    onChangeText={(t) => setSqm(t.replace(/[^0-9]/g, ""))}
+                    placeholder="320"
+                    keyboardType="number-pad"
+                  />
+                  <LiveField
+                    label="Year built (optional)"
+                    icon="calendar-outline"
+                    value={year}
+                    valid={year.length === 4}
+                    onChangeText={(t) => setYear(t.replace(/[^0-9]/g, "").slice(0, 4))}
+                    placeholder="2021"
+                    keyboardType="number-pad"
+                  />
+                </Group>
+                <Group title="What does it have?" hint="Tap everything that applies." at={1}>
+                  <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                    {[...CREATE_LISTING_AMENITIES, ...extras].map((a) => (
+                      <Chip key={a} label={a} on={amenities.includes(a)} onPress={() => toggleAmenity(a)} />
+                    ))}
+                  </View>
+                </Group>
+                <Group title="Describe it" hint="The layout, the finish, the street, what is close by." at={2}>
+                  <Shake nudge={wrong(wordCount < MIN_WORDS)}>
+                    <View
+                      style={{
+                        borderRadius: 24,
+                        overflow: "hidden",
+                        borderWidth: 1.5,
+                        borderColor:
+                          wordCount >= MIN_WORDS ? PRIMARY : tries > 0 ? "#d64545" : "#e2e8de",
+                      }}
+                    >
+                      {/* HTML in and out, the same as the website's editor. */}
+                      <RichToolbar
+                        editor={richRef}
+                        actions={[
+                          actions.setBold,
+                          actions.setItalic,
+                          actions.insertBulletsList,
+                          actions.insertOrderedList,
+                          actions.undo,
+                          actions.redo,
+                        ]}
+                        iconTint={INK_2}
+                        selectedIconTint={PRIMARY}
+                        style={{ backgroundColor: "#f1f4ee" }}
+                      />
+                      <RichEditor
+                        ref={richRef}
+                        initialContentHTML={description}
+                        onChange={setDescription}
+                        placeholder="Sunlit living room, all rooms en suite, five minutes from…"
+                        initialHeight={150}
+                        editorStyle={{
+                          backgroundColor: "#ffffff",
+                          color: INK,
+                          placeholderColor: "#767d76",
+                          contentCSSText: "font-size:16px; line-height:1.55; padding:12px 14px;",
+                        }}
                       />
                     </View>
-                  )}
-                  {asks.agency && <AgencyField value={agency} onChange={setAgency} />}
-                </View>
-              )}
-              <View
-                className="mt-4 bg-tile rounded-2xl px-4 py-3.5 gap-2"
-              >
-                <Summary label="Type"        value={CREATE_LISTING_TYPES.find((t) => t.id === type)?.label ?? type} />
-                <Summary label="Title"       value={title || "—"} />
-                <Summary label="Address"     value={address || "—"} />
-                <Summary label="Area"        value={area || "—"} />
-                <Summary label="Price"       value={price ? `₦${Number(price).toLocaleString()}` : "—"} />
-                <Summary label="Bed / bath"  value={`${beds} bed · ${baths} bath${sqm ? ` · ${sqm} m²` : ""}${year ? ` · ${year}` : ""}`} />
-                <Summary label="Photos"      value={`${photos.length} of ${MAX_PHOTOS}`} />
-                <Summary label="Video"       value={videos.length ? `${videos.length} added` : "none"} />
-                <Summary label="Documents"   value={docs.length ? `${docs.length} added` : "none"} />
-                <Summary label="Amenities"   value={amenities.length ? `${amenities.length} selected` : "none"} last />
-              </View>
+                  </Shake>
+                  <WordMeter words={wordCount} need={MIN_WORDS} bad={tries > 0} />
+                </Group>
+              </>
+            )}
 
-              <View
-                className="mt-4 rounded-2xl px-3.5 py-3 flex-row gap-2.5 items-start"
-                style={{ backgroundColor: "#e3efe7" }}
-              >
-                <Ionicons name="shield-checkmark" size={15} color="#134a2d" style={{ marginTop: 1 }} />
-                <Text className="flex-1 text-[11.5px] leading-4" style={{ color: "#134a2d" }}>
-                  Published listings show your verified badge and agency. Listings
-                  that violate our guidelines are taken down within 24h.
-                </Text>
-              </View>
-            </>
-          )}
-        </KeyboardAwareScrollView>
+            {step === "Publish" && (
+              <>
+                <Animated.View
+                  entering={ZoomIn.springify().damping(14).stiffness(140)}
+                  style={{ marginBottom: 28 }}
+                >
+                  <ListingPreview draft={draft} />
+                </Animated.View>
+                {(asks.phone || asks.agency) && (
+                  <Group
+                    title="Before your first listing"
+                    hint="Buyers see these on your listings. You only add them once."
+                    at={1}
+                  >
+                    {asks.phone && (
+                      <View>
+                        <LiveField
+                          label="Phone number"
+                          icon="call-outline"
+                          value={phone}
+                          valid={phoneOk}
+                          nudge={wrong(!phoneOk)}
+                          onChangeText={setPhone}
+                          placeholder="0803 123 4567"
+                          keyboardType="phone-pad"
+                          autoComplete="tel"
+                        />
+                        <Note bad text={tries > 0 && !phoneOk && "Enter your phone number"} />
+                      </View>
+                    )}
+                    {asks.agency && (
+                      <View style={{ gap: 10 }}>
+                        {agency !== INDEPENDENT_AGENT && (
+                          <LiveField
+                            label="Agency name"
+                            icon="business-outline"
+                            value={agency}
+                            valid={!!agency.trim()}
+                            nudge={wrong(!agency.trim())}
+                            onChangeText={setAgency}
+                            placeholder="Lekki Premier Realty"
+                            autoCapitalize="words"
+                          />
+                        )}
+                        <View style={{ flexDirection: "row" }}>
+                          <Chip
+                            label="I work independently"
+                            on={agency === INDEPENDENT_AGENT}
+                            onPress={() => setAgency(agency === INDEPENDENT_AGENT ? "" : INDEPENDENT_AGENT)}
+                          />
+                        </View>
+                        <Note
+                          bad
+                          text={tries > 0 && !agency.trim() && "Enter your agency name, or tap that you work independently"}
+                        />
+                      </View>
+                    )}
+                  </Group>
+                )}
+                <Group title="Have a last look" hint="Tap a line to go back and change it." at={2}>
+                  <View>
+                    {(
+                      [
+                        ["Property", `${propertyType}, ${typeLabel.toLowerCase()}`, "Basics"],
+                        ["Address", address, "Basics"],
+                        ["Photos", `${photos.length} of ${MAX_PHOTOS}`, "Media"],
+                        ["Videos", videos.length ? String(videos.length) : "None", "Media"],
+                        ["Documents", docs.length ? String(docs.length) : "None", "Media"],
+                        ["Year built", year || "Not added", "Details"],
+                        ["Features", amenities.join(", ") || "None", "Details"],
+                      ] as [string, string, Step][]
+                    ).map(([label, value, to]) => (
+                      <Pressable
+                        key={label}
+                        onPress={() => {
+                          tapLight();
+                          show(to);
+                        }}
+                        accessibilityRole="button"
+                        accessibilityLabel={`${label}: ${value}. Change`}
+                        className="flex-row items-center active:opacity-60"
+                        style={{ minHeight: 48, gap: 12 }}
+                      >
+                        <Text className="text-[14px] text-ink-2" style={{ width: 88 }}>
+                          {label}
+                        </Text>
+                        <Text numberOfLines={1} className="flex-1 font-sans-semibold text-[15px] text-ink">
+                          {value}
+                        </Text>
+                        <Ionicons name="create-outline" size={17} color="#a3aaa3" />
+                      </Pressable>
+                    ))}
+                  </View>
+                </Group>
+              </>
+            )}
+          </Animated.View>
+        </StageScroll>
 
-        {/* Sticky CTA */}
         <View
-          className="absolute left-0 right-0 bottom-0 bg-cream border-line"
           style={{
-            borderTopWidth: 0.5,
-            paddingHorizontal: 16,
-            paddingTop: 14,
-            paddingBottom: Math.max(insets.bottom, 20) + 10,
+            paddingHorizontal: 20,
+            paddingTop: 12,
+            paddingBottom: Math.max(insets.bottom, 14),
+            backgroundColor: "#ffffff",
           }}
         >
-          <Pressable
+          <SubmitButton
+            label={step !== "Publish" ? "Continue" : isEdit ? "Save changes" : "Publish listing"}
+            busyLabel={sending || "Publishing"}
+            ready={canNext}
+            busy={submitting}
             onPress={goNext}
-            disabled={!canNext || submitting}
-            className="bg-primary rounded-full items-center active:opacity-80 disabled:opacity-50"
-            style={{ paddingVertical: 16 }}
-          >
-            <Text className="text-white font-sans-bold text-[15px]">
-              {step === "Publish"
-                ? submitting
-                  ? "Publishing…"
-                  : isEdit
-                    ? "Save changes"
-                    : "Publish listing"
-                : "Continue"}
+          />
+          {submitting && sending ? (
+            <Text
+              accessibilityLiveRegion="polite"
+              className="mt-2.5 text-center font-sans-medium text-[13.5px] text-ink-2"
+            >
+              {sending}
             </Text>
-          </Pressable>
+          ) : null}
         </View>
       </View>
     </Stage>
+  );
+}
+
+/** Fills up to the number of words a description needs. */
+function WordMeter({ words, need, bad }: { words: number; need: number; bad: boolean }) {
+  const full = words >= need;
+  const bar = useAnimatedStyle(
+    () => ({ transform: [{ scaleX: withSpring(Math.min(1, words / need), SPRING) }] }),
+    [words, need],
+  );
+  return (
+    <View>
+      <View style={{ height: 6, borderRadius: 3, backgroundColor: "#e8ede4", overflow: "hidden" }}>
+        <Animated.View
+          style={[
+            {
+              height: 6,
+              borderRadius: 3,
+              transformOrigin: "left center",
+              backgroundColor: full ? PRIMARY : bad ? "#d64545" : "#8fb39f",
+            },
+            bar,
+          ]}
+        />
+      </View>
+      <Text className="mt-2 pl-1 font-sans-medium text-[13px] text-ink-2">
+        {full ? `${words} words` : `${need - words} more ${need - words === 1 ? "word" : "words"} to go`}
+      </Text>
+    </View>
+  );
+}
+
+function Published({
+  draft,
+  note,
+  edited,
+  onClose,
+}: {
+  draft: Draft;
+  note: string;
+  edited: boolean;
+  onClose: () => void;
+}) {
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ flex: 1, backgroundColor: STAGE }}>
+      <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
+      <StageStatusBar />
+      <ScrollView
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: "center",
+          paddingHorizontal: 28,
+          paddingTop: insets.top + 24,
+          paddingBottom: insets.bottom + 24,
+        }}
+      >
+        <Animated.View entering={SlideInDown.springify().damping(14).stiffness(110)}>
+          <ListingPreview draft={draft} />
+          <Animated.View
+            entering={ZoomIn.springify().damping(9).stiffness(180).delay(520)}
+            style={{
+              position: "absolute",
+              right: -12,
+              top: -18,
+              width: 60,
+              height: 60,
+              borderRadius: 30,
+              backgroundColor: LIME,
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <Ionicons name="checkmark" size={32} color={LIME_INK} />
+          </Animated.View>
+        </Animated.View>
+        <Animated.View
+          entering={FadeInDown.springify().damping(18).delay(420)}
+          style={{ marginTop: 34, alignItems: "center" }}
+        >
+          <Text
+            accessibilityRole="header"
+            className="text-center font-serif text-white"
+            style={{ fontSize: 34, lineHeight: 41, letterSpacing: -0.7 }}
+          >
+            <StageWords>{edited ? "Changes *saved*" : "Your listing is *live*"}</StageWords>
+          </Text>
+          <Text className="mt-2 text-center text-[15px] leading-[22px]" style={{ color: STAGE_TEXT_2 }}>
+            {edited ? "Buyers see the new details now." : "Buyers can find it now."}
+          </Text>
+          {note ? (
+            <Text
+              className="mt-4 rounded-2xl px-4 py-3 text-[14px] leading-5 text-white"
+              style={{ backgroundColor: STAGE_SOFT }}
+            >
+              {note}
+            </Text>
+          ) : null}
+        </Animated.View>
+        <Animated.View entering={FadeInDown.springify().damping(18).delay(560)} style={{ marginTop: 28 }}>
+          <PressableScale onPress={onClose} accessibilityRole="button">
+            <View
+              style={{ height: 58, borderRadius: 29, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
+            >
+              <Text className="font-sans-bold text-[16px]" style={{ color: LIME_INK }}>
+                {edited ? "Done" : "See my listings"}
+              </Text>
+            </View>
+          </PressableScale>
+        </Animated.View>
+      </ScrollView>
+    </View>
   );
 }
 
@@ -982,92 +1093,4 @@ function errText(e: any): string {
   }
   if (e?.message) return `${e.message}. Please try again.`;
   return "Couldn't publish. Please try again.";
-}
-
-function Heading({ title, italic }: { title: string; italic: string }) {
-  return (
-    <Text
-      className="font-serif text-ink mt-2"
-      style={{ fontSize: 26, letterSpacing: -0.5, lineHeight: 28 }}
-    >
-      {title}
-      <Text className="font-serif-italic">{italic}</Text>
-    </Text>
-  );
-}
-
-function Label({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <Text className={`text-[13px] font-sans-semibold text-ink-2 mb-1.5 ${className ??""}`}>
-      {children}
-    </Text>
-  );
-}
-
-function Field(props: React.ComponentProps<typeof TextInput>) {
-  return (
-    <TextInput
-      placeholderTextColor={INK_3}
-      className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px]"
-      {...props}
-    />
-  );
-}
-
-function Stepper({
-  label, value, setValue,
-}: {
-  label: string;
-  value: string;
-  setValue: (v: string) => void;
-}) {
-  const n = Number(value) || 0;
-  return (
-    <View className="flex-1">
-      <Label>{label}</Label>
-      <View
-        className="bg-tile rounded-2xl flex-row items-center justify-between px-1.5 py-1.5"
-      >
-        <Pressable
-          onPress={() => setValue(String(Math.max(0, n - 1)))}
-          className="w-9 h-9 rounded-xl bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="remove" size={16} color={INK_2} />
-        </Pressable>
-        <Text className="font-serif text-ink" style={{ fontSize: 20 }}>
-          {value || "0"}
-        </Text>
-        <Pressable
-          onPress={() => setValue(String(n + 1))}
-          className="w-9 h-9 rounded-xl bg-cream-2 items-center justify-center"
-        >
-          <Ionicons name="add" size={16} color={INK_2} />
-        </Pressable>
-      </View>
-    </View>
-  );
-}
-
-function Summary({
-  label, value, last,
-}: {
-  label: string;
-  value: string;
-  last?: boolean;
-}) {
-  return (
-    <View
-      className="flex-row items-center justify-between py-1.5"
-      style={{
-        borderBottomWidth: last ? 0 : 0.5,
-        borderBottomColor: "#e3e7df",
-        paddingBottom: last ? 0 : 8,
-      }}
-    >
-      <Text className="text-[11.5px] font-sans-semibold text-ink-3">{label}</Text>
-      <Text className="text-[13px] font-sans-bold text-ink flex-1 text-right ml-3" numberOfLines={1}>
-        {value}
-      </Text>
-    </View>
-  );
 }

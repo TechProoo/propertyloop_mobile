@@ -380,7 +380,7 @@ export default function FeedScreen() {
                 </Text>
                 <Text className="text-ink-3 text-[13px] mt-1 text-center leading-5">
                   {filter === "following"
-                    ? "Follow a few agents and vendors to fill this up."
+                    ? "Follow a few agents to fill this up."
                     : "Be the first to share something with the community."}
                 </Text>
               </View>

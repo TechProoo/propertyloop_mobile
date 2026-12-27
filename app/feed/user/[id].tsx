@@ -1,3 +1,4 @@
+import { ARTISAN_CORNER } from "@/config/features";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -178,7 +179,7 @@ export default function FeedUserScreen() {
     if (!profile) return;
     if (profile.role === "AGENT") {
       router.push(`/agent-profile/${profile.id}` as Href);
-    } else if (profile.role === "VENDOR") {
+    } else if (ARTISAN_CORNER && profile.role === "VENDOR") {
       router.push(`/vendor/${profile.id}` as Href);
     }
   };
@@ -254,7 +255,7 @@ export default function FeedUserScreen() {
                       </Text>
                     </Pressable>
                     {(profile.role === "AGENT" ||
-                      profile.role === "VENDOR") && (
+                      (ARTISAN_CORNER && profile.role === "VENDOR")) && (
                       <Pressable
                         onPress={openRoleProfile}
                         className="flex-1 rounded-full py-3 items-center"

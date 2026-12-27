@@ -1,3 +1,4 @@
+import { ARTISAN_CORNER } from "@/config/features";
 import { useState } from "react";
 import { Linking, Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
@@ -18,12 +19,21 @@ const TOPICS: {
   label: string;
   href: string;
 }[] = [
-  {
-    id: "escrow",
-    icon: "lock-closed-outline",
-    label: "Escrow",
-    href: "/escrow-info",
-  },
+  // Service escrow comes back with Artisan Corner (config/features.ts); the
+  // marketplace takes its tile so the grid stays even.
+  ARTISAN_CORNER
+    ? {
+        id: "escrow",
+        icon: "lock-closed-outline",
+        label: "Escrow",
+        href: "/escrow-info",
+      }
+    : {
+        id: "marketplace",
+        icon: "storefront-outline",
+        label: "Marketplace",
+        href: "/marketplace",
+      },
   {
     id: "logbook",
     icon: "document-text-outline",

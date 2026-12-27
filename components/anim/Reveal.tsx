@@ -24,10 +24,12 @@ import {
   useContext,
   useEffect,
   type ReactNode,
+  type Ref,
 } from "react";
 import {
   useWindowDimensions,
   type FlatListProps,
+  type ScrollView,
   type ScrollViewProps,
   type ViewStyle,
 } from "react-native";
@@ -44,6 +46,7 @@ import Animated, {
   type AnimatedRef,
   type SharedValue,
 } from "react-native-reanimated";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useReportScroll, useTabContentStyle } from "@/components/tabs/chrome";
 
 export const ScrollCtx = createContext<SharedValue<number> | null>(null);
@@ -57,6 +60,7 @@ export function RevealScrollView({
   contentContainerStyle,
   offset,
   scroller,
+  keyboardOffset,
   ...props
 }: ScrollViewProps & {
   children: ReactNode;
@@ -64,6 +68,8 @@ export function RevealScrollView({
   offset?: SharedValue<number>;
   /** For moving the page with `scrollTo`. */
   scroller?: AnimatedRef<Animated.ScrollView>;
+  /** For forms: keeps the focused field this far above the keyboard. */
+  keyboardOffset?: number;
 }) {
   const own = useSharedValue(0);
   const scrollY = offset ?? own;
@@ -76,15 +82,28 @@ export function RevealScrollView({
   });
   return (
     <ScrollCtx.Provider value={scrollY}>
-      <Animated.ScrollView
-        {...props}
-        ref={scroller}
-        contentContainerStyle={content}
-        onScroll={onScroll}
-        scrollEventThrottle={16}
-      >
-        {children}
-      </Animated.ScrollView>
+      {keyboardOffset === undefined ? (
+        <Animated.ScrollView
+          {...props}
+          ref={scroller}
+          contentContainerStyle={content}
+          onScroll={onScroll}
+          scrollEventThrottle={16}
+        >
+          {children}
+        </Animated.ScrollView>
+      ) : (
+        <KeyboardAwareScrollView
+          {...props}
+          // It draws an Animated.ScrollView, so the animated ref and handler fit.
+          ref={scroller as unknown as Ref<ScrollView>}
+          bottomOffset={keyboardOffset}
+          contentContainerStyle={content}
+          onScroll={onScroll}
+        >
+          {children}
+        </KeyboardAwareScrollView>
+      )}
     </ScrollCtx.Provider>
   );
 }

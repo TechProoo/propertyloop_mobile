@@ -14,7 +14,7 @@ type Key = keyof Pick<
 >;
 
 const ROWS: { key: Key; title: string; detail: string }[] = [
-  { key: "notifMessages", title: "Messages", detail: "New chat messages from buyers and vendors" },
+  { key: "notifMessages", title: "Messages", detail: "New chat messages from buyers, agents and sellers" },
   { key: "notifEmail", title: "Email", detail: "Important updates by email" },
   { key: "notifSms", title: "SMS", detail: "Time-sensitive alerts by text" },
   { key: "notifPriceAlerts", title: "Activity alerts", detail: "Offers, viewings and listing activity" },

@@ -22,6 +22,7 @@ import Animated, {
   interpolate,
   useAnimatedStyle,
   useSharedValue,
+  withSpring,
   type AnimatedRef,
   type SharedValue,
 } from "react-native-reanimated";
@@ -270,7 +271,11 @@ export function StageScroll({
   contentContainerStyle,
   scroller,
   ...props
-}: ScrollViewProps & { children: ReactNode; scroller?: AnimatedRef<Animated.ScrollView> }) {
+}: ScrollViewProps & {
+  children: ReactNode;
+  scroller?: AnimatedRef<Animated.ScrollView>;
+  keyboardOffset?: number;
+}) {
   const stage = useContext(StageContext);
   const claim = stage?.claim;
   useLayoutEffect(() => claim?.(), [claim]);
@@ -299,16 +304,23 @@ function StepBars({ now, total }: { now: number; total: number }) {
       accessibilityLabel={`Step ${now} of ${total}`}
     >
       {Array.from({ length: total }, (_, i) => (
-        <View
-          key={i}
-          style={{
-            flex: 1,
-            height: 5,
-            borderRadius: 3,
-            backgroundColor: i < now ? LIME : STAGE_LINE,
-          }}
-        />
+        <StepBar key={i} on={i < now} />
       ))}
+    </View>
+  );
+}
+
+/** Fills from the left as its step is reached. */
+function StepBar({ on }: { on: boolean }) {
+  const fill = useAnimatedStyle(
+    () => ({ transform: [{ scaleX: withSpring(on ? 1 : 0, { damping: 20, stiffness: 120 }) }] }),
+    [on],
+  );
+  return (
+    <View style={{ flex: 1, height: 5, borderRadius: 3, overflow: "hidden", backgroundColor: STAGE_LINE }}>
+      <Animated.View
+        style={[{ flex: 1, borderRadius: 3, backgroundColor: LIME, transformOrigin: "left center" }, fill]}
+      />
     </View>
   );
 }

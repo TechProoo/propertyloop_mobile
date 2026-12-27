@@ -1,3 +1,4 @@
+import { StoreLogo } from "@/components/marketplace/StoreLogo";
 import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -253,11 +254,7 @@ function StoreChip({ store }: { store: StoreTeaser }) {
       </View>
       <View className="p-3 -mt-6">
         <View className="h-10 w-10 rounded-xl overflow-hidden border-2 border-white bg-white">
-          <Image
-            source={{ uri: store.logo }}
-            style={{ width: "100%", height: "100%" }}
-            contentFit="cover"
-          />
+          <StoreLogo logo={store.logo} name={store.name} size={13} />
         </View>
         <View className="flex-row items-center gap-1 mt-2">
           <Text numberOfLines={1} className="flex-1 text-ink text-[13px] font-sans-bold">

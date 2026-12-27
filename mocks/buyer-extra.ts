@@ -155,12 +155,6 @@ export const SETTINGS_GROUPS: SettingsGroup[] = [
         title: "About the logbook",
         href: "/logbook-info",
       },
-      {
-        id: "escrow",
-        icon: "lock-closed-outline",
-        title: "How escrow works",
-        href: "/escrow-info",
-      },
     ],
   },
   {
@@ -285,10 +279,6 @@ export const LOGBOOK = {
 export type FaqItem = { q: string; a: string };
 
 export const HELP_FAQ: FaqItem[] = [
-  {
-    q: "How does escrow work?",
-    a: "Your payment is held by PropertyLoop until you confirm the vendor's job is done. If anything goes wrong, raise a dispute before releasing.",
-  },
   {
     q: "Are agents verified?",
     a: "Every agent submits NIESV licence + ID. We verify before they can list, and re-verify annually.",

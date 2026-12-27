@@ -1,3 +1,4 @@
+import { ARTISAN_CORNER } from "@/config/features";
 import { Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, type Href } from "expo-router";
@@ -56,7 +57,9 @@ const GROUPS: { label: string; links: SettingsLink[] }[] = [
     links: [
       { id: "help", icon: "help-circle-outline", title: "Help centre", href: "/help" },
       { id: "logbook", icon: "document-text-outline", title: "Using the Logbook", href: "/logbook-info" },
-      { id: "escrow", icon: "lock-closed-outline", title: "How escrow works", href: "/escrow-info" },
+      ...(ARTISAN_CORNER
+        ? [{ id: "escrow", icon: "lock-closed-outline" as const, title: "How escrow works", href: "/escrow-info" }]
+        : []),
       { id: "facility", icon: "business-outline", title: "Facility management", href: "/facility-management" },
     ],
   },

@@ -45,7 +45,7 @@ const SLIDES: Slide[] = [
     titleItalic: "every",
     titlePost: " record.",
     subtitle:
-      "Each property carries a permanent digital logbook — maintenance, repairs, and services recorded with verified vendor details. Full history, full transparency.",
+      "Each property carries a permanent digital logbook — maintenance, repairs, and services recorded with dates and costs. Full history, full transparency.",
     image: require("@/assets/images/intro-logbook.jpg"),
   },
 ];

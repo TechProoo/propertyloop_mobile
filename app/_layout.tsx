@@ -120,9 +120,15 @@ function ApplicationLayout() {
         <Stack.Screen name="shortlet/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="shortlet-request" options={SHEET} />
         <Stack.Screen name="rental-application" options={SHEET} />
-        {/* Service Loop (B10, B11) */}
-        <Stack.Screen name="services" options={{ headerShown: false }} />
-        <Stack.Screen name="book-service" options={SHEET} />
+        {/* Service providers: while Artisan Corner is off these screens do not
+            exist, so old links and notifications cannot open them either. */}
+        <Stack.Protected guard={ARTISAN_CORNER}>
+          <Stack.Screen name="services" options={{ headerShown: false }} />
+          <Stack.Screen name="book-service" options={SHEET} />
+          <Stack.Screen name="vendor/[id]" options={{ headerShown: false }} />
+          <Stack.Screen name="service-job/[id]" options={{ headerShown: false }} />
+          <Stack.Screen name="escrow-info" options={SHEET} />
+        </Stack.Protected>
         {/* Returning user login (R1, R2) */}
         <Stack.Screen name="login" options={{ headerShown: false }} />
         {/* Email verification — "check your inbox" after signup / blocked login */}
@@ -147,13 +153,11 @@ function ApplicationLayout() {
         {/* Returning user landing (R4) */}
         <Stack.Screen name="welcome-back" options={{ headerShown: false }} />
         {/* Linked detail screens (X1–X6) */}
-        <Stack.Screen name="service-job/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="offer-action" options={SHEET} />
         <Stack.Screen name="logbook-info" options={SHEET} />
         <Stack.Screen name="search-results" options={{ headerShown: false }} />
         <Stack.Screen name="homes/[kind]" options={{ headerShown: false }} />
         <Stack.Screen name="saved-searches" options={{ headerShown: false }} />
-        <Stack.Screen name="escrow-info" options={SHEET} />
         <Stack.Screen name="advertise-info" options={SHEET} />
         <Stack.Screen name="facility-management" options={SHEET} />
         {/* Buyer extras — notifications, filters, settings, payment, logbook, KYC, help */}
@@ -195,7 +199,6 @@ function ApplicationLayout() {
         <Stack.Screen name="vendor-reviews" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-menu" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-availability" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-edit-profile" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-reply" options={SHEET} />
         <Stack.Screen name="vendor-blackout" options={SHEET} />

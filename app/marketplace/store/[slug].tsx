@@ -1,3 +1,4 @@
+import { StoreLogo } from "@/components/marketplace/StoreLogo";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -110,11 +111,7 @@ export default function StorefrontScreen() {
         {/* Store identity */}
         <View className="px-5 -mt-10">
           <View className="h-20 w-20 rounded-2xl overflow-hidden border-4 border-cream bg-white">
-            <Image
-              source={{ uri: store.logo }}
-              style={{ width: "100%", height: "100%" }}
-              contentFit="cover"
-            />
+            <StoreLogo logo={store.logo} name={store.name} size={24} />
           </View>
           <View className="flex-row items-center gap-1.5 mt-3">
             <Text className="font-serif text-ink text-[26px]">{store.name}</Text>

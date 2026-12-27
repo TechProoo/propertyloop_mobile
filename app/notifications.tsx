@@ -1,3 +1,4 @@
+import { ARTISAN_CORNER } from "@/config/features";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
@@ -71,6 +72,8 @@ function hrefFor(n: AppNotification, role?: string): Href | null {
   // active-job view (surfaces the dispute banner), or the buyer's service-job
   // view (where they confirm/release escrow).
   if (d.jobId) {
+    // A service job has no screen while Artisan Corner is hidden.
+    if (role !== "VENDOR" && !ARTISAN_CORNER) return null;
     return (
       role === "VENDOR"
         ? `/vendor-active-job/${d.jobId}`

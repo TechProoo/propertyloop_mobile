@@ -192,7 +192,7 @@ export default function LogbookScreen() {
                 </Text>
                 <Text className="text-[12.5px] text-ink-3 mt-1 text-center leading-5">
                   {entries.length === 0
-                    ? "Verified vendor jobs and owner-logged work will appear here."
+                    ? "Repairs and upgrades logged against this home will appear here."
                     : "Switch tabs to see other entries."}
                 </Text>
               </View>
@@ -341,7 +341,7 @@ function AddEntryModal({
               />
             </Field>
             <Field label="Who did the work *">
-              <Input value={vendorName} onChangeText={setVendorName} placeholder="Vendor or handyman name" />
+              <Input value={vendorName} onChangeText={setVendorName} placeholder="Who did the work" />
             </Field>
             <Field label="Cost (₦)">
               <Input value={cost} onChangeText={setCost} placeholder="0" keyboardType="number-pad" />
