@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import vendorsService from "@/api/services/vendors";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -193,9 +194,10 @@ export default function VendorBlackoutScreen() {
         </StageScroll>
 
         <View
-          className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
+          className="absolute left-0 right-0 bottom-0"
+          style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
         >
+          <Glass bar />
           <Pressable
             onPress={onSave}
             disabled={selected.length === 0}

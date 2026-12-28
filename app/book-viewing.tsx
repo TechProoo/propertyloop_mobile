@@ -22,6 +22,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 import { StageDone } from "@/components/stage/StageDone";
 import { LIME, LIME_INK, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { PressableScale } from "@/components/anim";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK_3 = "#6b726b";
@@ -337,15 +338,14 @@ export default function BookViewingScreen() {
 
         {/* Sticky CTA */}
         <View
-          className="absolute left-0 right-0 bottom-0 border-line"
+          className="absolute left-0 right-0 bottom-0"
           style={{
-            backgroundColor: "rgba(255,255,255,0.97)",
-            borderTopWidth: 0.5,
             paddingHorizontal: 16,
             paddingTop: 16,
             paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
+          <Glass bar />
           <Pressable
             disabled={submitting || isOwnListing}
             className="bg-primary rounded-full items-center active:opacity-80"

@@ -13,6 +13,7 @@ import usersService from "@/api/services/users";
 import agentsService from "@/api/services/agents";
 import { AgencyField } from "@/components/profile/AgencyField";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const INK_3 = "#6b726b";
 
@@ -274,9 +275,10 @@ export default function EditProfileScreen() {
 
         {/* Sticky CTA */}
         <View
-          className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
+          className="absolute left-0 right-0 bottom-0"
+          style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
         >
+          <Glass bar />
           <Pressable
             onPress={onSave}
             disabled={saving}

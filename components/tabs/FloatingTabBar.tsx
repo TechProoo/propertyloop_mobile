@@ -20,9 +20,11 @@ import Animated, {
   type SharedValue,
 } from "react-native-reanimated";
 import { TAB_BAR_HEIGHT as H } from "@/hooks/use-tab-bar";
+import { Glass, GLASS_SHADOW } from "@/components/ui/Glass";
 
 const GREEN = "#1f6f43";
-const GREY = "#5f6660";
+// Dark enough to read when the glass is over a dark photo.
+const GREY = "#414843";
 const RED = "#e5484d";
 const EDGE = 16; // gap to the sides of the screen
 const GAP = 8; // gap between the pill and the separate circle
@@ -166,6 +168,7 @@ export function FloatingTabBar({
       ]}
     >
       <Animated.View style={[SURFACE, pillStyle]}>
+        <Glass radius={H / 2} />
         <View style={{ flex: 1, borderRadius: H / 2, overflow: "hidden" }}>
           <Animated.View style={[{ width: pillWidth, height: H }, rowStyle]}>
             <View pointerEvents="none" style={ROW}>
@@ -238,6 +241,7 @@ export function FloatingTabBar({
 
       {side ? (
         <View style={[SURFACE, { width: H, alignItems: "center", justifyContent: "center" }]}>
+          <Glass radius={H / 2} />
           <Animated.View
             pointerEvents="none"
             style={[
@@ -280,14 +284,7 @@ const ROW = {
 const SURFACE = {
   height: H,
   borderRadius: H / 2,
-  backgroundColor: "#ffffff",
-  borderWidth: 0.5,
-  borderColor: "#e1dcd3",
-  shadowColor: "#0f2e1b",
-  shadowOpacity: 0.16,
-  shadowRadius: 18,
-  shadowOffset: { width: 0, height: 8 },
-  elevation: 10,
+  boxShadow: GLASS_SHADOW,
 } as const;
 
 /** Icon + label. Folding drops the label and centres the icon. */

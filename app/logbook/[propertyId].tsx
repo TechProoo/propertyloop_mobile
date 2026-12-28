@@ -12,6 +12,7 @@ import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
 import { Stage, StageButton, StageScroll } from "@/components/stage/Stage";
 import { StageTabs } from "@/components/stage/StageTabs";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -209,14 +210,14 @@ export default function LogbookScreen() {
       {/* Owner-only: log a piece of work manually. */}
       {!loading && !error && listing && isOwner && (
         <View
-          className="absolute left-0 right-0 bottom-0 bg-cream border-line"
+          className="absolute left-0 right-0 bottom-0"
           style={{
-            borderTopWidth: 0.5,
             paddingHorizontal: 16,
             paddingTop: 16,
             paddingBottom: Math.max(insets.bottom, 16) + 8,
           }}
         >
+          <Glass bar />
           <Pressable
             onPress={() => setAdding(true)}
             className="bg-primary rounded-full items-center justify-center flex-row gap-2 active:opacity-80"

@@ -22,6 +22,7 @@ import vendorJobsService from "@/api/services/vendorJobs";
 import usersService from "@/api/services/users";
 import { useAuth } from "@/context/auth";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -383,7 +384,8 @@ export default function BookServiceScreen() {
         </StageScroll>
 
         {/* Sticky CTA */}
-        <View className="absolute left-0 right-0 bottom-0 border-line" style={{ backgroundColor: "rgba(255,255,255,0.97)", borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
+        <View className="absolute left-0 right-0 bottom-0" style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
+          <Glass bar />
           <Pressable
             disabled={submitting || !service || isOwn}
             className="bg-primary rounded-full items-center active:opacity-80"

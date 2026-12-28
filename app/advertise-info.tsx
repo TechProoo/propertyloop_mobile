@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import * as WebBrowser from "expo-web-browser";
 import adsService, { type AdPricing } from "@/api/services/ads";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -197,14 +198,14 @@ export default function AdvertiseInfoScreen() {
       {/* Sticky CTA */}
       {showBooking && (
         <View
-          className="absolute left-0 right-0 bottom-0 bg-cream border-line"
+          className="absolute left-0 right-0 bottom-0"
           style={{
-            borderTopWidth: 0.5,
             paddingHorizontal: 16,
             paddingTop: 16,
             paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
+          <Glass bar />
           <Pressable
             onPress={openAdvertise}
             className="bg-primary rounded-full items-center justify-center flex-row gap-2 active:opacity-80"

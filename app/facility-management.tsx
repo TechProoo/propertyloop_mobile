@@ -18,6 +18,7 @@ import { Appear } from "@/components/anim";
 import { FacilityGallery } from "@/components/facility/FacilityGallery";
 import { tapLight } from "@/lib/haptics";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -483,13 +484,14 @@ export default function FacilityManagementScreen() {
 
       {/* Sticky call CTA */}
       <View
-        className="absolute left-0 right-0 bottom-0 bg-cream"
+        className="absolute left-0 right-0 bottom-0"
         style={{
           paddingHorizontal: 16,
           paddingTop: 16,
           paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
+        <Glass bar />
         <Pressable
           onPress={call}
           className="bg-primary rounded-full flex-row items-center justify-center gap-2 active:opacity-80"

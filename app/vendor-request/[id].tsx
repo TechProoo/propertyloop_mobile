@@ -16,6 +16,7 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -191,7 +192,8 @@ export default function VendorRequestScreen() {
       />
 
       {/* Sticky actions */}
-      <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
+      <View className="absolute left-0 right-0 bottom-0" style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
+        <Glass bar />
         {busy ? (
           <View className="items-center" style={{ paddingVertical: 16 }}>
             <BouncyLoader color={PRIMARY} />

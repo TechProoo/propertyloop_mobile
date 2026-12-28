@@ -5,6 +5,7 @@ import { Stack, router } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -228,14 +229,14 @@ export default function ListingDefaultsScreen() {
 
         {/* Sticky CTA */}
         <View
-          className="absolute left-0 right-0 bottom-0 bg-cream border-line"
+          className="absolute left-0 right-0 bottom-0"
           style={{
-            borderTopWidth: 0.5,
             paddingHorizontal: 16,
             paddingTop: 16,
             paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
+          <Glass bar />
           <Pressable
             onPress={onSave}
             className="bg-primary rounded-full items-center active:opacity-80"

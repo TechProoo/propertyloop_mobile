@@ -1,5 +1,5 @@
 // A home's photos from edge to edge, running up behind the clock, with the
-// words set on the picture. The photo drifts as the page scrolls and stretches
+// words on a sheet of glass over the picture. The photo drifts as the page scrolls and stretches
 // when it is pulled down. The words cover its lower part, so upright pictures
 // lose more from the bottom than the top; a tap opens the whole picture.
 import { useState, type ReactNode } from "react";
@@ -14,7 +14,8 @@ import Animated, {
   type SharedValue,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { LIME, STAGE, STAGE_LINE } from "@/components/deck/theme";
+import { LIME, STAGE } from "@/components/deck/theme";
+import { Glass, GLASS_SHADOW } from "@/components/ui/Glass";
 
 type Action = {
   icon: keyof typeof Ionicons.glyphMap;
@@ -46,8 +47,6 @@ export function PhotoHero({
   const { width, height: winH } = useWindowDimensions();
   const still = useReducedMotion();
   const [photo, setPhoto] = useState(0);
-  // Measured, so the shade behind the words grows with large text settings.
-  const [words, setWords] = useState(160);
   const height = Math.min(Math.max(Math.round((winH * 0.66) / 8) * 8, 400), 640);
 
   const drift = useAnimatedStyle(() => {
@@ -91,35 +90,40 @@ export function PhotoHero({
       />
       <LinearGradient
         pointerEvents="none"
-        colors={["rgba(11,29,19,0)", "rgba(11,29,19,0.85)", "rgba(11,29,19,0.96)", STAGE]}
-        locations={[0, 0.38, 0.62, 1]}
-        style={{ position: "absolute", left: 0, right: 0, bottom: -1, height: words + 80 }}
+        colors={["rgba(11,29,19,0)", STAGE]}
+        style={{ position: "absolute", left: 0, right: 0, bottom: -1, height: overlap + 96 }}
       />
 
       <View
         pointerEvents="none"
-        onLayout={(e) => setWords(Math.round(e.nativeEvent.layout.height))}
         style={{
           position: "absolute",
-          left: 0,
-          right: 0,
-          bottom: 0,
-          paddingHorizontal: 16,
-          paddingBottom: overlap + 16,
+          left: 16,
+          right: 16,
+          bottom: overlap + 16,
         }}
       >
         {gallery.length > 1 ? (
           <View
-            className="mb-2 flex-row items-center gap-1 self-start rounded-full px-2 py-1"
-            style={{ backgroundColor: "rgba(11,29,19,0.75)" }}
+            className="mb-2 flex-row items-center gap-1 self-end rounded-full px-2 py-1"
           >
+            <Glass tone="dark" radius={12} small />
             <Ionicons name="images-outline" size={12} color="#ffffff" />
             <Text className="text-note font-sans-semibold text-white">
               {photo + 1} / {gallery.length}
             </Text>
           </View>
         ) : null}
-        {children}
+        {/* A second sheet peeks out from behind the first. */}
+        <View style={{ height: 8, marginHorizontal: 16, overflow: "hidden" }}>
+          <View style={{ height: 48 }}>
+            <Glass tone="dark" radius={24} small />
+          </View>
+        </View>
+        <View style={{ borderRadius: 24, padding: 16, boxShadow: GLASS_SHADOW }}>
+          <Glass tone="dark" radius={24} />
+          {children}
+        </View>
       </View>
 
       <View
@@ -157,11 +161,11 @@ function HeroButton({ icon, label, onPress, selected }: Action) {
     <Pressable
       onPress={onPress}
       className="h-12 w-12 items-center justify-center rounded-full active:opacity-70"
-      style={{ backgroundColor: "rgba(11,29,19,0.55)", borderWidth: 1, borderColor: STAGE_LINE }}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={selected === undefined ? undefined : { selected }}
     >
+      <Glass tone="dark" radius={24} small />
       <Ionicons name={icon} size={19} color={selected ? LIME : "#ffffff"} />
     </Pressable>
   );

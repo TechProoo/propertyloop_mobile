@@ -12,6 +12,7 @@ import { LANGUAGES } from "@/mocks/vendor";
 import vendorsService from "@/api/services/vendors";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -214,9 +215,10 @@ export default function VendorSetupScreen() {
           </StageScroll>
 
           <View
-            className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-            style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
+            className="absolute left-0 right-0 bottom-0"
+            style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
           >
+            <Glass bar />
             <OnboardingCta
               label={submitting ? "Saving…" : "Continue"}
               ready={canContinue && !submitting}

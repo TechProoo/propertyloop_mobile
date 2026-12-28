@@ -32,6 +32,7 @@ import { recordListingView } from "@/lib/recentlyViewed";
 import { useAuth } from "@/context/auth";
 import { reportContent } from "@/lib/moderation";
 import type { Listing } from "@/api/types";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -458,14 +459,14 @@ function ListingDetail({
 
       {/* ── Sticky dual CTA ─────────────────────────────────────────── */}
       <View
-        className="absolute left-0 right-0 bottom-0 bg-white/95 border-line"
+        className="absolute left-0 right-0 bottom-0"
         style={{
-          borderTopWidth: 0.5,
           paddingTop: 16,
           paddingBottom: Math.max(insets.bottom, 24) + 8,
           paddingHorizontal: 16,
         }}
       >
+        <Glass bar />
         {isOwnListing ? (
           <PressableScale
             onPress={() => {

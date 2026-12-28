@@ -18,6 +18,7 @@ import { useAuth } from "@/context/auth";
 import { blockUser, reportContent } from "@/lib/moderation";
 import { LIME, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -254,7 +255,7 @@ export default function PublicAgentProfileScreen() {
 
       {/* Sticky CTA */}
       <View
-        className="absolute left-0 right-0 bottom-0 bg-cream"
+        className="absolute left-0 right-0 bottom-0"
         style={{
           paddingHorizontal: 16,
           paddingTop: 16,
@@ -266,6 +267,7 @@ export default function PublicAgentProfileScreen() {
           elevation: 12,
         }}
       >
+        <Glass bar />
         <Pressable
           onPress={messageAgent}
           disabled={starting}

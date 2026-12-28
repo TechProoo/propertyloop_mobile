@@ -11,6 +11,7 @@ import offersService from "@/api/services/offers";
 import type { Listing } from "@/api/types";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { nairaWords, withCommas } from "@/lib/naira";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -244,15 +245,14 @@ export default function MakeOfferScreen() {
 
         {/* Sticky CTA */}
         <View
-          className="absolute left-0 right-0 bottom-0 border-line"
+          className="absolute left-0 right-0 bottom-0"
           style={{
-            backgroundColor: "rgba(255,255,255,0.96)",
-            borderTopWidth: 0.5,
             paddingHorizontal: 16,
             paddingTop: 16,
             paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
+          <Glass bar />
           <Pressable
             disabled={submitting || loadingListing}
             className="bg-primary rounded-full items-center active:opacity-80"

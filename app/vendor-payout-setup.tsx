@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import paymentsService, { type Bank } from "@/api/services/payments";
 import OnboardingCta from "@/components/onboarding/OnboardingCta";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -129,7 +130,8 @@ export default function VendorPayoutSetupScreen() {
             </View>
           </StageScroll>
 
-          <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
+          <View className="absolute left-0 right-0 bottom-0" style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
+            <Glass bar />
             <OnboardingCta
               label={submitting ? "Submitting…" : "Finish & submit for review"}
               ready={canContinue && !submitting}

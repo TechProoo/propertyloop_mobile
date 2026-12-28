@@ -16,6 +16,7 @@ import vendorJobsService, {
 } from "@/api/services/vendorJobs";
 import paymentsService from "@/api/services/payments";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -422,7 +423,8 @@ export default function ServiceJobScreen() {
 
       {/* Sticky footer — fund escrow */}
       {needsPayment && (
-        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
+        <View className="absolute left-0 right-0 bottom-0" style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
+          <Glass bar />
           {busy ? (
             <View className="items-center" style={{ paddingVertical: 16 }}><BouncyLoader color={PRIMARY} /></View>
           ) : (
@@ -439,7 +441,8 @@ export default function ServiceJobScreen() {
       )}
 
       {paymentNeedsVerification && (
-        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
+        <View className="absolute left-0 right-0 bottom-0" style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
+          <Glass bar />
           <View className="rounded-2xl px-4 py-4 flex-row gap-4" style={{ backgroundColor: "#f5ead4" }}>
             <Ionicons name="shield-checkmark" size={20} color="#6b4a16" />
             <View className="flex-1">
@@ -452,7 +455,8 @@ export default function ServiceJobScreen() {
 
       {/* Sticky footer — confirm / dispute */}
       {awaitingConfirm && (
-        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
+        <View className="absolute left-0 right-0 bottom-0" style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
+          <Glass bar />
           {busy ? (
             <View className="items-center" style={{ paddingVertical: 16 }}><BouncyLoader color={PRIMARY} /></View>
           ) : disputing ? (

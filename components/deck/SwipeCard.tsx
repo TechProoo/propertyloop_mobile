@@ -18,6 +18,7 @@ import type { Listing, ListingType } from "@/api/types";
 import { useTabSwipeRef } from "@/components/tabs/chrome";
 import { HomePhoto } from "./HomePhoto";
 import { LIME, LIME_INK, STAGE_LINE } from "./theme";
+import { Glass } from "@/components/ui/Glass";
 
 export type Direction = 1 | -1; // right saves, left passes
 
@@ -205,9 +206,6 @@ export function SwipeCard({
               bottom: 8,
               height: PANEL,
               borderRadius: 22,
-              borderWidth: 1,
-              borderColor: STAGE_LINE,
-              backgroundColor: "rgba(11,29,19,0.84)",
               paddingLeft: 16,
               paddingRight: 16,
               flexDirection: "row",
@@ -215,6 +213,7 @@ export function SwipeCard({
               gap: 16,
             }}
           >
+            <Glass tone="dark" radius={22} small />
             <View style={{ flex: 1 }}>
               <View className="flex-row items-center gap-2">
                 <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: LIME }} />
@@ -273,8 +272,9 @@ function Chip({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text: stri
   return (
     <View
       className="flex-row items-center gap-1 rounded-full px-4 py-2"
-      style={{ backgroundColor: "rgba(11,29,19,0.72)", flexShrink: 1 }}
+      style={{ flexShrink: 1 }}
     >
+      <Glass tone="dark" radius={16} small />
       <Ionicons name={icon} size={13} color="#ffffff" />
       <Text className="text-note font-sans-semibold text-white" numberOfLines={1} style={{ flexShrink: 1 }}>
         {text}

@@ -11,7 +11,7 @@ import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
 import { RevealScrollView } from "@/components/anim";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
-import { LIME, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { LIME } from "@/components/deck/theme";
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { PhotoHero } from "@/components/property/PhotoHero";
 import { StayPicker } from "@/components/property/StayPicker";
@@ -25,6 +25,7 @@ import shortletsService from "@/api/services/shortlets";
 import bookmarksService from "@/api/services/bookmarks";
 import { hydrateOne, saveHome, unsaveHome, useIsSaved } from "@/lib/favourites";
 import { tapLight } from "@/lib/haptics";
+import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -214,7 +215,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               <Ionicons name="location-outline" size={14} color={LIME} />
               <Text
                 className="text-body font-sans-medium"
-                style={{ color: STAGE_TEXT_2, flexShrink: 1 }}
+                style={{ color: "rgba(255,255,255,0.82)", flexShrink: 1 }}
                 numberOfLines={1}
               >
                 {listing.address || listing.location}
@@ -348,15 +349,14 @@ function ShortletDetail({ listing }: { listing: Listing }) {
 
       {/* Sticky CTA */}
       <View
-        className="absolute left-0 right-0 bottom-0 border-line"
+        className="absolute left-0 right-0 bottom-0"
         style={{
-          backgroundColor: "rgba(255,255,255,0.96)",
-          borderTopWidth: 0.5,
           paddingHorizontal: 16,
           paddingTop: 16,
           paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
+        <Glass bar />
         <View className="flex-row items-center gap-4">
           <View className="flex-1">
             <Text className="text-note font-sans-medium text-ink-3">

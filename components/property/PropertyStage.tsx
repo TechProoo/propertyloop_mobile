@@ -89,7 +89,7 @@ export function PropertyStage({
             adjustsFontSizeToFit
           >
             {listing.priceLabel}
-            <Text className="text-row font-sans-medium" style={{ letterSpacing: 0, color: STAGE_TEXT_2 }}>
+            <Text className="text-row font-sans-medium" style={{ letterSpacing: 0, color: "rgba(255,255,255,0.82)" }}>
               {listing.period ?? ""}
             </Text>
           </Text>
@@ -104,7 +104,7 @@ export function PropertyStage({
             />
             <Text
               className="text-body font-sans-medium"
-              style={{ color: STAGE_TEXT_2, flexShrink: 1 }}
+              style={{ color: "rgba(255,255,255,0.82)", flexShrink: 1 }}
               numberOfLines={1}
             >
               {listing.verified ? "Verified · " : ""}
