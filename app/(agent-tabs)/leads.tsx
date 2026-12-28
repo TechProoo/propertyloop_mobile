@@ -14,6 +14,8 @@ import { useAuth } from "@/context/auth";
 import viewingsService, { type Viewing } from "@/api/services/viewings";
 import leadsService, { type Lead, type LeadStatus } from "@/api/services/leads";
 import shortletsService, { type StayBooking } from "@/api/services/shortlets";
+import rentalsService, { type RentalApplication } from "@/api/services/rentals";
+import { RentalCard } from "@/components/property/RentalCard";
 import { StayCard } from "@/components/property/StayCard";
 import { isOver, stayRange } from "@/lib/stay";
 import offersService, { type Offer } from "@/api/services/offers";
@@ -32,6 +34,7 @@ const TABS = [
   { id: "all", label: "All" },
   { id: "inquiry", label: "Inquiries" },
   { id: "viewing", label: "Viewings" },
+  { id: "rental", label: "Applications" },
   { id: "stay", label: "Stays" },
   { id: "offer", label: "Offers" },
 ] as const;
@@ -94,6 +97,8 @@ export default function AgentLeadsScreen() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [stays, setStays] = useState<StayBooking[]>([]);
+  const [rentals, setRentals] = useState<RentalApplication[]>([]);
+  const [busyRentalId, setBusyRentalId] = useState<string | null>(null);
   const [busyStayId, setBusyStayId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   // Which viewing is mid-action (confirm/decline) — drives the card loader so
@@ -102,16 +107,18 @@ export default function AgentLeadsScreen() {
 
   const load = useCallback(async () => {
     try {
-      const [v, l, o, s] = await Promise.all([
+      const [v, l, o, s, r] = await Promise.all([
         viewingsService.listForAgent().catch(() => ({ items: [] as Viewing[] })),
         leadsService.list({ limit: 50 }).catch(() => ({ items: [] as Lead[] })),
         offersService.listReceived().catch(() => ({ items: [] as Offer[] })),
         shortletsService.listForHost().catch(() => ({ items: [] as StayBooking[] })),
+        rentalsService.listReceived().catch(() => ({ items: [] as RentalApplication[] })),
       ]);
       setViewings(v.items);
       setLeads(l.items);
       setOffers(o.items);
       setStays(s.items);
+      setRentals(r.items);
     } finally {
       setLoading(false);
     }
@@ -144,15 +151,25 @@ export default function AgentLeadsScreen() {
     [stays],
   );
 
+  // Newest first from the server; the ones waiting for an answer lead.
+  const activeRentals = useMemo(
+    () => [
+      ...rentals.filter((r) => r.status === "PENDING"),
+      ...rentals.filter((r) => r.status === "ACTIVE"),
+    ],
+    [rentals],
+  );
+
   const counts = useMemo(
     () => ({
-      all: leads.length + activeViewings.length + activeStays.length + offers.length,
+      all: leads.length + activeViewings.length + activeStays.length + activeRentals.length + offers.length,
       inquiry: leads.length,
       viewing: activeViewings.length,
       stay: activeStays.length,
+      rental: activeRentals.length,
       offer: offers.length,
     }),
-    [leads, activeViewings, activeStays, offers],
+    [leads, activeViewings, activeStays, activeRentals, offers],
   );
 
   // ─── Viewing actions ────────────────────────────────────────────────────
@@ -206,6 +223,31 @@ export default function AgentLeadsScreen() {
     );
   };
 
+  // ─── Rental actions ─────────────────────────────────────────────────────
+  const answerRental = (r: RentalApplication, accept: boolean) =>
+    Alert.alert(
+      accept ? "Accept this application?" : "Decline this application?",
+      `${r.applicantName} · ${r.listing?.title ?? "this listing"}. They’ll be told.`,
+      [
+        { text: "Not now", style: "cancel" },
+        {
+          text: accept ? "Accept" : "Decline",
+          style: accept ? "default" : "destructive",
+          onPress: async () => {
+            setBusyRentalId(r.id);
+            try {
+              await (accept ? rentalsService.accept(r.id) : rentalsService.decline(r.id));
+            } catch (e: any) {
+              Alert.alert("That didn’t go through", e?.response?.data?.message ?? "Please try again.");
+            }
+            await load();
+            setBusyRentalId(null);
+          },
+        },
+      ],
+    );
+
+  const showRentals = tab === "all" || tab === "rental";
   const showStays = tab === "all" || tab === "stay";
   const showInquiries = tab === "all" || tab === "inquiry";
   const showViewings = tab === "all" || tab === "viewing";
@@ -215,6 +257,7 @@ export default function AgentLeadsScreen() {
     !loading &&
     ((tab === "inquiry" && leads.length === 0) ||
       (tab === "viewing" && activeViewings.length === 0) ||
+      (tab === "rental" && activeRentals.length === 0) ||
       (tab === "stay" && activeStays.length === 0) ||
       (tab === "offer" && offers.length === 0) ||
       (tab === "all" && counts.all === 0));
@@ -243,6 +286,9 @@ export default function AgentLeadsScreen() {
           </View>
         ) : (
           <View className="px-4 pt-3 gap-3">
+            {showRentals && activeRentals.map((r) => (
+              <RentalCard key={r.id} agent application={r} busy={busyRentalId === r.id} onAccept={() => answerRental(r, true)} onEnd={() => answerRental(r, false)} />
+            ))}
             {showStays && activeStays.map((s) => (
               <StayCard key={s.id} host stay={s} busy={busyStayId === s.id} onAccept={() => answerStay(s, true)} onDecline={() => answerStay(s, false)} />
             ))}
@@ -256,7 +302,7 @@ export default function AgentLeadsScreen() {
               <OfferCard key={o.id} offer={o} onChanged={load} />
             ))}
             {empty && (
-              <EmptyHint icon="file-tray-outline" text="Nothing here yet. Inquiries, viewings, stays and offers on your listings will show up here." />
+              <EmptyHint icon="file-tray-outline" text="Nothing here yet. Inquiries, viewings, applications, stays and offers on your listings will show up here." />
             )}
           </View>
         )}

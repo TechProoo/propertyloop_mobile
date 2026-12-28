@@ -24,7 +24,6 @@ import {
   nearestFree,
   nightsLabel,
   startingStay,
-  stayPrice,
   type TakenStay,
 } from "@/lib/stay";
 import shortletsService from "@/api/services/shortlets";
@@ -162,7 +161,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       .filter(Boolean)
       .join(" · ") || "Verified host";
   const features = listing.features?.slice(0, 6) ?? [];
-  const { total } = stayPrice(listing.priceNaira, stay.nights);
+  const total = listing.priceNaira * stay.nights;
 
   const handleShare = () =>
     Share.share({
@@ -421,7 +420,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
         <View className="flex-row items-center gap-3">
           <View className="flex-1">
             <Text className="text-[12px] font-sans-medium text-ink-3">
-              {nightsLabel(stay.nights)}, fees included
+              For {nightsLabel(stay.nights)}
             </Text>
             <Text
               className="font-sans-bold text-ink"

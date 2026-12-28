@@ -11,13 +11,14 @@ import {
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
-import { Stack, router, useLocalSearchParams } from "expo-router";
+import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import rentalsService from "@/api/services/rentals";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
+import { dayKey } from "@/lib/stay";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
@@ -42,10 +43,6 @@ function buildDates(): Date[] {
     out.push(d);
   }
   return out.slice(0, 12);
-}
-
-function naira(n: number) {
-  return `₦${Math.round(n).toLocaleString("en-NG")}`;
 }
 
 export default function RentalApplicationScreen() {
@@ -77,41 +74,36 @@ export default function RentalApplicationScreen() {
     };
   }, [listingId]);
 
-  const deposit = listing?.priceNaira ?? 0; // annual rent
-  const agencyFee = Math.round(deposit * 0.1);
-  const legalFee = Math.round(deposit * 0.1);
-  const serviceFee = Math.round(deposit * 0.05);
-  const total = deposit + agencyFee + legalFee + serviceFee;
   const startDate = dates[dateIdx];
   const needsPhone = !(user?.phone ?? "").trim();
 
   const submit = async () => {
-    if (!listingId) return;
+    if (!listingId || !listing) return;
     const phoneToUse = (user?.phone ?? "").trim() || phone.trim();
     if (!phoneToUse) {
-      Alert.alert("Add a phone number", "The landlord needs a number to reach you.");
+      Alert.alert("Add a phone number", "The agent needs a number to reach you.");
       return;
     }
     setSubmitting(true);
     try {
       await rentalsService.create({
         listingId,
-        deposit,
-        agencyFee,
-        legalFee,
         leaseDuration: lease,
-        startDate: startDate.toISOString(),
+        startDate: dayKey(startDate),
         applicantPhone: phoneToUse,
       });
       Alert.alert(
-        "Application submitted",
-        "The landlord will review and contact you if approved.",
-        [{ text: "Done", onPress: () => router.back() }],
+        "Application sent",
+        "We’ll tell you when the agent answers. Don’t pay anyone before you’ve seen the home.",
+        [
+          { text: "View it", onPress: () => router.replace("/applications" as Href) },
+          { text: "Done", onPress: () => router.back() },
+        ],
       );
     } catch (e: any) {
       const msg =
-        e?.response?.data?.message ?? "Couldn't submit your application. Try again.";
-      Alert.alert("Submission failed", Array.isArray(msg) ? msg.join(", ") : msg);
+        e?.response?.data?.message ?? "Couldn't send your application. Try again.";
+      Alert.alert("Application not sent", Array.isArray(msg) ? msg.join(", ") : msg);
     } finally {
       setSubmitting(false);
     }
@@ -213,22 +205,15 @@ export default function RentalApplicationScreen() {
             })}
           </ScrollView>
 
-          {/* Cost breakdown */}
-          <SectionLabel className="mt-8">Move-in costs</SectionLabel>
-          <View
-            className="mt-2 bg-tile rounded-2xl px-4 py-3.5"
-          >
-            <PriceLine label="Annual rent (deposit)" value={naira(deposit)} />
-            <PriceLine label="Agency fee (10%)" value={naira(agencyFee)} />
-            <PriceLine label="Legal fee (10%)" value={naira(legalFee)} />
-            <PriceLine label="Service fee (5%)" value={naira(serviceFee)} />
-            <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
-            <View className="flex-row items-baseline justify-between">
-              <Text className="text-[15px] font-sans-semibold text-ink">Total · NGN</Text>
-              <Text className="font-sans-bold text-ink" style={{ fontSize: 21, letterSpacing: -0.4 }}>
-                {naira(total)}
-              </Text>
-            </View>
+          {/* The one figure the listing gives us */}
+          <SectionLabel className="mt-8">Rent</SectionLabel>
+          <View className="mt-2 bg-tile rounded-2xl px-4 py-3.5">
+            <Text className="font-sans-bold text-ink" style={{ fontSize: 26, letterSpacing: -0.5 }}>
+              {listing?.priceLabel ?? "—"}
+            </Text>
+            <Text className="mt-0.5 text-[13px] text-ink-2">
+              {/mo/i.test(listing?.period ?? "") ? "a month" : "a year"}
+            </Text>
           </View>
 
           {needsPhone && (
@@ -251,8 +236,8 @@ export default function RentalApplicationScreen() {
               className="flex-1 text-[12px] leading-4"
               style={{ color: PRIMARY_INK, opacity: 0.8 }}
             >
-              Funds are held in escrow until you confirm move-in. If approved, the
-              landlord contacts you directly.
+              You won’t be charged here. If the agent accepts, you agree the lease and
+              any agency, legal or caution fees with them directly.
             </Text>
           </View>
         </StageScroll>
@@ -269,17 +254,17 @@ export default function RentalApplicationScreen() {
           }}
         >
           <Pressable
-            disabled={submitting}
+            disabled={submitting || !listing}
             className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 17, opacity: submitting ? 0.6 : 1 }}
+            style={{ paddingVertical: 17, opacity: submitting || !listing ? 0.6 : 1 }}
             onPress={submit}
           >
             <Text className="text-white font-sans-bold text-[15px]">
-              {submitting ? "Submitting…" : "Submit application"}
+              {submitting ? "Sending…" : "Send application"}
             </Text>
           </Pressable>
           <Text className="text-center text-[11px] text-ink-3 mt-1.5">
-            If approved · landlord contacts you directly
+            The agent answers, and we’ll tell you either way
           </Text>
         </View>
       </KeyboardAvoidingView>
@@ -300,14 +285,5 @@ function SectionLabel({
     >
       {children}
     </Text>
-  );
-}
-
-function PriceLine({ label, value }: { label: string; value: string }) {
-  return (
-    <View className="flex-row items-baseline justify-between py-1">
-      <Text className="text-[13px] text-ink-2">{label}</Text>
-      <Text className="text-[13px] font-sans-semibold text-ink">{value}</Text>
-    </View>
   );
 }

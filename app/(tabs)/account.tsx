@@ -10,6 +10,7 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
 import bookmarksService from "@/api/services/bookmarks";
 import viewingsService, { type Viewing } from "@/api/services/viewings";
+import rentalsService, { type RentalApplication } from "@/api/services/rentals";
 import shortletsService, { type StayBooking } from "@/api/services/shortlets";
 import { isOver, stayRange } from "@/lib/stay";
 import offersService, {
@@ -106,12 +107,13 @@ export default function AccountScreen() {
   const [offers, setOffers] = useState<Offer[]>([]);
   const [purchases, setPurchases] = useState<PropertyPurchase[]>([]);
   const [stays, setStays] = useState<StayBooking[]>([]);
+  const [rentals, setRentals] = useState<RentalApplication[]>([]);
   const [jobs, setJobs] = useState<VendorJob[]>([]);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     try {
-      const [bm, vw, of, pu, jb, st] = await Promise.all([
+      const [bm, vw, of, pu, jb, st, rn] = await Promise.all([
         bookmarksService.listProperties().catch(() => []),
         viewingsService.listMine().catch(() => ({ items: [] as Viewing[] })),
         offersService.listMine().catch(() => ({ items: [] as Offer[] })),
@@ -120,6 +122,7 @@ export default function AccountScreen() {
           .listMine({ limit: 20 })
           .catch(() => ({ items: [] as VendorJob[] })),
         shortletsService.listMine().catch(() => ({ items: [] as StayBooking[] })),
+        rentalsService.listMine().catch(() => ({ items: [] as RentalApplication[] })),
       ]);
       setBookmarksCount(bm.length);
       setViewings(vw.items);
@@ -127,6 +130,7 @@ export default function AccountScreen() {
       setPurchases(pu);
       setJobs(jb.items);
       setStays(st.items);
+      setRentals(rn.items);
     } finally {
       setLoading(false);
     }
@@ -220,13 +224,28 @@ export default function AccountScreen() {
           title: s.listing?.title ?? "Shortlet stay",
           detail:
             s.status === "CONFIRMED"
-              ? "The host accepted. Arrange payment and arrival with them"
+              ? "The host accepted"
               : "Waiting for the host to accept",
           cta: "Open",
           icon: "bed-outline",
           href: "/stays",
         }),
       );
+    // An accepted one is the news, so it comes before one still waiting.
+    const rental =
+      rentals.find((r) => r.status === "ACTIVE") ?? rentals.find((r) => r.status === "PENDING");
+    if (rental) {
+      items.push({
+        id: `r-${rental.id}`,
+        tone: "primary",
+        tag: "Rental application",
+        title: rental.listing?.title ?? "Home to rent",
+        detail: rental.status === "ACTIVE" ? "The agent accepted" : "Waiting for the agent",
+        cta: "Open",
+        icon: "key-outline",
+        href: "/applications",
+      });
+    }
     offers
       .filter((o) => o.status === "COUNTERED" && o.lastActor === "AGENT")
       .slice(0, 2)
@@ -270,8 +289,8 @@ export default function AccountScreen() {
         href: "/purchase-progress",
       });
     }
-    return items.slice(0, 4);
-  }, [upcomingViewings, stays, offers, activePurchases]);
+    return items.slice(0, 5);
+  }, [upcomingViewings, stays, rentals, offers, activePurchases]);
 
   const openJobs = jobs.filter(
     (j) =>

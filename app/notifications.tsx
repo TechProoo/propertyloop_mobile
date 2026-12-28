@@ -45,6 +45,7 @@ function iconFor(type: string): {
   if (type.startsWith("JOB")) return { icon: "construct-outline", tone: "primary" };
   if (type.startsWith("VIEWING")) return { icon: "calendar-outline", tone: "primary" };
   if (type.startsWith("STAY")) return { icon: "bed-outline", tone: "primary" };
+  if (type.startsWith("RENTAL")) return { icon: "key-outline", tone: "primary" };
   if (type.startsWith("KYC")) return { icon: "shield-checkmark-outline", tone: "accent" };
   if (type === "MESSAGE") return { icon: "chatbubble-outline", tone: "neutral" };
   return { icon: "notifications-outline", tone: "neutral" };
@@ -59,6 +60,10 @@ function hrefFor(n: AppNotification, role?: string): Href | null {
     return (toHost ? "/(agent-tabs)/leads?tab=stay" : "/stays") as Href;
   }
   const isAgent = role === "AGENT";
+  if (d.applicationId && n.type.startsWith("RENTAL")) {
+    const toAgent = n.type === "RENTAL_APPLIED" || n.type === "RENTAL_WITHDRAWN";
+    return (toAgent ? "/(agent-tabs)/leads?tab=rental" : "/applications") as Href;
+  }
   if (d.purchaseId) return "/purchase-progress" as Href;
   // Offers: agents review and accept/counter/decline on their offers screen;
   // buyers track the offers they've made on the buyer offers screen. (Routing

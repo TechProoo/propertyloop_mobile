@@ -9,8 +9,6 @@ export const MONTHS = [
 const DAYS_AHEAD = 90;
 export const MAX_NIGHTS = 30;
 export const MAX_GUESTS = 10;
-/** Matches the server, which works out the final price. */
-const SERVICE_FEE = 0.1;
 
 /** `checkIn` is a plain calendar day, "2026-12-29". */
 export type Stay = { checkIn: string; nights: number; guests: number };
@@ -46,12 +44,6 @@ export function checkOutOf({ checkIn, nights }: Stay) {
 export const weekday = (d: Date) => WEEKDAYS[d.getDay()];
 export const dayLabel = (d: Date) => `${weekday(d)} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 export const nightsLabel = (n: number) => `${n} night${n === 1 ? "" : "s"}`;
-
-export function stayPrice(nightly: number, nights: number) {
-  const subtotal = nightly * nights;
-  const serviceFee = Math.round(subtotal * SERVICE_FEE);
-  return { subtotal, serviceFee, total: subtotal + serviceFee };
-}
 
 const between = (raw: string | undefined, max: number) => {
   const n = Math.floor(Number(raw));

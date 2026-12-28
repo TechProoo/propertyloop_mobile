@@ -18,7 +18,7 @@ import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { StayPicker } from "@/components/property/StayPicker";
-import { checkOutOf, dayKey, nightsLabel, startingStay, stayIsFree, stayPrice, type TakenStay } from "@/lib/stay";
+import { checkOutOf, dayKey, nightsLabel, startingStay, stayIsFree, type TakenStay } from "@/lib/stay";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -66,7 +66,7 @@ export default function ShortletRequestScreen() {
   }, [listingId]);
 
   const nightly = listing?.priceNaira ?? 0;
-  const { subtotal, serviceFee, total } = stayPrice(nightly, stay.nights);
+  const total = nightly * stay.nights;
   const free = stayIsFree(stay, taken);
   const needsPhone = !(user?.phone ?? "").trim();
 
@@ -153,8 +153,7 @@ export default function ShortletRequestScreen() {
           <View
             className="mt-2 bg-tile rounded-2xl px-4 py-3.5"
           >
-            <PriceLine label={`${naira(nightly)} × ${nightsLabel(stay.nights)}`} value={naira(subtotal)} />
-            <PriceLine label="Service fee" value={naira(serviceFee)} />
+            <PriceLine label={`${naira(nightly)} × ${nightsLabel(stay.nights)}`} value={naira(total)} />
             <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
             <View className="flex-row items-baseline justify-between">
               <Text className="text-[15px] font-sans-semibold text-ink">Total · NGN</Text>
