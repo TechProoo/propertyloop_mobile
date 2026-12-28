@@ -29,6 +29,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 import { StageTabs } from "@/components/stage/StageTabs";
 import { StageSegments } from "@/components/deck/StageSegments";
 import { LIME, LIME_INK } from "@/components/deck/theme";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -435,38 +436,7 @@ function EmptyState({
   action?: { label: string; onPress: () => void };
 }) {
   return (
-    <Appear delay={60} from="fade">
-      <View
-        className="bg-white rounded-3xl py-12 items-center"
-        style={{
-          shadowColor: INK,
-          shadowOpacity: 0.05,
-          shadowRadius: 10,
-          shadowOffset: { width: 0, height: 3 },
-          elevation: 1,
-        }}
-      >
-        <View
-          className="w-16 h-16 rounded-full items-center justify-center mb-4"
-          style={{ backgroundColor: "#e3efe7" }}
-        >
-          <Ionicons name={icon} size={28} color={PRIMARY} />
-        </View>
-        <Text className="text-row font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-note text-ink-3 mt-2 text-center px-8">
-          {detail}
-        </Text>
-        {action && (
-          <PressableScale
-            onPress={action.onPress}
-            className="rounded-full mt-4 px-4 py-2"
-            style={{ backgroundColor: PRIMARY }}
-          >
-            <Text className="text-white font-sans-bold text-body">{action.label}</Text>
-          </PressableScale>
-        )}
-      </View>
-    </Appear>
+    <EmptyScene icon={icon} title={title} body={detail} action={action?.label} onAction={action?.onPress} />
   );
 }
 

@@ -1,38 +1,36 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { Alert } from "@/lib/dialog";
-import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { Image } from "expo-image";
-import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
+import { ScrollView, Text, View } from "react-native";
+import { router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import rentalsService from "@/api/services/rentals";
 import type { Listing } from "@/api/types";
+import { PressableScale } from "@/components/anim";
+import { LIME, STAGE } from "@/components/deck/theme";
+import { Group, Segmented } from "@/components/form/Controls";
+import { LiveField } from "@/components/form/LiveField";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { AskStage } from "@/components/property/AskStage";
+import { SentHome } from "@/components/property/SentHome";
 import { useAuth } from "@/context/auth";
+import { Alert } from "@/lib/dialog";
+import { tapSelection, tapSuccess } from "@/lib/haptics";
 import { dayKey } from "@/lib/stay";
-import { Stage, StageScroll } from "@/components/stage/Stage";
-import { Glass } from "@/components/ui/Glass";
 
-const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK_2 = "#4d524f";
-const INK_3 = "#6b726b";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
 ];
-const LEASE_OPTIONS = ["1 year", "2 years", "3 years"];
+const LEASE_OPTIONS = ["1 year", "2 years", "3 years"].map((label, i) => ({
+  id: label,
+  label,
+  icon: (["sunny-outline", "leaf-outline", "home-outline"] as const)[i],
+}));
+
+const dayName = (d: Date) => `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 
 function buildDates(): Date[] {
   const out: Date[] = [];
@@ -52,24 +50,21 @@ export default function RentalApplicationScreen() {
   const dates = useMemo(buildDates, []);
 
   const [listing, setListing] = useState<Listing | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(!listingId);
   const [lease, setLease] = useState("1 year");
   const [dateIdx, setDateIdx] = useState(0);
   const [phone, setPhone] = useState(user?.phone ?? "");
   const [submitting, setSubmitting] = useState(false);
-  const insets = useSafeAreaInsets();
+  const [sent, setSent] = useState(false);
+  const [nudge, setNudge] = useState(0);
 
   useEffect(() => {
-    if (!listingId) {
-      setLoading(false);
-      return;
-    }
+    if (!listingId) return;
     let active = true;
     listingsService
       .getById(listingId)
       .then((l) => active && setListing(l))
-      .catch(() => {})
-      .finally(() => active && setLoading(false));
+      .catch(() => active && setFailed(true));
     return () => {
       active = false;
     };
@@ -82,7 +77,7 @@ export default function RentalApplicationScreen() {
     if (!listingId || !listing) return;
     const phoneToUse = (user?.phone ?? "").trim() || phone.trim();
     if (!phoneToUse) {
-      Alert.alert("Add a phone number", "The agent needs a number to reach you.");
+      setNudge((n) => n + 1);
       return;
     }
     setSubmitting(true);
@@ -93,14 +88,8 @@ export default function RentalApplicationScreen() {
         startDate: dayKey(startDate),
         applicantPhone: phoneToUse,
       });
-      Alert.alert(
-        "Application sent",
-        "We’ll tell you when the agent answers. Don’t pay anyone before you’ve seen the home.",
-        [
-          { text: "View it", onPress: () => router.replace("/applications" as Href) },
-          { text: "Done", onPress: () => router.back() },
-        ],
-      );
+      tapSuccess();
+      setSent(true);
     } catch (e: any) {
       const msg =
         e?.response?.data?.message ?? "Couldn't send your application. Try again.";
@@ -110,180 +99,108 @@ export default function RentalApplicationScreen() {
     }
   };
 
-  if (loading) {
+  if (sent && listing) {
     return (
-      <Stage title="Apply to rent">
-<View className="flex-1 items-center justify-center">
-        <Stack.Screen options={{ headerShown: false }} />
-        <BouncyLoader color={PRIMARY} />
-      </View>
-</Stage>
+      <SentHome
+        home={listing}
+        title="Application *sent*"
+        body="We’ll tell you when the agent answers. Don’t pay anyone before you’ve seen the home."
+        fact={`${lease} from ${dayName(startDate)}`}
+        action="View it"
+        onAction={() => router.replace("/applications" as Href)}
+      />
     );
   }
 
   return (
-    <Stage
+    <AskStage
       title="Apply to rent"
-      big="Apply to *rent*"
+      big="Could this be *home*?"
+      listing={listing}
+      failed={failed}
+      price={
+        listing ? `${listing.priceLabel} ${/mo/i.test(listing.period ?? "") ? "a month" : "a year"}` : undefined
+      }
+      foot="The agent answers, and we’ll tell you either way"
+      action={
+        <SubmitButton
+          label="Send application"
+          busyLabel="Sending your application"
+          ready={!!listing && (!needsPhone || !!phone.trim())}
+          busy={submitting}
+          onPress={submit}
+        />
+      }
     >
-      <Stack.Screen options={{ headerShown: false }} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={{ flex: 1 }}
-      >
-        <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 152 }}
-          showsVerticalScrollIndicator={false}
+      <Group title="How long for?">
+        <Segmented label="Lease" options={LEASE_OPTIONS} value={lease} onChange={setLease} />
+      </Group>
+
+      <Group title="When would you move in?" at={1}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={{ marginHorizontal: -16 }}
+          contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
         >
-          {/* Property mini */}
-          <View className="flex-row gap-4 p-2 bg-cream-2 rounded-2xl items-center">
-            <Image
-              source={listing?.coverImage}
-              style={{ width: 48, height: 48, borderRadius: 10 }}
-              contentFit="cover"
-            />
-            <View className="flex-1">
-              <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>
-                {listing?.title ?? "Property"}
-              </Text>
-              <Text className="text-note text-ink-3" numberOfLines={1}>
-                {listing ? `${listing.priceLabel}${listing.period ?? "/yr"} · ${listing.location}` : ""}
-              </Text>
-            </View>
-          </View>
+          {dates.map((d, i) => {
+            const on = dateIdx === i;
+            return (
+              <PressableScale
+                key={d.toISOString()}
+                onPress={() => {
+                  tapSelection();
+                  setDateIdx(i);
+                }}
+                activeScale={0.94}
+                style={{
+                  width: 72,
+                  paddingVertical: 16,
+                  borderRadius: 24,
+                  alignItems: "center",
+                  backgroundColor: on ? STAGE : "#f1f4ee",
+                }}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: on }}
+                accessibilityLabel={`Move in ${dayName(d)}`}
+              >
+                <Text className={`text-note font-sans-semibold ${on ? "text-white/70" : "text-ink-2"}`}>
+                  {MONTHS[d.getMonth()]}
+                </Text>
+                <Text className="mt-1 text-section font-sans-bold" style={{ color: on ? LIME : "#1a2120" }}>
+                  {d.getDate()}
+                </Text>
+                <Text className={`mt-1 text-note font-sans-medium ${on ? "text-white/70" : "text-ink-2"}`}>
+                  {WEEKDAYS[d.getDay()]}
+                </Text>
+              </PressableScale>
+            );
+          })}
+        </ScrollView>
+      </Group>
 
-          {/* Lease duration */}
-          <SectionLabel className="mt-8">Lease duration</SectionLabel>
-          <View className="flex-row gap-2 mt-2">
-            {LEASE_OPTIONS.map((opt) => {
-              const on = lease === opt;
-              return (
-                <Pressable
-                  key={opt}
-                  onPress={() => setLease(opt)}
-                  className={`px-4 py-2 rounded-full ${on ? "bg-stage" : "bg-tile"}`}
-                >
-                  <Text
-                    className="text-body font-sans-bold"
-                    style={{ color: on ? "#ffffff" : INK_2 }}
-                  >
-                    {opt}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </View>
+      {needsPhone && (
+        <Group title="How can the agent reach you?" at={2}>
+          <LiveField
+            label="Phone number"
+            icon="call-outline"
+            value={phone}
+            valid={phone.trim().length >= 10}
+            nudge={nudge}
+            onChangeText={setPhone}
+            placeholder="+234 80 1234 5678"
+            keyboardType="phone-pad"
+          />
+        </Group>
+      )}
 
-          {/* Move-in date */}
-          <SectionLabel className="mt-8">Preferred move-in</SectionLabel>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 8, paddingVertical: 8 }}
-          >
-            {dates.map((d, i) => {
-              const on = dateIdx === i;
-              return (
-                <Pressable
-                  key={d.toISOString()}
-                  onPress={() => setDateIdx(i)}
-                  className={`rounded-2xl items-center ${on ? "bg-stage" : "bg-tile"}`}
-                  style={{ width: 64, paddingVertical: 8 }}
-                >
-                  <Text
-                    className={`text-note font-sans-bold ${on ?"text-white/70" : "text-ink/60"}`}
-                  >
-                    {MONTHS[d.getMonth()]}
-                  </Text>
-                  <Text
-                    className={`font-sans-bold ${on ? "text-white" : "text-ink"}`}
-                    style={{ fontSize: 18, lineHeight: 24, letterSpacing: -0.3 }}
-                  >
-                    {d.getDate()}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-
-          {/* The one figure the listing gives us */}
-          <SectionLabel className="mt-8">Rent</SectionLabel>
-          <View className="mt-2 bg-tile rounded-2xl px-4 py-4">
-            <Text className="text-title font-sans-bold text-ink">
-              {listing?.priceLabel ?? "—"}
-            </Text>
-            <Text className="mt-1 text-body text-ink-2">
-              {/mo/i.test(listing?.period ?? "") ? "a month" : "a year"}
-            </Text>
-          </View>
-
-          {needsPhone && (
-            <>
-              <SectionLabel className="mt-8">Your phone number</SectionLabel>
-              <TextInput
-                value={phone}
-                onChangeText={setPhone}
-                placeholder="+234 80 1234 5678"
-                placeholderTextColor={INK_3}
-                keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
-              />
-            </>
-          )}
-
-          <View className="mt-4 bg-primary-soft rounded-2xl px-4 py-4 flex-row gap-2">
-            <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
-            <Text
-              className="flex-1 text-note"
-              style={{ color: PRIMARY_INK, opacity: 0.8 }}
-            >
-              You won’t be charged here. If the agent accepts, you agree the lease and
-              any agency, legal or caution fees with them directly.
-            </Text>
-          </View>
-        </StageScroll>
-
-        {/* Sticky CTA */}
-        <View
-          className="absolute left-0 right-0 bottom-0"
-          style={{
-            paddingHorizontal: 16,
-            paddingTop: 16,
-            paddingBottom: Math.max(insets.bottom, 24) + 8,
-          }}
-        >
-          <Glass bar />
-          <Pressable
-            disabled={submitting || !listing}
-            className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 16, opacity: submitting || !listing ? 0.6 : 1 }}
-            onPress={submit}
-          >
-            <Text className="text-white font-sans-bold text-row">
-              {submitting ? "Sending…" : "Send application"}
-            </Text>
-          </Pressable>
-          <Text className="text-center text-note text-ink-3 mt-2">
-            The agent answers, and we’ll tell you either way
-          </Text>
-        </View>
-      </KeyboardAvoidingView>
-    </Stage>
-  );
-}
-
-function SectionLabel({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <Text
-      className={`text-ask font-sans-bold text-ink ${className ??""}`}
-    >
-      {children}
-    </Text>
+      <View className="flex-row gap-4 rounded-3xl bg-primary-soft p-4">
+        <Ionicons name="shield-checkmark" size={20} color={PRIMARY_INK} />
+        <Text className="flex-1 text-body" style={{ color: PRIMARY_INK }}>
+          You won’t be charged here. If the agent accepts, you agree the lease and any agency,
+          legal or caution fees with them directly.
+        </Text>
+      </View>
+    </AskStage>
   );
 }

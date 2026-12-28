@@ -9,13 +9,24 @@ import { useSavedHomes } from "@/lib/favourites";
 import { useRecentlyViewed } from "@/lib/recentlyViewed";
 import { LIME, LIME_INK, STAGE, STAGE_LINE } from "./theme";
 
-export function PhotoFan() {
+type Icon = keyof typeof Ionicons.glyphMap;
+
+export function PhotoFan({
+  icon = "heart",
+  photos: given,
+}: {
+  icon?: Icon;
+  /** Other pictures to fan out instead of homes. */
+  photos?: string[];
+} = {}) {
   const saved = useSavedHomes();
   const recent = useRecentlyViewed();
 
   // Homes they know first, topped up with the newest ones.
   const [newest, setNewest] = useState<string[]>([]);
+  const own = !given;
   useEffect(() => {
+    if (!own) return;
     let on = true;
     listingsService
       .list({ sort: "newest", limit: 6 })
@@ -24,9 +35,9 @@ export function PhotoFan() {
     return () => {
       on = false;
     };
-  }, []);
+  }, [own]);
   const photos = [
-    ...new Set([
+    ...new Set(given ?? [
       ...saved.map((h) => h.coverImage),
       ...recent.map((h) => h.coverImage),
       ...newest,
@@ -39,7 +50,7 @@ export function PhotoFan() {
     <View style={{ height: 196, alignItems: "center" }}>
       <PhotoCard photo={photos[1]} delay={60} style={{ left: "50%", marginLeft: -142, top: 24, transform: [{ rotate: "-11deg" }] }} />
       <PhotoCard photo={photos[2]} delay={120} style={{ left: "50%", marginLeft: 22, top: 24, transform: [{ rotate: "11deg" }] }} />
-      <PhotoCard photo={photos[0]} delay={0} front style={{ left: "50%", marginLeft: -68, top: 4 }} />
+      <PhotoCard photo={photos[0]} delay={0} front icon={icon} style={{ left: "50%", marginLeft: -68, top: 4 }} />
     </View>
   );
 }
@@ -49,11 +60,13 @@ function PhotoCard({
   photo,
   delay,
   front = false,
+  icon = "heart",
   style,
 }: {
   photo?: string;
   delay: number;
   front?: boolean;
+  icon?: Icon;
   style: ViewStyle;
 }) {
   const w = front ? 136 : 120;
@@ -109,7 +122,7 @@ function PhotoCard({
             borderColor: STAGE,
           }}
         >
-          <Ionicons name="heart" size={19} color={LIME_INK} />
+          <Ionicons name={icon} size={19} color={LIME_INK} />
         </View>
       ) : null}
     </View>

@@ -10,6 +10,7 @@ import messagesService, { type ConversationRole } from "@/api/services/messages"
 import viewingsService from "@/api/services/viewings";
 import offersService from "@/api/services/offers";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -196,22 +197,16 @@ export default function NewMessageScreen() {
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : recipients.length === 0 ? (
-        <Appear delay={80} from="fade">
-        <View className="flex-1 items-center justify-start px-10 pt-10">
-          <View
-            className="w-20 h-20 rounded-full items-center justify-center"
-            style={{ backgroundColor: "#e3efe7" }}
-          >
-            <Ionicons name="chatbubbles-outline" size={30} color={PRIMARY} />
-          </View>
-          <Text className="text-section font-serif text-ink mt-4 text-center">
-            No one to message yet
-          </Text>
-          <Text className="text-note text-ink-3 mt-2 text-center">
-            Message an agent straight from a property, viewing, or offer and they’ll appear here.
-          </Text>
-        </View>
-        </Appear>
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24, paddingBottom: 40 }}>
+          <EmptyScene
+            scene="homes"
+            icon="chatbubble-ellipses"
+            title="No one to message yet"
+            body="Open a home and tap the message button. The agent will appear here."
+            action="Browse homes"
+            onAction={() => router.push("/(tabs)" as Href)}
+          />
+        </StageScroll>
       ) : (
         <StageScroll
           contentContainerStyle={{ paddingBottom: 32 }}

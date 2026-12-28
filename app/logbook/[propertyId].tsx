@@ -13,6 +13,7 @@ import { useAuth } from "@/context/auth";
 import { Stage, StageButton, StageScroll } from "@/components/stage/Stage";
 import { StageTabs } from "@/components/stage/StageTabs";
 import { Glass } from "@/components/ui/Glass";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -184,19 +185,15 @@ export default function LogbookScreen() {
           {/* Timeline */}
           <View className="px-4 pt-4">
             {visible.length === 0 ? (
-              <View className="items-center py-12">
-                <View className="w-14 h-14 rounded-full bg-cream-2 items-center justify-center">
-                  <Ionicons name="construct-outline" size={24} color={INK_2} />
-                </View>
-                <Text className="text-row font-sans-semibold text-ink mt-4 text-center">
-                  {entries.length === 0 ? "No entries yet" : "Nothing in this view"}
-                </Text>
-                <Text className="text-note text-ink-3 mt-1 text-center">
-                  {entries.length === 0
+              <EmptyScene
+                icon="construct-outline"
+                title={entries.length === 0 ? "No entries yet" : "Nothing in this view"}
+                body={
+                  entries.length === 0
                     ? "Repairs and upgrades logged against this home will appear here."
-                    : "Switch tabs to see other entries."}
-                </Text>
-              </View>
+                    : "Switch tabs to see other entries."
+                }
+              />
             ) : (
               visible.map((e, i) => (
                 <EventRow key={e.id} event={e} last={i === visible.length - 1} />

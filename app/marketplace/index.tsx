@@ -23,6 +23,7 @@ import marketplaceService, {
 } from "@/api/services/marketplace";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { CartButton } from "@/components/marketplace/CartButton";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 
@@ -209,12 +210,19 @@ export default function MarketplaceHubScreen() {
                 <ActivityIndicator color={PRIMARY} />
               </View>
             ) : products.length === 0 ? (
-              <View className="py-16 items-center">
-                <Ionicons name="bag-outline" size={30} color="#c7ccc8" />
-                <Text className="text-ink-3 text-body mt-4">
-                  Nothing here yet. Check back soon.
-                </Text>
-              </View>
+              <EmptyScene
+                icon="bag-outline"
+                title="Nothing here yet"
+                body={
+                  query.trim()
+                    ? `No products match “${query.trim()}”.`
+                    : category === "All"
+                      ? "Stores are still stocking up. Check back soon."
+                      : `Nothing in ${category} right now.`
+                }
+                action={category === "All" ? undefined : "See all products"}
+                onAction={() => setCategory("All")}
+              />
             ) : (
               <View className="flex-row flex-wrap justify-between">
                 {products.map((p) => (

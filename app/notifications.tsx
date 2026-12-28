@@ -12,12 +12,12 @@ import { useAuth } from "@/context/auth";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { StageTabs } from "@/components/stage/StageTabs";
 import { LIME, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const ACCENT_INK = "#6b4a16";
 const INK_2 = "#4d524f";
-const INK_3 = "#6b726b";
 
 const TABS = ["All", "Unread"] as const;
 type TabId = (typeof TABS)[number];
@@ -206,37 +206,26 @@ export default function NotificationsScreen() {
           showsVerticalScrollIndicator={false}
         >
           {error ? (
-            <View
-              className="bg-tile rounded-2xl py-10 items-center"
-            >
-              <Ionicons name="cloud-offline-outline" size={26} color={INK_3} />
-              <Text className="text-body font-sans-semibold text-ink mt-2">
-                Couldn’t load notifications
-              </Text>
-              <Pressable
-                onPress={() => {
-                  setLoading(true);
-                  load();
-                }}
-                className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
-              >
-                <Text className="text-white text-note font-sans-semibold">
-                  Try again
-                </Text>
-              </Pressable>
-            </View>
+            <EmptyScene
+              icon="cloud-offline-outline"
+              title="Couldn’t load notifications"
+              body="Check your connection and try again."
+              action="Try again"
+              onAction={() => {
+                setLoading(true);
+                load();
+              }}
+            />
           ) : filtered.length === 0 ? (
-            <View
-              className="bg-tile rounded-2xl py-10 items-center"
-            >
-              <Ionicons name="checkmark-done" size={28} color={PRIMARY} />
-              <Text className="text-body font-sans-semibold text-ink mt-2">
-                You&apos;re all caught up
-              </Text>
-              <Text className="text-note text-ink-3 mt-1">
-                {tab === "Unread" ? "No unread notifications." : "Nothing yet."}
-              </Text>
-            </View>
+            <EmptyScene
+              icon="notifications-outline"
+              title="You’re all caught up"
+              body={
+                tab === "Unread"
+                  ? "Nothing new since you last looked."
+                  : "Replies, viewings and offers will ring here."
+              }
+            />
           ) : (
             filtered.map((n) => {
               const meta = iconFor(n.type);

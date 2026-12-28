@@ -37,6 +37,7 @@ import { LocationSheet } from "@/components/LocationSheet";
 import { tapLight, tapSelection } from "@/lib/haptics";
 import { SaveSearchButton } from "@/components/SaveSearchButton";
 import { AmbientLight } from "@/components/ui/Ambient";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -522,26 +523,15 @@ function Empty({
   onAction?: () => void;
 }) {
   return (
-    <View className="flex-1 items-center justify-center px-8">
-      <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
-        <Ionicons name={icon} size={28} color={INK_2} />
-      </View>
-      <Text className="text-section font-serif text-ink mt-4 text-center">
-        {title}
-      </Text>
-      <Text className="text-note text-ink-3 mt-2 text-center">
-        {body}
-      </Text>
-      {actionLabel && onAction && (
-        <Pressable
-          onPress={onAction}
-          className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
-        >
-          <Text className="text-white text-body font-sans-bold">
-            {actionLabel}
-          </Text>
-        </Pressable>
-      )}
+    <View className="px-4 pt-6">
+      <EmptyScene
+        scene={icon === "home-outline" ? "homes" : "cards"}
+        icon={icon}
+        title={title}
+        body={body}
+        action={actionLabel}
+        onAction={onAction}
+      />
     </View>
   );
 }

@@ -35,6 +35,7 @@ import { tapLight, tapSelection } from "@/lib/haptics";
 import { labelForLocation, useSelectedLocation } from "@/lib/location";
 import { patchSearchFilters } from "@/lib/searchFilters";
 import { AmbientLight } from "@/components/ui/Ambient";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PAGE = 12;
@@ -377,19 +378,13 @@ function Message({
   onAction?: () => void;
 }) {
   return (
-    <View className="items-center px-8 py-16">
-      <Ionicons name={icon} size={32} color="#6b726b" />
-      <Text className="mt-4 text-center text-section font-serif text-ink">{title}</Text>
-      <Text className="mt-2 text-center text-note text-ink-3">{body}</Text>
-      {action ? (
-        <Pressable
-          onPress={onAction}
-          className="mt-4 rounded-full bg-stage px-4 py-4 active:opacity-80"
-          accessibilityRole="button"
-        >
-          <Text className="text-body font-sans-bold text-white">{action}</Text>
-        </Pressable>
-      ) : null}
-    </View>
+    <EmptyScene
+      scene={icon === "home-outline" ? "homes" : "cards"}
+      icon={icon}
+      title={title}
+      body={body}
+      action={action}
+      onAction={onAction}
+    />
   );
 }

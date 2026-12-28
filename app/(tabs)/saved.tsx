@@ -21,14 +21,13 @@ import bookmarksService, {
 import { toggleSaved, unsaveHome, useSavedHomes } from "@/lib/favourites";
 import type { SavedHome } from "@/lib/guestSaves";
 import { HomeTile } from "@/components/listings/HomeTile";
-import { PhotoFan } from "@/components/deck/PhotoFan";
 import { LIME, STAGE, STAGE_LINE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { Appear, PressableScale, Reveal, RevealScrollView } from "@/components/anim";
 import { useAuth } from "@/context/auth";
 import { AmbientLight } from "@/components/ui/Ambient";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
-const INK_2 = "#4d524f";
 
 export default function SavedScreen() {
   const { status } = useAuth();
@@ -254,34 +253,19 @@ function EmptyBlock({
   icon: keyof typeof Ionicons.glyphMap;
   title: string;
   body: string;
-  actionLabel: string;
-  onAction: () => void;
+  actionLabel?: string;
+  onAction?: () => void;
 }) {
   return (
-    <Appear from="fade" duration={500}>
-    <View className="px-8 pt-10 items-center">
-      {icon === "heart-outline" ? (
-        <View style={{ alignSelf: "stretch" }}>
-          <PhotoFan />
-        </View>
-      ) : (
-        <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
-          <Ionicons name={icon} size={28} color={INK_2} />
-        </View>
-      )}
-      <Text className="text-section font-serif text-ink mt-4 text-center">
-        {title}
-      </Text>
-      <Text className="text-note text-ink-3 mt-2 text-center">
-        {body}
-      </Text>
-      <PressableScale
-        onPress={onAction}
-        className="mt-6 px-6 py-4 rounded-full bg-stage"
-      >
-        <Text className="text-white text-body font-sans-bold">{actionLabel}</Text>
-      </PressableScale>
+    <View className="px-4 pt-6">
+      <EmptyScene
+        scene={icon === "heart-outline" ? "homes" : "cards"}
+        icon={icon}
+        title={title}
+        body={body}
+        action={actionLabel}
+        onAction={onAction}
+      />
     </View>
-    </Appear>
   );
 }

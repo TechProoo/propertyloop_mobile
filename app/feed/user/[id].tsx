@@ -36,6 +36,7 @@ import {
 import { PhotoViewer } from "@/components/PhotoViewer";
 import { drainFeedSync } from "@/components/feed/feedSync";
 import { Stage } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PAGE_SIZE = 10;
 
@@ -378,8 +379,8 @@ export default function FeedUserScreen() {
                 <ActivityIndicator color={PRIMARY} />
               </View>
             ) : (
-              <View className="py-14 items-center">
-                <Text className="text-ink-3 text-note">No posts yet.</Text>
+              <View className="px-4 py-6">
+                <EmptyScene icon="images-outline" title="No posts yet" body="When they share something, you’ll see it here." />
               </View>
             )
           }

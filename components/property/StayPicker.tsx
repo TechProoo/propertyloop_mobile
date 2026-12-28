@@ -27,11 +27,14 @@ export function StayPicker({
   stay,
   taken = [],
   onChange,
+  bare = false,
 }: {
   stay: Stay;
   /** Nights other guests already have. */
   taken?: TakenStay[];
   onChange: (next: Stay) => void;
+  /** The page sums the stay up itself, so only speak up when dates clash. */
+  bare?: boolean;
 }) {
   const days = useMemo(stayDays, []);
   const row = useRef<ScrollView>(null);
@@ -109,6 +112,7 @@ export function StayPicker({
         />
       </View>
 
+      {bare && free ? null : (
       <View
         className={`mt-2 rounded-2xl px-4 py-4 ${free ? "bg-primary-soft" : ""}`}
         style={free ? undefined : { backgroundColor: "#fbe9e7" }}
@@ -122,6 +126,7 @@ export function StayPicker({
             : "Some of these nights are already booked. Pick another day."}
         </Text>
       </View>
+      )}
     </View>
   );
 }

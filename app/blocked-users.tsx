@@ -2,17 +2,16 @@ import { useCallback, useState } from "react";
 import { Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, useFocusEffect } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
 import { Image } from "expo-image";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { Appear, PressableScale } from "@/components/anim";
 import blocksService, { type BlockedUser } from "@/api/services/blocks";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
-const INK_2 = "#4d524f";
 const INK_3 = "#6b726b";
 
 function initialsOf(name?: string | null) {
@@ -91,18 +90,11 @@ export default function BlockedUsersScreen() {
           </Appear>
         ) : items.length === 0 ? (
           <Appear from="fade">
-            <View className="items-center pt-16">
-              <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
-                <Ionicons name="person-remove-outline" size={26} color={INK_2} />
-              </View>
-              <Text className="text-section font-serif text-ink mt-4">
-                No blocked users
-              </Text>
-              <Text className="text-note text-ink-3 mt-2 text-center max-w-[260px]">
-                When you block someone from a chat or their profile, they'll
-                show up here.
-              </Text>
-            </View>
+            <EmptyScene
+              icon="shield-checkmark-outline"
+              title="No blocked users"
+              body="Anyone you block from a chat or their profile shows up here."
+            />
           </Appear>
         ) : (
           <View className="mt-4 gap-2">

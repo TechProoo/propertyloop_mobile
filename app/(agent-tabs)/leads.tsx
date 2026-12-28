@@ -23,6 +23,7 @@ import messagesService, { type ConversationRole } from "@/api/services/messages"
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { StageTabs } from "@/components/stage/StageTabs";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -302,7 +303,11 @@ export default function AgentLeadsScreen() {
               <OfferCard key={o.id} offer={o} onChanged={load} />
             ))}
             {empty && (
-              <EmptyHint icon="file-tray-outline" text="Nothing here yet. Inquiries, viewings, applications, stays and offers on your listings will show up here." />
+              <EmptyScene
+                icon="file-tray-outline"
+                title="Nothing here yet"
+                body="Messages, viewings, applications, stays and offers on your listings land here."
+              />
             )}
           </View>
         )}
@@ -470,17 +475,6 @@ function ViewingCard({ viewing, busy, onConfirm, onDecline, onReschedule }: { vi
           </View>
         )
       )}
-    </View>
-  );
-}
-
-function EmptyHint({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text: string }) {
-  return (
-    <View className="items-center px-6 py-12">
-      <View className="w-14 h-14 rounded-full bg-cream-2 items-center justify-center">
-        <Ionicons name={icon} size={24} color={INK_2} />
-      </View>
-      <Text className="text-note text-ink-3 mt-4 text-center">{text}</Text>
     </View>
   );
 }

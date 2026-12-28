@@ -3,12 +3,12 @@ import { Pressable, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
 import listingsService, {
   type Comp,
   type CompsResponse,
 } from "@/api/services/listings";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -60,15 +60,16 @@ export default function CompsScreen() {
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : !data || data.count === 0 ? (
-        <View className="flex-1 items-center justify-center px-8">
-          <Ionicons name="bar-chart-outline" size={34} color={INK_3} />
-          <Text className="text-section font-serif text-ink mt-4 text-center">
-            No comparables yet
-          </Text>
-          <Text className="text-note text-ink-3 mt-2 text-center">
-            We couldn’t find similar active listings nearby to compare against.
-          </Text>
-        </View>
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24, paddingBottom: 40 }}>
+          <EmptyScene
+            scene="homes"
+            icon="bar-chart-outline"
+            title="Nothing to compare yet"
+            body="We couldn’t find similar homes nearby. Have a look at what else is listed."
+            action="Browse homes"
+            onAction={() => router.push("/search-results" as Href)}
+          />
+        </StageScroll>
       ) : (
         <StageScroll
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}

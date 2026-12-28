@@ -12,6 +12,7 @@ import offersService, {
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { OfferPrice } from "@/components/ui/OfferPrice";
 import { StageTabs } from "@/components/stage/StageTabs";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -298,16 +299,14 @@ function Empty({
   onAction?: () => void;
 }) {
   return (
-    <View className="px-4 pt-10 items-center">
-      <View className="bg-tile rounded-2xl px-4 py-10 items-center w-full">
-        <Text className="text-section font-serif text-ink">{title}</Text>
-        <Text className="text-note text-ink-3 mt-2 text-center">{body}</Text>
-        {actionLabel && onAction && (
-          <Pressable onPress={onAction} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
-            <Text className="text-white text-body font-sans-bold">{actionLabel}</Text>
-          </Pressable>
-        )}
-      </View>
+    <View className="px-4 pt-6">
+      <EmptyScene
+        icon={onAction ? "cloud-offline-outline" : "pricetag-outline"}
+        title={title}
+        body={body}
+        action={actionLabel}
+        onAction={onAction}
+      />
     </View>
   );
 }

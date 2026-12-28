@@ -1,26 +1,36 @@
-import { useEffect, useMemo, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
-import { Alert } from "@/lib/dialog";
-import { Image } from "expo-image";
-import { BouncyLoader } from "@/components/brand/BouncyLoader";
+import { useEffect, useRef, useState } from "react";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import offersService from "@/api/services/offers";
 import type { Listing } from "@/api/types";
-import { Stage, StageScroll } from "@/components/stage/Stage";
+import { PressableScale } from "@/components/anim";
+import {
+  LIME,
+  LIME_INK,
+  STAGE,
+  STAGE_SOFT,
+  STAGE_TEXT_2,
+} from "@/components/deck/theme";
+import { Shake } from "@/components/form/Controls";
+import { LiveArea } from "@/components/form/LiveArea";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { AskStage } from "@/components/property/AskStage";
+import { OfferDial, offerAt } from "@/components/property/OfferDial";
+import { SentHome } from "@/components/property/SentHome";
+import { AmbientLight } from "@/components/ui/Ambient";
+import { Alert } from "@/lib/dialog";
+import { tapSelection, tapSuccess } from "@/lib/haptics";
 import { nairaWords, withCommas } from "@/lib/naira";
-import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#6b726b";
 
-const QUICK_ADJUSTMENTS = [
-  { label: "-₦1M", delta: -1_000_000 },
-  { label: "-₦5M", delta: -5_000_000 },
-  { label: "+₦1M", delta: 1_000_000 },
+const SHARES = [
+  { label: "10% under", share: 0.9 },
+  { label: "5% under", share: 0.95 },
+  { label: "At asking", share: 1 },
 ];
 
 type Financing = "cash" | "own";
@@ -28,18 +38,18 @@ type Financing = "cash" | "own";
 export default function MakeOfferScreen() {
   const { listingId } = useLocalSearchParams<{ listingId?: string }>();
   const [listing, setListing] = useState<Listing | null>(null);
-  const [loadingListing, setLoadingListing] = useState(true);
+  const [failed, setFailed] = useState(!listingId);
   const [amount, setAmount] = useState(0);
+  const [typing, setTyping] = useState(false);
+  const [nudge, setNudge] = useState(0);
   const [financing, setFinancing] = useState<Financing>("cash");
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const insets = useSafeAreaInsets();
+  const [sent, setSent] = useState(false);
+  const input = useRef<TextInput>(null);
 
   useEffect(() => {
-    if (!listingId) {
-      setLoadingListing(false);
-      return;
-    }
+    if (!listingId) return;
     let active = true;
     listingsService
       .getById(listingId)
@@ -48,8 +58,7 @@ export default function MakeOfferScreen() {
         setListing(l);
         setAmount(l.priceNaira); // start at asking
       })
-      .catch(() => {})
-      .finally(() => active && setLoadingListing(false));
+      .catch(() => active && setFailed(true));
     return () => {
       active = false;
     };
@@ -57,23 +66,13 @@ export default function MakeOfferScreen() {
 
   const asking = listing?.priceNaira ?? 0;
 
-  const pctOff = useMemo(() => {
-    if (!asking) return 0;
-    return Math.round(((asking - amount) / asking) * 100);
-  }, [amount, asking]);
-
-  const offerLabel =
-    pctOff > 0
-      ? `${pctOff}% below asking`
-      : pctOff < 0
-        ? `${-pctOff}% above asking`
-        : "Matching asking";
-
-  const offerColor = pctOff > 0 ? "#a8421a" : pctOff < 0 ? PRIMARY : INK_2;
+  const long = amount >= 1e9;
 
   const submit = async () => {
-    if (!listingId || amount <= 0) {
-      Alert.alert("Enter an amount", "Set your offer amount to continue.");
+    if (!listingId || !listing) return;
+    if (amount <= 0) {
+      setNudge((n) => n + 1);
+      input.current?.focus();
       return;
     }
     setSubmitting(true);
@@ -84,11 +83,8 @@ export default function MakeOfferScreen() {
         financing: financing === "cash" ? "CASH" : "OWN_FINANCING",
         note: note.trim() || undefined,
       });
-      Alert.alert(
-        "Offer sent",
-        "The agent has been notified. You can track it in your offers.",
-        [{ text: "View offers", onPress: () => router.replace("/offers" as Href) }],
-      );
+      tapSuccess();
+      setSent(true);
     } catch (e: any) {
       const msg =
         e?.response?.data?.message ??
@@ -99,236 +95,195 @@ export default function MakeOfferScreen() {
     }
   };
 
+  if (sent && listing) {
+    return (
+      <SentHome
+        home={listing}
+        title="Your offer is *in*"
+        body="The agent has it now. We’ll tell you the moment they answer."
+        fact={`₦${withCommas(String(amount))}`}
+        action="View offers"
+        onAction={() => router.replace("/offers" as Href)}
+      />
+    );
+  }
+
   return (
-    <Stage
+    <AskStage
       title="Make an offer"
-      big="Make an *offer*"
-      close
+      big="Make it *yours*"
+      listing={listing}
+      failed={failed}
+      foot="Non-binding · you and the seller settle directly"
+      action={
+        <SubmitButton
+          label="Send offer"
+          busyLabel="Sending your offer"
+          ready={!!listing && amount > 0}
+          busy={submitting}
+          onPress={submit}
+        />
+      }
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={{ flex: 1 }}
-      >
-        <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 144 }}
-          showsVerticalScrollIndicator={false}
-        >
-          {/* Property pin */}
-          <View className="flex-row gap-4 p-2 bg-cream-2 rounded-2xl">
-            {loadingListing ? (
-              <View
-                className="items-center justify-center"
-                style={{ width: 56, height: 56, borderRadius: 10 }}
-              >
-                <BouncyLoader color={PRIMARY} />
-              </View>
-            ) : (
-              <Image
-                source={listing?.coverImage}
-                style={{ width: 56, height: 56, borderRadius: 10 }}
-                contentFit="cover"
-              />
-            )}
-            <View className="flex-1">
-              <Text className="text-body font-sans-semibold text-primary">
-                For sale
-              </Text>
-              <Text
-                className="text-row font-sans-semibold text-ink mt-1"
-                numberOfLines={1}
-              >
-                {listing?.title ?? "Loading…"}
-              </Text>
-              <Text className="text-note text-ink-3" numberOfLines={1}>
-                {listing ? `Asking ${listing.priceLabel} · ${listing.location}` : ""}
-              </Text>
-            </View>
-          </View>
 
-          {/* Your offer */}
-          <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
-            Your offer
-          </Text>
-          <View
-            className="bg-white rounded-2xl"
-            style={{
-              borderWidth: 1.5,
-              borderColor: "#1a2120",
-              paddingHorizontal: 16,
-              paddingVertical: 24,
-            }}
-          >
-            <View className="flex-row items-baseline gap-1">
-              <Text className="text-section font-sans-medium text-ink-3">₦</Text>
-              <TextInput
-                value={amount ? withCommas(String(amount)) : ""}
-                onChangeText={(t) => setAmount(Number(t.replace(/[^0-9]/g, "").slice(0, 13)) || 0)}
-                keyboardType="number-pad"
-                placeholder="0"
-                placeholderTextColor={INK_3}
-                accessibilityLabel="Your offer in naira"
-                className="flex-1 font-sans-bold text-ink"
-                style={{ padding: 0, fontSize: 32, letterSpacing: -0.8, minWidth: 0 }}
-              />
-            </View>
-            <Text className="mt-1 text-body font-sans-medium text-ink-2">
-              {nairaWords(amount) || "Tap to type an amount"}
-            </Text>
-            <View className="mt-4 flex-row items-center justify-between">
-              <Text className="text-note font-sans-medium text-ink-3">
-                <Text style={{ color: offerColor, fontFamily: "Inter_700Bold" }}>
-                  {asking ? offerLabel : "Set your amount"}
-                </Text>
-              </Text>
-              <View className="flex-row gap-2">
-                {QUICK_ADJUSTMENTS.map((q) => (
-                  <Pressable
-                    key={q.label}
-                    onPress={() => setAmount((a) => Math.max(0, a + q.delta))}
-                    hitSlop={6}
-                    className="bg-cream-2 rounded-full px-2 py-2"
-                  >
-                    <Text className="text-note font-sans-semibold text-ink">
-                      {q.label}
-                    </Text>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-          </View>
-
-          {/* Financing */}
-          <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
-            How you&apos;ll pay the seller
-          </Text>
-          <View className="gap-2">
-            <FinancingOption
-              icon="card-outline"
-              label="Cash buyer"
-              detail="Full amount paid directly to seller on completion"
-              selected={financing === "cash"}
-              onPress={() => setFinancing("cash")}
-            />
-            <FinancingOption
-              icon="business-outline"
-              label="Own financing"
-              detail="You've arranged a loan separately"
-              selected={financing === "own"}
-              onPress={() => setFinancing("own")}
-            />
-          </View>
-
-          {/* Note */}
-          <View className="flex-row items-baseline gap-1 mt-8 mb-2">
-            <Text className="text-ask font-sans-bold text-ink">
-              Note to seller
-            </Text>
-            <Text className="text-note font-sans-medium text-ink-3">
-              · optional
-            </Text>
-          </View>
-          <TextInput
-            value={note}
-            onChangeText={setNote}
-            multiline
-            placeholder='"Looking to relocate by August — happy to be flexible on close date."'
-            placeholderTextColor={INK_3}
-            className="bg-cream-2 rounded-2xl px-4 py-4 text-ink-2 text-field"
-            style={{
-              minHeight: 72,
-              fontFamily: "PlayfairDisplay_400Regular_Italic",
-            }}
-            textAlignVertical="top"
-          />
-        </StageScroll>
-
-        {/* Sticky CTA */}
-        <View
-          className="absolute left-0 right-0 bottom-0"
-          style={{
-            paddingHorizontal: 16,
-            paddingTop: 16,
-            paddingBottom: Math.max(insets.bottom, 24) + 8,
-          }}
-        >
-          <Glass bar />
-          <Pressable
-            disabled={submitting || loadingListing}
-            className="bg-primary rounded-full items-center active:opacity-80"
-            style={{
-              paddingVertical: 16,
-              opacity: submitting || loadingListing ? 0.6 : 1,
-            }}
-            onPress={submit}
-          >
-            <Text className="text-white font-sans-bold text-row">
-              {submitting ? "Sending…" : "Send offer to agent"}
-            </Text>
-          </Pressable>
-          <Text className="text-center text-note text-ink-3 mt-2">
-            Non-binding · you and the seller settle directly
-          </Text>
+      {/* The one number that matters */}
+      <View style={{ borderRadius: 24, backgroundColor: STAGE, padding: 16, paddingTop: 24 }}>
+        <View style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, borderRadius: 24, overflow: "hidden" }}>
+          <AmbientLight />
         </View>
-      </KeyboardAvoidingView>
-    </Stage>
+        <Text className="text-center font-sans-semibold text-body" style={{ color: STAGE_TEXT_2 }}>
+          Your offer
+        </Text>
+        <Shake nudge={nudge}>
+          <TextInput
+            ref={input}
+            value={amount ? `₦${withCommas(String(amount))}` : ""}
+            onChangeText={(t) => setAmount(Number(t.replace(/[^0-9]/g, "").slice(0, 13)) || 0)}
+            onFocus={() => setTyping(true)}
+            onBlur={() => setTyping(false)}
+            keyboardType="number-pad"
+            placeholder="₦0"
+            placeholderTextColor="rgba(255,255,255,0.4)"
+            selectionColor={LIME}
+            accessibilityLabel="Your offer in naira"
+            className="font-sans-bold text-white"
+            style={
+              {
+                marginTop: 8,
+                padding: 0,
+                height: 48,
+                textAlign: "center",
+                fontSize: long ? 32 : 40,
+                letterSpacing: -1,
+                outline: "none",
+              } as object
+            }
+          />
+        </Shake>
+        <Text className="mt-1 text-center font-sans-semibold text-body" style={{ color: LIME, minHeight: 20 }}>
+          {typing ? nairaWords(amount) : against(amount, asking)}
+        </Text>
+
+        <View className="mt-2">
+          <OfferDial asking={asking} amount={amount} onChange={setAmount} />
+        </View>
+
+        <View className="mt-4 flex-row gap-2">
+          {SHARES.map((s) => {
+            const sum = offerAt(asking, s.share);
+            const on = !!asking && amount === sum;
+            return (
+              <PressableScale
+                key={s.label}
+                disabled={!asking}
+                onPress={() => {
+                  tapSelection();
+                  setAmount(sum);
+                }}
+                style={{
+                  flex: 1,
+                  height: 48,
+                  borderRadius: 24,
+                  alignItems: "center",
+                  justifyContent: "center",
+                  backgroundColor: on ? LIME : STAGE_SOFT,
+                }}
+                accessibilityRole="button"
+                accessibilityState={{ selected: on }}
+              >
+                <Text className="font-sans-bold text-body" style={{ color: on ? LIME_INK : "#ffffff" }}>
+                  {s.label}
+                </Text>
+              </PressableScale>
+            );
+          })}
+        </View>
+      </View>
+
+      <Text accessibilityRole="header" className="mt-8 font-serif text-section text-ink">
+        How you’ll pay
+      </Text>
+      <View className="mt-4 flex-row gap-2" accessibilityRole="radiogroup">
+        <PayTile
+          icon="cash-outline"
+          label="Cash"
+          detail="The full amount, straight to the seller"
+          on={financing === "cash"}
+          onPress={() => setFinancing("cash")}
+        />
+        <PayTile
+          icon="business-outline"
+          label="Own loan"
+          detail="Financing you’ve arranged yourself"
+          on={financing === "own"}
+          onPress={() => setFinancing("own")}
+        />
+      </View>
+
+      <Text accessibilityRole="header" className="mb-4 mt-8 font-serif text-section text-ink">
+        Say something to the seller
+      </Text>
+      <LiveArea
+        label="Your note (optional)"
+        icon="chatbubble-ellipses-outline"
+        value={note}
+        onChangeText={setNote}
+        placeholder="Why you love it, or when you could move."
+      />
+    </AskStage>
   );
 }
 
-function FinancingOption({
+/** How an offer sits next to the asking price. */
+function against(amount: number, asking: number) {
+  if (!asking || !amount) return "Tap the number to type your own";
+  if (amount === asking) return "That’s the asking price";
+  const off = Math.abs(Math.round(((asking - amount) / asking) * 100));
+  const side = amount < asking ? "below" : "above";
+  const gap = nairaWords(Math.abs(asking - amount));
+  return off ? `${gap || `${off}%`} ${side} asking${gap ? ` · ${off}%` : ""}` : `Just ${side} asking`;
+}
+
+function PayTile({
   icon,
   label,
   detail,
-  selected,
+  on,
   onPress,
 }: {
   icon: keyof typeof Ionicons.glyphMap;
   label: string;
   detail: string;
-  selected: boolean;
+  on: boolean;
   onPress: () => void;
 }) {
   return (
     <Pressable
-      onPress={onPress}
-      className={`flex-row items-center gap-4 rounded-2xl px-4 py-4 ${
-        selected ? "bg-primary-soft" : "bg-tile"
-      }`}
-      style={{
-        borderWidth: 1.5,
-        borderColor: selected ? PRIMARY : "transparent",
+      onPress={() => {
+        tapSelection();
+        onPress();
       }}
+      style={{ flex: 1, borderRadius: 24, padding: 16, backgroundColor: on ? STAGE : "#f1f4ee" }}
+      accessibilityRole="radio"
+      accessibilityState={{ checked: on }}
+      accessibilityLabel={`${label}. ${detail}`}
     >
-      <View
-        className={`w-10 h-10 rounded-xl items-center justify-center ${
-          selected ? "bg-white" : "bg-cream-2"
-        }`}
-      >
-        <Ionicons name={icon} size={20} color={selected ? PRIMARY : INK_2} />
+      <View className="flex-row items-center justify-between">
+        <View
+          className="h-10 w-10 items-center justify-center rounded-full"
+          style={{ backgroundColor: on ? STAGE_SOFT : "#ffffff" }}
+        >
+          <Ionicons name={icon} size={20} color={on ? LIME : PRIMARY} />
+        </View>
+        {on ? <Ionicons name="checkmark-circle" size={24} color={LIME} /> : null}
       </View>
-      <View className="flex-1">
-        <Text className="text-row font-sans-semibold text-ink">{label}</Text>
-        <Text className="text-note text-ink-3 mt-1">{detail}</Text>
-      </View>
-      <View
-        className="w-5 h-5 rounded-full items-center justify-center"
-        style={{
-          backgroundColor: selected ? PRIMARY : "transparent",
-          borderWidth: selected ? 0 : 1.5,
-          borderColor: "#cfd5ca",
-        }}
-      >
-        {selected && (
-          <View
-            style={{
-              width: 7,
-              height: 7,
-              borderRadius: 7,
-              backgroundColor: "white",
-            }}
-          />
-        )}
-      </View>
+      <Text className="mt-4 font-sans-bold text-row" style={{ color: on ? "#ffffff" : "#1a2120" }}>
+        {label}
+      </Text>
+      <Text className="mt-1 text-note" style={{ color: on ? STAGE_TEXT_2 : INK_2 }}>
+        {detail}
+      </Text>
     </Pressable>
   );
 }

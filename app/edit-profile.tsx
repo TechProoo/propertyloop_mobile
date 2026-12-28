@@ -1,8 +1,7 @@
-import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Stack, router, type Href } from "expo-router";
-import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import * as ImagePicker from "expo-image-picker";
 import { compatibleImageAssets } from "@/lib/imagePickerOptions";
@@ -12,10 +11,26 @@ import { useAuth } from "@/context/auth";
 import usersService from "@/api/services/users";
 import agentsService from "@/api/services/agents";
 import { AgencyField } from "@/components/profile/AgencyField";
+import { PressableScale } from "@/components/anim";
+import { LIME, LIME_INK, STAGE, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { Chip, Group, Note } from "@/components/form/Controls";
+import { LiveArea } from "@/components/form/LiveArea";
+import { LiveField } from "@/components/form/LiveField";
+import { SubmitButton } from "@/components/form/SubmitButton";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { Glass } from "@/components/ui/Glass";
+import { tapLight, tapSuccess } from "@/lib/haptics";
 
-const INK_3 = "#6b726b";
+const SPECIALTIES = [
+  "Sales",
+  "Rentals",
+  "Shortlets",
+  "Luxury",
+  "Land",
+  "Commercial",
+  "New developments",
+];
+const MAX_SPECIALTIES = 3;
 
 function initialsOf(name?: string | null) {
   if (!name) return "PL";
@@ -31,7 +46,6 @@ function initialsOf(name?: string | null) {
 export default function EditProfileScreen() {
   const { user, refreshUser } = useAuth();
   const [name, setName]   = useState(user?.name ?? "");
-  const [email] = useState(user?.email ?? "");
   const [phone, setPhone] = useState(user?.phone ?? "");
   const [location, setLocation] = useState("");
   const [bio, setBio]     = useState("");
@@ -40,7 +54,13 @@ export default function EditProfileScreen() {
   const [agency, setAgency] = useState(user?.agentProfile?.agencyName ?? "");
   const [address, setAddress] = useState(user?.agentProfile?.businessAddress ?? "");
   const [regNumber, setRegNumber] = useState(user?.agentProfile?.licenseNumber ?? "");
+  const [years, setYears] = useState("");
+  const [specialties, setSpecialties] = useState<string[]>([]);
+  // These two aren't on the light account record, so they are only sent when
+  // they were touched. Otherwise a save before the profile is in would wipe them.
+  const touched = useRef({ years: false, specialties: false });
   const [saving, setSaving] = useState(false);
+  const [tries, setTries] = useState(0);
   const insets = useSafeAreaInsets();
 
   // Bio / location aren't on the lightweight auth user — pull the full profile.
@@ -58,6 +78,8 @@ export default function EditProfileScreen() {
           setAgency(p.agentProfile.agencyName ?? "");
           setAddress(p.agentProfile.businessAddress ?? "");
           setRegNumber(p.agentProfile.licenseNumber ?? "");
+          if (!touched.current.years) setYears(p.agentProfile.yearsExperience ? String(p.agentProfile.yearsExperience) : "");
+          if (!touched.current.specialties) setSpecialties(p.agentProfile.specialty ?? []);
         }
       })
       .catch(() => {});
@@ -107,7 +129,7 @@ export default function EditProfileScreen() {
 
   const onSave = async () => {
     if (!name.trim()) {
-      Alert.alert("Missing info", "Your name is required.");
+      setTries((n) => n + 1);
       return;
     }
     setSaving(true);
@@ -137,11 +159,14 @@ export default function EditProfileScreen() {
           agencyName: agency.trim(),
           businessAddress: address.trim(),
           licenseNumber: regNumber.trim(),
+          ...(touched.current.years ? { yearsExperience: Number(years) || 0 } : {}),
+          ...(touched.current.specialties ? { specialty: specialties } : {}),
         });
       } else {
         await usersService.updateProfile(profile);
       }
       await refreshUser();
+      tapSuccess();
       Alert.alert("Saved", "Your profile has been updated.", [
         { text: "OK", onPress: () => router.back() },
       ]);
@@ -153,15 +178,65 @@ export default function EditProfileScreen() {
     }
   };
 
+  const missing = [
+    !avatarUri && "photo",
+    !phone.trim() && "phone",
+    isAgent && !agency.trim() && "agency",
+    isAgent && !address.trim() && "business address",
+  ].filter(Boolean) as string[];
+
+  const toggle = (s: string) => {
+    touched.current.specialties = true;
+    setSpecialties((all) =>
+      all.includes(s)
+        ? all.filter((x) => x !== s)
+        : all.length < MAX_SPECIALTIES
+          ? [...all, s]
+          : all,
+    );
+  };
+
   return (
     <Stage
       title="Edit profile"
       big="Your *profile*"
-      right={<Pressable onPress={onSave} hitSlop={8} disabled={saving}>
-            <Text className="text-body font-sans-bold text-[#a3e635]">
-              {saving ? "Saving…" : "Save"}
+      right={
+        <Pressable onPress={onSave} hitSlop={12} disabled={saving} accessibilityRole="button">
+          <Text className="text-body font-sans-bold" style={{ color: LIME }}>
+            {saving ? "Saving…" : "Save"}
+          </Text>
+        </Pressable>
+      }
+      extra={
+        <View className="flex-row items-center gap-4">
+          <PressableScale
+            onPress={() => {
+              tapLight();
+              pickAvatar();
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={avatarUri ? "Change your photo" : "Add your photo"}
+          >
+            <View style={{ padding: 4, borderRadius: 56, borderWidth: 2, borderColor: LIME }}>
+              <PLAvatar initials={initialsOf(name)} uri={avatarUri} size={96} tone="primary" />
+            </View>
+            <View
+              className="absolute h-10 w-10 items-center justify-center rounded-full"
+              style={{ right: -4, bottom: -4, backgroundColor: LIME, borderWidth: 3, borderColor: STAGE }}
+            >
+              <Ionicons name="camera" size={16} color={LIME_INK} />
+            </View>
+          </PressableScale>
+          <View className="flex-1">
+            <Text className="text-ask font-sans-bold text-white" numberOfLines={2}>
+              {name.trim() || "Your name"}
             </Text>
-          </Pressable>}
+            <Text className="mt-1 text-body" style={{ color: STAGE_TEXT_2 }}>
+              {missing.length ? `Still to add: ${missing.join(", ")}` : "Everything important is here"}
+            </Text>
+          </View>
+        </View>
+      }
     >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView
@@ -169,151 +244,169 @@ export default function EditProfileScreen() {
         style={{ flex: 1 }}
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 144 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24, paddingBottom: 120 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
-          {/* Avatar */}
-          <View className="items-center mt-4">
-            <Pressable onPress={pickAvatar} className="relative active:opacity-90">
-              {avatarUri ? (
-                <Image
-                  source={{ uri: avatarUri }}
-                  style={{ width: 88, height: 88, borderRadius: 44 }}
-                  contentFit="cover"
-                />
-              ) : (
-                <PLAvatar initials={initialsOf(name)} size={88} tone="primary" />
-              )}
-              <View
-                className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-primary items-center justify-center"
-                style={{ borderWidth: 3, borderColor: "#ffffff" }}
-              >
-                <Ionicons name="camera" size={15} color="#ffffff" />
-              </View>
-            </Pressable>
-            <Text className="text-row font-sans-semibold text-ink mt-4">
-              Profile photo
-            </Text>
-          </View>
-
-          {/* Form */}
-          <View className="mt-6 gap-4">
-            <Field label="Full name" value={name} onChangeValue={setName} autoCapitalize="words" />
+          <Group title="About you">
             <View>
-              <Text className="text-body font-sans-semibold text-ink-2 mb-2">
-                Email
-              </Text>
-              <View className="bg-cream-2 border border-line rounded-2xl px-4 py-4">
-                <Text className="text-ink text-row">{email || "—"}</Text>
-              </View>
-            </View>
-            <Field label="Phone" value={phone} onChangeValue={setPhone} keyboardType="phone-pad" />
-            <Field label="Location" value={location} onChangeValue={setLocation} placeholder="e.g. Lekki, Lagos" autoCapitalize="words" />
-
-            {user?.role === "BUYER" && (
-              <Pressable
-                onPress={() => router.push("/buyer-preferences" as Href)}
-                accessibilityRole="button"
-                className="flex-row items-center rounded-2xl bg-tile px-4 py-4 active:opacity-80"
-              >
-                <View className="flex-1">
-                  <Text className="text-row font-sans-semibold text-ink">What you’re looking for</Text>
-                  <Text className="mt-1 text-note text-ink-3" numberOfLines={1}>
-                    {[
-                      user.buyerProfile?.lookingFor,
-                      user.buyerProfile?.preferredLocations,
-                      user.buyerProfile?.budgetRange,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ") || "Rent or buy, your areas and budget"}
-                  </Text>
-                </View>
-                <Ionicons name="chevron-forward" size={16} color={INK_3} />
-              </Pressable>
-            )}
-
-            {isAgent && (
-              <>
-                <AgencyField value={agency} onChange={setAgency} />
-                <Field label="Business address" value={address} onChangeValue={setAddress} placeholder="e.g. 36 Lekki-Epe Expressway, Lekki" autoCapitalize="words" />
-                <View>
-                  <Field label="Registration number · optional" value={regNumber} onChangeValue={setRegNumber} placeholder="NIESV or CAC number" autoCapitalize="characters" autoCorrect={false} />
-                  <Text className="text-note text-ink-3 mt-2">
-                    Add this when you want to be verified. Buyers don’t see it.
-                  </Text>
-                </View>
-              </>
-            )}
-
-            <View>
-              <Text className="text-body font-sans-semibold text-ink-2 mb-2">
-                About you · optional
-              </Text>
-              <TextInput
-                value={bio}
-                onChangeText={setBio}
-                multiline
-                textAlignVertical="top"
-                placeholder={
-                  isAgent
-                    ? "A short intro: the areas you cover and the homes you handle."
-                    : "A short intro: what you’re looking for and when you’d like to move."
-                }
-                placeholderTextColor={INK_3}
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
-                style={{ minHeight: 104 }}
+              <LiveField
+                label="Full name"
+                icon="person-outline"
+                value={name}
+                valid={!!name.trim()}
+                nudge={name.trim() ? 0 : tries}
+                onChangeText={setName}
+                autoCapitalize="words"
               />
-              <Text className="text-note text-ink-3 mt-2">
-                {isAgent
-                  ? "Shown on your public profile."
-                  : "Shared with agents and landlords you reach out to."}
+              <Note bad text={tries > 0 && !name.trim() && "Your name is needed"} />
+            </View>
+            <LiveField
+              label="Phone"
+              icon="call-outline"
+              value={phone}
+              valid={phone.trim().length >= 10}
+              onChangeText={setPhone}
+              placeholder="+234 80 1234 5678"
+              keyboardType="phone-pad"
+            />
+            <LiveField
+              label="Location"
+              icon="location-outline"
+              value={location}
+              valid={!!location.trim()}
+              onChangeText={setLocation}
+              placeholder="Lekki, Lagos"
+              autoCapitalize="words"
+            />
+            <View className="flex-row items-center gap-2 pl-4">
+              <Ionicons name="lock-closed-outline" size={14} color="#6b726b" />
+              <Text className="flex-1 text-body text-ink-3" numberOfLines={1}>
+                {user?.email ? `You sign in with ${user.email}` : "Signed in"}
               </Text>
             </View>
-          </View>
+          </Group>
+
+          {user?.role === "BUYER" && (
+            <PressableScale
+              onPress={() => router.push("/buyer-preferences" as Href)}
+              accessibilityRole="button"
+              style={{
+                flexDirection: "row",
+                alignItems: "center",
+                gap: 16,
+                borderRadius: 24,
+                padding: 16,
+                marginBottom: 32,
+                backgroundColor: STAGE,
+              }}
+            >
+              <View className="h-10 w-10 items-center justify-center rounded-full" style={{ backgroundColor: LIME }}>
+                <Ionicons name="options" size={18} color={LIME_INK} />
+              </View>
+              <View className="flex-1">
+                <Text className="text-row font-sans-bold text-white">What you’re looking for</Text>
+                <Text className="mt-1 text-body" style={{ color: STAGE_TEXT_2 }} numberOfLines={1}>
+                  {[
+                    user.buyerProfile?.lookingFor,
+                    user.buyerProfile?.preferredLocations,
+                    user.buyerProfile?.budgetRange,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") || "Your areas and budget"}
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={18} color={LIME} />
+            </PressableScale>
+          )}
+
+          {isAgent && (
+            <>
+              <Group title="Your work" hint="Buyers see this on your public page." at={1}>
+                <AgencyField value={agency} onChange={setAgency} />
+                <LiveField
+                  label="Business address"
+                  icon="navigate-outline"
+                  value={address}
+                  valid={!!address.trim()}
+                  onChangeText={setAddress}
+                  placeholder="36 Lekki-Epe Expressway"
+                  autoCapitalize="words"
+                />
+                <LiveField
+                  label="Years of experience"
+                  icon="ribbon-outline"
+                  value={years}
+                  valid={!!years}
+                  onChangeText={(t) => {
+                    touched.current.years = true;
+                    setYears(t.replace(/\D/g, "").slice(0, 2));
+                  }}
+                  placeholder="8"
+                  keyboardType="number-pad"
+                />
+              </Group>
+              <Group title="What you do best" hint={`Pick up to ${MAX_SPECIALTIES}.`} at={2}>
+                <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                  {[...new Set([...SPECIALTIES, ...specialties])].map((s) => {
+                    const on = specialties.includes(s);
+                    const full = !on && specialties.length >= MAX_SPECIALTIES;
+                    return (
+                      <View key={s} style={{ opacity: full ? 0.45 : 1 }}>
+                        <Chip label={s} on={on} onPress={() => toggle(s)} />
+                      </View>
+                    );
+                  })}
+                </View>
+              </Group>
+              <Group title="Get verified" hint="Buyers don’t see this number." at={3}>
+                <LiveField
+                  label="Registration number (optional)"
+                  icon="shield-checkmark-outline"
+                  value={regNumber}
+                  valid={!!regNumber.trim()}
+                  onChangeText={setRegNumber}
+                  placeholder="NIESV or CAC number"
+                  autoCapitalize="characters"
+                  autoCorrect={false}
+                />
+              </Group>
+            </>
+          )}
+
+          <Group
+            title="In your own words"
+            hint={isAgent ? "Shown on your public page." : "Shared with agents you reach out to."}
+            at={isAgent ? 4 : 2}
+          >
+            <LiveArea
+              label="A short intro (optional)"
+              icon="chatbubble-ellipses-outline"
+              value={bio}
+              onChangeText={setBio}
+              placeholder={
+                isAgent
+                  ? "The areas you cover and the homes you handle."
+                  : "What you’re looking for and when you’d like to move."
+              }
+            />
+          </Group>
         </StageScroll>
 
-        {/* Sticky CTA */}
         <View
           className="absolute left-0 right-0 bottom-0"
-          style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
+          style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 16) + 8 }}
         >
           <Glass bar />
-          <Pressable
+          <SubmitButton
+            label="Save changes"
+            busyLabel="Saving"
+            ready={!!name.trim()}
+            busy={saving}
             onPress={onSave}
-            disabled={saving}
-            className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 16, opacity: saving ? 0.6 : 1 }}
-          >
-            <Text className="text-white font-sans-bold text-row">
-              {saving ? "Saving…" : "Save changes"}
-            </Text>
-          </Pressable>
+          />
         </View>
       </KeyboardAvoidingView>
     </Stage>
-  );
-}
-
-type FieldProps = {
-  label: string;
-  value: string;
-  onChangeValue: (v: string) => void;
-} & Omit<React.ComponentProps<typeof TextInput>, "onChangeText" | "value" | "onChange">;
-
-function Field({ label, value, onChangeValue, ...rest }: FieldProps) {
-  return (
-    <View>
-      <Text className="text-body font-sans-semibold text-ink-2 mb-2">
-        {label}
-      </Text>
-      <TextInput
-        value={value}
-        onChangeText={onChangeValue}
-        placeholderTextColor={INK_3}
-        className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
-        {...rest}
-      />
-    </View>
   );
 }

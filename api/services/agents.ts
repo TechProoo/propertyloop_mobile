@@ -42,6 +42,8 @@ export interface UpdateAgentPayload extends UpdateProfilePayload {
   agencyName?: string;
   businessAddress?: string;
   licenseNumber?: string;
+  yearsExperience?: number;
+  specialty?: string[];
 }
 
 const agentsService = {

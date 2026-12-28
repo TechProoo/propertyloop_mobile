@@ -31,6 +31,7 @@ import { tapLight } from "@/lib/haptics";
 import { drainFeedSync } from "@/components/feed/feedSync";
 import { Stage, StageButton } from "@/components/stage/Stage";
 import { StageTabs } from "@/components/stage/StageTabs";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 /**
  * Every filter the website exposes, flattened into one chip row. The web splits
@@ -369,21 +370,23 @@ export default function FeedScreen() {
                 <ActivityIndicator color={PRIMARY} />
               </View>
             ) : (
-              <View className="py-16 items-center px-8">
-                <Ionicons name="chatbubbles-outline" size={40} color={INK_3} />
-                <Text className="text-ink font-serif text-row mt-4 text-center">
-                  {filter === "saved"
+              <EmptyScene
+                icon={filter === "saved" ? "bookmark-outline" : filter === "following" ? "people-outline" : "chatbubbles-outline"}
+                title={
+                  filter === "saved"
                     ? "Nothing saved yet"
                     : filter === "following"
-                      ? "No posts from people you follow"
-                      : "No posts yet"}
-                </Text>
-                <Text className="text-ink-3 text-note mt-1 text-center">
-                  {filter === "following"
-                    ? "Follow a few agents to fill this up."
-                    : "Be the first to share something with the community."}
-                </Text>
-              </View>
+                      ? "Quiet in here"
+                      : "No posts yet"
+                }
+                body={
+                  filter === "saved"
+                    ? "Tap the bookmark on a post to keep it here."
+                    : filter === "following"
+                      ? "Follow a few agents and their posts show up here."
+                      : "Be the first to share something with the community."
+                }
+              />
             )
           }
           ListFooterComponent={

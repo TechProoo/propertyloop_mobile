@@ -689,15 +689,30 @@ export default function ConversationScreen() {
               onPress={() => router.push(`/property/${conv.listingId}` as Href)}
               className="flex-row items-center gap-2 p-2 bg-primary-soft rounded-2xl active:opacity-90"
             >
-              <View className="w-10 h-10 rounded-xl bg-white items-center justify-center">
-                <Ionicons name="home" size={16} color={PRIMARY} />
+              {conv.listing ? (
+                <Image
+                  source={conv.listing.coverImage}
+                  style={{ width: 48, height: 48, borderRadius: 12 }}
+                  contentFit="cover"
+                  transition={180}
+                />
+              ) : (
+                <View className="w-10 h-10 rounded-xl bg-white items-center justify-center">
+                  <Ionicons name="home" size={16} color={PRIMARY} />
+                </View>
+              )}
+              <View className="flex-1">
+                <Text
+                  className="text-body font-sans-semibold"
+                  style={{ color: PRIMARY_INK }}
+                  numberOfLines={1}
+                >
+                  {conv.listing?.title ?? "View the property in this chat"}
+                </Text>
+                {conv.listing ? (
+                  <Text className="mt-1 text-note text-ink-2">See the home</Text>
+                ) : null}
               </View>
-              <Text
-                className="flex-1 text-body font-sans-semibold"
-                style={{ color: PRIMARY_INK }}
-              >
-                View the property in this chat
-              </Text>
               <Ionicons name="chevron-forward" size={14} color={PRIMARY_INK} />
             </Pressable>
           </View>

@@ -1,4 +1,8 @@
 import { useCallback, useState } from "react";
+import { Image } from "expo-image";
+import { SideScrollView } from "@/components/tabs/chrome";
+import { useSavedHomes } from "@/lib/favourites";
+import { useRecentlyViewed } from "@/lib/recentlyViewed";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -20,6 +24,7 @@ import {
   STAGE_TEXT_2,
 } from "@/components/deck/theme";
 import { AmbientLight } from "@/components/ui/Ambient";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -53,7 +58,7 @@ function timeAgo(iso: string): string {
 }
 
 export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {}) {
-  const { status, requireAuth } = useAuth();
+  const { status, user, requireAuth } = useAuth();
   const [items, setItems] = useState<Conversation[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -81,7 +86,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
 
   const filtered = query.trim()
     ? items.filter((c) =>
-        c.name.toLowerCase().includes(query.trim().toLowerCase()),
+        `${c.name} ${c.listing?.title ?? ""}`.toLowerCase().includes(query.trim().toLowerCase()),
       )
     : items;
 
@@ -167,7 +172,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
               <TextInput
                 value={query}
                 onChangeText={setQuery}
-                placeholder="Search by name"
+                placeholder="Search a name or home"
                 placeholderTextColor={STAGE_TEXT_2}
                 className="flex-1 text-field font-sans-medium text-white"
                 style={{ paddingVertical: 0 }}
@@ -225,16 +230,21 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
             title={query ? "No matches" : "No conversations yet"}
             body={
               query
-                ? "Try a different name."
+                ? "Try another name or home."
                 : "Messages from your clients will show up here."
             }
           />
         ) : (
-          <View className="px-2 pt-4">
-            {filtered.map((c, i) => (
-              <ConversationRow key={c.id} conv={c} index={i} />
-            ))}
-          </View>
+          <>
+            <View className="gap-2 px-4 pt-4">
+              {filtered.map((c, i) => (
+                <ConversationRow key={c.id} conv={c} index={i} />
+              ))}
+            </View>
+            {!vendor && user?.role === "BUYER" && !query.trim() && items.length <= 4 ? (
+              <AskNext asked={items} />
+            ) : null}
+          </>
         )}
       </RevealScrollView>
     </View>
@@ -263,7 +273,7 @@ function ChatIntro({
         aria-hidden
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={{ borderRadius: 30, backgroundColor: "#f4f4f1", padding: 16, gap: 8 }}
+        style={{ borderRadius: 30, backgroundColor: "#e3efe7", padding: 16, gap: 8 }}
       >
         <Appear delay={80}>
           <Bubble mine>Is this home still available?</Bubble>
@@ -326,7 +336,7 @@ function Bubble({ children, mine = false }: { children: string; mine?: boolean }
         borderRadius: 22,
         borderBottomRightRadius: mine ? 6 : 22,
         borderBottomLeftRadius: mine ? 22 : 6,
-        backgroundColor: mine ? PRIMARY : "#f1f4ee",
+        backgroundColor: mine ? PRIMARY : "#ffffff",
       }}
     >
       <Text className="text-body font-sans-medium" style={{ color: mine ? "#ffffff" : INK }}>
@@ -344,7 +354,8 @@ function ConversationRow({
   index: number;
 }) {
   const hasUnread = conv.unread > 0;
-  const preview = `${conv.lastMessageIsYou ? "You: " : ""}${conv.lastMessage || "No messages yet"}`;
+  const home = conv.listing;
+  const preview = `${conv.lastMessageIsYou ? "You: " : ""}${conv.lastMessage || "Sent an attachment"}`;
   return (
     <Appear delay={stagger(index)}>
       <PressableScale
@@ -354,73 +365,76 @@ function ConversationRow({
           flexDirection: "row",
           alignItems: "center",
           gap: 16,
-          paddingHorizontal: 8,
-          paddingVertical: 8,
-          borderRadius: 20,
-          marginBottom: 2,
-          backgroundColor: hasUnread ? "rgba(31,111,67,0.06)" : "transparent",
+          padding: 8,
+          paddingRight: 16,
+          borderRadius: 24,
+          backgroundColor: hasUnread ? "#e3efe7" : "#f4f6f1",
         }}
+        accessibilityRole="button"
       >
-        <View>
-          <PLAvatar
-            initials={initialsOf(conv.name)}
-            uri={conv.avatar}
-            size={52}
-            tone={toneForRole(conv.role)}
-          />
-          {hasUnread ? (
-            <View
-              style={{
-                position: "absolute",
-                top: -1,
-                right: -1,
-                width: 14,
-                height: 14,
-                borderRadius: 7,
-                backgroundColor: PRIMARY,
-                borderWidth: 2.5,
-                borderColor: "#ffffff",
-              }}
-            />
-          ) : null}
+        {/* The home, with who you're talking to in its corner */}
+        <View style={{ width: 80, height: 80 }}>
+          {home ? (
+            <>
+              <Image
+                source={home.coverImage}
+                style={{ width: 80, height: 80, borderRadius: 16, backgroundColor: "#dcecdf" }}
+                contentFit="cover"
+                transition={180}
+              />
+              <View
+                style={{
+                  position: "absolute",
+                  right: -8,
+                  bottom: -4,
+                  borderRadius: 20,
+                  borderWidth: 3,
+                  borderColor: hasUnread ? "#e3efe7" : "#f4f6f1",
+                }}
+              >
+                <PLAvatar initials={initialsOf(conv.name)} uri={conv.avatar} size={32} tone={toneForRole(conv.role)} />
+              </View>
+            </>
+          ) : (
+            <View className="flex-1 items-center justify-center rounded-2xl" style={{ backgroundColor: "#dcecdf" }}>
+              <PLAvatar initials={initialsOf(conv.name)} uri={conv.avatar} size={56} tone={toneForRole(conv.role)} />
+            </View>
+          )}
         </View>
         <View className="flex-1">
-          <View className="flex-row items-center gap-2">
-            <Text
-              className={`text-row text-ink ${
-                hasUnread ? "font-sans-bold" : "font-sans-semibold"
-              }`}
-              numberOfLines={1}
-              style={{ maxWidth: 200 }}
-            >
+          <View className="flex-row items-center gap-1">
+            <Text className="shrink text-row font-sans-bold text-ink" numberOfLines={1}>
               {conv.name}
             </Text>
             {conv.role === "AGENT" || conv.role === "VENDOR" ? (
               <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />
             ) : null}
             <Text
-              className={`ml-auto text-note font-sans-semibold ${
+              className={`ml-auto pl-2 text-note font-sans-semibold ${
                 hasUnread ? "text-primary" : "text-ink-3"
               }`}
             >
               {timeAgo(conv.lastMessageAt)}
             </Text>
           </View>
-          <View className="flex-row items-center gap-2 mt-1">
+          {home ? (
+            <Text className="mt-1 text-note font-sans-semibold text-primary" numberOfLines={1}>
+              {home.title}
+            </Text>
+          ) : null}
+          <View className="mt-1 flex-row items-center gap-2">
             <Text
-              className={`text-body flex-1 ${
-                hasUnread ? "font-sans-semibold text-ink-2" : "text-ink-3"
-              }`}
+              className={`flex-1 text-body ${hasUnread ? "font-sans-semibold text-ink" : "text-ink-2"}`}
               numberOfLines={1}
             >
               {preview}
             </Text>
             {hasUnread && (
               <View
-                className="bg-primary rounded-full items-center justify-center"
-                style={{ minWidth: 20, height: 20, paddingHorizontal: 8 }}
+                className="items-center justify-center rounded-full"
+                style={{ minWidth: 24, height: 24, paddingHorizontal: 8, backgroundColor: LIME }}
               >
-                <Text className="text-note font-sans-semibold text-white">
+                <Text className="text-note font-sans-bold" style={{ color: LIME_INK }}>
                   {conv.unread}
                 </Text>
               </View>
@@ -428,6 +442,52 @@ function ConversationRow({
           </View>
         </View>
       </PressableScale>
+    </Appear>
+  );
+}
+
+/** A short list leaves room: homes they liked but haven't asked about. */
+function AskNext({ asked }: { asked: Conversation[] }) {
+  const saved = useSavedHomes();
+  const recent = useRecentlyViewed();
+  const about = new Set(asked.map((c) => c.listingId));
+  const homes = [...saved, ...recent]
+    .filter((h, i, all) => h.coverImage && !about.has(h.id) && all.findIndex((x) => x.id === h.id) === i)
+    .slice(0, 8);
+  if (!homes.length) return null;
+  return (
+    <Appear delay={240}>
+      <Text accessibilityRole="header" className="mt-8 px-4 font-serif text-section text-ink">
+        Ask about these too
+      </Text>
+      <Text className="mt-1 px-4 text-body text-ink-2">Homes you’ve saved or looked at.</Text>
+      <SideScrollView
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 16 }}
+      >
+        {homes.map((h) => (
+          <PressableScale
+            key={h.id}
+            onPress={() => router.push(`/property/${h.id}` as Href)}
+            style={{ width: 152 }}
+            accessibilityRole="button"
+            accessibilityLabel={`Open ${h.title}`}
+          >
+            <Image
+              source={h.coverImage}
+              style={{ width: 152, height: 176, borderRadius: 24, backgroundColor: "#dcecdf" }}
+              contentFit="cover"
+              transition={180}
+            />
+            <Text className="mt-2 text-row font-sans-bold text-ink" numberOfLines={1}>
+              {h.priceLabel}
+            </Text>
+            <Text className="mt-1 text-note text-ink-2" numberOfLines={1}>
+              {h.title}
+            </Text>
+          </PressableScale>
+        ))}
+      </SideScrollView>
     </Appear>
   );
 }
@@ -446,38 +506,15 @@ function Empty({
   onAction?: () => void;
 }) {
   return (
-    <Appear delay={80} from="fade">
-      <View className="px-8 pt-24 items-center">
-        <View
-          className="w-20 h-20 rounded-full items-center justify-center"
-          style={{ backgroundColor: "#e3efe7" }}
-        >
-          <Ionicons name={icon} size={32} color={PRIMARY} />
-        </View>
-        <Text className="text-section font-serif text-ink mt-8 text-center">
-          {title}
-        </Text>
-        <Text className="text-note text-ink-3 mt-2 text-center">
-          {body}
-        </Text>
-        {actionLabel && onAction && (
-          <PressableScale
-            onPress={onAction}
-            activeScale={0.95}
-            style={{
-              marginTop: 16,
-              paddingHorizontal: 16,
-              paddingVertical: 8,
-              borderRadius: 999,
-              backgroundColor: "#0b1d13",
-            }}
-          >
-            <Text className="text-white text-body font-sans-bold">
-              {actionLabel}
-            </Text>
-          </PressableScale>
-        )}
-      </View>
-    </Appear>
+    <View className="px-4 pt-6">
+      <EmptyScene
+        scene={icon === "home-outline" ? "homes" : "cards"}
+        icon={icon}
+        title={title}
+        body={body}
+        action={actionLabel}
+        onAction={onAction}
+      />
+    </View>
   );
 }

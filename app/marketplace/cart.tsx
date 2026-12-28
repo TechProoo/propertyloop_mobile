@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
@@ -23,8 +23,21 @@ import {
 import { useAuth } from "@/context/auth";
 import marketplaceService from "@/api/services/marketplace";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 export default function CartScreen() {
+  // A few things from the shop, to dress an empty cart.
+  const [shelf, setShelf] = useState<string[]>([]);
+  useEffect(() => {
+    let on = true;
+    marketplaceService
+      .listProducts({ limit: 12 })
+      .then((r) => on && setShelf(r.items.map((p) => p.image ?? "").filter(Boolean)))
+      .catch(() => {});
+    return () => {
+      on = false;
+    };
+  }, []);
   const lines = useCart();
   const subtotal = useCartSubtotal();
   const { user } = useAuth();
@@ -124,23 +137,17 @@ export default function CartScreen() {
       >
 
         {lines.length === 0 ? (
-          <View className="flex-1 items-center justify-center px-10">
-            <Ionicons name="cart-outline" size={40} color="#c7ccc8" />
-            <Text className="text-ink text-section font-serif mt-4">
-              Your cart is empty
-            </Text>
-            <Text className="text-ink-3 text-body text-center mt-2">
-              Browse the marketplace and add what you need for your home.
-            </Text>
-            <PressableScale
-              onPress={() => router.replace("/marketplace" as Href)}
-              className="mt-6 rounded-full bg-primary px-6 py-4"
-            >
-              <Text className="text-white font-sans-bold text-body">
-                Browse marketplace
-              </Text>
-            </PressableScale>
-          </View>
+          <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24, paddingBottom: 40 }}>
+          <EmptyScene
+            scene="shop"
+            photos={shelf}
+            icon="cart"
+            title="Your cart is empty"
+            body="Furniture, materials and décor from trusted stores, ready when you are."
+            action="Browse marketplace"
+            onAction={() => router.replace("/marketplace" as Href)}
+          />
+        </StageScroll>
         ) : (
           <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : undefined}

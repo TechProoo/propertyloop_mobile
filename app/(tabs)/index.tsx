@@ -53,6 +53,7 @@ import {
 import { SideScrollView } from "@/components/tabs/chrome";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { HomeDeck } from "@/components/deck/HomeDeck";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 // The minimal shape the horizontal rail cards render — satisfied by both a full
 // Listing and a stored RecentListing.
@@ -786,73 +787,44 @@ function PLStockNote() {
 }
 
 function EmptyState({ mode }: { mode: Mode }) {
-  if (mode === "PL stock") {
-    return (
-      <View className="items-center px-6 py-10">
-        <View
-          className="w-16 h-16 rounded-full items-center justify-center"
-          style={{ backgroundColor: "#e3efe7" }}
-        >
-          <Ionicons name="business-outline" size={28} color={PRIMARY} />
-        </View>
-        <Text className="text-section font-serif text-ink mt-4 text-center">
-          No PropertyLoop stock yet
-        </Text>
-        <Text className="text-note text-ink-3 mt-2 text-center">
-          PropertyLoop&apos;s own properties land here first. Know an agent? They
-          can sell them and earn commission.
-        </Text>
-        <Pressable
-          onPress={() => {
-            tapLight();
-            shareWithAgent();
-          }}
-          className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80 flex-row items-center gap-2"
-        >
-          <Ionicons name="share-social-outline" size={15} color="#ffffff" />
-          <Text className="text-white text-body font-sans-bold">Share with an agent</Text>
-        </Pressable>
-      </View>
-    );
-  }
-
   return (
-    <View className="items-center px-6 py-10">
-      <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
-        <Ionicons name="home-outline" size={28} color={INK_2} />
-      </View>
-      <Text className="text-section font-serif text-ink mt-4 text-center">
-        {mode === "Buy"
-          ? "No homes for sale yet"
-          : mode === "Shortlet"
-            ? "No shortlets yet"
-            : "No rentals here yet"}
-      </Text>
-      <Text className="text-note text-ink-3 mt-2 text-center">
-        {"New verified homes land here every week — check back soon."}
-      </Text>
+    <View className="px-4 py-6">
+      {mode === "PL stock" ? (
+        <EmptyScene
+          icon="business-outline"
+          title="No PropertyLoop stock yet"
+          body="PropertyLoop’s own properties land here first. Know an agent? They can sell them and earn commission."
+          action="Share with an agent"
+          onAction={() => shareWithAgent()}
+        />
+      ) : (
+        <EmptyScene
+          scene="homes"
+          icon="home-outline"
+          title={
+            mode === "Buy"
+              ? "No homes for sale yet"
+              : mode === "Shortlet"
+                ? "No shortlets yet"
+                : "No rentals here yet"
+          }
+          body="New homes are added often, so check back soon."
+        />
+      )}
     </View>
   );
 }
 
 function ErrorState({ onRetry }: { onRetry: () => void }) {
   return (
-    <View className="items-center px-6 py-10">
-      <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
-        <Ionicons name="cloud-offline-outline" size={28} color={INK_2} />
-      </View>
-      <Text className="text-section font-serif text-ink mt-4 text-center">
-        Couldn’t load homes
-      </Text>
-      <Text className="text-note text-ink-3 mt-2 text-center">
-        Check your connection and try again.
-      </Text>
-      <Pressable
-        onPress={onRetry}
-        className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
-      >
-        <Text className="text-white text-body font-sans-bold">Try again</Text>
-      </Pressable>
+    <View className="px-4 py-6">
+      <EmptyScene
+        icon="cloud-offline-outline"
+        title="Couldn’t load homes"
+        body="Check your connection and try again."
+        action="Try again"
+        onAction={onRetry}
+      />
     </View>
   );
 }

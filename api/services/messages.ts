@@ -5,6 +5,8 @@ export interface Conversation {
   id: string;
   listingId?: string | null;
   productId?: string | null;
+  /** The home the chat is about. */
+  listing?: { id: string; title: string; coverImage: string } | null;
   name: string;
   avatar?: string | null;
   phone?: string | null;

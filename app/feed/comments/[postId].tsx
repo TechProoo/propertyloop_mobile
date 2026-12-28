@@ -30,6 +30,7 @@ import {
 import { tapLight } from "@/lib/haptics";
 import { queuePostPatch } from "@/components/feed/feedSync";
 import { Stage } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 /**
  * Comments for one post. The web renders this as a right-hand drawer; on a
@@ -172,11 +173,8 @@ export default function FeedCommentsScreen() {
                   <ActivityIndicator color={PRIMARY} />
                 </View>
               ) : (
-                <View className="py-16 items-center">
-                  <Ionicons name="chatbubble-outline" size={32} color={INK_3} />
-                  <Text className="text-ink-3 text-note mt-4">
-                    No comments yet. Say something.
-                  </Text>
+                <View className="pt-6">
+                  <EmptyScene icon="chatbubble-outline" title="No comments yet" body="Say something and get it started." />
                 </View>
               )
             }

@@ -12,6 +12,7 @@ import savedSearchesService, {
   type SavedSearch,
 } from "@/api/services/savedSearches";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 export default function SavedSearchesScreen() {
   const { status, user, requireAuth } = useAuth();
@@ -103,54 +104,34 @@ export default function SavedSearchesScreen() {
       
       <StageScroll contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         {status !== "authed" ? (
-          <View className="items-center py-14">
-            <Ionicons name="bookmark-outline" size={32} color="#1f6f43" />
-            <Text className="mt-4 text-section font-serif text-ink">
-              Sign in to keep your searches
-            </Text>
-            <Pressable
-              onPress={() => requireAuth("save your searches")}
-              className="mt-6 rounded-full bg-primary px-6 py-4"
-            >
-              <Text className="text-body font-sans-bold text-white">
-                Sign in
-              </Text>
-            </Pressable>
-          </View>
+          <EmptyScene
+            icon="bookmark-outline"
+            title="Keep your searches"
+            body="Sign in and they’ll be here on any phone."
+            action="Sign in"
+            onAction={() => requireAuth("save your searches")}
+          />
         ) : loading ? (
           <View className="py-16">
             <BouncyLoader color="#1f6f43" />
           </View>
         ) : error ? (
-          <View className="items-center py-12">
-            <Text className="text-row font-sans-semibold text-ink">
-              Could not load your searches
-            </Text>
-            <Pressable
-              onPress={() => setRetry((n) => n + 1)}
-              className="mt-4 px-4 py-4"
-            >
-              <Text className="font-sans-bold text-primary">Try again</Text>
-            </Pressable>
-          </View>
+          <EmptyScene
+            icon="cloud-offline-outline"
+            title="Couldn’t load your searches"
+            body="Check your connection and try again."
+            action="Try again"
+            onAction={() => setRetry((n) => n + 1)}
+          />
         ) : items.length === 0 ? (
-          <View className="items-center py-14">
-            <Ionicons name="search-outline" size={32} color="#1f6f43" />
-            <Text className="mt-4 text-section font-serif text-ink">
-              Save your next property search
-            </Text>
-            <Text className="mt-2 text-center text-note text-ink-3">
-              Choose a location and your filters, then tap “Save this search”.
-            </Text>
-            <Pressable
-              onPress={() => router.push("/search-results" as Href)}
-              className="mt-6 rounded-full bg-primary px-6 py-4"
-            >
-              <Text className="text-body font-sans-bold text-white">
-                Find a property
-              </Text>
-            </Pressable>
-          </View>
+          <EmptyScene
+            scene="homes"
+            icon="bookmark"
+            title="Save your next search"
+            body="Choose a location and your filters, then tap “Save this search”."
+            action="Find a property"
+            onAction={() => router.push("/search-results" as Href)}
+          />
         ) : (
           <View className="mt-6 gap-4">
             {items.map((item) => (

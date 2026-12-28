@@ -1,6 +1,7 @@
 // Agency name, or a tick for an agent who works alone.
-import { Pressable, Text, TextInput, View } from "react-native";
-import { Ionicons } from "@expo/vector-icons";
+import { View } from "react-native";
+import { Chip } from "@/components/form/Controls";
+import { LiveField } from "@/components/form/LiveField";
 import { INDEPENDENT_AGENT } from "@/lib/profileGaps";
 
 export function AgencyField({
@@ -12,39 +13,26 @@ export function AgencyField({
 }) {
   const alone = value.trim() === INDEPENDENT_AGENT;
   return (
-    <View>
-      <Text className="mb-2 font-sans-semibold text-body text-ink-2">Agency name</Text>
+    <View style={{ gap: 8 }}>
       {!alone && (
-        <TextInput
+        <LiveField
+          label="Agency name"
+          icon="business-outline"
           value={value}
+          valid={!!value.trim()}
           onChangeText={onChange}
-          placeholder="e.g. Lekki Premier Realty"
-          placeholderTextColor="#6b726b"
+          placeholder="Lekki Premier Realty"
           autoCapitalize="words"
-          accessibilityLabel="Agency name"
-          className="rounded-2xl bg-tile px-4 py-4 text-field text-ink"
         />
       )}
-      <Pressable
-        onPress={() => onChange(alone ? "" : INDEPENDENT_AGENT)}
-        accessibilityRole="checkbox"
-        accessibilityState={{ checked: alone }}
-        className={`flex-row items-center gap-2 rounded-2xl active:opacity-80 ${
-          alone ? "bg-primary-soft px-4 py-4" : "mt-1 px-1 py-2"
-        }`}
-      >
-        <View
-          className="h-5 w-5 items-center justify-center rounded-md"
-          style={{
-            borderWidth: 1.5,
-            borderColor: alone ? "#1f6f43" : "#b9c0b6",
-            backgroundColor: alone ? "#1f6f43" : "transparent",
-          }}
-        >
-          {alone && <Ionicons name="checkmark" size={13} color="#ffffff" />}
-        </View>
-        <Text className="font-sans-medium text-body text-ink">I work independently</Text>
-      </Pressable>
+      <View style={{ alignSelf: "flex-start" }}>
+        <Chip
+          label="I work independently"
+          icon="person-outline"
+          on={alone}
+          onPress={() => onChange(alone ? "" : INDEPENDENT_AGENT)}
+        />
+      </View>
     </View>
   );
 }

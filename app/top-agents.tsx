@@ -2,7 +2,7 @@
 // "View more". Agents are ranked by listing count (same ordering as the
 // rail), each row opening the agent's public profile.
 import { useCallback, useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { Stack, router, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
@@ -10,7 +10,8 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import { PressableScale, Reveal, RevealFlatList } from "@/components/anim";
 import { tapLight } from "@/lib/haptics";
 import agentsService, { type PublicAgent } from "@/api/services/agents";
-import { Stage } from "@/components/stage/Stage";
+import { Stage, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 const INK_3 = "#6b726b";
@@ -84,18 +85,15 @@ export default function TopAgentsScreen() {
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : error ? (
-        <View className="flex-1 items-center justify-center px-8">
-          <Ionicons name="cloud-offline-outline" size={28} color={INK_3} />
-          <Text className="text-section font-serif text-ink mt-4 text-center">
-            Couldn’t load agents
-          </Text>
-          <Pressable
-            onPress={() => fetchPage(1, true)}
-            className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
-          >
-            <Text className="text-white text-body font-sans-bold">Try again</Text>
-          </Pressable>
-        </View>
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24, paddingBottom: 40 }}>
+          <EmptyScene
+            icon="cloud-offline-outline"
+            title="Couldn’t load agents"
+            body="Check your connection and try again."
+            action="Try again"
+            onAction={() => fetchPage(1, true)}
+          />
+        </StageScroll>
       ) : (
         <RevealFlatList
           data={items}
@@ -110,12 +108,7 @@ export default function TopAgentsScreen() {
             </Reveal>
           )}
           ListEmptyComponent={
-            <View className="items-center px-6 py-16">
-              <Ionicons name="people-outline" size={28} color={INK_3} />
-              <Text className="text-note text-ink-3 mt-4 text-center">
-                No agents to show yet.
-              </Text>
-            </View>
+            <EmptyScene icon="people-outline" title="No agents to show yet" body="Agents appear here as they join." />
           }
           ListFooterComponent={
             loadingMore ? (

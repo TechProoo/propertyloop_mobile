@@ -1,11 +1,12 @@
 // A page of things this person has asked for: stays, or homes to rent.
 import { useCallback, useState, type ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
+import { View } from "react-native";
 import { Stack, router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 
 type Icon = keyof typeof Ionicons.glyphMap;
 
@@ -108,15 +109,15 @@ function Empty({
   action: string;
   onPress: () => void;
 }) {
+  const failed = action === "Try again";
   return (
-    <View className="items-center px-6 py-12">
-      <View className="h-14 w-14 items-center justify-center rounded-full bg-tile">
-        <Ionicons name={icon} size={24} color="#1f6f43" />
-      </View>
-      <Text className="mt-4 text-center text-body text-ink-2">{text}</Text>
-      <Pressable onPress={onPress} className="mt-6 rounded-full bg-stage px-4 py-4 active:opacity-80">
-        <Text className="text-body font-sans-bold text-white">{action}</Text>
-      </Pressable>
-    </View>
+    <EmptyScene
+      scene={failed ? "cards" : "homes"}
+      icon={icon}
+      title={failed ? "Something went wrong" : "Nothing here yet"}
+      body={text}
+      action={action}
+      onAction={onPress}
+    />
   );
 }

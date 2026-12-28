@@ -1,29 +1,33 @@
 import { useEffect, useState } from "react";
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-import { Alert } from "@/lib/dialog";
-import { Image } from "expo-image";
-import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
+import { Text, View } from "react-native";
+import { router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
 import shortletsService from "@/api/services/shortlets";
 import type { Listing } from "@/api/types";
-import { useAuth } from "@/context/auth";
-import { Stage, StageScroll } from "@/components/stage/Stage";
+import { LIME, STAGE, STAGE_LINE, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { Group } from "@/components/form/Controls";
+import { LiveField } from "@/components/form/LiveField";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { AskStage } from "@/components/property/AskStage";
+import { SentHome } from "@/components/property/SentHome";
 import { StayPicker } from "@/components/property/StayPicker";
-import { checkOutOf, dayKey, nightsLabel, startingStay, stayIsFree, type TakenStay } from "@/lib/stay";
-import { Glass } from "@/components/ui/Glass";
+import { AmbientLight } from "@/components/ui/Ambient";
+import { useAuth } from "@/context/auth";
+import { Alert } from "@/lib/dialog";
+import { tapSuccess } from "@/lib/haptics";
+import {
+  checkOutOf,
+  dayKey,
+  dayLabel,
+  fromKey,
+  nightsLabel,
+  startingStay,
+  stayIsFree,
+  type TakenStay,
+} from "@/lib/stay";
 
-const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK_3 = "#6b726b";
 
 function naira(n: number) {
   return `₦${Math.round(n).toLocaleString("en-NG")}`;
@@ -39,18 +43,16 @@ export default function ShortletRequestScreen() {
   const { user } = useAuth();
 
   const [listing, setListing] = useState<Listing | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(!listingId);
   const [stay, setStay] = useState(() => startingStay(from));
   const [taken, setTaken] = useState<TakenStay[]>([]);
   const [phone, setPhone] = useState(user?.phone ?? "");
   const [submitting, setSubmitting] = useState(false);
-  const insets = useSafeAreaInsets();
+  const [sent, setSent] = useState(false);
+  const [nudge, setNudge] = useState(0);
 
   useEffect(() => {
-    if (!listingId) {
-      setFailed(true);
-      return;
-    }
+    if (!listingId) return;
     let active = true;
     listingsService
       .getById(listingId)
@@ -69,13 +71,14 @@ export default function ShortletRequestScreen() {
   const nightly = listing?.priceNaira ?? 0;
   const total = nightly * stay.nights;
   const free = stayIsFree(stay, taken);
+  const dates = `${dayLabel(fromKey(stay.checkIn))} → ${dayLabel(checkOutOf(stay))}`;
   const needsPhone = !(user?.phone ?? "").trim();
 
   const submit = async () => {
-    if (!listingId || !listing) return;
+    if (!listingId || !listing || !free) return;
     const phoneToUse = (user?.phone ?? "").trim() || phone.trim();
     if (!phoneToUse) {
-      Alert.alert("Add a phone number", "The host needs a number to confirm.");
+      setNudge((n) => n + 1);
       return;
     }
     setSubmitting(true);
@@ -87,14 +90,8 @@ export default function ShortletRequestScreen() {
         checkOut: dayKey(checkOutOf(stay)),
         guestPhone: phoneToUse,
       });
-      Alert.alert(
-        "Request sent",
-        "The host has your dates. Your stay is booked once they accept, and we’ll tell you either way.",
-        [
-          { text: "See your stays", onPress: () => router.replace("/stays" as Href) },
-          { text: "Done", onPress: () => router.back() },
-        ],
-      );
+      tapSuccess();
+      setSent(true);
     } catch (e: any) {
       const msg =
         e?.response?.data?.message ?? "Couldn't request the stay. Try again.";
@@ -106,148 +103,85 @@ export default function ShortletRequestScreen() {
     }
   };
 
+  if (sent && listing) {
+    return (
+      <SentHome
+        home={listing}
+        title="Request *sent*"
+        body="The host has your dates. Your stay is booked once they accept, and we’ll tell you either way."
+        fact={dates}
+        action="See your stays"
+        onAction={() => router.replace("/stays" as Href)}
+      />
+    );
+  }
+
   return (
-    <Stage
+    <AskStage
       title="Request to book"
-      big="Request to *book*"
+      big="Your next *stay*"
+      listing={listing}
+      failed={failed}
+      price={listing ? `${listing.priceLabel} a night` : undefined}
+      foot="You won’t be charged here"
+      action={
+        <SubmitButton
+          label={free ? "Request to book" : "Pick free dates"}
+          busyLabel="Sending your request"
+          ready={!!listing && free && (!needsPhone || !!phone.trim())}
+          busy={submitting}
+          onPress={submit}
+        />
+      }
     >
-      <Stack.Screen options={{ headerShown: false }} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
-        style={{ flex: 1 }}
-      >
-        <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 152 }}
-          showsVerticalScrollIndicator={false}
-        >
-          {/* Listing */}
-          <View
-            className="flex-row gap-4 p-4 bg-tile rounded-2xl"
-          >
-            <Image
-              source={listing?.coverImage}
-              style={{ width: 72, height: 72, borderRadius: 12 }}
-              contentFit="cover"
-            />
-            <View className="flex-1">
-              <Text
-                className="text-note font-sans-semibold"
-                style={{ color: PRIMARY }}
-              >
-                Shortlet
-              </Text>
-              <Text className="text-row font-sans-semibold text-ink mt-1" numberOfLines={1}>
-                {listing?.title ?? (failed ? "Couldn’t load this home" : "Loading…")}
-              </Text>
-              <Text className="text-note text-ink-3" numberOfLines={1}>
-                {listing ? `${listing.priceLabel} / night · ${listing.location}` : ""}
-              </Text>
-            </View>
+      <StayPicker stay={stay} taken={taken} onChange={setStay} bare />
+
+      {/* The stay, as it will read to the host */}
+      {free ? (
+        <View className="mt-4 rounded-3xl p-4" style={{ backgroundColor: STAGE }}>
+          <View style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, borderRadius: 24, overflow: "hidden" }}>
+            <AmbientLight />
           </View>
-
-          <View className="mt-8">
-            <StayPicker stay={stay} taken={taken} onChange={setStay} />
-          </View>
-
-          {/* Price summary */}
-          <SectionLabel className="mt-8">Price summary</SectionLabel>
-          <View
-            className="mt-2 bg-tile rounded-2xl px-4 py-4"
-          >
-            <PriceLine label={`${naira(nightly)} × ${nightsLabel(stay.nights)}`} value={naira(total)} />
-            <View className="my-2" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
-            <View className="flex-row items-baseline justify-between">
-              <Text className="text-row font-sans-semibold text-ink">Total · NGN</Text>
-              <Text className="text-section font-sans-bold text-ink">
-                {naira(total)}
-              </Text>
-            </View>
-          </View>
-
-          {needsPhone && (
-            <>
-              <SectionLabel className="mt-8">Your phone number</SectionLabel>
-              <TextInput
-                value={phone}
-                onChangeText={setPhone}
-                placeholder="+234 80 1234 5678"
-                placeholderTextColor={INK_3}
-                keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
-              />
-            </>
-          )}
-
-          <View className="mt-4 bg-primary-soft rounded-2xl px-4 py-4 flex-row gap-2">
-            <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
-            <Text
-              className="flex-1 text-note"
-              style={{ color: PRIMARY_INK, opacity: 0.8 }}
-            >
-              The host accepts or declines your dates. Payment and arrival are
-              arranged directly with them.
-            </Text>
-          </View>
-        </StageScroll>
-
-        {/* Sticky CTA */}
-        <View
-          className="absolute left-0 right-0 bottom-0"
-          style={{
-            paddingHorizontal: 16,
-            paddingTop: 16,
-            paddingBottom: Math.max(insets.bottom, 24) + 8,
-          }}
-        >
-          <Glass bar />
-          <Pressable
-            disabled={submitting || !listing || !free}
-            className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 16, opacity: submitting || !listing || !free ? 0.6 : 1 }}
-            onPress={submit}
-          >
-            <Text className="text-white font-sans-bold text-row">
-              {submitting
-                ? "Sending…"
-                : !free
-                  ? "Pick free dates"
-                  : listing
-                    ? `Request to book · ${naira(total)}`
-                    : failed
-                      ? "Go back and try again"
-                      : "Loading…"}
-            </Text>
-          </Pressable>
-          <Text className="text-center text-note text-ink-3 mt-2">
-            You won&apos;t be charged here
+          <Text className="font-sans-bold text-row text-white">{dates}</Text>
+          <Text className="mt-1 text-body" style={{ color: STAGE_TEXT_2 }}>
+            {nightsLabel(stay.nights)} · {stay.guests} guest{stay.guests === 1 ? "" : "s"}
           </Text>
+          <View className="my-4" style={{ height: 1, backgroundColor: STAGE_LINE }} />
+          <View className="flex-row items-end justify-between gap-4">
+            <Text className="flex-1 text-body" style={{ color: STAGE_TEXT_2 }}>
+              Total for the stay
+            </Text>
+            <Text className="font-sans-bold text-title" style={{ color: LIME }}>
+              {listing ? naira(total) : "—"}
+            </Text>
+          </View>
         </View>
-      </KeyboardAvoidingView>
-    </Stage>
-  );
-}
+      ) : null}
 
-function SectionLabel({
-  children,
-  className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <Text
-      className={`text-ask font-sans-bold text-ink ${className ??""}`}
-    >
-      {children}
-    </Text>
-  );
-}
+      {needsPhone && (
+        <View className="mt-8">
+          <Group title="How can the host reach you?">
+            <LiveField
+              label="Phone number"
+              icon="call-outline"
+              value={phone}
+              valid={phone.trim().length >= 10}
+              nudge={nudge}
+              onChangeText={setPhone}
+              placeholder="+234 80 1234 5678"
+              keyboardType="phone-pad"
+            />
+          </Group>
+        </View>
+      )}
 
-function PriceLine({ label, value }: { label: string; value: string }) {
-  return (
-    <View className="flex-row items-baseline justify-between py-1">
-      <Text className="text-body text-ink-2">{label}</Text>
-      <Text className="text-body font-sans-semibold text-ink">{value}</Text>
-    </View>
+      <View className={`flex-row gap-4 rounded-3xl bg-primary-soft p-4 ${needsPhone ? "" : "mt-4"}`}>
+        <Ionicons name="shield-checkmark" size={20} color={PRIMARY_INK} />
+        <Text className="flex-1 text-body" style={{ color: PRIMARY_INK }}>
+          The host accepts or declines your dates. Payment and arrival are arranged directly with
+          them.
+        </Text>
+      </View>
+    </AskStage>
   );
 }
