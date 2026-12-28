@@ -109,8 +109,8 @@ export default function VendorJobsScreen() {
           {filtered.length === 0 ? (
             <View className="bg-tile rounded-2xl py-12 items-center">
               <Ionicons name="calendar-outline" size={26} color={INK_3} />
-              <Text className="text-[14px] font-sans-semibold text-ink mt-2">Nothing here</Text>
-              <Text className="text-[12px] text-ink-3 mt-1">No {tab} jobs right now.</Text>
+              <Text className="text-body font-sans-semibold text-ink mt-2">Nothing here</Text>
+              <Text className="text-note text-ink-3 mt-1">No {tab} jobs right now.</Text>
             </View>
           ) : (
             <View className="gap-2">
@@ -157,28 +157,28 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
         <View className="flex-1">
           <View className="flex-row items-center gap-2">
             <PLAvatar initials={initialsOf(job.clientName)} size={22} tone="primary" />
-            <Text className="flex-1 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+            <Text className="flex-1 text-row font-sans-semibold text-ink" numberOfLines={1}>
               {job.clientName ?? "Client"}
             </Text>
-            <Text className="font-sans-bold text-ink" style={{ fontSize: 17 }}>{naira(job.vendorFee)}</Text>
+            <Text className="text-ask font-sans-bold text-ink">{naira(job.vendorFee)}</Text>
           </View>
           {disputed && (
             <View className="flex-row items-center gap-1 mt-2 self-start px-2 py-1 rounded-full" style={{ backgroundColor: "#f6dcc6" }}>
               <Ionicons name="alert-circle" size={11} color="#c05a1f" />
-              <Text className="text-[11px] font-sans-semibold" style={{ color: "#7a3a13" }}>
+              <Text className="text-note font-sans-semibold" style={{ color: "#7a3a13" }}>
                 Under dispute · payment held
               </Text>
             </View>
           )}
-          <Text className="text-[12px] font-sans-semibold text-ink-2 mt-2" numberOfLines={1}>{job.title}</Text>
+          <Text className="text-note font-sans-semibold text-ink-2 mt-2" numberOfLines={1}>{job.title}</Text>
           <View className="flex-row items-center gap-1 mt-1">
             <Ionicons name="time-outline" size={11} color={INK_3} />
-            <Text className="text-[12px] text-ink-3">{whenOf(job.scheduledFor)}</Text>
+            <Text className="text-note text-ink-3">{whenOf(job.scheduledFor)}</Text>
           </View>
           {!!job.address && (
             <View className="flex-row items-center gap-1 mt-1">
               <Ionicons name="location-outline" size={11} color={INK_3} />
-              <Text className="text-[12px] text-ink-3" numberOfLines={1}>{job.address}</Text>
+              <Text className="text-note text-ink-3" numberOfLines={1}>{job.address}</Text>
             </View>
           )}
         </View>
@@ -208,7 +208,7 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
           className="items-center justify-center active:opacity-80"
           style={{ backgroundColor: "#c05a1f", paddingVertical: 8, borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
         >
-          <Text className="text-[13px] font-sans-semibold text-white">Respond to dispute</Text>
+          <Text className="text-body font-sans-semibold text-white">Respond to dispute</Text>
         </Pressable>
       ) : null}
     </View>
@@ -224,7 +224,7 @@ function ActionBtn({ label, tone, onPress }: { label: string; tone: "ghost" | "p
       className="flex-1 items-center justify-center active:opacity-80"
       style={{ backgroundColor: bg, paddingVertical: 8, borderRightWidth: tone === "primary" ? 0 : 0.5, borderRightColor: "#e3e7df" }}
     >
-      <Text className="text-[13px] font-sans-semibold" style={{ color: fg }}>{label}</Text>
+      <Text className="text-body font-sans-semibold" style={{ color: fg }}>{label}</Text>
     </Pressable>
   );
 }

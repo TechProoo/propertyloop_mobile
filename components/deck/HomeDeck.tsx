@@ -188,7 +188,7 @@ export function HomeDeck() {
               accessibilityLabel={`Show ${k.label.toLowerCase()} homes`}
             >
               <Text
-                className="text-[13px] font-sans-bold"
+                className="text-body font-sans-bold"
                 style={{ color: on ? LIME_INK : STAGE_TEXT_2 }}
               >
                 {k.label}
@@ -366,8 +366,8 @@ function DeckMessage({
       style={{ borderWidth: 1, borderColor: STAGE_LINE, backgroundColor: "rgba(255,255,255,0.04)" }}
     >
       <Ionicons name={icon} size={34} color={LIME} />
-      <Text className="mt-4 text-center text-[18px] font-sans-bold text-white">{title}</Text>
-      <Text className="mt-2 text-center text-[13px] leading-5" style={{ color: STAGE_TEXT_2 }}>
+      <Text className="mt-4 text-center text-ask font-sans-bold text-white">{title}</Text>
+      <Text className="mt-2 text-center text-body" style={{ color: STAGE_TEXT_2 }}>
         {body}
       </Text>
       <Pressable
@@ -376,7 +376,7 @@ function DeckMessage({
         style={{ backgroundColor: LIME }}
         accessibilityRole="button"
       >
-        <Text className="text-[13px] font-sans-bold" style={{ color: LIME_INK }}>
+        <Text className="text-body font-sans-bold" style={{ color: LIME_INK }}>
           {action}
         </Text>
       </Pressable>
@@ -453,12 +453,12 @@ function DeckHeader({
         accessibilityRole="button"
         accessibilityLabel={`Current location, ${location}. Tap to change.`}
       >
-        <Text className="text-[16px] font-sans-bold text-white" numberOfLines={1}>
+        <Text className="text-row font-sans-bold text-white" numberOfLines={1}>
           Hello, {firstName(user?.name)}
         </Text>
         <View className="mt-1 flex-row items-center gap-1">
           <Ionicons name="location-outline" size={13} color={LIME} />
-          <Text className="text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+          <Text className="text-body font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
             {location}
           </Text>
           <Ionicons name="chevron-down" size={12} color={STAGE_TEXT_2} />
@@ -511,7 +511,7 @@ function SavedRow() {
         accessibilityLabel={`Your saved homes, ${homes.length}`}
       >
         <Ionicons name="heart" size={19} color={LIME} />
-        <Text className="text-[11px] font-sans-semibold text-white">{homes.length}</Text>
+        <Text className="text-note font-sans-semibold text-white">{homes.length}</Text>
       </Pressable>
       {homes.length ? (
         homes.slice(0, 12).map((h) => (
@@ -535,7 +535,7 @@ function SavedRow() {
           </Pressable>
         ))
       ) : (
-        <Text className="text-[13px] leading-[18px]" style={{ color: STAGE_TEXT_2 }}>
+        <Text className="text-body" style={{ color: STAGE_TEXT_2 }}>
           Swipe right on a home you like{"\n"}and it lands here.
         </Text>
       )}

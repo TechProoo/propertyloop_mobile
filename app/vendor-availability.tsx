@@ -81,7 +81,7 @@ export default function VendorAvailabilityScreen() {
     <Stage
       title="Availability"
       right={<Pressable onPress={save} hitSlop={8} disabled={saving}>
-          <Text className="text-[13px] font-sans-bold text-[#a3e635]">{saving ? "Saving…" : "Save"}</Text>
+          <Text className="text-body font-sans-bold text-[#a3e635]">{saving ? "Saving…" : "Save"}</Text>
         </Pressable>}
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -102,13 +102,13 @@ export default function VendorAvailabilityScreen() {
           />
           <View className="flex-1">
             <Text
-              className="text-[14px] font-sans-bold"
+              className="text-body font-sans-bold"
               style={{ color: PRIMARY_INK }}
             >
               {accepting ? "Accepting bookings" : "Not accepting"}
             </Text>
             <Text
-              className="text-[12px]"
+              className="text-note"
               style={{ color: PRIMARY_INK, opacity: 0.7 }}
             >
               {accepting
@@ -145,13 +145,13 @@ export default function VendorAvailabilityScreen() {
                 thumbColor="#ffffff"
               />
               <Text
-                className="flex-1 text-[15px] font-sans-semibold"
+                className="flex-1 text-row font-sans-semibold"
                 style={{ color: row.on ? "#1a2120" : INK_3 }}
               >
                 {row.day}
               </Text>
               <Text
-                className="text-[13px] font-sans-semibold"
+                className="text-body font-sans-semibold"
                 style={{ color: row.on ? INK_2 : INK_3 }}
               >
                 {row.hours}
@@ -166,7 +166,7 @@ export default function VendorAvailabilityScreen() {
           className="bg-tile rounded-2xl overflow-hidden mt-2"
         >
           <View className="flex-row items-center justify-between px-4 py-4">
-            <Text className="text-[14px] font-sans-semibold text-ink">Max jobs per day</Text>
+            <Text className="text-body font-sans-semibold text-ink">Max jobs per day</Text>
             <View className="flex-row items-center gap-4">
               <Pressable
                 onPress={() => setMaxJobs((n) => Math.max(1, n - 1))}
@@ -175,7 +175,7 @@ export default function VendorAvailabilityScreen() {
               >
                 <Ionicons name="remove" size={14} color={INK_2} />
               </Pressable>
-              <Text className="font-sans-bold text-ink" style={{ fontSize: 17, minWidth: 16, textAlign: "center" }}>
+              <Text className="text-ask font-sans-bold text-ink" style={{ minWidth: 16, textAlign: "center" }}>
                 {maxJobs}
               </Text>
               <Pressable
@@ -198,7 +198,7 @@ export default function VendorAvailabilityScreen() {
               className="flex-row items-center gap-2 rounded-full px-4 py-2"
               style={{ backgroundColor: "#0b1d13" }}
             >
-              <Text className="text-[12px] font-sans-semibold text-white">{b.date}</Text>
+              <Text className="text-note font-sans-semibold text-white">{b.date}</Text>
             </View>
           ))}
           <Pressable
@@ -210,7 +210,7 @@ export default function VendorAvailabilityScreen() {
             }}
           >
             <Ionicons name="add" size={13} color={INK_2} />
-            <Text className="text-[13px] font-sans-semibold text-ink-2">Block dates</Text>
+            <Text className="text-body font-sans-semibold text-ink-2">Block dates</Text>
           </Pressable>
         </View>
       </StageScroll>

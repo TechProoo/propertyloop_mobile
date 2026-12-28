@@ -240,7 +240,7 @@ export default function SignupScreen() {
       step={role === "VENDOR" ? undefined : [2, 2]}
       right={
         <Pressable hitSlop={12} onPress={() => router.push("/help" as Href)} accessibilityRole="button">
-          <Text className="text-[13px] font-sans-bold text-white/70">Help</Text>
+          <Text className="text-body font-sans-bold text-white/70">Help</Text>
         </Pressable>
       }
       extra={
@@ -251,8 +251,8 @@ export default function SignupScreen() {
           className="flex-row items-center self-start rounded-full px-4 active:opacity-80"
           style={{ height: 40, backgroundColor: STAGE_SOFT }}
         >
-          <Text className="text-[13px] font-sans-semibold text-white">{ROLE_LABEL[role]}</Text>
-          <Text className="ml-2 text-[13px] font-sans-bold" style={{ color: LIME }}>
+          <Text className="text-body font-sans-semibold text-white">{ROLE_LABEL[role]}</Text>
+          <Text className="ml-2 text-body font-sans-bold" style={{ color: LIME }}>
             Change
           </Text>
         </Pressable>
@@ -266,7 +266,7 @@ export default function SignupScreen() {
         >
           <StageScroll contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingBottom: 24 }}>
             {role === "AGENT" && (
-              <Text className="mt-4 text-sm leading-5 text-ink-2">
+              <Text className="mt-4 text-body text-ink-2">
                 Agent access costs ₦5,000 per month. Subscribe after verifying your email.
               </Text>
             )}
@@ -418,11 +418,11 @@ export default function SignupScreen() {
             </Appear>
 
             <View className="flex-row justify-center mt-6">
-              <Text className="text-ink-2 text-sm">
+              <Text className="text-ink-2 text-body">
                 Already have an account?{" "}
               </Text>
               <Pressable onPress={() => router.push("/login" as Href)}>
-                <Text className="text-primary font-sans-semibold text-sm">
+                <Text className="text-primary font-sans-semibold text-body">
                   Log in
                 </Text>
               </Pressable>
@@ -488,7 +488,7 @@ function AgreeRow({
             <Ionicons name="checkmark" size={18} color="#ffffff" />
           </Animated.View>
         </Animated.View>
-        <Text className="flex-1 text-ink-2 text-[13px] leading-[18px]">{children}</Text>
+        <Text className="flex-1 text-ink-2 text-body">{children}</Text>
       </Animated.View>
     </Pressable>
   );

@@ -89,7 +89,7 @@ export function SubmitButton({
         ) : (
           <>
             <Animated.Text
-              style={[{ color: "#ffffff", fontSize: 16.5, fontFamily: "Inter_700Bold" }, words]}
+              style={[{ color: "#ffffff", fontSize: 16, fontFamily: "Inter_700Bold" }, words]}
             >
               {label}
             </Animated.Text>

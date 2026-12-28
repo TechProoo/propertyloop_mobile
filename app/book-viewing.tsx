@@ -165,10 +165,10 @@ export default function BookViewingScreen() {
               contentFit="cover"
             />
             <View className="flex-1">
-              <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
+              <Text className="text-row font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
                 {listing?.title ?? "Loading…"}
               </Text>
-              <Text className="text-xs text-ink-3 mt-1" numberOfLines={1}>
+              <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
                 {listing
                   ? `${listing.priceLabel}${listing.period ?? ""} · ${listing.location}`
                   : ""}
@@ -181,7 +181,7 @@ export default function BookViewingScreen() {
               <View className="w-8 h-8 rounded-full items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
                 <Ionicons name="person" size={15} color={PRIMARY} />
               </View>
-              <Text className="text-[12px] text-ink-2">
+              <Text className="text-note text-ink-2">
                 Your request will be sent to <Text className="font-sans-bold text-ink">{listing.agent.name}</Text>
               </Text>
             </View>
@@ -213,7 +213,7 @@ export default function BookViewingScreen() {
                   }}
                 >
                   <Text
-                    className={`text-[11px] font-sans-bold ${
+                    className={`text-note font-sans-bold ${
                       selected ?"text-white/70" : "text-ink/60"
                     }`}
                   >
@@ -221,7 +221,7 @@ export default function BookViewingScreen() {
                   </Text>
                   <Text
                     className={`font-sans-bold ${selected ? "text-white" : "text-ink"}`}
-                    style={{ fontSize: 18, letterSpacing: -0.4 }}
+                    style={{ fontSize: 18, lineHeight: 24, letterSpacing: -0.3 }}
                   >
                     {d.getDate()}
                   </Text>
@@ -250,7 +250,7 @@ export default function BookViewingScreen() {
                   }}
                 >
                   <Text
-                    className={`text-[14px] font-sans-bold ${
+                    className={`text-body font-sans-bold ${
                       selected ? "text-white" : "text-ink"
                     }`}
                   >
@@ -282,16 +282,16 @@ export default function BookViewingScreen() {
 
           <View className="bg-tile rounded-2xl p-4 mt-6">
             <View className="flex-row items-center justify-between">
-              <Text className="text-[15px] font-sans-semibold text-ink">Your request</Text>
+              <Text className="text-row font-sans-semibold text-ink">Your request</Text>
               <Ionicons name="checkmark-circle" size={16} color={PRIMARY} />
             </View>
-            <Text className="text-[15px] font-sans-semibold text-ink mt-2" numberOfLines={2}>
+            <Text className="text-row font-sans-semibold text-ink mt-2" numberOfLines={2}>
               {listing?.title ?? "Property viewing"}
             </Text>
-            <Text className="text-[12px] text-ink-2 mt-1">
+            <Text className="text-note text-ink-2 mt-1">
               {WEEKDAYS[selectedDate.getDay()]}, {selectedDate.getDate()} {MONTHS[selectedDate.getMonth()]} · {slot}
             </Text>
-            <Text className="text-[12px] text-ink-3 mt-1">
+            <Text className="text-note text-ink-3 mt-1">
               {mode === "in-person" ? "In-person viewing" : "Video tour"}
               {listing?.agent?.name ? ` · with ${listing.agent.name}` : ""}
             </Text>
@@ -309,7 +309,7 @@ export default function BookViewingScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px]"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
               />
             </>
           )}
@@ -319,7 +319,7 @@ export default function BookViewingScreen() {
             <Text className="text-ask font-sans-bold text-ink">
               Note to agent
             </Text>
-            <Text className="text-[13px] font-sans-medium text-ink-3">
+            <Text className="text-note font-sans-medium text-ink-3">
               · optional
             </Text>
           </View>
@@ -329,7 +329,7 @@ export default function BookViewingScreen() {
             multiline
             placeholder='"Bringing my partner. Could we see the rooftop too?"'
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
             style={{ minHeight: 72, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             textAlignVertical="top"
           />
@@ -353,7 +353,7 @@ export default function BookViewingScreen() {
             onPress={submit}
           >
             {submitting && <BouncyLoader color="#ffffff" />}
-            {!submitting && <Text className="text-white font-sans-bold text-[15px]">
+            {!submitting && <Text className="text-white font-sans-bold text-row">
               {isOwnListing
                 ? "This is your listing"
                 : submitting
@@ -361,7 +361,7 @@ export default function BookViewingScreen() {
                   : `Request viewing · ${WEEKDAYS[selectedDate.getDay()]} ${selectedDate.getDate()}, ${slot}`}
             </Text>}
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-2">
+          <Text className="text-center text-note text-ink-3 mt-2">
             {isOwnListing
               ? "You can't book a viewing on your own listing"
               : "You'll get a confirmation from the agent"}
@@ -394,8 +394,8 @@ function ModeCard({
         borderColor: selected ? PRIMARY : "transparent",
       }}
     >
-      <Text className="text-[14px] font-sans-semibold text-ink">{label}</Text>
-      <Text className="text-[11px] text-ink-3 mt-1 leading-4">{detail}</Text>
+      <Text className="text-body font-sans-semibold text-ink">{label}</Text>
+      <Text className="text-note text-ink-3 mt-1">{detail}</Text>
     </Pressable>
   );
 }
@@ -416,20 +416,20 @@ function ViewingRequestedScreen({
     >
       <Stack.Screen options={{ headerShown: false }} />
       <View className="mt-8 rounded-3xl p-4" style={{ backgroundColor: STAGE_SOFT }}>
-        <Text className="text-[15px] font-sans-bold text-white" numberOfLines={2}>
+        <Text className="text-row font-sans-bold text-white" numberOfLines={2}>
           {listing?.title ?? "Property viewing"}
         </Text>
-        <Text className="mt-2 text-[14px] font-sans-semibold" style={{ color: LIME }}>
+        <Text className="mt-2 text-body font-sans-semibold" style={{ color: LIME }}>
           {whenLabel}
         </Text>
-        <Text className="mt-1 text-[13px]" style={{ color: STAGE_TEXT_2 }}>
+        <Text className="mt-1 text-body" style={{ color: STAGE_TEXT_2 }}>
           {viewing.notes?.startsWith("Video tour") ? "Video tour" : "In-person viewing"}
           {viewing.agent?.name ? ` · ${viewing.agent.name}` : ""}
         </Text>
         {!!listing?.location && (
           <View className="flex-row items-center gap-2 mt-4">
             <Ionicons name="location-outline" size={14} color={STAGE_TEXT_2} />
-            <Text className="text-[13px]" style={{ color: STAGE_TEXT_2 }}>
+            <Text className="text-body" style={{ color: STAGE_TEXT_2 }}>
               Address shared after agent confirmation
             </Text>
           </View>
@@ -447,7 +447,7 @@ function ViewingRequestedScreen({
           }}
           accessibilityRole="button"
         >
-          <Text className="text-[15px] font-sans-bold" style={{ color: LIME_INK }}>
+          <Text className="text-row font-sans-bold" style={{ color: LIME_INK }}>
             Back to my account
           </Text>
         </PressableScale>
@@ -456,7 +456,7 @@ function ViewingRequestedScreen({
         className="mt-2 h-12 items-center justify-center active:opacity-60"
         accessibilityRole="button"
       >
-        <Text className="text-[14px] font-sans-bold text-white">View property</Text>
+        <Text className="text-body font-sans-bold text-white">View property</Text>
       </Pressable>
     </StageDone>
   );

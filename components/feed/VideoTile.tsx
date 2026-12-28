@@ -84,7 +84,7 @@ export function VideoTile({ uri }: { uri: string }) {
         style={{ width: w, height: 296, backgroundColor: "#16321f" }}
       >
         <Ionicons name="cloud-offline-outline" size={26} color="#ffffff" />
-        <Text className="text-white text-[13px] mt-2">
+        <Text className="text-white text-body mt-2">
           This video couldn&apos;t be played
         </Text>
       </View>

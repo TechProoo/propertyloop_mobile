@@ -236,7 +236,7 @@ export default function ServiceJobScreen() {
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-section font-serif text-ink">Job not found</Text>
         <Pressable onPress={() => router.back()} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
-          <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+          <Text className="text-white text-body font-sans-bold">Go back</Text>
         </Pressable>
       </View>
 </Stage>
@@ -285,8 +285,8 @@ export default function ServiceJobScreen() {
         <View className="flex-row items-center gap-4 mt-1">
           <PLAvatar initials={initialsOf(job.vendor?.name)} size={44} tone="primary" />
           <View className="flex-1">
-            <Text className="text-[15px] font-sans-semibold text-ink">{job.vendor?.name ?? "Vendor"}</Text>
-            <Text className="text-[12px] text-ink-3 mt-1">{job.category ?? job.vendor?.category ?? "Service"}</Text>
+            <Text className="text-row font-sans-semibold text-ink">{job.vendor?.name ?? "Vendor"}</Text>
+            <Text className="text-note text-ink-3 mt-1">{job.category ?? job.vendor?.category ?? "Service"}</Text>
           </View>
         </View>
 
@@ -294,7 +294,7 @@ export default function ServiceJobScreen() {
         <View className="mt-4 rounded-2xl px-4 py-6" style={{ backgroundColor: "#0b1d13" }}>
           <View className="flex-row items-center gap-2">
             <Ionicons name={isDisputed ? "alert-circle" : needsPayment ? "lock-open" : "shield-checkmark"} size={14} color={isDisputed ? "#f0a98e" : needsPayment ? "#f0c98e" : "#7ad296"} />
-            <Text className="text-[11px] font-sans-semibold text-white/70">
+            <Text className="text-note font-sans-semibold text-white/70">
               {job.status === "CONFIRMED"
                 ? "Released · paid"
                 : isDisputed
@@ -308,8 +308,8 @@ export default function ServiceJobScreen() {
                         : "Requested · awaiting vendor"}
             </Text>
           </View>
-          <Text className="font-sans-bold text-white mt-2" style={{ fontSize: 34, letterSpacing: -0.6 }}>{naira(escrowTotal)}</Text>
-          <Text className="text-[13px] text-white/70 mt-1 leading-5">
+          <Text className="text-hero font-sans-bold text-white mt-2">{naira(escrowTotal)}</Text>
+          <Text className="text-body text-white/70 mt-1">
             {job.status === "CONFIRMED"
               ? "You released this payment to the vendor."
               : isDisputed
@@ -333,7 +333,7 @@ export default function ServiceJobScreen() {
                 <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: done ? 0 : 1.5, borderStyle: done ? "solid" : "dashed", borderColor: done ? PRIMARY : "#cfd5ca", backgroundColor: done ? PRIMARY : "transparent", alignItems: "center", justifyContent: "center" }}>
                   {done && <Ionicons name="checkmark" size={12} color="#ffffff" />}
                 </View>
-                <Text className="mt-2 text-[11px] font-sans-semibold" style={{ color: done ? PRIMARY_INK : INK_3 }}>{label}</Text>
+                <Text className="mt-2 text-note font-sans-semibold" style={{ color: done ? PRIMARY_INK : INK_3 }}>{label}</Text>
                 {i < STEPS.length - 1 && (
                   <View style={{ position: "absolute", top: 8, left: "60%", right: "-40%", height: 2, backgroundColor: done ? PRIMARY : "#e3e7df" }} />
                 )}
@@ -347,8 +347,8 @@ export default function ServiceJobScreen() {
           <View className="mt-6 rounded-2xl px-4 py-4 flex-row gap-2 items-start" style={{ backgroundColor: "#fdecea", borderWidth: 1, borderColor: "#f1b5ab" }}>
             <Ionicons name="alert-circle" size={16} color={DISPUTE} style={{ marginTop: 1 }} />
             <View className="flex-1">
-              <Text className="text-[13px] font-sans-semibold" style={{ color: "#7a1d12" }}>Dispute under review</Text>
-              <Text className="text-[12px] mt-1 leading-4" style={{ color: "#7a1d12", opacity: 0.85 }}>
+              <Text className="text-body font-sans-semibold" style={{ color: "#7a1d12" }}>Dispute under review</Text>
+              <Text className="text-note mt-1" style={{ color: "#7a1d12", opacity: 0.85 }}>
                 We&apos;ve paused the escrow release. Our team will reach out to you and the vendor to resolve it.
               </Text>
             </View>
@@ -375,7 +375,7 @@ export default function ServiceJobScreen() {
                   placeholder="Reply to our team…"
                   placeholderTextColor={INK_3}
                   multiline
-                  className="flex-1 bg-tile rounded-2xl px-4 py-2 text-ink text-[14px]"
+                  className="flex-1 bg-tile rounded-2xl px-4 py-2 text-ink text-field"
                   style={{ maxHeight: 100 }}
                 />
                 <Pressable
@@ -405,7 +405,7 @@ export default function ServiceJobScreen() {
           <>
             <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">Vendor&apos;s note</Text>
             <View className="bg-cream-2 rounded-2xl px-4 py-4">
-              <Text className="font-serif-italic text-ink-2" style={{ fontSize: 14, lineHeight: 21 }}>&quot;{job.completionNotes}&quot;</Text>
+              <Text className="text-body font-serif-italic text-ink-2">&quot;{job.completionNotes}&quot;</Text>
             </View>
           </>
         )}
@@ -428,9 +428,9 @@ export default function ServiceJobScreen() {
           ) : (
             <>
               <Pressable onPress={payEscrow} className="bg-primary rounded-full items-center active:opacity-80" style={{ paddingVertical: 16 }}>
-                <Text className="text-white font-sans-bold text-[15px]">Pay {naira(escrowTotal)} to secure escrow</Text>
+                <Text className="text-white font-sans-bold text-row">Pay {naira(escrowTotal)} to secure escrow</Text>
               </Pressable>
-              <Text className="text-[11px] text-ink-3 text-center">
+              <Text className="text-note text-ink-3 text-center">
                 Held in escrow · released to the vendor after you confirm the job is done · Paystack
               </Text>
             </>
@@ -443,8 +443,8 @@ export default function ServiceJobScreen() {
           <View className="rounded-2xl px-4 py-4 flex-row gap-4" style={{ backgroundColor: "#f5ead4" }}>
             <Ionicons name="shield-checkmark" size={20} color="#6b4a16" />
             <View className="flex-1">
-              <Text className="text-[13px] font-sans-bold" style={{ color: "#6b4a16" }}>Payment verification in progress</Text>
-              <Text className="text-[12px] mt-1 leading-4" style={{ color: "#7a5a25" }}>Do not pay again. Pull to refresh shortly; contact support if this does not update.</Text>
+              <Text className="text-body font-sans-bold" style={{ color: "#6b4a16" }}>Payment verification in progress</Text>
+              <Text className="text-note mt-1" style={{ color: "#7a5a25" }}>Do not pay again. Pull to refresh shortly; contact support if this does not update.</Text>
             </View>
           </View>
         </View>
@@ -463,26 +463,26 @@ export default function ServiceJobScreen() {
                 multiline
                 placeholder="Describe what went wrong…"
                 placeholderTextColor={INK_3}
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
                 style={{ minHeight: 64 }}
                 textAlignVertical="top"
               />
               <View className="flex-row gap-2">
                 <Pressable onPress={() => setDisputing(false)} className="flex-1 rounded-full items-center bg-cream-2" style={{ paddingVertical: 16 }}>
-                  <Text className="text-[13px] font-sans-semibold text-ink-2">Cancel</Text>
+                  <Text className="text-body font-sans-semibold text-ink-2">Cancel</Text>
                 </Pressable>
                 <Pressable onPress={submitDispute} className="flex-1 rounded-full items-center" style={{ paddingVertical: 16, backgroundColor: DISPUTE }}>
-                  <Text className="text-[13px] font-sans-bold text-white">Submit dispute</Text>
+                  <Text className="text-body font-sans-bold text-white">Submit dispute</Text>
                 </Pressable>
               </View>
             </>
           ) : (
             <>
               <Pressable onPress={confirm} className="bg-primary rounded-full items-center active:opacity-80" style={{ paddingVertical: 16 }}>
-                <Text className="text-white font-sans-bold text-[15px]">Confirm &amp; release {naira(escrowTotal)}</Text>
+                <Text className="text-white font-sans-bold text-row">Confirm &amp; release {naira(escrowTotal)}</Text>
               </Pressable>
               <Pressable onPress={() => setDisputing(true)} className="items-center active:opacity-70" style={{ paddingVertical: 8 }}>
-                <Text className="text-[13px] font-sans-bold" style={{ color: DISPUTE }}>Something&apos;s wrong — raise a dispute</Text>
+                <Text className="text-body font-sans-bold" style={{ color: DISPUTE }}>Something&apos;s wrong — raise a dispute</Text>
               </Pressable>
             </>
           )}
@@ -495,8 +495,8 @@ export default function ServiceJobScreen() {
 function DetailRow({ label, value, last }: { label: string; value: string; last?: boolean }) {
   return (
     <View className="flex-row items-center justify-between px-4 py-4" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
-      <Text className="text-xs font-sans-medium text-ink-3">{label}</Text>
-      <Text className="text-[14px] font-sans-semibold text-ink">{value}</Text>
+      <Text className="text-note font-sans-medium text-ink-3">{label}</Text>
+      <Text className="text-body font-sans-semibold text-ink">{value}</Text>
     </View>
   );
 }
@@ -505,7 +505,7 @@ function DisputeBubble({ msg, vendorName }: { msg: DisputeMessage; vendorName?: 
   // Centre system notes ("PropertyLoop is mediating…") as a quiet divider.
   if (msg.role === "SYSTEM") {
     return (
-      <Text className="text-[11px] text-ink-3 text-center font-sans-medium">
+      <Text className="text-note text-ink-3 text-center font-sans-medium">
         {msg.body}
       </Text>
     );
@@ -521,7 +521,7 @@ function DisputeBubble({ msg, vendorName }: { msg: DisputeMessage; vendorName?: 
     <View className={isYou ? "items-end" : "items-start"}>
       <View style={{ maxWidth: "86%" }}>
         <Text
-          className="text-[11px] font-sans-semibold mb-1"
+          className="text-note font-sans-semibold mb-1"
           style={{ color: isAdmin ? PRIMARY_INK : INK_3 }}
         >
           {label}
@@ -530,7 +530,7 @@ function DisputeBubble({ msg, vendorName }: { msg: DisputeMessage; vendorName?: 
           className="rounded-2xl px-4 py-2"
           style={{ backgroundColor: isYou ? PRIMARY : isAdmin ? "#e3efe7" : "#eceee9" }}
         >
-          <Text className="text-[13px] leading-5" style={{ color: isYou ? "#ffffff" : INK }}>
+          <Text className="text-body" style={{ color: isYou ? "#ffffff" : INK }}>
             {msg.body}
           </Text>
         </View>

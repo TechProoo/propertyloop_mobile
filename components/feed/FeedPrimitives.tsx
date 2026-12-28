@@ -67,7 +67,7 @@ export function HashBody({
   onHashtag?: (tag: string) => void;
 }) {
   return (
-    <Text className="text-ink text-[15px] leading-6">
+    <Text className="text-ink text-row leading-6">
       {text.split(/(#[A-Za-z]\w*)/g).map((part, i) =>
         part.startsWith("#") ? (
           <Text
@@ -141,7 +141,7 @@ export function RolePill({ role }: { role: string }) {
       style={{ backgroundColor: tone.bg }}
     >
       <Text
-        className="text-[11px] font-sans-semibold"
+        className="text-note font-sans-semibold"
         style={{ color: tone.fg }}
       >
         {ROLE_LABEL[role] ?? role}

@@ -130,16 +130,16 @@ export default function MakeOfferScreen() {
               />
             )}
             <View className="flex-1">
-              <Text className="text-[13px] font-sans-semibold text-primary">
+              <Text className="text-body font-sans-semibold text-primary">
                 For sale
               </Text>
               <Text
-                className="text-[15px] font-sans-semibold text-ink mt-1"
+                className="text-row font-sans-semibold text-ink mt-1"
                 numberOfLines={1}
               >
                 {listing?.title ?? "Loading…"}
               </Text>
-              <Text className="text-xs text-ink-3" numberOfLines={1}>
+              <Text className="text-note text-ink-3" numberOfLines={1}>
                 {listing ? `Asking ${listing.priceLabel} · ${listing.location}` : ""}
               </Text>
             </View>
@@ -159,7 +159,7 @@ export default function MakeOfferScreen() {
             }}
           >
             <View className="flex-row items-baseline gap-1">
-              <Text className="text-[22px] font-sans-medium text-ink-3">₦</Text>
+              <Text className="text-section font-sans-medium text-ink-3">₦</Text>
               <TextInput
                 value={amount ? withCommas(String(amount)) : ""}
                 onChangeText={(t) => setAmount(Number(t.replace(/[^0-9]/g, "").slice(0, 13)) || 0)}
@@ -168,14 +168,14 @@ export default function MakeOfferScreen() {
                 placeholderTextColor={INK_3}
                 accessibilityLabel="Your offer in naira"
                 className="flex-1 font-sans-bold text-ink"
-                style={{ fontSize: 34, letterSpacing: -1.2, padding: 0, minWidth: 0 }}
+                style={{ padding: 0, fontSize: 32, letterSpacing: -0.8, minWidth: 0 }}
               />
             </View>
-            <Text className="mt-1 text-[13px] font-sans-medium text-ink-2">
+            <Text className="mt-1 text-body font-sans-medium text-ink-2">
               {nairaWords(amount) || "Tap to type an amount"}
             </Text>
             <View className="mt-4 flex-row items-center justify-between">
-              <Text className="text-[13px] font-sans-medium text-ink-3">
+              <Text className="text-note font-sans-medium text-ink-3">
                 <Text style={{ color: offerColor, fontFamily: "Inter_700Bold" }}>
                   {asking ? offerLabel : "Set your amount"}
                 </Text>
@@ -188,7 +188,7 @@ export default function MakeOfferScreen() {
                     hitSlop={6}
                     className="bg-cream-2 rounded-full px-2 py-2"
                   >
-                    <Text className="text-[11px] font-sans-semibold text-ink">
+                    <Text className="text-note font-sans-semibold text-ink">
                       {q.label}
                     </Text>
                   </Pressable>
@@ -223,7 +223,7 @@ export default function MakeOfferScreen() {
             <Text className="text-ask font-sans-bold text-ink">
               Note to seller
             </Text>
-            <Text className="text-[13px] font-sans-medium text-ink-3">
+            <Text className="text-note font-sans-medium text-ink-3">
               · optional
             </Text>
           </View>
@@ -233,7 +233,7 @@ export default function MakeOfferScreen() {
             multiline
             placeholder='"Looking to relocate by August — happy to be flexible on close date."'
             placeholderTextColor={INK_3}
-            className="bg-cream-2 rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
+            className="bg-cream-2 rounded-2xl px-4 py-4 text-ink-2 text-field"
             style={{
               minHeight: 72,
               fontFamily: "PlayfairDisplay_400Regular_Italic",
@@ -262,11 +262,11 @@ export default function MakeOfferScreen() {
             }}
             onPress={submit}
           >
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               {submitting ? "Sending…" : "Send offer to agent"}
             </Text>
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-2">
+          <Text className="text-center text-note text-ink-3 mt-2">
             Non-binding · you and the seller settle directly
           </Text>
         </View>
@@ -307,8 +307,8 @@ function FinancingOption({
         <Ionicons name={icon} size={20} color={selected ? PRIMARY : INK_2} />
       </View>
       <View className="flex-1">
-        <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
-        <Text className="text-xs text-ink-3 mt-1">{detail}</Text>
+        <Text className="text-row font-sans-semibold text-ink">{label}</Text>
+        <Text className="text-note text-ink-3 mt-1">{detail}</Text>
       </View>
       <View
         className="w-5 h-5 rounded-full items-center justify-center"

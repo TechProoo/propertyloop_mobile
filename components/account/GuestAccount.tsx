@@ -75,8 +75,7 @@ export function GuestAccount() {
           <Appear delay={140}>
             <View style={{ paddingHorizontal: 24, marginTop: 24, alignItems: "center" }}>
               <Text
-                className="text-center font-serif text-white"
-                style={{ fontSize: 34, lineHeight: 40, letterSpacing: -0.9 }}
+                className="text-hero text-center font-serif text-white"
               >
                 Make it{" "}
                 <Text className="font-serif-italic" style={{ color: LIME }}>
@@ -84,7 +83,7 @@ export function GuestAccount() {
                 </Text>
               </Text>
               <Text
-                className="mt-2 text-center text-[14px] font-sans-medium"
+                className="mt-2 text-center text-body font-sans-medium"
                 style={{ color: STAGE_TEXT_2, lineHeight: 21, maxWidth: 300 }}
               >
                 One free account keeps your homes, chats, viewings and offers together.
@@ -111,7 +110,7 @@ export function GuestAccount() {
                 accessibilityRole="button"
                 accessibilityLabel="Create a free account"
               >
-                <Text className="text-[15px] font-sans-bold" style={{ color: LIME_INK }}>
+                <Text className="text-row font-sans-bold" style={{ color: LIME_INK }}>
                   Create a free account
                 </Text>
                 <Ionicons name="arrow-forward" size={17} color={LIME_INK} />
@@ -132,7 +131,7 @@ export function GuestAccount() {
                 }}
                 accessibilityRole="button"
               >
-                <Text className="text-[15px] font-sans-bold text-white">
+                <Text className="text-row font-sans-bold text-white">
                   I already have an account
                 </Text>
               </PressableScale>
@@ -161,10 +160,10 @@ export function GuestAccount() {
               <Ionicons name="heart" size={21} color={LIME} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text className="text-[16px] font-sans-bold" style={{ color: PRIMARY_INK, letterSpacing: -0.3 }}>
+              <Text className="text-row font-sans-bold" style={{ color: PRIMARY_INK, letterSpacing: -0.3 }}>
                 {count ? `${count} home${count === 1 ? "" : "s"} saved` : "Save as you swipe"}
               </Text>
-              <Text className="mt-1 text-[13px] font-sans-medium text-ink-2" style={{ lineHeight: 18 }}>
+              <Text className="mt-1 text-body font-sans-medium text-ink-2" style={{ lineHeight: 18 }}>
                 {count
                   ? "On this phone only. Sign up to keep them."
                   : "Swipe right on any home you like."}
@@ -188,10 +187,10 @@ export function GuestAccount() {
               style={{ flex: 1, borderRadius: 24, backgroundColor: "#f4f4f1", padding: 16 }}
             >
               <Ionicons name={p.icon} size={21} color={PRIMARY} />
-              <Text className="mt-6 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+              <Text className="mt-6 text-row font-sans-semibold text-ink" numberOfLines={1}>
                 {p.title}
               </Text>
-              <Text className="mt-1 text-[12px] font-sans-medium text-ink-3" numberOfLines={2}>
+              <Text className="mt-1 text-note font-sans-medium text-ink-3" numberOfLines={2}>
                 {p.detail}
               </Text>
             </View>
@@ -214,7 +213,7 @@ export function GuestAccount() {
               <View style={{ ...ROUND, width: 40, height: 40, backgroundColor: "#f4f4f1" }}>
                 <Ionicons name={row.icon} size={18} color="#1a2120" />
               </View>
-              <Text className="flex-1 text-[15px] font-sans-semibold text-ink">{row.label}</Text>
+              <Text className="flex-1 text-row font-sans-semibold text-ink">{row.label}</Text>
               <Ionicons name="chevron-forward" size={16} color="#a7ada7" />
             </Pressable>
           ))}

@@ -119,7 +119,7 @@ export function IndependenceSplash() {
           </View>
 
           <Text
-            className="text-[13px] text-center mt-4"
+            className="text-body text-center mt-4"
             style={{ color: "rgba(255,255,255,0.85)", lineHeight: 19, maxWidth: 300 }}
           >
             {"From all of us at PropertyLoop — happy Independence Day. Here's to a home for every Nigerian."}
@@ -130,7 +130,7 @@ export function IndependenceSplash() {
             className="rounded-full mt-4 px-7 py-3"
             style={{ backgroundColor: "#ffffff" }}
           >
-            <Text className="font-sans-semibold text-[15px]" style={{ color: INK }}>
+            <Text className="font-sans-semibold text-row" style={{ color: INK }}>
               Continue
             </Text>
           </Pressable>

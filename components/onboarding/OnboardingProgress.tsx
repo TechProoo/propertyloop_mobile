@@ -27,7 +27,7 @@ export default function OnboardingProgress({
           />
         ))}
       </View>
-      <Text className="text-ink-3 text-[11px] font-sans-medium mt-2">
+      <Text className="text-ink-3 text-note font-sans-medium mt-2">
         Step {step} of {total}
       </Text>
     </View>

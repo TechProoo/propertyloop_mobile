@@ -60,7 +60,7 @@ export function StageSegments({
           >
             <Text
               numberOfLines={1}
-              className="text-[13px] font-sans-bold"
+              className="text-body font-sans-bold"
               style={{ color: on ? LIME_INK : STAGE_TEXT_2 }}
             >
               {label}

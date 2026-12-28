@@ -51,17 +51,16 @@ export default function VendorSubmittedScreen() {
               claim an ID/skill-proof review and a 24h approval — neither is
               real, and it left vendors waiting instead of working. */}
           <Text
-            className="text-[13px] font-sans-semibold text-primary mt-6"
+            className="text-body font-sans-semibold text-primary mt-6"
           >
             Setup complete
           </Text>
           <Text
-            className="font-serif text-ink mt-2"
-            style={{ fontSize: 30, letterSpacing: -0.6, lineHeight: 33 }}
+            className="text-hero font-serif text-ink mt-2"
           >
             You're <Text className="font-serif-italic">live</Text>
           </Text>
-          <Text className="text-[14px] text-ink-2 mt-2 leading-5">
+          <Text className="text-body text-ink-2 mt-2">
             You're in the vendor directory now and buyers can message you
             straight away. Add a service menu and your availability to start
             taking bookings.
@@ -87,8 +86,8 @@ export default function VendorSubmittedScreen() {
                     <Ionicons name={w.icon} size={18} color={INK_2} />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-[15px] font-sans-semibold text-ink">{w.title}</Text>
-                    <Text className="text-[12px] text-ink-3 mt-1">{w.detail}</Text>
+                    <Text className="text-row font-sans-semibold text-ink">{w.title}</Text>
+                    <Text className="text-note text-ink-3 mt-1">{w.detail}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={14} color={INK_3} />
                 </Pressable>
@@ -103,7 +102,7 @@ export default function VendorSubmittedScreen() {
             className="bg-primary rounded-full items-center active:opacity-80"
             style={{ paddingVertical: 16 }}
           >
-            <Text className="text-white font-sans-bold text-[15px]">Go to dashboard</Text>
+            <Text className="text-white font-sans-bold text-row">Go to dashboard</Text>
           </Pressable>
         </View>
       </SafeAreaView>

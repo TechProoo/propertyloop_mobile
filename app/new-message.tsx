@@ -175,7 +175,7 @@ export default function NewMessageScreen() {
             onChangeText={setQuery}
             placeholder="Search agents you've worked with"
             placeholderTextColor={INK_3}
-            className="flex-1 text-[14px] text-ink"
+            className="flex-1 text-field text-ink"
             style={{ fontFamily: "Inter_500Medium", paddingVertical: 0 }}
             autoCorrect={false}
             autoCapitalize="none"
@@ -207,7 +207,7 @@ export default function NewMessageScreen() {
           <Text className="text-section font-serif text-ink mt-4 text-center">
             No one to message yet
           </Text>
-          <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+          <Text className="text-note text-ink-3 mt-2 text-center">
             Message an agent straight from a property, viewing, or offer and they’ll appear here.
           </Text>
         </View>
@@ -243,7 +243,7 @@ export default function NewMessageScreen() {
           </SectionLabel>
           <View className="px-2 pt-1">
             {filtered.length === 0 ? (
-              <Text className="text-[13px] text-ink-3 px-4 py-6 text-center">
+              <Text className="text-note text-ink-3 px-4 py-6 text-center">
                 No matches for “{query}”.
               </Text>
             ) : (
@@ -269,7 +269,7 @@ export default function NewMessageScreen() {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Text className="text-[13px] font-sans-semibold text-ink-2 mt-6 mb-2 px-4">
+    <Text className="text-body font-sans-semibold text-ink-2 mt-6 mb-2 px-4">
       {children}
     </Text>
   );
@@ -310,14 +310,14 @@ function ContactRow({
         />
         <View className="flex-1">
           <View className="flex-row items-center gap-2">
-            <Text className="text-[15px] font-sans-semibold text-ink">
+            <Text className="text-row font-sans-semibold text-ink">
               {recipient.name}
             </Text>
             {recipient.role === "AGENT" && (
               <Ionicons name="shield-checkmark" size={12} color={PRIMARY} />
             )}
           </View>
-          <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
+          <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
             {recipient.subtitle}
           </Text>
         </View>

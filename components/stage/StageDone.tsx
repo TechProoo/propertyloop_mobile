@@ -70,13 +70,12 @@ export function StageDone({
           <Appear delay={180}>
             <Text
               accessibilityRole="header"
-              className="text-center font-serif text-white"
-              style={{ fontSize: 33, lineHeight: 40, letterSpacing: -0.7 }}
+              className="text-hero text-center font-serif text-white"
             >
               <StageWords>{title}</StageWords>
             </Text>
             <Text
-              className="mt-4 text-center text-[15px] font-sans-medium"
+              className="mt-4 text-center text-row font-sans-medium"
               style={{ color: STAGE_TEXT_2, lineHeight: 22 }}
             >
               {body}

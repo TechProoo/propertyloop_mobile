@@ -270,25 +270,20 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             </Pressable>
             <View className="flex-1">
               <Text
-                className="text-[11px] font-sans-semibold"
+                className="text-note font-sans-semibold"
                 style={{ color: "rgba(255,255,255,0.78)" }}
               >
                 {greeting}
               </Text>
               <Text
-                className="font-serif mt-1"
-                style={{
-                  fontSize: 26,
-                  color: "#ffffff",
-                  letterSpacing: -0.5,
-                  lineHeight: 30,
-                }}
+                className="text-title font-serif mt-1"
+                style={{ color: "#ffffff" }}
               >
                 <Text className="font-serif-italic" style={{ color: LIME }}>{firstName}</Text>
               </Text>
               <Text
-                className="font-sans-medium mt-1"
-                style={{ fontSize: 11.5, color: "rgba(255,255,255,0.6)" }}
+                className="text-note font-sans-medium mt-1"
+                style={{ color: "rgba(255,255,255,0.6)" }}
               >
                 {dateLabel}
               </Text>
@@ -395,12 +390,12 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                           </View>
                           <View className="flex-1">
                             <Text
-                              className="text-[11px] font-sans-semibold"
+                              className="text-note font-sans-semibold"
                               style={{ color: ui.fg }}
                             >
                               {u.tag}
                             </Text>
-                            <Text className="text-[15px] font-sans-semibold text-ink mt-1">
+                            <Text className="text-row font-sans-semibold text-ink mt-1">
                               {u.title}
                             </Text>
                           </View>
@@ -427,7 +422,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                     onPress={() => router.push("/services" as Href)}
                     hitSlop={6}
                   >
-                    <Text className="text-[14px] font-sans-semibold text-primary">
+                    <Text className="text-body font-sans-semibold text-primary">
                       Find vendors
                     </Text>
                   </Pressable>
@@ -475,7 +470,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                 onPress={() => router.push("/(agent-tabs)/listings" as Href)}
                 hitSlop={6}
               >
-                <Text className="text-[14px] font-sans-semibold text-primary">
+                <Text className="text-body font-sans-semibold text-primary">
                   See all
                 </Text>
               </Pressable>
@@ -498,10 +493,10 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                   >
                     <Ionicons name="home-outline" size={24} color={PRIMARY} />
                   </View>
-                  <Text className="text-[15px] font-sans-semibold text-ink">
+                  <Text className="text-row font-sans-semibold text-ink">
                     No listings yet
                   </Text>
-                  <Text className="text-[12px] text-ink-3 mt-1 text-center leading-5">
+                  <Text className="text-note text-ink-3 mt-1 text-center">
                     Create your first listing to start getting leads.
                   </Text>
                   <PressableScale
@@ -515,7 +510,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                       backgroundColor: PRIMARY,
                     }}
                   >
-                    <Text className="text-white text-[13px] font-sans-semibold">
+                    <Text className="text-white text-body font-sans-semibold">
                       New listing
                     </Text>
                   </PressableScale>
@@ -555,7 +550,7 @@ function HeroChip({
       }}
     >
       <Ionicons name={icon} size={12} color="#ffe9b3" />
-      <Text className="text-[12px] font-sans-semibold text-white">{label}</Text>
+      <Text className="text-note font-sans-semibold text-white">{label}</Text>
     </View>
   );
 }
@@ -592,10 +587,9 @@ function StatColumn({
       <Ionicons name={icon} size={15} color={PRIMARY} />
       <CountUp
         value={n}
-        className="font-sans-bold text-ink mt-1"
-        style={{ fontSize: 24, letterSpacing: -0.5 }}
+        className="text-title font-sans-bold text-ink mt-1"
       />
-      <Text className="mt-1 text-[12px] font-sans-medium text-ink-3">
+      <Text className="mt-1 text-note font-sans-medium text-ink-3">
         {label}
       </Text>
     </PressableScale>
@@ -657,7 +651,7 @@ function QuickAction({
       >
         <Ionicons name={icon} size={22} color={tint} />
       </View>
-      <Text className="text-[12px] font-sans-semibold text-ink">{label}</Text>
+      <Text className="text-note font-sans-semibold text-ink">{label}</Text>
     </PressableScale>
   );
 }
@@ -692,10 +686,10 @@ function JobRow({ job }: { job: VendorJob }) {
         <Ionicons name="construct" size={20} color={PRIMARY} />
       </View>
       <View className="flex-1">
-        <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+        <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>
           {job.vendor?.name ?? job.title ?? "Vendor"}
         </Text>
-        <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
+        <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
           {job.category ?? job.vendor?.category ?? job.title ?? "Service"}
         </Text>
         <View className="flex-row items-center gap-2 mt-2">
@@ -704,7 +698,7 @@ function JobRow({ job }: { job: VendorJob }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[11px] font-sans-semibold"
+              className="text-note font-sans-semibold"
               style={{ color: meta.fg }}
             >
               {meta.label}
@@ -714,8 +708,7 @@ function JobRow({ job }: { job: VendorJob }) {
       </View>
       <View className="items-end">
         <Text
-          className="font-sans-bold text-ink"
-          style={{ fontSize: 17, letterSpacing: -0.3 }}
+          className="text-ask font-sans-bold text-ink"
         >
           {naira(job.vendorFee)}
         </Text>
@@ -747,13 +740,12 @@ function ListingRow({ listing }: { listing: Listing }) {
       />
       <View className="flex-1">
         <Text
-          className="font-sans-bold text-ink"
-          style={{ fontSize: 17, letterSpacing: -0.4 }}
+          className="text-ask font-sans-bold text-ink"
           numberOfLines={1}
         >
           {listing.priceLabel}
         </Text>
-        <Text className="mt-1 text-[14px] font-sans-medium text-ink-2" numberOfLines={1}>
+        <Text className="mt-1 text-body font-sans-medium text-ink-2" numberOfLines={1}>
           {listing.title}
         </Text>
         <View className="flex-row items-center gap-2 mt-2">
@@ -762,7 +754,7 @@ function ListingRow({ listing }: { listing: Listing }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[11px] font-sans-semibold"
+              className="text-note font-sans-semibold"
               style={{ color: meta.fg }}
             >
               {meta.label}
@@ -770,7 +762,7 @@ function ListingRow({ listing }: { listing: Listing }) {
           </View>
           <View className="flex-row items-center gap-1">
             <Ionicons name="eye-outline" size={12} color={INK_3} />
-            <Text className="text-[11px] font-sans-medium text-ink-3">
+            <Text className="text-note font-sans-medium text-ink-3">
               {listing.viewsCount}
             </Text>
           </View>

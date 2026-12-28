@@ -76,18 +76,19 @@ export function StayPicker({
               accessibilityState={{ checked: on, disabled: !open }}
               accessibilityLabel={open ? `Check in ${dayLabel(d)}` : `${dayLabel(d)}, already booked`}
             >
-              <Text className={`text-[11px] font-sans-medium ${quiet}`}>{weekday(d)}</Text>
+              <Text className={`text-note font-sans-medium ${quiet}`}>{weekday(d)}</Text>
               <Text
                 className={`font-sans-bold ${on ? "text-white" : "text-ink"}`}
                 style={{
                   fontSize: 18,
-                  letterSpacing: -0.4,
+                  lineHeight: 24,
+                  letterSpacing: -0.3,
                   textDecorationLine: open ? "none" : "line-through",
                 }}
               >
                 {d.getDate()}
               </Text>
-              <Text className={`text-[11px] font-sans-medium ${quiet}`}>{MONTHS[d.getMonth()]}</Text>
+              <Text className={`text-note font-sans-medium ${quiet}`}>{MONTHS[d.getMonth()]}</Text>
             </Pressable>
           );
         })}
@@ -112,10 +113,10 @@ export function StayPicker({
         className={`mt-2 rounded-2xl px-4 py-4 ${free ? "bg-primary-soft" : ""}`}
         style={free ? undefined : { backgroundColor: "#fbe9e7" }}
       >
-        <Text className="text-[15px] font-sans-semibold text-ink">
+        <Text className="text-row font-sans-semibold text-ink">
           {dayLabel(fromKey(stay.checkIn))} → {dayLabel(checkOutOf(stay))}
         </Text>
-        <Text className="mt-1 text-[13px] text-ink-2">
+        <Text className="mt-1 text-body text-ink-2">
           {free
             ? `${nightsLabel(stay.nights)} · ${stay.guests} guest${stay.guests === 1 ? "" : "s"}`
             : "Some of these nights are already booked. Pick another day."}
@@ -157,12 +158,12 @@ function Counter({
   };
   return (
     <View className="flex-row items-center justify-between rounded-2xl bg-tile px-4 py-2">
-      <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
+      <Text className="text-row font-sans-semibold text-ink">{label}</Text>
       <View className="flex-row items-center gap-4">
         {button("remove", value - 1, `Fewer ${label.toLowerCase()}`)}
         <Text
-          className="font-sans-bold text-ink"
-          style={{ fontSize: 17, minWidth: 22, textAlign: "center" }}
+          className="text-ask font-sans-bold text-ink"
+          style={{ minWidth: 22, textAlign: "center" }}
         >
           {value}
         </Text>

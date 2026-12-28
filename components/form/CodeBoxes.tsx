@@ -122,7 +122,7 @@ function Box({
           key={digit}
           entering={ZoomIn.springify().damping(12).stiffness(260)}
           exiting={FadeOut.duration(90)}
-          style={{ fontSize: 25, fontFamily: "Inter_700Bold", color: good ? LIME_INK : "#1a2120" }}
+          style={{ fontSize: 26, fontFamily: "Inter_700Bold", color: good ? LIME_INK : "#1a2120" }}
         >
           {digit}
         </Animated.Text>

@@ -75,7 +75,7 @@ export function PhotoPicker({
                   backgroundColor: LIME,
                 }}
               >
-                <Text className="font-sans-semibold text-[13px]" style={{ color: LIME_INK }}>
+                <Text className="font-sans-semibold text-body" style={{ color: LIME_INK }}>
                   Cover
                 </Text>
               </View>
@@ -99,7 +99,7 @@ export function PhotoPicker({
                   backgroundColor: "rgba(255,255,255,0.92)",
                 }}
               >
-                <Text className="font-sans-semibold text-[12px] text-primary">Make cover</Text>
+                <Text className="font-sans-semibold text-note text-primary">Make cover</Text>
               </Pressable>
             )}
             <Pressable
@@ -158,11 +158,11 @@ export function PhotoPicker({
               >
                 <Camera small={photos.length > 0} />
                 <View style={{ alignItems: "center" }}>
-                  <Text className="font-sans-bold text-primary" style={{ fontSize: photos.length ? 14 : 16.5 }}>
+                  <Text className="font-sans-bold text-primary" style={{ fontSize: photos.length ? 14 : 16 }}>
                     {photos.length ? "Add more" : "Add your photos"}
                   </Text>
                   {!photos.length && (
-                    <Text className="mt-1 text-[14px] text-ink-2">Up to {max}, from your library</Text>
+                    <Text className="mt-1 text-body text-ink-2">Up to {max}, from your library</Text>
                   )}
                 </View>
               </View>

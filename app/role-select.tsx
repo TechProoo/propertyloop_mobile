@@ -134,7 +134,7 @@ export default function RoleSelectScreen() {
             }}
             className="bg-primary rounded-full py-4 items-center"
           >
-            <Text className="text-white font-sans-semibold text-base">
+            <Text className="text-white font-sans-semibold text-row">
               {current.ctaLabel}
             </Text>
           </PressableScale>
@@ -179,7 +179,7 @@ function RoleCardView({
       {/* Top row: badge pill (left) + check circle (right) */}
       <View className="flex-row items-start justify-between">
         <View className={`${badgeClasses[card.badgeTone]} px-4 py-1 rounded-full`}>
-          <Text className="text-white text-[11px] font-sans-semibold">
+          <Text className="text-white text-note font-sans-semibold">
             {card.badge}
           </Text>
         </View>
@@ -190,7 +190,7 @@ function RoleCardView({
               : "bg-white border-cream-3"
           }`}
         >
-          <Animated.Text style={checkStyle} className="text-white text-xs font-sans-semibold">
+          <Animated.Text style={checkStyle} className="text-white text-note font-sans-semibold">
             ✓
           </Animated.Text>
         </View>
@@ -203,13 +203,13 @@ function RoleCardView({
         >
           <Ionicons name={card.iconName} size={24} color={card.iconColor} />
         </View>
-        <Text className="text-ink font-sans-bold text-lg flex-1">
+        <Text className="text-ink font-sans-bold text-ask flex-1">
           {card.title}
         </Text>
       </View>
 
       {/* Description */}
-      <Text className="text-ink-2 text-sm leading-5 mt-4">{card.desc}</Text>
+      <Text className="text-ink-2 text-body mt-4">{card.desc}</Text>
 
       {/* Feature chips */}
       <View className="flex-row flex-wrap gap-2 mt-4">
@@ -218,7 +218,7 @@ function RoleCardView({
             key={chip}
             className="px-4 py-2 bg-cream-2 rounded-full"
           >
-            <Text className="text-ink-2 text-xs font-sans-medium">{chip}</Text>
+            <Text className="text-ink-2 text-note font-sans-medium">{chip}</Text>
           </View>
         ))}
       </View>
@@ -226,8 +226,8 @@ function RoleCardView({
       {/* Footnote — verification requirement */}
       {card.footnote && (
         <View className="flex-row items-center gap-2 mt-4">
-          <Text className="text-ink-3 text-base">○</Text>
-          <Text className="text-ink-3 text-xs">{card.footnote}</Text>
+          <Text className="text-ink-3 text-row">○</Text>
+          <Text className="text-ink-3 text-note">{card.footnote}</Text>
         </View>
       )}
     </Pressable>

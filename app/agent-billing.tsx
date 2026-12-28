@@ -173,24 +173,24 @@ export default function AgentBillingScreen() {
             style={{ borderRadius: 24, padding: 16 }}
           >
             <View className="flex-row flex-wrap items-center justify-between gap-2">
-              <Text className="font-sans-semibold text-[15px] text-[#fffdf5]">
+              <Text className="font-sans-semibold text-row text-[#fffdf5]">
                 Monthly plan
               </Text>
               <Text
                 accessibilityLiveRegion="polite"
-                className="rounded-full border border-white/20 bg-white/10 px-2 py-2 font-sans-semibold text-[11px] text-[#e5f1df]"
+                className="rounded-full border border-white/20 bg-white/10 px-2 py-2 font-sans-semibold text-note text-[#e5f1df]"
               >
                 {planStatus}
               </Text>
             </View>
-            <Text className="mt-4 font-sans-bold text-[44px] tracking-tight text-[#fffdf5]">
+            <Text className="mt-4 font-sans-bold text-display text-[#fffdf5]">
               ₦{amount}
-              <Text className="font-sans text-[15px] tracking-normal text-[#dceadd]">
+              <Text className="font-sans text-row text-[#dceadd]">
                 {" "}
                 / month
               </Text>
             </Text>
-            <Text className="mb-4 mt-1 font-sans text-[13px] leading-5 text-[#dceadd]">
+            <Text className="mb-4 mt-1 font-sans text-body text-[#dceadd]">
               {active && subscription?.accessUntil
                 ? `Access through ${new Date(subscription.accessUntil).toLocaleDateString("en-NG", { dateStyle: "medium" })}.`
                 : "Renews monthly. Turn off automatic renewal anytime in Billing."}
@@ -206,7 +206,7 @@ export default function AgentBillingScreen() {
                   : checkout
               }
             >
-              <Text className="flex-shrink font-sans-bold text-[14px] text-[#163d2e]">
+              <Text className="flex-shrink font-sans-bold text-body text-[#163d2e]">
                 {active
                   ? "Go to dashboard"
                   : subscription?.pendingReference
@@ -221,7 +221,7 @@ export default function AgentBillingScreen() {
             </Pressable>
             <View className="mt-4 flex-row items-center justify-center gap-2">
               <Ionicons name="lock-closed-outline" size={13} color="#dceadd" />
-              <Text className="font-sans text-[11px] text-[#dceadd]">
+              <Text className="font-sans text-note text-[#dceadd]">
                 Payments are processed by Paystack
               </Text>
             </View>
@@ -232,7 +232,7 @@ export default function AgentBillingScreen() {
               <Ionicons name="alert-circle-outline" size={17} color="#922f20" />
               <Text
                 accessibilityRole="alert"
-                className="flex-1 font-sans text-[13px] leading-5 text-[#922f20]"
+                className="flex-1 font-sans text-body text-[#922f20]"
               >
                 {error}
               </Text>
@@ -242,7 +242,7 @@ export default function AgentBillingScreen() {
           <View className="mt-4 rounded-2xl bg-tile px-4 py-4">
             <Text
               accessibilityRole="header"
-              className="mb-1 font-sans-bold text-[15px] text-[#172b22]"
+              className="mb-1 font-sans-bold text-row text-[#172b22]"
             >
               What’s included
             </Text>
@@ -251,7 +251,7 @@ export default function AgentBillingScreen() {
                 <View className="h-8 w-8 items-center justify-center rounded-lg bg-[#e9f0e4]">
                   <Ionicons name={icon} size={17} color={GREEN} />
                 </View>
-                <Text className="flex-1 font-sans-semibold text-[13px] text-[#273d31]">
+                <Text className="flex-1 font-sans-semibold text-body text-[#273d31]">
                   {label}
                 </Text>
               </View>
@@ -306,7 +306,7 @@ function BillingAction({
     >
       <Ionicons name={icon} size={18} color={GREEN} />
       <Text
-        className="flex-1 font-sans-semibold text-[13px]"
+        className="flex-1 font-sans-semibold text-body"
         style={{ color: INK }}
       >
         {title}

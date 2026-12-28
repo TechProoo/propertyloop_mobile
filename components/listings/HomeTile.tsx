@@ -47,7 +47,7 @@ export function HomeTile({
         <View
           style={{ position: "absolute", left: 16, top: 16, borderRadius: 12, backgroundColor: "rgba(11,29,19,0.8)", paddingHorizontal: 8, paddingVertical: 4 }}
         >
-          <Text className="text-[11px] font-sans-semibold text-white">Unavailable</Text>
+          <Text className="text-note font-sans-semibold text-white">Unavailable</Text>
         </View>
       ) : null}
       <Pressable
@@ -64,14 +64,14 @@ export function HomeTile({
         <Ionicons name="heart" size={18} color={LIME} />
       </Pressable>
       <View style={{ position: "absolute", left: 16, right: 16, bottom: 16 }}>
-        <Text className="font-sans-bold text-white" style={{ fontSize: 16.5, letterSpacing: -0.4 }} numberOfLines={1}>
+        <Text className="text-row font-sans-bold text-white" numberOfLines={1}>
           {home.priceLabel}
-          <Text className="text-[11px] font-sans-medium text-white/70">{shortPeriod(home.period)}</Text>
+          <Text className="text-note font-sans-medium text-white/70">{shortPeriod(home.period)}</Text>
         </Text>
-        <Text className="mt-1 text-[13px] font-sans-medium text-white" numberOfLines={1}>
+        <Text className="mt-1 text-body font-sans-medium text-white" numberOfLines={1}>
           {home.title.trim()}
         </Text>
-        <Text className="mt-1 text-[12px] font-sans-medium text-white/65" numberOfLines={1}>
+        <Text className="mt-1 text-note font-sans-medium text-white/65" numberOfLines={1}>
           {home.location}
         </Text>
       </View>

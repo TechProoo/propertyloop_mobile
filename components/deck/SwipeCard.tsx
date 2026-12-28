@@ -218,7 +218,7 @@ export function SwipeCard({
             <View style={{ flex: 1 }}>
               <View className="flex-row items-center gap-2">
                 <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: LIME }} />
-                <Text className="text-[12px] font-sans-semibold text-white/75" numberOfLines={1}>
+                <Text className="text-note font-sans-semibold text-white/75" numberOfLines={1}>
                   {TYPE_LABEL[listing.type]} · {homeFacts(listing)}
                 </Text>
                 {listing.verified ? (
@@ -226,18 +226,17 @@ export function SwipeCard({
                 ) : null}
               </View>
               <Text
-                className="font-sans-bold text-white mt-1"
-                style={{ fontSize: 23, letterSpacing: -0.6 }}
+                className="text-section font-sans-bold text-white mt-1"
                 numberOfLines={1}
                 adjustsFontSizeToFit
                 minimumFontScale={0.7}
               >
                 {listing.priceLabel}
-                <Text className="text-[13px] font-sans-medium text-white/70">
+                <Text className="text-body font-sans-medium text-white/70">
                   {listing.period ?? ""}
                 </Text>
               </Text>
-              <Text className="text-[13px] font-sans-medium text-white/80 mt-1" numberOfLines={1}>
+              <Text className="text-body font-sans-medium text-white/80 mt-1" numberOfLines={1}>
                 {listing.title.trim()}
               </Text>
             </View>
@@ -277,7 +276,7 @@ function Chip({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text: stri
       style={{ backgroundColor: "rgba(11,29,19,0.72)", flexShrink: 1 }}
     >
       <Ionicons name={icon} size={13} color="#ffffff" />
-      <Text className="text-[12px] font-sans-semibold text-white" numberOfLines={1} style={{ flexShrink: 1 }}>
+      <Text className="text-note font-sans-semibold text-white" numberOfLines={1} style={{ flexShrink: 1 }}>
         {text}
       </Text>
     </View>
@@ -319,7 +318,7 @@ function Stamp({
       ]}
     >
       <Ionicons name={icon} size={24} color={color} />
-      <Text className="font-sans-bold" style={{ color, fontSize: 23, letterSpacing: 1 }}>
+      <Text className="text-section font-sans-bold" style={{ color, letterSpacing: 1 }}>
         {text}
       </Text>
     </Animated.View>

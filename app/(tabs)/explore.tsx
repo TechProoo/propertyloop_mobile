@@ -241,11 +241,11 @@ export default function ExploreScreen() {
         style={{ zIndex: 20 }}
       >
         <View className="flex-1">
-          <Text className="text-[15px] font-sans-semibold text-ink">
+          <Text className="text-row font-sans-semibold text-ink">
             {loading ? "Finding homes…" : `${total} home${total === 1 ? "" : "s"}`}
           </Text>
           {!loading && (debouncedSearch || location) ? (
-            <Text className="text-[11px] font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
+            <Text className="text-note font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
               {[debouncedSearch ? `“${debouncedSearch}”` : null, location ? labelForLocation(location) : null]
                 .filter(Boolean)
                 .join(" · ")}
@@ -264,7 +264,7 @@ export default function ExploreScreen() {
             accessibilityLabel={`Sort listings, currently ${sortLabel}`}
             accessibilityState={{ expanded: sortMenuOpen }}
           >
-            <Text className="text-[12px] font-sans-semibold text-ink-2">
+            <Text className="text-note font-sans-semibold text-ink-2">
               {sortLabel === "Price: low to high"
                 ? "Price ↑"
                 : sortLabel === "Price: high to low"
@@ -358,7 +358,7 @@ export default function ExploreScreen() {
             loadingMore ? (
               <BouncyLoader color={PRIMARY} style={{ alignSelf: "center", marginVertical: 8 }} />
             ) : !hasMore ? (
-              <Text className="text-center text-[12px] font-sans-medium text-ink-3 py-2">
+              <Text className="text-center text-note font-sans-medium text-ink-3 py-2">
                 You’ve seen all {total} home{total === 1 ? "" : "s"}
               </Text>
             ) : null
@@ -427,7 +427,7 @@ function ExploreHeader({
       }}
     >
       <View className="px-4 flex-row items-center gap-2">
-        <Text className="font-serif text-white flex-1" style={{ fontSize: 31, letterSpacing: -0.8 }}>
+        <Text className="text-hero font-serif text-white flex-1">
           Explore
         </Text>
         <Pressable
@@ -438,7 +438,7 @@ function ExploreHeader({
           accessibilityLabel={`Location: ${locationLabel}`}
         >
           <Ionicons name="location" size={13} color={LIME} />
-          <Text className="text-white text-[11px] font-sans-semibold flex-shrink" numberOfLines={1}>
+          <Text className="text-white text-note font-sans-semibold flex-shrink" numberOfLines={1}>
             {locationLabel}
           </Text>
           <Ionicons name="chevron-down" size={11} color="rgba(255,255,255,0.72)" />
@@ -472,7 +472,7 @@ function ExploreHeader({
                 borderColor: STAGE,
               }}
             >
-              <Text className="text-white font-sans-bold" style={{ fontSize: 9 }}>
+              <Text className="text-micro text-white font-sans-bold">
                 {filterCount}
               </Text>
             </View>
@@ -489,7 +489,7 @@ function ExploreHeader({
           placeholderTextColor={INK_3}
           returnKeyType="search"
           autoCapitalize="none"
-          className="flex-1 text-[13.5px] font-sans-medium text-ink"
+          className="flex-1 text-field font-sans-medium text-ink"
           style={{ paddingVertical: 0 }}
           accessibilityLabel="Search properties"
         />
@@ -554,7 +554,7 @@ function PropertyChip({
       accessibilityState={{ selected: active }}
     >
       <Ionicons name={icon} size={13} color={active ? LIME_INK : STAGE_TEXT_2} />
-      <Text className="text-[12px] font-sans-semibold" style={{ color: active ? LIME_INK : STAGE_TEXT_2 }}>
+      <Text className="text-note font-sans-semibold" style={{ color: active ? LIME_INK : STAGE_TEXT_2 }}>
         {label}
       </Text>
     </Pressable>
@@ -588,7 +588,7 @@ function SortMenu({ selected, onSelect }: { selected: Sort; onSelect: (sort: Sor
             accessibilityState={{ selected: active }}
           >
             <Ionicons name={option.icon} size={16} color={active ? PRIMARY : INK_2} />
-            <Text className="flex-1 text-[13px] font-sans-semibold" style={{ color: active ? PRIMARY : INK }}>
+            <Text className="flex-1 text-body font-sans-semibold" style={{ color: active ? PRIMARY : INK }}>
               {option.label}
             </Text>
             {active ? <Ionicons name="checkmark" size={16} color={PRIMARY} /> : null}
@@ -628,7 +628,7 @@ function Stat({ icon, value }: { icon: keyof typeof Ionicons.glyphMap; value: st
   return (
     <View className="flex-row items-center gap-1">
       <Ionicons name={icon} size={13} color={INK_2} />
-      <Text className="text-[11px] font-sans-semibold text-ink-2">{value}</Text>
+      <Text className="text-note font-sans-semibold text-ink-2">{value}</Text>
     </View>
   );
 }
@@ -654,7 +654,7 @@ function ListingPrice({
         <Text
           className="text-ink"
           style={{
-            fontSize: Math.max(12, size - 6),
+            fontSize: 12,
             fontWeight: "700",
             marginRight: 1,
           }}
@@ -664,7 +664,7 @@ function ListingPrice({
       ) : null}
       <Text
         className="font-sans-bold text-ink"
-        style={{ fontSize: size, letterSpacing: -0.4, flexShrink: 1 }}
+        style={{ fontSize: size, letterSpacing: -0.3, flexShrink: 1 }}
         numberOfLines={1}
       >
         {hasNairaSymbol ? listing.priceLabel.slice(1) : listing.priceLabel}
@@ -799,12 +799,12 @@ function ExploreMapCard({
           className="absolute top-2 left-2 px-2 py-1 rounded-full"
           style={{ backgroundColor: "rgba(26,33,32,0.82)" }}
         >
-          <Text className="text-[9px] font-sans-semibold text-white">{TYPE_TAG[listing.type]}</Text>
+          <Text className="text-micro font-sans-semibold text-white">{TYPE_TAG[listing.type]}</Text>
         </View>
       </View>
       <View className="flex-1 px-4 py-2">
         <View className="flex-row items-start gap-1">
-          <ListingPrice listing={listing} size={17} periodSize={9} />
+          <ListingPrice listing={listing} size={18} periodSize={10} />
           <View
             className="w-8 h-8 rounded-full items-center justify-center"
             style={{ backgroundColor: CREAM_2 }}
@@ -812,10 +812,10 @@ function ExploreMapCard({
             <SaveHeart id={listing.id} size={15} color={INK_2} hitSlop={7} />
           </View>
         </View>
-        <Text className="text-[12px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
+        <Text className="text-note font-sans-semibold text-ink mt-1" numberOfLines={1}>
           {listing.title}
         </Text>
-        <Text className="text-[10px] font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
+        <Text className="text-micro font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
           {listing.location}
         </Text>
         <View className="flex-row items-center gap-2 mt-2">
@@ -891,7 +891,7 @@ function StateView({
         <Ionicons name={icon} size={27} color={INK_2} />
       </View>
       <Text className="text-section font-serif text-ink mt-4 text-center">{title}</Text>
-      <Text className="text-[13px] font-sans-medium text-ink-3 mt-2 leading-5 text-center">
+      <Text className="text-note font-sans-medium text-ink-3 mt-2 text-center">
         {body}
       </Text>
       <Pressable
@@ -899,7 +899,7 @@ function StateView({
         className="mt-6 px-6 py-4 rounded-full bg-primary active:opacity-85"
         accessibilityRole="button"
       >
-        <Text className="text-white text-[13px] font-sans-bold">{actionLabel}</Text>
+        <Text className="text-white text-body font-sans-bold">{actionLabel}</Text>
       </Pressable>
     </View>
   );

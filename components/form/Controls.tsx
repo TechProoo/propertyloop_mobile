@@ -58,7 +58,7 @@ export function Note({ text, bad = false }: { text?: string | false; bad?: boole
     >
       {bad && <Ionicons name="alert-circle" size={15} color="#c23b3b" />}
       <Text
-        className="flex-1 font-sans-medium text-[13px]"
+        className="flex-1 font-sans-medium text-body"
         style={{ color: bad ? "#c23b3b" : "#5d655e" }}
       >
         {text}
@@ -87,7 +87,7 @@ export function Group({
       <Text accessibilityRole="header" className="font-serif text-section text-ink">
         {title}
       </Text>
-      {hint ? <Text className="mt-1 text-[14px] leading-5 text-ink-2">{hint}</Text> : null}
+      {hint ? <Text className="mt-1 text-body text-ink-2">{hint}</Text> : null}
       <View style={{ marginTop: 16, gap: 16 }}>{children}</View>
     </Animated.View>
   );
@@ -157,7 +157,7 @@ export function Segmented({
             }}
           >
             <Ionicons name={o.icon} size={17} color={on ? LIME : INK_2} />
-            <Text className="font-sans-semibold text-[14px]" style={{ color: on ? "#ffffff" : INK_2 }}>
+            <Text className="font-sans-semibold text-body" style={{ color: on ? "#ffffff" : INK_2 }}>
               {o.label}
             </Text>
           </Pressable>
@@ -213,7 +213,7 @@ export function Chip({
         {icon && (
           <Ionicons name={icon} size={16} color={on ? "#ffffff" : INK_2} style={{ marginRight: 8 }} />
         )}
-        <Text className="font-sans-semibold text-[14px]" style={{ color: on ? "#ffffff" : INK_2 }}>
+        <Text className="font-sans-semibold text-body" style={{ color: on ? "#ffffff" : INK_2 }}>
           {label}
         </Text>
         <Animated.View style={[{ alignItems: "flex-end", overflow: "hidden" }, tick]}>
@@ -267,7 +267,7 @@ export function Stepper({
       >
         <Ionicons name={icon} size={18} color={value ? "#ffffff" : PRIMARY} />
       </View>
-      <Text className="ml-4 flex-1 font-sans-semibold text-[15px] text-ink-2">{label}</Text>
+      <Text className="ml-4 flex-1 font-sans-semibold text-row text-ink-2">{label}</Text>
       <Round icon="remove" label={`Fewer ${label.toLowerCase()}`} dim={!value} onPress={() => go(-1)} />
       <View
         accessible
@@ -278,7 +278,7 @@ export function Stepper({
           key={value}
           entering={(up ? FadeInDown : FadeInUp).springify().damping(15).stiffness(260)}
           exiting={(up ? FadeOutUp : FadeOutDown).duration(120)}
-          style={{ position: "absolute", fontSize: 20, fontFamily: "Inter_700Bold", color: "#1a2120" }}
+          style={{ position: "absolute", fontSize: 22, fontFamily: "Inter_700Bold", color: "#1a2120" }}
         >
           {value}
         </Animated.Text>
@@ -373,8 +373,8 @@ export function AddTile({
           <Ionicons name={icon} size={18} color={LIME} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text className="font-sans-semibold text-[15px] text-primary">{label}</Text>
-          {hint ? <Text className="mt-1 text-[13px] text-ink-2">{hint}</Text> : null}
+          <Text className="font-sans-semibold text-row text-primary">{label}</Text>
+          {hint ? <Text className="mt-1 text-body text-ink-2">{hint}</Text> : null}
         </View>
         <Ionicons name="add" size={22} color={PRIMARY} />
       </View>
@@ -424,7 +424,7 @@ export function FileRow({
         <Ionicons name={icon} size={18} color="#ffffff" />
       </Animated.View>
       <View style={{ flex: 1 }}>
-        <Text numberOfLines={1} className="font-sans-semibold text-[15px] text-ink">
+        <Text numberOfLines={1} className="font-sans-semibold text-row text-ink">
           {name}
         </Text>
         {children}
@@ -453,7 +453,7 @@ export function Tag({ text, dark = false }: { text: string; dark?: boolean }) {
     >
       <Animated.Text
         entering={FadeIn}
-        style={{ fontSize: 12.5, fontFamily: "Inter_700Bold", color: dark ? "#ffffff" : PRIMARY }}
+        style={{ fontSize: 12, fontFamily: "Inter_700Bold", color: dark ? "#ffffff" : PRIMARY }}
       >
         {text}
       </Animated.Text>
@@ -480,7 +480,7 @@ export function Problem({ text }: { text?: string | null }) {
       }}
     >
       <Ionicons name="alert-circle" size={18} color="#c23b3b" />
-      <Text className="flex-1 font-sans-medium text-[14px] leading-[19px]" style={{ color: "#8f2626" }}>
+      <Text className="flex-1 font-sans-medium text-body" style={{ color: "#8f2626" }}>
         {text}
       </Text>
     </Animated.View>

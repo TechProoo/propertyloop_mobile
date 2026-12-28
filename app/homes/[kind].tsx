@@ -118,7 +118,7 @@ export default function HomesScreen() {
             pointerEvents="none"
             style={[{ flex: 1, alignItems: "center", paddingHorizontal: 8 }, smallTitle]}
           >
-            <Text className="text-[15px] font-sans-bold text-white" numberOfLines={1}>
+            <Text className="text-row font-sans-bold text-white" numberOfLines={1}>
               {kind.title}
             </Text>
           </Animated.View>
@@ -157,7 +157,7 @@ export default function HomesScreen() {
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={k.title}
               >
-                <Text className="text-[14px] font-sans-bold" style={{ color: on ? LIME_INK : "#ffffff" }}>
+                <Text className="text-body font-sans-bold" style={{ color: on ? LIME_INK : "#ffffff" }}>
                   {k.mode}
                 </Text>
               </Pressable>
@@ -264,15 +264,14 @@ function KindList({
         <View style={{ height: HEAD }}>
           <Animated.View style={[{ paddingHorizontal: 16, transformOrigin: "left" }, bigTitle]}>
             <Text
-              className="font-serif text-ink"
-              style={{ fontSize: 32, lineHeight: 40, letterSpacing: -0.8 }}
+              className="text-hero font-serif text-ink"
               numberOfLines={1}
             >
               {kind.title}
             </Text>
           </Animated.View>
           <View className="flex-row items-center px-4" style={{ height: 48 }}>
-            <Text className="flex-1 text-[13px] font-sans-medium text-ink-3" numberOfLines={1}>
+            <Text className="flex-1 text-note font-sans-medium text-ink-3" numberOfLines={1}>
               {stale
                 ? error
                   ? " "
@@ -290,7 +289,7 @@ function KindList({
               accessibilityLabel={`Sorted by ${SORTS[sortAt].label.toLowerCase()}. Tap to change`}
             >
               <Ionicons name="swap-vertical" size={14} color="#1a2120" />
-              <Text className="text-[14px] font-sans-semibold text-ink">{SORTS[sortAt].label}</Text>
+              <Text className="text-body font-sans-semibold text-ink">{SORTS[sortAt].label}</Text>
             </Pressable>
           </View>
         </View>
@@ -326,12 +325,12 @@ function KindList({
             className="my-4 self-center rounded-full bg-cream-2 px-4 py-4"
             accessibilityRole="button"
           >
-            <Text className="text-[14px] font-sans-semibold text-ink">
+            <Text className="text-body font-sans-semibold text-ink">
               Couldn’t load more. Try again
             </Text>
           </Pressable>
         ) : !hasMore ? (
-          <Text className="py-4 text-center text-[13px] font-sans-medium text-ink-3">
+          <Text className="py-4 text-center text-note font-sans-medium text-ink-3">
             You’ve seen all {kind.count(total)}
           </Text>
         ) : null
@@ -379,14 +378,14 @@ function Message({
     <View className="items-center px-8 py-16">
       <Ionicons name={icon} size={32} color="#6b726b" />
       <Text className="mt-4 text-center text-section font-serif text-ink">{title}</Text>
-      <Text className="mt-2 text-center text-[13px] leading-5 text-ink-3">{body}</Text>
+      <Text className="mt-2 text-center text-note text-ink-3">{body}</Text>
       {action ? (
         <Pressable
           onPress={onAction}
           className="mt-4 rounded-full bg-stage px-4 py-4 active:opacity-80"
           accessibilityRole="button"
         >
-          <Text className="text-[13px] font-sans-bold text-white">{action}</Text>
+          <Text className="text-body font-sans-bold text-white">{action}</Text>
         </Pressable>
       ) : null}
     </View>

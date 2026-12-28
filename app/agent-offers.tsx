@@ -173,7 +173,7 @@ function OfferCard({
     <View className="bg-tile rounded-[18px] overflow-hidden">
       <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: T.bg }}>
         <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: T.dot }} />
-        <Text className="text-[11px] font-sans-semibold" style={{ color: T.fg }}>
+        <Text className="text-note font-sans-semibold" style={{ color: T.fg }}>
           {T.label}
         </Text>
       </View>
@@ -188,10 +188,10 @@ function OfferCard({
           contentFit="cover"
         />
         <View className="flex-1">
-          <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+          <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>
             {offer.listing?.title ?? "Property"}
           </Text>
-          <Text className="text-xs text-ink-3 mt-1" numberOfLines={1}>
+          <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
             from {offer.buyer?.name ?? "a buyer"}
           </Text>
           <OfferPrice
@@ -244,7 +244,7 @@ function OfferCard({
         </View>
       ) : offer.status === "COUNTERED" ? (
         <View className="px-4 py-2" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
-          <Text className="text-[12px] text-ink-3">
+          <Text className="text-note text-ink-3">
             Waiting on the buyer to respond to your counter.
           </Text>
         </View>
@@ -279,7 +279,7 @@ function ActionBtn({
         borderRightColor: "#e3e7df",
       }}
     >
-      <Text className="text-[13px] font-sans-bold" style={{ color: fg }}>
+      <Text className="text-body font-sans-bold" style={{ color: fg }}>
         {label}
       </Text>
     </Pressable>
@@ -301,10 +301,10 @@ function Empty({
     <View className="px-4 pt-10 items-center">
       <View className="bg-tile rounded-2xl px-4 py-10 items-center w-full">
         <Text className="text-section font-serif text-ink">{title}</Text>
-        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">{body}</Text>
+        <Text className="text-note text-ink-3 mt-2 text-center">{body}</Text>
         {actionLabel && onAction && (
           <Pressable onPress={onAction} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
-            <Text className="text-white text-[13px] font-sans-bold">{actionLabel}</Text>
+            <Text className="text-white text-body font-sans-bold">{actionLabel}</Text>
           </Pressable>
         )}
       </View>

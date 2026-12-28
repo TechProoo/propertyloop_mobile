@@ -101,8 +101,7 @@ export default function SavedScreen() {
           <Appear>
             <View className="px-4">
               <Text
-                className="font-serif text-white"
-                style={{ fontSize: 32, lineHeight: 38, letterSpacing: -0.7 }}
+                className="text-hero font-serif text-white"
               >
                 Homes you{" "}
                 <Text className="font-serif-italic" style={{ color: LIME }}>
@@ -110,7 +109,7 @@ export default function SavedScreen() {
                 </Text>
               </Text>
               <View className="mt-1 flex-row items-center gap-4">
-              <Text className="flex-1 text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+              <Text className="flex-1 text-body font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
                 {count > 0
                   ? `${count} saved home${count === 1 ? "" : "s"}`
                   : "Swipe right on Home and they land here."}
@@ -123,7 +122,7 @@ export default function SavedScreen() {
                 accessibilityLabel="Saved searches"
               >
                 <Ionicons name="bookmarks-outline" size={15} color={LIME} />
-                <Text className="text-[13px] font-sans-bold text-white">Searches</Text>
+                <Text className="text-body font-sans-bold text-white">Searches</Text>
               </Pressable>
               </View>
             </View>
@@ -194,7 +193,7 @@ function GuestShortlist({ homes }: { homes: SavedHome[] }) {
     <View>
       <View className="mx-4 mt-4 rounded-[26px] p-4" style={{ backgroundColor: "#e3efe7" }}>
         <Text className="text-section font-serif text-ink">Keep these homes</Text>
-        <Text className="mt-1 text-[13px] leading-[18px] text-ink-2">
+        <Text className="mt-1 text-body text-ink-2">
           They’re saved on this phone only. Sign in and we’ll move them to your account.
         </Text>
         <View className="mt-4 flex-row gap-2">
@@ -204,7 +203,7 @@ function GuestShortlist({ homes }: { homes: SavedHome[] }) {
             style={{ backgroundColor: "#0b1d13" }}
             accessibilityRole="button"
           >
-            <Text className="text-[13px] font-sans-bold text-white">
+            <Text className="text-body font-sans-bold text-white">
               Sign in
             </Text>
           </PressableScale>
@@ -213,7 +212,7 @@ function GuestShortlist({ homes }: { homes: SavedHome[] }) {
             className="flex-1 items-center rounded-full bg-white py-4"
             accessibilityRole="button"
           >
-            <Text className="text-[14px] font-sans-semibold text-ink">Create account</Text>
+            <Text className="text-body font-sans-semibold text-ink">Create account</Text>
           </PressableScale>
         </View>
       </View>
@@ -271,14 +270,14 @@ function EmptyBlock({
       <Text className="text-section font-serif text-ink mt-4 text-center">
         {title}
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+      <Text className="text-note text-ink-3 mt-2 text-center">
         {body}
       </Text>
       <PressableScale
         onPress={onAction}
         className="mt-6 px-6 py-4 rounded-full bg-stage"
       >
-        <Text className="text-white text-[14px] font-sans-bold">{actionLabel}</Text>
+        <Text className="text-white text-body font-sans-bold">{actionLabel}</Text>
       </PressableScale>
     </View>
     </Appear>

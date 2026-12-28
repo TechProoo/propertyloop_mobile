@@ -94,7 +94,7 @@ export const LiveField = forwardRef<TextInput, Props>(function LiveField(
     color: interpolateColor(focus.value, [0, 1], ["#6b726c", PRIMARY]),
     transform: [
       { translateY: interpolate(lift.value, [0, 1], [0, -11]) },
-      { scale: interpolate(lift.value, [0, 1], [1, 0.78]) },
+      { scale: interpolate(lift.value, [0, 1], [1, 0.75]) },
     ],
   }));
 
@@ -141,7 +141,7 @@ export const LiveField = forwardRef<TextInput, Props>(function LiveField(
             {
               position: "absolute",
               left: 0,
-              fontSize: 15.5,
+              fontSize: 16,
               fontFamily: "Inter_600SemiBold",
               transformOrigin: "left center",
             },
@@ -166,8 +166,8 @@ export const LiveField = forwardRef<TextInput, Props>(function LiveField(
             setFocused(false);
             onBlur?.(e);
           }}
-          className="font-sans-medium text-ink"
-          style={{ flex: 1, paddingTop: 24, paddingBottom: 0, fontSize: 16, outline: "none" } as object}
+          className="text-field font-sans-medium text-ink"
+          style={{ flex: 1, paddingTop: 24, paddingBottom: 0, outline: "none" } as object}
         />
       </View>
 

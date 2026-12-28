@@ -254,7 +254,7 @@ export default function FeedComposeScreen() {
           {posting ? (
             <ActivityIndicator color={LIME_INK} size="small" />
           ) : (
-            <Text className="text-[14px] font-sans-bold" style={{ color: LIME_INK }}>
+            <Text className="text-body font-sans-bold" style={{ color: LIME_INK }}>
               Post
             </Text>
           )}
@@ -294,7 +294,7 @@ export default function FeedComposeScreen() {
                     }}
                   >
                     <Text
-                      className="text-[14px] font-sans-bold"
+                      className="text-body font-sans-bold"
                       style={{ color: active ? "#ffffff" : "#4d524f" }}
                     >
                       {t}
@@ -314,7 +314,7 @@ export default function FeedComposeScreen() {
                 size={44}
               />
               <View>
-                <Text className="text-ink text-[15px] font-sans-semibold">
+                <Text className="text-ink text-row font-sans-semibold">
                   {user?.name ?? "You"}
                 </Text>
                 {!!user?.role && (
@@ -333,7 +333,7 @@ export default function FeedComposeScreen() {
               multiline
               maxLength={4000}
               textAlignVertical="top"
-              className="text-ink text-[16px] leading-6 min-h-[120px]"
+              className="text-ink text-field leading-6 min-h-[120px]"
             />
 
             {(type === "Photos" || type === "Project") && (
@@ -377,7 +377,7 @@ export default function FeedComposeScreen() {
                     </Pressable>
                   )}
                 </View>
-                <Text className="text-ink-3 text-xs mt-2">
+                <Text className="text-ink-3 text-note mt-2">
                   Up to {MAX_IMAGES} photos.
                 </Text>
               </View>
@@ -391,7 +391,7 @@ export default function FeedComposeScreen() {
                     style={{ height: 184, backgroundColor: "#16321f" }}
                   >
                     <Ionicons name="videocam" size={32} color="#ffffff" />
-                    <Text className="text-white text-[13px] mt-2">
+                    <Text className="text-white text-body mt-2">
                       Video ready
                     </Text>
                     <Pressable
@@ -415,12 +415,12 @@ export default function FeedComposeScreen() {
                     }}
                   >
                     <Ionicons name="videocam-outline" size={28} color={INK_3} />
-                    <Text className="text-ink-2 text-[14px] font-sans-semibold mt-2">
+                    <Text className="text-ink-2 text-body font-sans-semibold mt-2">
                       Choose a video
                     </Text>
                   </Pressable>
                 )}
-                <Text className="text-ink-3 text-xs mt-2">
+                <Text className="text-ink-3 text-note mt-2">
                   One clip, 50MB max. It uploads when you post.
                 </Text>
               </View>
@@ -486,7 +486,7 @@ export default function FeedComposeScreen() {
 
             {type === "Poll" && (
               <View className="mt-4 gap-2">
-                <Text className="text-ink-2 text-xs font-sans-semibold">
+                <Text className="text-ink-2 text-note font-sans-semibold">
                   Options · 2 to 6
                 </Text>
                 {pollOptions.map((opt, i) => (
@@ -500,7 +500,7 @@ export default function FeedComposeScreen() {
                       }
                       placeholder={`Option ${i + 1}`}
                       placeholderTextColor="#6b726b"
-                      className="flex-1 rounded-xl px-4 py-2 text-ink text-sm"
+                      className="flex-1 rounded-xl px-4 py-2 text-ink text-field"
                       style={{ borderWidth: 1, borderColor: LINE }}
                     />
                     {pollOptions.length > 2 && (
@@ -524,14 +524,14 @@ export default function FeedComposeScreen() {
                   >
                     <Ionicons name="add" size={16} color={PRIMARY} />
                     <Text
-                      className="text-[13px] font-sans-bold"
+                      className="text-body font-sans-bold"
                       style={{ color: PRIMARY }}
                     >
                       Add option
                     </Text>
                   </Pressable>
                 )}
-                <Text className="text-ink-3 text-xs mt-1">
+                <Text className="text-ink-3 text-note mt-1">
                   Polls run for 3 days.
                 </Text>
               </View>
@@ -539,11 +539,11 @@ export default function FeedComposeScreen() {
 
             {type === "Listing" && (
               <View className="mt-4">
-                <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
+                <Text className="text-ink-2 text-note font-sans-semibold mb-2">
                   Attach one of your listings
                 </Text>
                 {myListings.length === 0 ? (
-                  <Text className="text-ink-3 text-[13px]">
+                  <Text className="text-ink-3 text-note">
                     You have no listings to attach yet.
                   </Text>
                 ) : (
@@ -568,13 +568,13 @@ export default function FeedComposeScreen() {
                           <View className="flex-1">
                             <Text
                               numberOfLines={1}
-                              className="text-ink text-[15px] font-sans-semibold"
+                              className="text-ink text-row font-sans-semibold"
                             >
                               {l.title}
                             </Text>
                             <Text
                               numberOfLines={1}
-                              className="text-ink-3 text-[12px] mt-1"
+                              className="text-ink-3 text-note mt-1"
                             >
                               {l.priceLabel}
                             </Text>
@@ -605,13 +605,13 @@ function Field({
 }: React.ComponentProps<typeof TextInput> & { label: string }) {
   return (
     <View>
-      <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
+      <Text className="text-ink-2 text-note font-sans-semibold mb-2">
         {label}
       </Text>
       <TextInput
         {...inputProps}
         placeholderTextColor="#6b726b"
-        className="rounded-xl px-4 py-2 text-ink text-sm"
+        className="rounded-xl px-4 py-2 text-ink text-field"
         style={{ borderWidth: 1, borderColor: LINE }}
       />
     </View>

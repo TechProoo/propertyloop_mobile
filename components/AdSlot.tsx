@@ -107,7 +107,7 @@ function SponsoredChip({ dark = false }: { dark?: boolean }) {
       style={{ backgroundColor: dark ? "rgba(8,16,11,0.6)" : "rgba(255,255,255,0.18)" }}
     >
       <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: MINT, marginRight: 4 }} />
-      <Text className="text-[11px] font-sans-semibold text-white">
+      <Text className="text-note font-sans-semibold text-white">
         Sponsored
       </Text>
     </View>
@@ -159,14 +159,14 @@ export function AdSlot({
           </View>
         </View>
         <View className="px-4 py-2">
-          <Text className="text-[11px] font-sans-semibold" style={{ color: INK_3 }} numberOfLines={1}>
+          <Text className="text-note font-sans-semibold" style={{ color: INK_3 }} numberOfLines={1}>
             {ad.brandName}
           </Text>
-          <Text className="text-[13px] font-sans-semibold mt-1" style={{ color: INK }} numberOfLines={2}>
+          <Text className="text-body font-sans-semibold mt-1" style={{ color: INK }} numberOfLines={2}>
             {ad.headline}
           </Text>
           <View className="flex-row items-center mt-2">
-            <Text className="text-[12px] font-sans-semibold text-primary mr-1">{ad.ctaLabel}</Text>
+            <Text className="text-note font-sans-semibold text-primary mr-1">{ad.ctaLabel}</Text>
             <Ionicons name="arrow-forward" size={11} color="#1f6f43" />
           </View>
         </View>
@@ -214,18 +214,18 @@ function BannerCreative({ ad }: { ad: PublicAd }) {
       <View className="absolute left-4 right-4 top-0 bottom-0 justify-center">
         <SponsoredChip />
         <Text
-          className="text-[11px] font-sans-semibold mt-2"
+          className="text-note font-sans-semibold mt-2"
           style={{ color: "rgba(255,255,255,0.75)" }}
           numberOfLines={1}
         >
           {ad.brandName}
         </Text>
-        <Text className="text-[15px] font-sans-bold text-white mt-1" numberOfLines={2}>
+        <Text className="text-row font-sans-bold text-white mt-1" numberOfLines={2}>
           {ad.headline}
         </Text>
         <View className="flex-row mt-2">
           <View className="bg-white rounded-full px-4 py-2 flex-row items-center">
-            <Text className="text-[11px] font-sans-semibold mr-1" style={{ color: INK }}>
+            <Text className="text-note font-sans-semibold mr-1" style={{ color: INK }}>
               {ad.ctaLabel}
             </Text>
             <Ionicons name="arrow-forward" size={12} color={INK} />

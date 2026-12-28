@@ -273,17 +273,17 @@ export default function VendorProfileScreen() {
               <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={60} tone="primary" />
               <View className="flex-1">
                 <View className="flex-row items-center gap-2">
-                  <Text className="text-[16px] font-sans-semibold text-ink">{user?.name ?? "Vendor"}</Text>
+                  <Text className="text-row font-sans-semibold text-ink">{user?.name ?? "Vendor"}</Text>
                   {stats?.profile.verified && (
                     <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                   )}
                 </View>
-                <Text className="text-[12px] text-ink-3 mt-1">
+                <Text className="text-note text-ink-3 mt-1">
                   {category} · Service Loop vendor
                 </Text>
                 {!!me?.id && (
                   <Pressable onPress={() => router.push(`/vendor/${me.id}` as Href)} hitSlop={6}>
-                    <Text className="text-[12px] font-sans-semibold text-primary mt-1">
+                    <Text className="text-note font-sans-semibold text-primary mt-1">
                       View public profile →
                     </Text>
                   </Pressable>
@@ -314,11 +314,11 @@ export default function VendorProfileScreen() {
                 >
                   <View className="flex-row items-center gap-1">
                     {s.star && <Ionicons name="star" size={12} color="#b9842c" />}
-                    <Text className="font-sans-bold text-ink" style={{ fontSize: 17 }}>
+                    <Text className="text-ask font-sans-bold text-ink">
                       {s.n}
                     </Text>
                   </View>
-                  <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">
+                  <Text className="text-note font-sans-medium text-ink-3 mt-1">
                     {s.l}
                   </Text>
                 </View>
@@ -357,13 +357,13 @@ export default function VendorProfileScreen() {
                     </View>
                     <View className="flex-1">
                       <Text
-                        className="text-[15px] font-sans-semibold"
+                        className="text-row font-sans-semibold"
                         style={{ color: r.destructive ? (ROW_TINTS[r.id]?.fg ?? DESTRUCTIVE) : "#1a2120" }}
                       >
                         {r.title}
                       </Text>
                       {!!r.detail && !r.badge && (
-                        <Text className="text-[12px] text-ink-3 mt-1 leading-4">
+                        <Text className="text-note text-ink-3 mt-1">
                           {r.detail}
                         </Text>
                       )}
@@ -375,7 +375,7 @@ export default function VendorProfileScreen() {
                       >
                         <Ionicons name="shield-checkmark" size={10} color={PRIMARY_INK} />
                         <Text
-                          className="text-[11px] font-sans-semibold"
+                          className="text-note font-sans-semibold"
                           style={{ color: PRIMARY_INK }}
                         >
                           {r.detail}
@@ -391,7 +391,7 @@ export default function VendorProfileScreen() {
             </View>
           ))}
 
-          <Text className="text-center text-[11px] text-ink-3 mt-6">
+          <Text className="text-center text-note text-ink-3 mt-6">
             propertyloop for vendors · v0.1.0
           </Text>
         </TabScrollView>

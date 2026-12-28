@@ -207,12 +207,12 @@ export default function SearchResultsScreen() {
               onChangeText={setQuery}
               onSubmitEditing={() => setSearch(query.trim())}
               autoFocus={params.focus === "1"}
-              placeholder="Area, estate or property"
+              placeholder="Area or estate"
               placeholderTextColor={INK_3}
               returnKeyType="search"
               autoCapitalize="none"
               autoCorrect={false}
-              className="flex-1 text-[14px] font-sans-semibold text-ink"
+              className="flex-1 text-field font-sans-semibold text-ink"
               style={{ paddingVertical: 0 }}
               accessibilityLabel="Search properties"
             />
@@ -257,7 +257,7 @@ export default function SearchResultsScreen() {
                   borderColor: STAGE,
                 }}
               >
-                <Text className="text-white font-sans-bold" style={{ fontSize: 9 }}>
+                <Text className="text-micro text-white font-sans-bold">
                   {applied.length}
                 </Text>
               </View>
@@ -300,7 +300,7 @@ export default function SearchResultsScreen() {
         >
           <Ionicons name="location" size={13} color={LIME} />
           <Text
-            className="text-[12px] font-sans-semibold"
+            className="text-note font-sans-semibold"
             style={{ color: "#ffffff" }}
             numberOfLines={1}
           >
@@ -321,7 +321,7 @@ export default function SearchResultsScreen() {
             accessibilityRole="button"
             accessibilityLabel={`Remove filter: ${c.label}`}
           >
-            <Text className="text-[12px] font-sans-semibold" style={{ color: PRIMARY_INK }}>
+            <Text className="text-note font-sans-semibold" style={{ color: PRIMARY_INK }}>
               {c.label}
             </Text>
             <Ionicons name="close" size={13} color={PRIMARY} />
@@ -336,7 +336,7 @@ export default function SearchResultsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Clear all filters"
           >
-            <Text className="text-[12px] font-sans-semibold" style={{ color: LIME }}>Clear all</Text>
+            <Text className="text-note font-sans-semibold" style={{ color: LIME }}>Clear all</Text>
           </Pressable>
         )}
       </ScrollView>
@@ -348,11 +348,11 @@ export default function SearchResultsScreen() {
         style={{ zIndex: 20 }}
       >
         <View className="flex-1">
-          <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+          <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>
             {loading ? "Searching…" : `${total.toLocaleString()} ${total === 1 ? "home" : "homes"}`}
           </Text>
           {!!context && (
-            <Text className="text-[12px] font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
+            <Text className="text-note font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
               {context}
             </Text>
           )}
@@ -372,7 +372,7 @@ export default function SearchResultsScreen() {
             accessibilityLabel={`Sort, currently ${sortOption.label}`}
             accessibilityState={{ expanded: sortOpen }}
           >
-            <Text className="text-[12px] font-sans-semibold text-ink-2">{sortOption.short}</Text>
+            <Text className="text-note font-sans-semibold text-ink-2">{sortOption.short}</Text>
             <Ionicons name={sortOpen ? "chevron-up" : "chevron-down"} size={12} color={INK_2} />
           </Pressable>
 
@@ -408,7 +408,7 @@ export default function SearchResultsScreen() {
                   >
                     <Ionicons name={o.icon} size={16} color={active ? PRIMARY : INK_2} />
                     <Text
-                      className="flex-1 text-[13px] font-sans-semibold"
+                      className="flex-1 text-body font-sans-semibold"
                       style={{ color: active ? PRIMARY : INK }}
                     >
                       {o.label}
@@ -487,7 +487,7 @@ export default function SearchResultsScreen() {
             loadingMore ? (
               <BouncyLoader color={PRIMARY} style={{ marginTop: 4 }} />
             ) : !hasMore ? (
-              <Text className="text-center text-[12px] text-ink-3 font-sans-medium pt-1">
+              <Text className="text-center text-note text-ink-3 font-sans-medium pt-1">
                 That’s all {total} home{total === 1 ? "" : "s"}
               </Text>
             ) : null
@@ -527,7 +527,7 @@ function Empty({
       <Text className="text-section font-serif text-ink mt-4 text-center">
         {title}
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+      <Text className="text-note text-ink-3 mt-2 text-center">
         {body}
       </Text>
       {actionLabel && onAction && (
@@ -535,7 +535,7 @@ function Empty({
           onPress={onAction}
           className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
-          <Text className="text-white text-[13px] font-sans-bold">
+          <Text className="text-white text-body font-sans-bold">
             {actionLabel}
           </Text>
         </Pressable>

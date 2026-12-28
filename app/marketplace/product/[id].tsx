@@ -177,7 +177,7 @@ export default function ProductDetailScreen() {
             }
             className="flex-row items-center gap-2 self-start"
           >
-            <Text className="text-primary text-[13px] font-sans-semibold">
+            <Text className="text-primary text-body font-sans-semibold">
               {product.storeName}
             </Text>
             {product.store.verified && (
@@ -186,16 +186,16 @@ export default function ProductDetailScreen() {
             <Ionicons name="chevron-forward" size={12} color={PRIMARY} />
           </Pressable>
 
-          <Text className="font-serif text-ink text-[24px] mt-2 leading-[30px]">
+          <Text className="font-serif text-ink text-title mt-2">
             {product.name}
           </Text>
 
           <View className="flex-row items-center gap-2 mt-2">
-            <Text className="text-primary-ink text-[22px] font-sans-bold">
+            <Text className="text-primary-ink text-section font-sans-bold">
               {naira(product.priceNaira)}
             </Text>
             {onSale && (
-              <Text className="text-ink-3 text-[15px] line-through">
+              <Text className="text-ink-3 text-row line-through">
                 {naira(product.compareAtNaira!)}
               </Text>
             )}
@@ -204,7 +204,7 @@ export default function ProductDetailScreen() {
           {product.rating > 0 && (
             <View className="flex-row items-center gap-1 mt-2">
               <Ionicons name="star" size={14} color={ACCENT} />
-              <Text className="text-ink-2 text-[13px] font-sans-medium">
+              <Text className="text-ink-2 text-body font-sans-medium">
                 {product.rating.toFixed(1)} · {product.reviews} reviews
               </Text>
             </View>
@@ -231,7 +231,7 @@ export default function ProductDetailScreen() {
                       }`}
                     >
                       <Text
-                        className={`text-[13px] font-sans-medium ${
+                        className={`text-body font-sans-medium ${
                           active ? "text-white" : "text-ink-2"
                         }`}
                       >
@@ -251,7 +251,7 @@ export default function ProductDetailScreen() {
               <Pressable onPress={() => setQty((q) => Math.max(1, q - 1))} hitSlop={8}>
                 <Ionicons name="remove" size={18} color="#1a2120" />
               </Pressable>
-              <Text className="text-ink text-[15px] font-sans-semibold w-6 text-center">
+              <Text className="text-ink text-row font-sans-semibold w-6 text-center">
                 {qty}
               </Text>
               <Pressable onPress={() => setQty((q) => Math.min(99, q + 1))} hitSlop={8}>
@@ -266,7 +266,7 @@ export default function ProductDetailScreen() {
               <Text className="text-section font-serif text-ink mb-2">
                 Description
               </Text>
-              <Text className="text-ink-2 text-[14px] leading-[21px]">
+              <Text className="text-ink-2 text-body">
                 {product.description}
               </Text>
             </View>
@@ -286,8 +286,8 @@ export default function ProductDetailScreen() {
                       i > 0 ? "border-t border-line" : ""
                     }`}
                   >
-                    <Text className="text-ink-3 text-[13px]">{s.label}</Text>
-                    <Text className="text-ink text-[13px] font-sans-medium">
+                    <Text className="text-ink-3 text-note">{s.label}</Text>
+                    <Text className="text-ink text-body font-sans-medium">
                       {s.value}
                     </Text>
                   </View>
@@ -327,13 +327,13 @@ export default function ProductDetailScreen() {
               className="rounded-full bg-primary py-4 flex-row items-center justify-center gap-2"
             >
               <Ionicons name="cart" size={18} color="#ffffff" />
-              <Text className="text-white font-sans-bold text-[15px]">
+              <Text className="text-white font-sans-bold text-row">
                 Add to cart · {naira(product.priceNaira * qty)}
               </Text>
             </PressableScale>
           ) : (
             <View className="rounded-full bg-cream-2 py-4 items-center">
-              <Text className="text-ink-3 font-sans-medium text-[15px]">
+              <Text className="text-ink-3 font-sans-medium text-row">
                 Sold out
               </Text>
             </View>

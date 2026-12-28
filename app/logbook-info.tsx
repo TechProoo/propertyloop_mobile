@@ -111,16 +111,15 @@ export default function LogbookInfoScreen() {
               <View className="flex-1">
                 <View className="flex-row items-baseline gap-2">
                   <Text
-                    className="font-sans-bold text-primary"
-                    style={{ fontSize: 17 }}
+                    className="text-ask font-sans-bold text-primary"
                   >
                     {s.n}
                   </Text>
-                  <Text className="text-[15px] font-sans-semibold text-ink">
+                  <Text className="text-row font-sans-semibold text-ink">
                     {s.title}
                   </Text>
                 </View>
-                <Text className="text-[13px] text-ink-2 mt-1 leading-5">
+                <Text className="text-body text-ink-2 mt-1">
                   {s.detail}
                 </Text>
               </View>
@@ -144,7 +143,7 @@ export default function LogbookInfoScreen() {
                 backgroundColor: PRIMARY,
               }}
             />
-            <Text className="flex-1 text-[13px] text-ink-3">
+            <Text className="flex-1 text-note text-ink-3">
               <Text className="font-sans-bold text-ink">Verified </Text>—
               from a job paid through PropertyLoop, receipt attached
             </Text>
@@ -160,7 +159,7 @@ export default function LogbookInfoScreen() {
                 borderColor: "#cfd5ca",
               }}
             />
-            <Text className="flex-1 text-[13px] text-ink-3">
+            <Text className="flex-1 text-note text-ink-3">
               <Text className="font-sans-bold text-ink">Self-reported </Text>—
               logged by the owner, unverified
             </Text>
@@ -182,7 +181,7 @@ export default function LogbookInfoScreen() {
           {opening ? (
             <BouncyLoader color="#ffffff" />
           ) : (
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               View a sample logbook
             </Text>
           )}

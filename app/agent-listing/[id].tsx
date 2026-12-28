@@ -121,7 +121,7 @@ export default function AgentListingDetailScreen() {
           onPress={() => router.back()}
           className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
-          <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+          <Text className="text-white text-body font-sans-bold">Go back</Text>
         </Pressable>
       </View>
 </Stage>
@@ -152,7 +152,7 @@ export default function AgentListingDetailScreen() {
           />
           <View className="absolute top-4 left-4 px-2 py-1 rounded-full" style={{ backgroundColor: meta.bg }}>
             <Text
-              className="text-[11px] font-sans-semibold"
+              className="text-note font-sans-semibold"
               style={{ color: meta.fg }}
             >
               {meta.label}
@@ -162,20 +162,19 @@ export default function AgentListingDetailScreen() {
 
         <View className="px-4 pt-4">
           <Text
-            className="font-sans-bold text-ink"
-            style={{ fontSize: 32, lineHeight: 40, letterSpacing: -1.2 }}
+            className="text-hero font-sans-bold text-ink"
             numberOfLines={1}
             adjustsFontSizeToFit
           >
             {listing.priceLabel}
-            <Text className="font-sans-medium text-ink-2" style={{ fontSize: 15, letterSpacing: 0 }}>
+            <Text className="text-row font-sans-medium text-ink-2" style={{ letterSpacing: 0 }}>
               {listing.period ?? ""}
             </Text>
           </Text>
-          <Text className="mt-1 text-[17px] font-sans-semibold text-ink" style={{ lineHeight: 23, letterSpacing: -0.3 }}>
+          <Text className="mt-1 text-ask font-sans-semibold text-ink" style={{ lineHeight: 23, letterSpacing: -0.3 }}>
             {listing.title}
           </Text>
-          <Text className="mt-1 text-[13px] text-ink-3" numberOfLines={1}>
+          <Text className="mt-1 text-note text-ink-3" numberOfLines={1}>
             {listing.location}
           </Text>
 
@@ -196,8 +195,8 @@ export default function AgentListingDetailScreen() {
               <Ionicons name="create-outline" size={17} color={PRIMARY} />
             </View>
             <View className="flex-1">
-              <Text className="text-[15px] font-sans-semibold text-ink">Edit details</Text>
-              <Text className="text-[12px] text-ink-3 mt-1">
+              <Text className="text-row font-sans-semibold text-ink">Edit details</Text>
+              <Text className="text-note text-ink-3 mt-1">
                 Price, photos, description, amenities
               </Text>
             </View>
@@ -257,14 +256,14 @@ export default function AgentListingDetailScreen() {
               )}
               {listing.status === "PENDING_REVIEW" && (
                 <View className="bg-tile rounded-2xl px-4 py-4">
-                  <Text className="text-[13px] text-ink-2">
+                  <Text className="text-body text-ink-2">
                     This listing is awaiting review. You&apos;ll be notified once it goes live.
                   </Text>
                 </View>
               )}
               {isClosed && (
                 <View className="bg-tile rounded-2xl px-4 py-4">
-                  <Text className="text-[13px] text-ink-2">
+                  <Text className="text-body text-ink-2">
                     This listing is {meta.label.toLowerCase()}.
                   </Text>
                 </View>
@@ -285,7 +284,7 @@ export default function AgentListingDetailScreen() {
           className="bg-primary rounded-full items-center active:opacity-80"
           style={{ paddingVertical: 16 }}
         >
-          <Text className="text-white font-sans-bold text-[15px]">
+          <Text className="text-white font-sans-bold text-row">
             See leads on this listing
           </Text>
         </Pressable>
@@ -303,12 +302,12 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
       <Text
         numberOfLines={1}
         adjustsFontSizeToFit
-        className="font-sans-bold"
-        style={{ fontSize: 17, letterSpacing: -0.3, color: tone === "primary" ? PRIMARY_INK : INK }}
+        className="text-ask font-sans-bold"
+        style={{ color: tone === "primary" ? PRIMARY_INK : INK }}
       >
         {n}
       </Text>
-      <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">
+      <Text className="text-note font-sans-medium text-ink-3 mt-1">
         {l}
       </Text>
     </View>
@@ -340,7 +339,7 @@ function LifecycleBtn({
       }}
     >
       <Ionicons name={icon} size={17} color={fg} />
-      <Text className="text-[15px] font-sans-semibold" style={{ color: fg }}>
+      <Text className="text-row font-sans-semibold" style={{ color: fg }}>
         {label}
       </Text>
     </Pressable>

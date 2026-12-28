@@ -94,7 +94,7 @@ export default function HelpScreen() {
           className="mt-4 bg-tile rounded-full px-4 py-4 flex-row items-center gap-2"
         >
           <Ionicons name="search" size={16} color={INK_2} />
-          <Text className="flex-1 text-[14px] text-ink-3 font-sans-medium">
+          <Text className="flex-1 text-body text-ink-3 font-sans-medium">
             Search help articles…
           </Text>
         </View>
@@ -115,7 +115,7 @@ export default function HelpScreen() {
               }}
             >
               <Ionicons name={t.icon} size={20} color={PRIMARY} />
-              <Text className="text-[14px] font-sans-semibold text-ink">
+              <Text className="text-body font-sans-semibold text-ink">
                 {t.label}
               </Text>
             </Pressable>
@@ -143,7 +143,7 @@ export default function HelpScreen() {
                   onPress={() => setOpenId(open ? null : f.q)}
                   className="flex-row items-center gap-2 px-4 py-4 active:opacity-90"
                 >
-                  <Text className="flex-1 text-[15px] font-sans-semibold text-ink">
+                  <Text className="flex-1 text-row font-sans-semibold text-ink">
                     {f.q}
                   </Text>
                   <Ionicons
@@ -153,7 +153,7 @@ export default function HelpScreen() {
                   />
                 </Pressable>
                 {open && (
-                  <Text className="text-[13px] text-ink-2 px-4 pb-4 leading-5">
+                  <Text className="text-body text-ink-2 px-4 pb-4">
                     {f.a}
                   </Text>
                 )}
@@ -220,8 +220,8 @@ function ContactRow({
         <Ionicons name={icon} size={18} color={PRIMARY_INK} />
       </View>
       <View className="flex-1">
-        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-[12px] text-ink-3 mt-1">{detail}</Text>
+        <Text className="text-row font-sans-semibold text-ink">{title}</Text>
+        <Text className="text-note text-ink-3 mt-1">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={14} color={INK_3} />
     </Pressable>

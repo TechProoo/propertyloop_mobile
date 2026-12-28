@@ -1,24 +1,19 @@
 import { useEffect, useState } from "react";
-import {
-  FlatList,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  Pressable,
-  ScrollView,
-  Share,
-  Text,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { Pressable, Share, Text, View } from "react-native";
+import { useSharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import listingsService from "@/api/services/listings";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
+import { RevealScrollView } from "@/components/anim";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { LIME, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { PhotoViewer } from "@/components/PhotoViewer";
+import { PhotoHero } from "@/components/property/PhotoHero";
 import { StayPicker } from "@/components/property/StayPicker";
 import {
   nearestFree,
@@ -27,11 +22,13 @@ import {
   type TakenStay,
 } from "@/lib/stay";
 import shortletsService from "@/api/services/shortlets";
+import bookmarksService from "@/api/services/bookmarks";
+import { hydrateOne, saveHome, unsaveHome, useIsSaved } from "@/lib/favourites";
+import { tapLight } from "@/lib/haptics";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const ACCENT = "#b9842c";
-const INK_2 = "#4d524f";
 const INK_3 = "#6b726b";
 const SHORTLET_PURPLE = "#3c2d5c";
 
@@ -91,14 +88,14 @@ export default function ShortletDetailScreen() {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           This shortlet isn’t available
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+        <Text className="text-note text-ink-3 mt-2 text-center">
           It may have been removed or is no longer active.
         </Text>
         <Pressable
           onPress={() => router.back()}
           className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
-          <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+          <Text className="text-white text-body font-sans-bold">Go back</Text>
         </Pressable>
       </View>
     );
@@ -109,8 +106,7 @@ export default function ShortletDetailScreen() {
 
 function ShortletDetail({ listing }: { listing: Listing }) {
   const insets = useSafeAreaInsets();
-  const { width: screenW } = useWindowDimensions();
-  const { requireAuth } = useAuth();
+  const { requireAuth, isAuthed, status } = useAuth();
   const [stay, setStay] = useState(() => startingStay());
   const [taken, setTaken] = useState<TakenStay[]>([]);
   const listingId = listing.id;
@@ -130,8 +126,22 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       active = false;
     };
   }, [listingId]);
-  const [saved, setSaved] = useState(false);
-  const [activePhoto, setActivePhoto] = useState(0);
+  const saved = useIsSaved(listing.id);
+  // The server knows what was saved on another phone or the website.
+  useEffect(() => {
+    if (status !== "authed" || !listingId) return;
+    let active = true;
+    bookmarksService
+      .checkProperty(listingId)
+      .then((res) => active && hydrateOne(listingId, !!res?.bookmarked))
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [listingId, status]);
+  const [viewer, setViewer] = useState<number | null>(null);
+  const offset = useSharedValue(0);
+  const heroH = useSharedValue(0);
 
   // `images` already includes the cover as its first element; dedupe so a
   // repeated cover doesn't create a phantom slide.
@@ -142,11 +152,10 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       ),
     ),
   );
-  const photoCount = gallery.length;
-
-  const onPhotoScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const i = Math.round(e.nativeEvent.contentOffset.x / screenW);
-    if (i !== activePhoto) setActivePhoto(i);
+  const toggleSaved = () => {
+    tapLight();
+    if (saved) unsaveHome(listing.id);
+    else if (!saveHome(listing, isAuthed)) requireAuth("keep saving homes");
   };
 
   const agent = listing.agent;
@@ -172,107 +181,46 @@ function ShortletDetail({ listing }: { listing: Listing }) {
   return (
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView
+      <StageStatusBar offset={offset} until={heroH} />
+      <RevealScrollView
+        offset={offset}
         contentContainerStyle={{ paddingBottom: 120 }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero */}
-        <View style={{ height: 360 }} className="relative">
-          <FlatList
-            data={gallery}
-            keyExtractor={(uri, i) => `${i}-${uri}`}
-            horizontal
-            pagingEnabled
-            showsHorizontalScrollIndicator={false}
-            onScroll={onPhotoScroll}
-            scrollEventThrottle={16}
-            scrollEnabled={photoCount > 1}
-            renderItem={({ item }) => (
-              <Image
-                source={item}
-                style={{ width: screenW, height: 360 }}
-                contentFit="cover"
-              />
-            )}
-          />
-          <View
-            pointerEvents="none"
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 144,
-              backgroundColor: "rgba(0,0,0,0.25)",
-            }}
-          />
-          <View
-            className="absolute left-4 right-4 flex-row items-center justify-between"
-            style={{ top: 56 }}
+        <View
+          onLayout={(e) => {
+            heroH.value = e.nativeEvent.layout.height;
+          }}
+        >
+          <PhotoHero
+            gallery={gallery}
+            offset={offset}
+            overlap={24}
+            onOpenPhoto={setViewer}
+            actions={[
+              { icon: "share-outline", label: "Share this home", onPress: handleShare },
+              {
+                icon: saved ? "heart" : "heart-outline",
+                label: saved ? "Remove from saved" : "Save this home",
+                onPress: toggleSaved,
+                selected: saved,
+              },
+            ]}
           >
-            <Pressable
-              onPress={() => router.back()}
-              className="w-10 h-10 rounded-full items-center justify-center"
-              style={{ backgroundColor: "rgba(0,0,0,0.35)" }}
-            >
-              <Ionicons name="chevron-back" size={20} color="#ffffff" />
-            </Pressable>
-            <View className="flex-row gap-2">
-              <Pressable
-                onPress={handleShare}
-                className="w-10 h-10 rounded-full items-center justify-center"
-                style={{ backgroundColor: "rgba(0,0,0,0.35)" }}
+            <Text className="text-title font-serif text-white" numberOfLines={2}>
+              {listing.title.trim()}
+            </Text>
+            <View className="mt-1 flex-row items-center gap-1">
+              <Ionicons name="location-outline" size={14} color={LIME} />
+              <Text
+                className="text-body font-sans-medium"
+                style={{ color: STAGE_TEXT_2, flexShrink: 1 }}
+                numberOfLines={1}
               >
-                <Ionicons name="share-outline" size={18} color="#ffffff" />
-              </Pressable>
-              <Pressable
-                onPress={() => setSaved((s) => !s)}
-                className="w-10 h-10 rounded-full items-center justify-center"
-                style={{ backgroundColor: "rgba(0,0,0,0.35)" }}
-              >
-                <Ionicons
-                  name={saved ? "heart" : "heart-outline"}
-                  size={18}
-                  color={saved ? "#ff5a5f" : "#ffffff"}
-                />
-              </Pressable>
-            </View>
-          </View>
-
-          {/* Photo counter */}
-          {photoCount > 1 && (
-            <View
-              className="absolute right-4 flex-row items-center gap-1 px-2 py-1 rounded-full"
-              style={{ bottom: 56, backgroundColor: "rgba(0,0,0,0.55)" }}
-            >
-              <Ionicons name="image" size={11} color="#ffffff" />
-              <Text className="text-[11px] font-sans-semibold text-white">
-                {activePhoto + 1} / {photoCount}
+                {listing.address || listing.location}
               </Text>
             </View>
-          )}
-
-          {/* Page indicator dots */}
-          {photoCount > 1 && photoCount <= 10 && (
-            <View
-              className="absolute left-0 right-0 flex-row items-center justify-center gap-2"
-              style={{ bottom: 58 }}
-              pointerEvents="none"
-            >
-              {gallery.map((_, i) => (
-                <View
-                  key={i}
-                  style={{
-                    width: i === activePhoto ? 18 : 6,
-                    height: 6,
-                    borderRadius: 3,
-                    backgroundColor:
-                      i === activePhoto ? "#a3e635" : "rgba(255,255,255,0.55)",
-                  }}
-                />
-              ))}
-            </View>
-          )}
+          </PhotoHero>
         </View>
 
         {/* Body */}
@@ -286,7 +234,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               className="px-2 py-1 rounded-full"
               style={{ backgroundColor: SHORTLET_PURPLE }}
             >
-              <Text className="text-[11px] font-sans-semibold text-white">
+              <Text className="text-note font-sans-semibold text-white">
                 Shortlet
               </Text>
             </View>
@@ -294,7 +242,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               <View className="bg-primary-soft px-2 py-1 rounded-full flex-row items-center gap-1">
                 <Ionicons name="shield-checkmark" size={10} color={PRIMARY} />
                 <Text
-                  className="text-[11px] font-sans-semibold"
+                  className="text-note font-sans-semibold"
                   style={{ color: PRIMARY_INK }}
                 >
                   Verified
@@ -304,24 +252,11 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             {listing.rating > 0 && (
               <View className="ml-auto flex-row items-center gap-1">
                 <Ionicons name="star" size={12} color={ACCENT} />
-                <Text className="text-[11px] font-sans-semibold text-ink">
+                <Text className="text-note font-sans-semibold text-ink">
                   {listing.rating}
                 </Text>
               </View>
             )}
-          </View>
-
-          <Text
-            className="font-sans-bold text-ink tracking-tight"
-            style={{ fontSize: 22, lineHeight: 26 }}
-          >
-            {listing.title}
-          </Text>
-          <View className="flex-row items-center gap-1 mt-2">
-            <Ionicons name="location-outline" size={14} color={INK_2} />
-            <Text className="text-[14px] font-sans-medium text-ink-2">
-              {listing.address}
-            </Text>
           </View>
 
           {/* Booking widget */}
@@ -330,12 +265,11 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           >
             <View className="flex-row items-baseline gap-2">
               <Text
-                className="font-sans-bold text-ink"
-                style={{ fontSize: 26, letterSpacing: -0.6 }}
+                className="text-title font-sans-bold text-ink"
               >
                 {listing.priceLabel}
               </Text>
-              <Text className="text-xs text-ink-3 font-sans-medium">
+              <Text className="text-note text-ink-3 font-sans-medium">
                 {listing.period ?? "/ night"}
               </Text>
             </View>
@@ -361,14 +295,14 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             />
             <View className="flex-1">
               <View className="flex-row items-center gap-2">
-                <Text className="text-[15px] font-sans-semibold text-ink">
+                <Text className="text-row font-sans-semibold text-ink">
                   {agent?.name ?? "PropertyLoop host"}
                 </Text>
                 {agent?.verified && (
                   <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                 )}
               </View>
-              <Text className="text-xs font-sans-medium text-ink-3 mt-1">
+              <Text className="text-note font-sans-medium text-ink-3 mt-1">
                 {hostBadge}
               </Text>
             </View>
@@ -393,7 +327,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
                   >
                     <Ionicons name="checkmark-circle-outline" size={18} color={PRIMARY} />
                     <Text
-                      className="text-[13px] font-sans-semibold text-ink flex-1"
+                      className="text-body font-sans-semibold text-ink flex-1"
                       numberOfLines={1}
                     >
                       {f}
@@ -404,7 +338,13 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             </>
           )}
         </View>
-      </ScrollView>
+      </RevealScrollView>
+      <PhotoViewer
+        visible={viewer !== null}
+        images={gallery}
+        initialIndex={viewer ?? 0}
+        onClose={() => setViewer(null)}
+      />
 
       {/* Sticky CTA */}
       <View
@@ -419,12 +359,11 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       >
         <View className="flex-row items-center gap-4">
           <View className="flex-1">
-            <Text className="text-[12px] font-sans-medium text-ink-3">
+            <Text className="text-note font-sans-medium text-ink-3">
               For {nightsLabel(stay.nights)}
             </Text>
             <Text
-              className="font-sans-bold text-ink"
-              style={{ fontSize: 21, letterSpacing: -0.4, lineHeight: 24 }}
+              className="text-section font-sans-bold text-ink"
             >
               {naira(total)}
             </Text>
@@ -445,7 +384,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             className="bg-primary rounded-full active:opacity-80"
             style={{ paddingHorizontal: 24, paddingVertical: 16 }}
           >
-            <Text className="text-[14px] font-sans-bold text-white">
+            <Text className="text-body font-sans-bold text-white">
               Reserve
             </Text>
           </Pressable>

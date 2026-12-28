@@ -186,7 +186,7 @@ export default function RescheduleViewingScreen() {
             Day
           </Text>
           {loading && (
-            <Text className="text-[11px] font-sans-medium text-ink-3">
+            <Text className="text-note font-sans-medium text-ink-3">
               Checking your calendar…
             </Text>
           )}
@@ -219,20 +219,20 @@ export default function RescheduleViewingScreen() {
                 }}
               >
                 <Text
-                  className="text-[11px] font-sans-semibold"
+                  className="text-note font-sans-semibold"
                   style={{ color: on ? "rgba(255,255,255,0.7)" : INK_3 }}
                 >
                   {WEEKDAYS[d.getDay()]}
                 </Text>
                 <Text
-                  className="font-sans-bold mt-1"
-                  style={{ fontSize: 21, color: on ? "#ffffff" : INK, letterSpacing: -0.3 }}
+                  className="text-section font-sans-bold mt-1"
+                  style={{ color: on ? "#ffffff" : INK }}
                 >
                   {d.getDate()}
                 </Text>
                 {tag && !on && (
                   <Text
-                    className="text-[9px] font-sans-semibold mt-1"
+                    className="text-micro font-sans-semibold mt-1"
                     style={{ color: full ? INK_3 : PRIMARY }}
                   >
                     {tag}
@@ -248,7 +248,7 @@ export default function RescheduleViewingScreen() {
           Time
         </Text>
         {availableCountFor(selectedDay) === 0 ? (
-          <Text className="text-[13px] text-ink-3">
+          <Text className="text-note text-ink-3">
             No open times on {selectedLabel}. Try another day.
           </Text>
         ) : (
@@ -269,7 +269,7 @@ export default function RescheduleViewingScreen() {
                   }}
                 >
                   <Text
-                    className="text-[13px] font-sans-bold"
+                    className="text-body font-sans-bold"
                     style={{ color: on ? "#ffffff" : s.off ? INK_3 : INK_2 }}
                   >
                     {s.t}
@@ -291,7 +291,7 @@ export default function RescheduleViewingScreen() {
           textAlignVertical="top"
           placeholder='"Apologies for the change — heavier traffic that afternoon than expected."'
           placeholderTextColor={INK_3}
-          className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
+          className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
           style={{ minHeight: 80 }}
         />
       </StageScroll>
@@ -312,7 +312,7 @@ export default function RescheduleViewingScreen() {
           className="bg-primary rounded-full items-center active:opacity-80"
           style={{ paddingVertical: 16, opacity: saving || !slot ? 0.6 : 1 }}
         >
-          <Text className="text-white font-sans-bold text-[15px]">
+          <Text className="text-white font-sans-bold text-row">
             {saving
               ? "Sending…"
               : slot

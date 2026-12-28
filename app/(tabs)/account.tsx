@@ -336,19 +336,14 @@ export default function AccountScreen() {
               />
               <View className="flex-1">
                 <Text
-                  className="text-[13px] font-sans-medium"
+                  className="text-body font-sans-medium"
                   style={{ color: STAGE_TEXT_2 }}
                 >
                   Hi, {firstName}
                 </Text>
                 <Text
-                  className="font-serif mt-1"
-                  style={{
-                    fontSize: 28,
-                    color: "#ffffff",
-                    letterSpacing: -0.5,
-                    lineHeight: 34,
-                  }}
+                  className="text-title font-serif mt-1"
+                  style={{ color: "#ffffff" }}
                 >
                   Your{" "}
                   <Text className="font-serif-italic" style={{ color: LIME }}>
@@ -479,19 +474,15 @@ function StatBox({
   const body = (
     <View className="items-center justify-center">
       <Text
-        className="font-sans-bold"
-        style={{
-          fontSize: 26,
-          letterSpacing: -0.4,
-          color: empty ? "rgba(255,255,255,0.45)" : LIME,
-        }}
+        className="text-title font-sans-bold"
+        style={{ color: empty ? "rgba(255,255,255,0.45)" : LIME }}
       >
         {n}
       </Text>
       <Text
-        className="font-sans-medium mt-1"
+        className="text-note font-sans-medium mt-1"
         numberOfLines={1}
-        style={{ fontSize: 11.5, color: STAGE_TEXT_2 }}
+        style={{ color: STAGE_TEXT_2 }}
       >
         {l}
       </Text>
@@ -565,8 +556,8 @@ function EmptyActionCard({
         <Ionicons name={icon} size={19} color={accent} />
       </View>
       <View className="flex-1">
-        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-[12px] text-ink-3 leading-4 mt-1">{detail}</Text>
+        <Text className="text-row font-sans-semibold text-ink">{title}</Text>
+        <Text className="text-note text-ink-3 mt-1">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={16} color="#6b726b" />
     </Pressable>
@@ -605,8 +596,8 @@ function StartRow({
         <Ionicons name={icon} size={19} color={fg} />
       </View>
       <View className="flex-1">
-        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-[12px] text-ink-3 leading-4 mt-1">{detail}</Text>
+        <Text className="text-row font-sans-semibold text-ink">{title}</Text>
+        <Text className="text-note text-ink-3 mt-1">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={16} color="#6b726b" />
     </Pressable>
@@ -627,22 +618,22 @@ function UpNextRow({ item }: { item: UpNextItem }) {
       </View>
       <View className="flex-1">
         <Text
-          className="text-[11px] font-sans-semibold"
+          className="text-note font-sans-semibold"
           style={{ color: TONE_FG[item.tone] }}
         >
           {item.tag}
         </Text>
         <Text
-          className="text-[15px] font-sans-semibold text-ink mt-1"
+          className="text-row font-sans-semibold text-ink mt-1"
           numberOfLines={1}
         >
           {item.title}
         </Text>
-        <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
+        <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
           {item.detail}
         </Text>
       </View>
-      <Text className="text-[13px] font-sans-semibold text-primary">
+      <Text className="text-body font-sans-semibold text-primary">
         {item.cta}
       </Text>
     </Pressable>
@@ -676,12 +667,12 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
       <PLAvatar initials={initials || "SV"} size={36} tone="primary" />
       <View className="flex-1">
         <Text
-          className="text-[15px] font-sans-semibold text-ink"
+          className="text-row font-sans-semibold text-ink"
           numberOfLines={1}
         >
           {job.vendor?.name ?? "Vendor"}
         </Text>
-        <Text className="text-[12px] text-ink-3" numberOfLines={1}>
+        <Text className="text-note text-ink-3" numberOfLines={1}>
           {job.title}
         </Text>
         <View className="flex-row items-center gap-2 mt-1">
@@ -693,21 +684,20 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
               backgroundColor: meta.dot,
             }}
           />
-          <Text className="text-[11px] font-sans-semibold text-ink-2">
+          <Text className="text-note font-sans-semibold text-ink-2">
             {meta.label}
           </Text>
         </View>
       </View>
       <View className="items-end">
         <Text
-          className="font-sans-bold text-ink"
-          style={{ fontSize: 17, letterSpacing: -0.3 }}
+          className="text-ask font-sans-bold text-ink"
         >
           ₦{Math.round(job.vendorFee).toLocaleString("en-NG")}
         </Text>
         {job.status === "COMPLETED" && (
           <View className="mt-1 bg-primary rounded-full px-2 py-1">
-            <Text className="text-[11px] font-sans-semibold text-white">
+            <Text className="text-note font-sans-semibold text-white">
               Release
             </Text>
           </View>

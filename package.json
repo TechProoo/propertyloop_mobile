@@ -10,6 +10,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "grid": "node scripts/check-grid.js",
+    "type": "node scripts/check-type.js",
     "ota": "eas update --branch preview --platform android"
   },
   "dependencies": {

@@ -120,14 +120,14 @@ export default function ListingDetailScreen() {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           This listing isn’t available
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+        <Text className="text-note text-ink-3 mt-2 text-center">
           It may have been removed or is no longer active.
         </Text>
         <Pressable
           onPress={() => router.back()}
           className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
-          <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+          <Text className="text-white text-body font-sans-bold">Go back</Text>
         </Pressable>
       </View>
     );
@@ -245,6 +245,7 @@ function ListingDetail({
         <PropertyStage
           listing={listing}
           gallery={gallery}
+          offset={offset}
           own={isOwnListing}
           messaging={startingChat}
           onOpenPhoto={(index) => {
@@ -274,7 +275,7 @@ function ListingDetail({
               <View className="bg-accent-soft px-2 py-2 rounded-full flex-row items-center gap-1">
                 <Ionicons name="star" size={12} color={ACCENT} />
                 <Text
-                  className="text-[13px] font-sans-semibold"
+                  className="text-body font-sans-semibold"
                   style={{ color: "#6b4a16" }}
                 >
                   {listing.rating}
@@ -282,18 +283,18 @@ function ListingDetail({
               </View>
             )}
             <View className="bg-cream-2 px-4 py-2 rounded-full">
-              <Text className="text-[12px] font-sans-semibold text-ink-2">
+              <Text className="text-note font-sans-semibold text-ink-2">
                 {listing.propertyType}
               </Text>
             </View>
-            <Text className="ml-auto text-[12px] font-sans-medium text-ink-3">
+            <Text className="ml-auto text-note font-sans-medium text-ink-3">
               {listedDays === 0 ? "Listed today" : `Listed ${listedDays} day${listedDays === 1 ? "" : "s"} ago`}
             </Text>
           </View>
 
           {listing.type === "SALE" && (
             <View className="flex-row items-center justify-between rounded-2xl bg-primary-soft px-4 py-4">
-              <Text className="text-[13px]" style={{ color: PRIMARY_INK }}>
+              <Text className="text-body" style={{ color: PRIMARY_INK }}>
                 Open to <Text className="font-sans-bold">offers</Text>
               </Text>
               <Pressable
@@ -306,7 +307,7 @@ function ListingDetail({
                 accessibilityRole="button"
                 accessibilityLabel="See comparable sales"
               >
-                <Text className="text-[13px] font-sans-bold" style={{ color: PRIMARY_INK }}>
+                <Text className="text-body font-sans-bold" style={{ color: PRIMARY_INK }}>
                   Compare prices
                 </Text>
                 <Ionicons name="arrow-forward" size={12} color={PRIMARY_INK} />
@@ -334,7 +335,7 @@ function ListingDetail({
                 <RichText
                   html={listing.description}
                   style={{
-                    fontSize: 15,
+                    fontSize: 16,
                     lineHeight: 24,
                     color: INK_2,
                     fontFamily: "Inter_400Regular",
@@ -348,12 +349,12 @@ function ListingDetail({
           <View className="bg-tile rounded-2xl p-4 mt-6">
             <View className="flex-row items-center justify-between">
               <View>
-                <Text className="text-[15px] font-sans-semibold text-ink">Listing details</Text>
-                <Text className="text-[12px] text-ink-2 mt-1">ID {listing.id.slice(-8).toUpperCase()}</Text>
+                <Text className="text-row font-sans-semibold text-ink">Listing details</Text>
+                <Text className="text-note text-ink-2 mt-1">ID {listing.id.slice(-8).toUpperCase()}</Text>
               </View>
               <Pressable onPress={openMap} className="rounded-full px-4 py-2 flex-row items-center gap-2" style={{ backgroundColor: "#e3efe7" }}>
                 <Ionicons name="map-outline" size={14} color={PRIMARY} />
-                <Text className="text-[12px] font-sans-semibold text-primary">View on map</Text>
+                <Text className="text-note font-sans-semibold text-primary">View on map</Text>
               </Pressable>
             </View>
           </View>
@@ -371,7 +372,7 @@ function ListingDetail({
                     className="bg-cream-2 px-4 py-2 rounded-full flex-row items-center gap-2"
                   >
                     <Ionicons name="checkmark-circle" size={13} color={PRIMARY} />
-                    <Text className="text-[13px] font-sans-medium text-ink-2">
+                    <Text className="text-body font-sans-medium text-ink-2">
                       {f}
                     </Text>
                   </View>
@@ -410,14 +411,14 @@ function ListingDetail({
                   <PLAvatar initials={initialsOf(listing.agent.name)} size={46} tone="primary" />
                   <View className="flex-1">
                     <View className="flex-row items-center gap-2">
-                      <Text className="text-[15px] font-sans-semibold text-ink">
+                      <Text className="text-row font-sans-semibold text-ink">
                         {listing.agent.name}
                       </Text>
                       {listing.agent.verified && (
                         <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                       )}
                     </View>
-                    <Text className="text-xs font-sans-medium text-ink-3 mt-1">
+                    <Text className="text-note font-sans-medium text-ink-3 mt-1">
                       {[
                         listing.agent.agency,
                         listing.agent.soldRentedCount > 0
@@ -477,7 +478,7 @@ function ListingDetail({
             accessibilityLabel="Manage your listing"
           >
             <Ionicons name="create-outline" size={16} color="#ffffff" />
-            <Text className="text-[14px] font-sans-bold text-white">
+            <Text className="text-body font-sans-bold text-white">
               Manage your listing
             </Text>
           </PressableScale>
@@ -497,7 +498,7 @@ function ListingDetail({
               accessibilityRole="button"
               accessibilityLabel="Book a viewing"
             >
-              <Text className="text-[15px] font-sans-semibold text-ink">
+              <Text className="text-row font-sans-semibold text-ink">
                 Book a viewing
               </Text>
             </PressableScale>
@@ -515,7 +516,7 @@ function ListingDetail({
               accessibilityRole="button"
               accessibilityLabel={primaryCta.label}
             >
-              <Text className="text-[14px] font-sans-bold text-white">
+              <Text className="text-body font-sans-bold text-white">
                 {primaryCta.label}
               </Text>
               <Ionicons name="arrow-forward" size={15} color="#ffffff" />
@@ -549,8 +550,8 @@ function CostRow({
       className="flex-row items-center justify-between py-2"
       style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
     >
-      <Text className="text-[13px] text-ink-2">{label}</Text>
-      <Text className="text-[13px] font-sans-semibold text-ink">{value}</Text>
+      <Text className="text-body text-ink-2">{label}</Text>
+      <Text className="text-body font-sans-semibold text-ink">{value}</Text>
     </View>
   );
 }

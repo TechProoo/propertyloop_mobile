@@ -100,7 +100,7 @@ export default function VendorBlackoutScreen() {
       title="Block time off"
       close
       right={<Pressable onPress={onSave} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-[#a3e635]">Save</Text>
+            <Text className="text-body font-sans-bold text-[#a3e635]">Save</Text>
           </Pressable>}
       big="Pick days *you can't work*"
       body="Tap any day to block it. Customers won't see you for those dates."
@@ -121,7 +121,7 @@ export default function VendorBlackoutScreen() {
           <View className="flex-row mt-6">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((wd) => (
               <View key={wd} style={{ flex: 1 }} className="items-center">
-                <Text className="text-[11px] font-sans-medium text-ink-3">
+                <Text className="text-note font-sans-medium text-ink-3">
                   {wd}
                 </Text>
               </View>
@@ -147,17 +147,14 @@ export default function VendorBlackoutScreen() {
                       }}
                     >
                       <Text
-                        className="font-sans-bold"
-                        style={{
-                          fontSize: 17, letterSpacing: -0.3,
-                          color: on ? "#ffffff" : INK,
-                        }}
+                        className="text-ask font-sans-bold"
+                        style={{ color: on ? "#ffffff" : INK }}
                       >
                         {d.d}
                       </Text>
                       {d.d === 1 && (
                         <Text
-                          className="text-[9px] font-sans-semibold mt-1"
+                          className="text-micro font-sans-semibold mt-1"
                           style={{ color: on ? "rgba(255,255,255,0.7)" : INK_3 }}
                         >
                           {MONTHS[d.m]}
@@ -172,10 +169,10 @@ export default function VendorBlackoutScreen() {
 
           {/* Summary */}
           <View className="mt-6 rounded-2xl px-4 py-4" style={{ backgroundColor: "#eceee9" }}>
-            <Text className="text-[15px] font-sans-semibold text-ink">
+            <Text className="text-row font-sans-semibold text-ink">
               Blocking
             </Text>
-            <Text className="font-serif text-ink mt-1" style={{ fontSize: 18, letterSpacing: -0.3 }}>
+            <Text className="text-ask font-serif text-ink mt-1">
               {selected.length === 0
                 ? "Nothing yet"
                 : `${selected.length} day${selected.length === 1 ? "" : "s"} · ${summarise()}`}
@@ -191,7 +188,7 @@ export default function VendorBlackoutScreen() {
             onChangeText={setReason}
             placeholder="e.g. Out of state for a wedding"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
           />
         </StageScroll>
 
@@ -205,7 +202,7 @@ export default function VendorBlackoutScreen() {
             className="bg-primary rounded-full items-center active:opacity-80 disabled:opacity-50"
             style={{ paddingVertical: 16 }}
           >
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               Block {selected.length === 0 ? "selected days" : `${selected.length} day${selected.length === 1 ? "" : "s"}`}
             </Text>
           </Pressable>

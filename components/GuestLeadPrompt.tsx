@@ -101,17 +101,17 @@ export function GuestLeadPrompt() {
             </Pressable>
           </View>
 
-          <Text className="text-ink font-serif text-2xl mt-4">
+          <Text className="text-ink font-serif text-title mt-4">
             Want the good ones first?
           </Text>
-          <Text className="text-ink-2 text-sm mt-2 leading-5">
+          <Text className="text-ink-2 text-body mt-2">
             Leave your details and we&apos;ll send new homes matching what
             you&apos;re browsing. No account needed.
           </Text>
 
           <View className="mt-6 gap-4">
             <View>
-              <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
+              <Text className="text-ink-2 text-note font-sans-semibold mb-2">
                 Name
               </Text>
               <TextInput
@@ -122,11 +122,11 @@ export function GuestLeadPrompt() {
                 autoCapitalize="words"
                 autoComplete="name"
                 textContentType="name"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
               />
             </View>
             <View>
-              <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
+              <Text className="text-ink-2 text-note font-sans-semibold mb-2">
                 Email
               </Text>
               <TextInput
@@ -141,10 +141,10 @@ export function GuestLeadPrompt() {
                 autoComplete="email"
                 keyboardType="email-address"
                 textContentType="emailAddress"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
               />
             </View>
-            {error && <Text className="text-red-600 text-xs">{error}</Text>}
+            {error && <Text className="text-red-600 text-note">{error}</Text>}
           </View>
 
           <Pressable
@@ -155,13 +155,13 @@ export function GuestLeadPrompt() {
             {saving ? (
               <ActivityIndicator color="#ffffff" />
             ) : (
-              <Text className="text-white font-sans-semibold text-base">
+              <Text className="text-white font-sans-semibold text-row">
                 Keep me posted
               </Text>
             )}
           </Pressable>
           <Pressable onPress={close} className="mt-2 py-4 items-center">
-            <Text className="text-ink-2 font-sans-semibold text-sm">
+            <Text className="text-ink-2 font-sans-semibold text-body">
               Not now
             </Text>
           </Pressable>

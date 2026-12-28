@@ -255,11 +255,11 @@ export default function ForgotPasswordScreen() {
                 className="items-center justify-center self-center px-4 active:opacity-60"
                 style={{ height: 48 }}
               >
-                <Text className={`font-sans-bold text-[15px] ${wait ? "text-ink-2" : "text-primary"}`}>
+                <Text className={`font-sans-bold text-row ${wait ? "text-ink-2" : "text-primary"}`}>
                   {wait ? `Send a new code in ${wait}s` : "Send a new code"}
                 </Text>
               </Pressable>
-              <Text className="text-center text-[14px] leading-5 text-ink-2">
+              <Text className="text-center text-body text-ink-2">
                 Not there? Look in your spam folder. The code works for 15 minutes.
               </Text>
             </>
@@ -290,7 +290,7 @@ export default function ForgotPasswordScreen() {
               </View>
               <Problem text={error} />
               <SubmitButton label="Save new password" busyLabel="Saving your password" ready={passwordOk(password)} busy={busy} onPress={save} />
-              <Text className="text-center text-[14px] leading-5 text-ink-2">
+              <Text className="text-center text-body text-ink-2">
                 This signs you out on every device, to keep your account safe.
               </Text>
             </>
@@ -328,12 +328,11 @@ function AllSet({ email }: { email: string }) {
         <Animated.View entering={FadeInDown.springify().damping(18).delay(380)} style={{ marginTop: 40 }}>
           <Text
             accessibilityRole="header"
-            className="text-center font-serif text-white"
-            style={{ fontSize: 34, lineHeight: 41, letterSpacing: -0.7 }}
+            className="text-hero text-center font-serif text-white"
           >
             <StageWords>You’re *all set*</StageWords>
           </Text>
-          <Text className="mt-2 text-center text-[15px] leading-[22px]" style={{ color: STAGE_TEXT_2 }}>
+          <Text className="mt-2 text-center text-row" style={{ color: STAGE_TEXT_2 }}>
             Sign in with your new password.
           </Text>
         </Animated.View>
@@ -351,7 +350,7 @@ function AllSet({ email }: { email: string }) {
             <View
               style={{ height: 56, borderRadius: 28, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
             >
-              <Text className="font-sans-bold text-[16px]" style={{ color: LIME_INK }}>
+              <Text className="font-sans-bold text-row" style={{ color: LIME_INK }}>
                 Sign in
               </Text>
             </View>

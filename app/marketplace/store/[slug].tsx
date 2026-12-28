@@ -111,39 +111,39 @@ export default function StorefrontScreen() {
         {/* Store identity */}
         <View className="px-4 -mt-10">
           <View className="h-20 w-20 rounded-2xl overflow-hidden border-4 border-cream bg-white">
-            <StoreLogo logo={store.logo} name={store.name} size={24} />
+            <StoreLogo logo={store.logo} name={store.name} size={26} />
           </View>
           <View className="flex-row items-center gap-2 mt-4">
-            <Text className="font-serif text-ink text-[26px]">{store.name}</Text>
+            <Text className="font-serif text-ink text-title">{store.name}</Text>
             {store.verified && (
               <Ionicons name="checkmark-circle" size={18} color={PRIMARY} />
             )}
           </View>
-          <Text className="text-ink-2 text-[14px] mt-1 leading-5">
+          <Text className="text-ink-2 text-body mt-1">
             {store.tagline}
           </Text>
 
           <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1 mt-2">
             <View className="flex-row items-center gap-1">
               <Ionicons name="star" size={13} color={ACCENT} />
-              <Text className="text-ink-2 text-[13px] font-sans-medium">
+              <Text className="text-ink-2 text-body font-sans-medium">
                 {store.rating.toFixed(1)} ({store.reviews})
               </Text>
             </View>
             <View className="flex-row items-center gap-1">
               <Ionicons name="cube-outline" size={13} color="#6b726b" />
-              <Text className="text-ink-2 text-[13px]">
+              <Text className="text-ink-2 text-body">
                 {store.ordersFulfilled} delivered
               </Text>
             </View>
             <View className="flex-row items-center gap-1">
               <Ionicons name="location-outline" size={13} color="#6b726b" />
-              <Text className="text-ink-2 text-[13px]">{store.location}</Text>
+              <Text className="text-ink-2 text-body">{store.location}</Text>
             </View>
           </View>
 
           {store.bio ? (
-            <Text className="text-ink-2 text-[14px] mt-4 leading-5">
+            <Text className="text-ink-2 text-body mt-4">
               {store.bio}
             </Text>
           ) : null}
@@ -154,10 +154,10 @@ export default function StorefrontScreen() {
           <View className="mx-4 mt-4 rounded-2xl bg-accent-soft p-4 flex-row items-center gap-4">
             <Ionicons name="pricetag" size={20} color={ACCENT} />
             <View className="flex-1">
-              <Text className="text-ink text-[15px] font-sans-semibold">
+              <Text className="text-ink text-row font-sans-semibold">
                 {store.promo.title}
               </Text>
-              <Text className="text-ink-2 text-[12px] mt-1">
+              <Text className="text-ink-2 text-note mt-1">
                 {store.promo.subtitle} · Code {store.promo.code}
               </Text>
             </View>
@@ -177,7 +177,7 @@ export default function StorefrontScreen() {
                   size={13}
                   color={PRIMARY}
                 />
-                <Text className="text-ink-2 text-[12px] font-sans-medium">
+                <Text className="text-ink-2 text-note font-sans-medium">
                   {p.label}
                 </Text>
               </View>
@@ -192,7 +192,7 @@ export default function StorefrontScreen() {
             {store.products.length === 1 ? "" : "s"}
           </Text>
           {store.products.length === 0 ? (
-            <Text className="text-ink-3 text-sm py-6 text-center">
+            <Text className="text-ink-3 text-body py-6 text-center">
               This store hasn’t listed anything yet.
             </Text>
           ) : (

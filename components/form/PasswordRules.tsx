@@ -71,7 +71,7 @@ function Rule({ label, met }: { label: string; met: boolean }) {
         {met && <Ionicons name="checkmark" size={12} color="#ffffff" />}
       </Animated.View>
       <View>
-        <Text className={`font-sans-semibold text-[12px] ${met ? "text-primary" : "text-ink-3"}`}>
+        <Text className={`font-sans-semibold text-note ${met ? "text-primary" : "text-ink-3"}`}>
           {label}
         </Text>
       </View>

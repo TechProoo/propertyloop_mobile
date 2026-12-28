@@ -142,10 +142,10 @@ export default function RentalApplicationScreen() {
               contentFit="cover"
             />
             <View className="flex-1">
-              <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+              <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>
                 {listing?.title ?? "Property"}
               </Text>
-              <Text className="text-[12px] text-ink-3" numberOfLines={1}>
+              <Text className="text-note text-ink-3" numberOfLines={1}>
                 {listing ? `${listing.priceLabel}${listing.period ?? "/yr"} · ${listing.location}` : ""}
               </Text>
             </View>
@@ -163,7 +163,7 @@ export default function RentalApplicationScreen() {
                   className={`px-4 py-2 rounded-full ${on ? "bg-stage" : "bg-tile"}`}
                 >
                   <Text
-                    className="text-[13px] font-sans-bold"
+                    className="text-body font-sans-bold"
                     style={{ color: on ? "#ffffff" : INK_2 }}
                   >
                     {opt}
@@ -190,13 +190,13 @@ export default function RentalApplicationScreen() {
                   style={{ width: 64, paddingVertical: 8 }}
                 >
                   <Text
-                    className={`text-[11px] font-sans-bold ${on ?"text-white/70" : "text-ink/60"}`}
+                    className={`text-note font-sans-bold ${on ?"text-white/70" : "text-ink/60"}`}
                   >
                     {MONTHS[d.getMonth()]}
                   </Text>
                   <Text
                     className={`font-sans-bold ${on ? "text-white" : "text-ink"}`}
-                    style={{ fontSize: 18, letterSpacing: -0.4 }}
+                    style={{ fontSize: 18, lineHeight: 24, letterSpacing: -0.3 }}
                   >
                     {d.getDate()}
                   </Text>
@@ -208,10 +208,10 @@ export default function RentalApplicationScreen() {
           {/* The one figure the listing gives us */}
           <SectionLabel className="mt-8">Rent</SectionLabel>
           <View className="mt-2 bg-tile rounded-2xl px-4 py-4">
-            <Text className="font-sans-bold text-ink" style={{ fontSize: 26, letterSpacing: -0.5 }}>
+            <Text className="text-title font-sans-bold text-ink">
               {listing?.priceLabel ?? "—"}
             </Text>
-            <Text className="mt-1 text-[13px] text-ink-2">
+            <Text className="mt-1 text-body text-ink-2">
               {/mo/i.test(listing?.period ?? "") ? "a month" : "a year"}
             </Text>
           </View>
@@ -225,7 +225,7 @@ export default function RentalApplicationScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
               />
             </>
           )}
@@ -233,7 +233,7 @@ export default function RentalApplicationScreen() {
           <View className="mt-4 bg-primary-soft rounded-2xl px-4 py-4 flex-row gap-2">
             <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
             <Text
-              className="flex-1 text-[12px] leading-4"
+              className="flex-1 text-note"
               style={{ color: PRIMARY_INK, opacity: 0.8 }}
             >
               You won’t be charged here. If the agent accepts, you agree the lease and
@@ -259,11 +259,11 @@ export default function RentalApplicationScreen() {
             style={{ paddingVertical: 16, opacity: submitting || !listing ? 0.6 : 1 }}
             onPress={submit}
           >
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               {submitting ? "Sending…" : "Send application"}
             </Text>
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-2">
+          <Text className="text-center text-note text-ink-3 mt-2">
             The agent answers, and we’ll tell you either way
           </Text>
         </View>

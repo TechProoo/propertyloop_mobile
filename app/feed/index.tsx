@@ -252,7 +252,7 @@ export default function FeedScreen() {
                     }}
                     size={40}
                   />
-                  <Text className="text-ink-3 text-[15px] flex-1">
+                  <Text className="text-ink-3 text-row flex-1">
                     Share an update, insight, or project…
                   </Text>
                 </View>
@@ -267,7 +267,7 @@ export default function FeedScreen() {
                       className="flex-1 flex-row items-center justify-center gap-2 py-2 rounded-xl active:opacity-70"
                     >
                       <Ionicons name={b.icon} size={17} color={b.color} />
-                      <Text className="text-ink-2 text-[13px] font-sans-semibold">
+                      <Text className="text-ink-2 text-note font-sans-semibold">
                         {b.label}
                       </Text>
                     </Pressable>
@@ -280,18 +280,18 @@ export default function FeedScreen() {
                   className="flex-row items-center gap-4 bg-tile rounded-full pl-4 pr-2 py-2 mb-4"
                 >
                   <Text
-                    className="text-[15px] font-sans-bold"
+                    className="text-row font-sans-bold"
                     style={{ color: PRIMARY }}
                   >
                     #{hashtag}
                   </Text>
-                  <Text className="text-ink-3 text-[13px]">Tagged posts</Text>
+                  <Text className="text-ink-3 text-note">Tagged posts</Text>
                   <Pressable
                     onPress={() => selectFilter("for-you")}
                     className="ml-auto flex-row items-center gap-2 px-4 py-2 rounded-full bg-cream-2 active:opacity-70"
                   >
                     <Ionicons name="close" size={13} color="#4d524f" />
-                    <Text className="text-ink-2 text-[13px] font-sans-semibold">
+                    <Text className="text-ink-2 text-body font-sans-semibold">
                       Clear
                     </Text>
                   </Pressable>
@@ -321,7 +321,7 @@ export default function FeedScreen() {
                         className="bg-tile px-4 py-2 rounded-full active:opacity-80"
                       >
                         <Text
-                          className="text-[13px] font-sans-bold"
+                          className="text-body font-sans-bold"
                           style={{ color: PRIMARY }}
                         >
                           {t.tag}{" "}
@@ -371,14 +371,14 @@ export default function FeedScreen() {
             ) : (
               <View className="py-16 items-center px-8">
                 <Ionicons name="chatbubbles-outline" size={40} color={INK_3} />
-                <Text className="text-ink font-serif text-base mt-4 text-center">
+                <Text className="text-ink font-serif text-row mt-4 text-center">
                   {filter === "saved"
                     ? "Nothing saved yet"
                     : filter === "following"
                       ? "No posts from people you follow"
                       : "No posts yet"}
                 </Text>
-                <Text className="text-ink-3 text-[13px] mt-1 text-center leading-5">
+                <Text className="text-ink-3 text-note mt-1 text-center">
                   {filter === "following"
                     ? "Follow a few agents to fill this up."
                     : "Be the first to share something with the community."}
@@ -435,11 +435,11 @@ function Suggestions({
             >
               <Text
                 numberOfLines={1}
-                className="text-ink text-[15px] font-sans-semibold"
+                className="text-ink text-row font-sans-semibold"
               >
                 {s.name}
               </Text>
-              <Text numberOfLines={1} className="text-ink-3 text-[12px]">
+              <Text numberOfLines={1} className="text-ink-3 text-note">
                 {[s.agency || s.serviceCategory, `${s.followersCount} followers`]
                   .filter(Boolean)
                   .join(" · ")}
@@ -450,7 +450,7 @@ function Suggestions({
               className="px-4 py-2 rounded-full active:opacity-80"
               style={{ backgroundColor: PRIMARY }}
             >
-              <Text className="text-white text-[13px] font-sans-semibold">
+              <Text className="text-white text-body font-sans-semibold">
                 Follow
               </Text>
             </Pressable>

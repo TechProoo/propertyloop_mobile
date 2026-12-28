@@ -13,7 +13,7 @@ export function AgencyField({
   const alone = value.trim() === INDEPENDENT_AGENT;
   return (
     <View>
-      <Text className="mb-2 font-sans-semibold text-[13px] text-ink-2">Agency name</Text>
+      <Text className="mb-2 font-sans-semibold text-body text-ink-2">Agency name</Text>
       {!alone && (
         <TextInput
           value={value}
@@ -22,7 +22,7 @@ export function AgencyField({
           placeholderTextColor="#6b726b"
           autoCapitalize="words"
           accessibilityLabel="Agency name"
-          className="rounded-2xl bg-tile px-4 py-4 text-[15px] text-ink"
+          className="rounded-2xl bg-tile px-4 py-4 text-field text-ink"
         />
       )}
       <Pressable
@@ -43,7 +43,7 @@ export function AgencyField({
         >
           {alone && <Ionicons name="checkmark" size={13} color="#ffffff" />}
         </View>
-        <Text className="font-sans-medium text-[14px] text-ink">I work independently</Text>
+        <Text className="font-sans-medium text-body text-ink">I work independently</Text>
       </Pressable>
     </View>
   );

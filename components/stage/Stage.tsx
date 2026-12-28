@@ -178,15 +178,14 @@ export function Stage({
         <Animated.View key={big ?? title} entering={FadeIn.duration(320)}>
         <Text
           accessibilityRole="header"
-          className="font-serif text-white"
-          style={{ fontSize: 32, lineHeight: 38, letterSpacing: -0.7 }}
+          className="text-hero font-serif text-white"
         >
           <StageWords>{starred(big ?? title)}</StageWords>
         </Text>
         </Animated.View>
         {body ? (
           <Text
-            className="mt-2 text-[14px] font-sans-medium"
+            className="mt-2 text-body font-sans-medium"
             style={{ color: STAGE_TEXT_2, lineHeight: 20 }}
           >
             {body}
@@ -238,7 +237,7 @@ export function Stage({
         >
           <Animated.View pointerEvents="none" style={[styles.smallTitle, smallTitle]}>
             {bare ? null : (
-              <Text numberOfLines={1} className="text-[15px] font-sans-bold text-white">
+              <Text numberOfLines={1} className="text-row font-sans-bold text-white">
                 {title.replace(/\*/g, "")}
               </Text>
             )}

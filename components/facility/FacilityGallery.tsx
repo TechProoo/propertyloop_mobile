@@ -168,7 +168,7 @@ export function FacilityGallery() {
       >
         From the field
       </Text>
-      <Text className="text-[13px] text-ink-2 mt-1 mb-4 leading-5">
+      <Text className="text-body text-ink-2 mt-1 mb-4">
         Plant rooms, chiller yards and risers photographed on live sites.
       </Text>
 
@@ -213,7 +213,7 @@ export function FacilityGallery() {
             className="absolute top-4 right-4 rounded-full px-4 py-2"
             style={{ backgroundColor: "rgba(255,255,255,0.16)" }}
           >
-            <Text className="text-white font-sans-semibold text-[11px]">
+            <Text className="text-white font-sans-semibold text-note">
               {String(index + 1).padStart(2, "0")} / {FRAMES.length}
             </Text>
           </View>
@@ -221,19 +221,18 @@ export function FacilityGallery() {
           {/* Caption */}
           <View className="absolute left-4 right-4 bottom-4">
             <Text
-              className="text-[11px] font-sans-semibold"
+              className="text-note font-sans-semibold"
               style={{ color: "rgba(255,255,255,0.72)" }}
             >
               {active.place}
             </Text>
             <Text
-              className="font-serif text-white mt-1"
-              style={{ fontSize: 24, letterSpacing: -0.4, lineHeight: 27 }}
+              className="text-title font-serif text-white mt-1"
             >
               {active.title}
             </Text>
             <Text
-              className="text-[12px] mt-2 leading-4"
+              className="text-note mt-2"
               style={{ color: "rgba(255,255,255,0.78)" }}
               numberOfLines={2}
             >
@@ -315,7 +314,7 @@ export function FacilityGallery() {
         })}
       </ScrollView>
 
-      <Text className="text-[11px] text-ink-3 mt-1">
+      <Text className="text-note text-ink-3 mt-1">
         Tap any frame to open it full screen.
       </Text>
 

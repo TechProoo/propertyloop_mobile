@@ -9,7 +9,7 @@ export function FeedToast({ message }: { message: string | null }) {
       className="absolute left-0 right-0 bottom-10 items-center"
     >
       <View className="bg-stage px-4 py-4 rounded-full">
-        <Text className="text-white text-sm font-sans-bold">{message}</Text>
+        <Text className="text-white text-body font-sans-bold">{message}</Text>
       </View>
     </View>
   );

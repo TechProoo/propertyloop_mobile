@@ -130,15 +130,15 @@ export default function ShortletRequestScreen() {
             />
             <View className="flex-1">
               <Text
-                className="text-[11px] font-sans-semibold"
+                className="text-note font-sans-semibold"
                 style={{ color: PRIMARY }}
               >
                 Shortlet
               </Text>
-              <Text className="text-[15px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
+              <Text className="text-row font-sans-semibold text-ink mt-1" numberOfLines={1}>
                 {listing?.title ?? (failed ? "Couldn’t load this home" : "Loading…")}
               </Text>
-              <Text className="text-xs text-ink-3" numberOfLines={1}>
+              <Text className="text-note text-ink-3" numberOfLines={1}>
                 {listing ? `${listing.priceLabel} / night · ${listing.location}` : ""}
               </Text>
             </View>
@@ -156,8 +156,8 @@ export default function ShortletRequestScreen() {
             <PriceLine label={`${naira(nightly)} × ${nightsLabel(stay.nights)}`} value={naira(total)} />
             <View className="my-2" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
             <View className="flex-row items-baseline justify-between">
-              <Text className="text-[15px] font-sans-semibold text-ink">Total · NGN</Text>
-              <Text className="font-sans-bold text-ink" style={{ fontSize: 21, letterSpacing: -0.4 }}>
+              <Text className="text-row font-sans-semibold text-ink">Total · NGN</Text>
+              <Text className="text-section font-sans-bold text-ink">
                 {naira(total)}
               </Text>
             </View>
@@ -172,7 +172,7 @@ export default function ShortletRequestScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
               />
             </>
           )}
@@ -180,7 +180,7 @@ export default function ShortletRequestScreen() {
           <View className="mt-4 bg-primary-soft rounded-2xl px-4 py-4 flex-row gap-2">
             <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
             <Text
-              className="flex-1 text-[12px] leading-4"
+              className="flex-1 text-note"
               style={{ color: PRIMARY_INK, opacity: 0.8 }}
             >
               The host accepts or declines your dates. Payment and arrival are
@@ -206,7 +206,7 @@ export default function ShortletRequestScreen() {
             style={{ paddingVertical: 16, opacity: submitting || !listing || !free ? 0.6 : 1 }}
             onPress={submit}
           >
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               {submitting
                 ? "Sending…"
                 : !free
@@ -218,7 +218,7 @@ export default function ShortletRequestScreen() {
                       : "Loading…"}
             </Text>
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-2">
+          <Text className="text-center text-note text-ink-3 mt-2">
             You won&apos;t be charged here
           </Text>
         </View>
@@ -246,8 +246,8 @@ function SectionLabel({
 function PriceLine({ label, value }: { label: string; value: string }) {
   return (
     <View className="flex-row items-baseline justify-between py-1">
-      <Text className="text-[13px] text-ink-2">{label}</Text>
-      <Text className="text-[13px] font-sans-semibold text-ink">{value}</Text>
+      <Text className="text-body text-ink-2">{label}</Text>
+      <Text className="text-body font-sans-semibold text-ink">{value}</Text>
     </View>
   );
 }

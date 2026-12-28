@@ -47,26 +47,26 @@ export function RequestCard({
     <View className="overflow-hidden rounded-2xl bg-tile">
       <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: "#e3efe7" }}>
         <Ionicons name={icon} size={13} color={PRIMARY_INK} />
-        <Text className="flex-1 text-[11px] font-sans-semibold" style={{ color: PRIMARY_INK }} numberOfLines={1}>
+        <Text className="flex-1 text-note font-sans-semibold" style={{ color: PRIMARY_INK }} numberOfLines={1}>
           {tag}
         </Text>
         <View style={{ width: 6, height: 6, borderRadius: 6, backgroundColor: status.dot }} />
-        <Text className="text-[11px] font-sans-semibold" style={{ color: PRIMARY_INK }}>
+        <Text className="text-note font-sans-semibold" style={{ color: PRIMARY_INK }}>
           {status.label}
         </Text>
       </View>
 
       <Pressable disabled={!onOpen} onPress={onOpen} className="px-4 py-4 active:opacity-80">
-        <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>
+        <Text className="text-ask font-sans-bold text-ink">
           {headline}
         </Text>
         {name ? (
-          <Text className="mt-1 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+          <Text className="mt-1 text-row font-sans-semibold text-ink" numberOfLines={1}>
             {name}
           </Text>
         ) : null}
-        <Text className="mt-1 text-[13px] text-ink-2">{detail}</Text>
-        {contact ? <Text className="mt-1 text-[12px] font-sans-medium text-ink-3">{contact}</Text> : null}
+        <Text className="mt-1 text-body text-ink-2">{detail}</Text>
+        {contact ? <Text className="mt-1 text-note font-sans-medium text-ink-3">{contact}</Text> : null}
       </Pressable>
 
       {busy ? (
@@ -107,7 +107,7 @@ function Action({
         borderRightColor: LINE,
       }}
     >
-      <Text className="text-[13px] font-sans-bold" style={{ color: filled ? "#ffffff" : color }}>
+      <Text className="text-body font-sans-bold" style={{ color: filled ? "#ffffff" : color }}>
         {label}
       </Text>
     </Pressable>

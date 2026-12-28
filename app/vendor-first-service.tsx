@@ -115,7 +115,7 @@ export default function VendorFirstServiceScreen() {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <Text className="text-[13px] text-ink-2 mt-2 leading-5">
+            <Text className="text-body text-ink-2 mt-2">
               {mode === "onboarding"
                 ? "List one thing you offer. You can build out the full menu after you're live."
                 : "Customers see this on your menu and can book it directly."}
@@ -128,7 +128,7 @@ export default function VendorFirstServiceScreen() {
               placeholder="e.g. Standard home clean"
               placeholderTextColor={INK_3}
               autoCapitalize="words"
-              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
             />
 
             <Label className="mt-4">What's included</Label>
@@ -139,7 +139,7 @@ export default function VendorFirstServiceScreen() {
               textAlignVertical="top"
               placeholder="What does the customer get for this price?"
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px] mt-2"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-field mt-2"
               style={{ minHeight: 88, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             />
 
@@ -158,7 +158,7 @@ export default function VendorFirstServiceScreen() {
                       borderWidth: 0,
                     }}
                   >
-                    <Text className="text-[13px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                    <Text className="text-body font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
                       {m === "fixed" ? "Fixed price" : "From (varies)"}
                     </Text>
                   </Pressable>
@@ -168,7 +168,7 @@ export default function VendorFirstServiceScreen() {
             <View
               className="mt-2 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-2"
             >
-              <Text className="text-[18px] font-sans-medium text-ink-3">₦</Text>
+              <Text className="text-ask font-sans-medium text-ink-3">₦</Text>
               <TextInput
                 value={price}
                 onChangeText={(t) => setPrice(t.replace(/[^0-9]/g, ""))}
@@ -176,9 +176,9 @@ export default function VendorFirstServiceScreen() {
                 placeholder="0"
                 placeholderTextColor={INK_3}
                 className="flex-1 font-sans-bold text-ink"
-                style={{ flex: 1, minWidth: 0, fontSize: 26, padding: 0, letterSpacing: -0.4 }}
+                style={{ flex: 1, minWidth: 0, padding: 0, fontSize: 26, letterSpacing: -0.6 }}
               />
-              <Text className="text-[11px] font-sans-medium text-ink-3">
+              <Text className="text-note font-sans-medium text-ink-3">
                 You keep ₦{net.toLocaleString()} after 10% fee
               </Text>
             </View>
@@ -198,7 +198,7 @@ export default function VendorFirstServiceScreen() {
                       backgroundColor: on ? PRIMARY : "#f1f4ee",
                     }}
                   >
-                    <Text className="text-[12px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                    <Text className="text-note font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
                       {d}
                     </Text>
                   </Pressable>
@@ -213,10 +213,10 @@ export default function VendorFirstServiceScreen() {
             >
               <Ionicons name="shield-checkmark" size={16} color={PRIMARY_INK} style={{ marginTop: 1 }} />
               <View className="flex-1">
-                <Text className="text-[13px] font-sans-semibold" style={{ color: PRIMARY_INK }}>
+                <Text className="text-body font-sans-semibold" style={{ color: PRIMARY_INK }}>
                   How you get paid
                 </Text>
-                <Text className="text-[12px] mt-1 leading-4" style={{ color: PRIMARY_INK, opacity: 0.78 }}>
+                <Text className="text-note mt-1" style={{ color: PRIMARY_INK, opacity: 0.78 }}>
                   Customers pay your listed price into escrow. After they confirm the job's done,
                   PropertyLoop releases your share (minus a 10% platform fee) to your bank.
                 </Text>

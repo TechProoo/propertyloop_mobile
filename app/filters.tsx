@@ -155,7 +155,7 @@ export default function FiltersScreen() {
       big="Narrow it *down*"
       close
       right={<Pressable onPress={reset} hitSlop={8}>
-          <Text className="text-[13px] font-sans-bold text-[#a3e635]">Reset</Text>
+          <Text className="text-body font-sans-bold text-[#a3e635]">Reset</Text>
         </Pressable>}
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -186,13 +186,13 @@ export default function FiltersScreen() {
         </View>
         {priceInverted ? (
           <Text
-            className="text-[12px] font-sans-semibold mt-2"
+            className="text-note font-sans-semibold mt-2"
             style={{ color: "#b42318" }}
           >
             Min is higher than max, so no home can match.
           </Text>
         ) : (
-          <Text className="text-[12px] text-ink-3 mt-2">
+          <Text className="text-note text-ink-3 mt-2">
             {minN ? formatNaira(minN) : "₦0"} — {maxN ? formatNaira(maxN) : "any"}
           </Text>
         )}
@@ -243,7 +243,7 @@ export default function FiltersScreen() {
           accessibilityRole="button"
           accessibilityState={{ disabled: noMatches, busy: counting }}
         >
-          <Text className="text-white font-sans-bold text-[15px]">
+          <Text className="text-white font-sans-bold text-row">
             {ctaLabel}
           </Text>
         </Pressable>
@@ -281,7 +281,7 @@ function PriceField({
 }) {
   return (
     <View className="flex-1">
-      <Text className="text-[11px] font-sans-medium text-ink-3 mb-2">
+      <Text className="text-note font-sans-medium text-ink-3 mb-2">
         {label}
       </Text>
       <TextInput
@@ -290,7 +290,7 @@ function PriceField({
         placeholder={placeholder}
         placeholderTextColor={INK_3}
         keyboardType="number-pad"
-        className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px] font-sans-bold"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-field font-sans-bold"
       />
     </View>
   );
@@ -324,7 +324,7 @@ function ChipRow({
             }}
           >
             <Text
-              className="text-[13px] font-sans-bold"
+              className="text-body font-sans-bold"
               style={{ color: on ? "#ffffff" : INK_2 }}
             >
               {v}

@@ -60,7 +60,7 @@ export default function NotificationSettingsScreen() {
         </View>
       ) : !settings ? (
         <View className="flex-1 items-center justify-center px-8">
-          <Text className="text-[15px] font-sans-semibold text-ink">Couldn’t load settings</Text>
+          <Text className="text-row font-sans-semibold text-ink">Couldn’t load settings</Text>
         </View>
       ) : (
         <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
@@ -72,8 +72,8 @@ export default function NotificationSettingsScreen() {
                 style={{ borderBottomWidth: i === ROWS.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
               >
                 <View className="flex-1">
-                  <Text className="text-[15px] font-sans-semibold text-ink">{r.title}</Text>
-                  <Text className="text-[12px] text-ink-3 mt-1">{r.detail}</Text>
+                  <Text className="text-row font-sans-semibold text-ink">{r.title}</Text>
+                  <Text className="text-note text-ink-3 mt-1">{r.detail}</Text>
                 </View>
                 <Switch
                   value={!!settings[r.key]}
@@ -84,7 +84,7 @@ export default function NotificationSettingsScreen() {
               </View>
             ))}
           </View>
-          <Text className="text-[11px] text-ink-3 px-1 mt-4 leading-4" style={{ color: INK_3 }}>
+          <Text className="text-note text-ink-3 px-1 mt-4" style={{ color: INK_3 }}>
             Changes save automatically.
           </Text>
         </StageScroll>

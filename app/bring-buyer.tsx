@@ -91,7 +91,7 @@ export default function BringBuyer() {
           }}
           accessibilityRole="button"
         >
-          <Text className="text-[15px] font-sans-bold" style={{ color: LIME_INK }}>
+          <Text className="text-row font-sans-bold" style={{ color: LIME_INK }}>
             Back to stock
           </Text>
         </PressableScale>
@@ -117,25 +117,24 @@ export default function BringBuyer() {
               style={{ backgroundColor: PRIMARY_INK }}
             >
               <Text
-                className="text-[11px] font-sans-semibold"
+                className="text-note font-sans-semibold"
                 style={{ color: "#fcd34d" }}
               >
                 PropertyLoop stock
               </Text>
               <Text
-                className="font-serif text-white mt-2"
-                style={{ fontSize: 18, lineHeight: 24 }}
+                className="text-ask font-serif text-white mt-2"
                 numberOfLines={2}
               >
                 {title}
               </Text>
               <View className="flex-row items-center gap-2 mt-2">
                 {!!price && (
-                  <Text className="text-[13px] text-white/80">{price}</Text>
+                  <Text className="text-body text-white/80">{price}</Text>
                 )}
                 <Text className="text-white/40">·</Text>
                 <Text
-                  className="text-[13px] font-sans-semibold"
+                  className="text-body font-sans-semibold"
                   style={{ color: "#fcd34d" }}
                 >
                   Commission agreed per property
@@ -161,7 +160,7 @@ export default function BringBuyer() {
             invalid={phone.length > 0 && !isValidNgPhone(phone)}
           />
           {phone.length > 0 && !isValidNgPhone(phone) && (
-            <Text className="text-[12px] mt-2" style={{ color: "#b4442f" }}>
+            <Text className="text-note mt-2" style={{ color: "#b4442f" }}>
               That does not look like a Nigerian number.
             </Text>
           )}
@@ -195,7 +194,7 @@ export default function BringBuyer() {
         >
           <Ionicons name="information-circle" size={17} color={GOLD} />
           <Text
-            className="flex-1 text-[12px]"
+            className="flex-1 text-note"
             style={{ color: "#6b4a16", lineHeight: 17 }}
           >
             Recording this now is what ties the commission to you. Do it before
@@ -211,7 +210,7 @@ export default function BringBuyer() {
             backgroundColor: valid && !submitting ? PRIMARY : "#c9d3cc",
           }}
         >
-          <Text className="text-white font-sans-bold text-[15px]">
+          <Text className="text-white font-sans-bold text-row">
             {submitting ? "Recording…" : "Record this introduction"}
           </Text>
         </PressableScale>
@@ -237,20 +236,20 @@ function Field({
     <View className="mb-4">
       <View className="flex-row items-center gap-2 mb-2">
         <Text
-          className="text-[11px] font-sans-semibold"
+          className="text-note font-sans-semibold"
           style={{ color: INK_3 }}
         >
           {label}
         </Text>
         {optional && (
-          <Text className="text-[11px]" style={{ color: INK_3 }}>
+          <Text className="text-note" style={{ color: INK_3 }}>
             optional
           </Text>
         )}
       </View>
       {children}
       {!!hint && (
-        <Text className="text-[12px] mt-2" style={{ color: INK_3 }}>
+        <Text className="text-note mt-2" style={{ color: INK_3 }}>
           {hint}
         </Text>
       )}
@@ -282,7 +281,7 @@ function Input({
       keyboardType={keyboardType ?? "default"}
       autoCapitalize={keyboardType === "email-address" ? "none" : "words"}
       multiline={multiline}
-      className="bg-tile rounded-2xl px-4 text-[14px]"
+      className="bg-tile rounded-2xl px-4 text-field"
       style={{
         borderWidth: 1,
         borderColor: invalid ? "#d99a8e" : "transparent",

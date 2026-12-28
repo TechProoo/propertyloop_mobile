@@ -41,12 +41,12 @@ export function StageTabs<T extends string>({
               className="flex-row items-center gap-2 rounded-full px-4 active:opacity-80"
               style={{ height: 40, backgroundColor: on ? (light ? STAGE : LIME) : light ? "#eceee9" : STAGE_SOFT }}
             >
-              <Text className="text-[13px] font-sans-bold" style={{ color: light ? (on ? "#ffffff" : "#4d524f") : on ? LIME_INK : "#ffffff" }}>
+              <Text className="text-body font-sans-bold" style={{ color: light ? (on ? "#ffffff" : "#4d524f") : on ? LIME_INK : "#ffffff" }}>
                 {t.label}
               </Text>
               {t.count !== undefined ? (
                 <Text
-                  className="text-[12px] font-sans-semibold"
+                  className="text-note font-sans-semibold"
                   style={{ color: on ? "rgba(18,48,28,0.65)" : STAGE_TEXT_2 }}
                 >
                   {t.count}

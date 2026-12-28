@@ -172,7 +172,7 @@ export default function VendorCategoriesScreen() {
                   }}
                 >
                   <Ionicons name={c.icon} size={14} color={on ? "#ffffff" : INK_2} />
-                  <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                  <Text className="text-body font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
                     {c.label}
                   </Text>
                 </Pressable>
@@ -192,7 +192,7 @@ export default function VendorCategoriesScreen() {
                   }}
                 >
                   <Ionicons name="add-outline" size={14} color={on ? "#ffffff" : INK_2} />
-                  <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                  <Text className="text-body font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
                     Other
                   </Text>
                 </Pressable>
@@ -209,7 +209,7 @@ export default function VendorCategoriesScreen() {
               placeholderTextColor={INK_3}
               autoCapitalize="words"
               maxLength={60}
-              className="mt-4 bg-tile rounded-2xl px-4 py-4 text-[14px] font-sans-bold text-ink"
+              className="mt-4 bg-tile rounded-2xl px-4 py-4 text-field font-sans-bold text-ink"
             />
           )}
 
@@ -219,8 +219,8 @@ export default function VendorCategoriesScreen() {
             className="mt-2 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-2"
           >
             <Ionicons name="location-outline" size={16} color={PRIMARY} />
-            <Text className="flex-1 text-[15px] font-sans-semibold text-ink">{area}</Text>
-            <Text className="text-[12px] text-ink-3 font-sans-medium">{radius} km radius</Text>
+            <Text className="flex-1 text-row font-sans-semibold text-ink">{area}</Text>
+            <Text className="text-note text-ink-3 font-sans-medium">{radius} km radius</Text>
           </View>
 
           {/* Work samples */}
@@ -228,7 +228,7 @@ export default function VendorCategoriesScreen() {
           <>
           <View className="flex-row items-baseline justify-between mt-6 mb-2">
             <Label className="">Work samples</Label>
-            <Text className="text-[11px] font-sans-medium text-ink-3">{samples.length} of 8</Text>
+            <Text className="text-note font-sans-medium text-ink-3">{samples.length} of 8</Text>
           </View>
           <View className="flex-row flex-wrap gap-2">
             {samples.map((uri) => (

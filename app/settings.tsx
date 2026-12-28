@@ -182,14 +182,14 @@ export default function SettingsScreen() {
         >
           <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={56} tone="primary" />
           <View className="flex-1">
-            <Text className="text-[15px] font-sans-semibold text-ink">
+            <Text className="text-row font-sans-semibold text-ink">
               {user?.name ?? "Your account"}
             </Text>
-            <Text className="text-[12px] text-ink-2 mt-1">
+            <Text className="text-note text-ink-2 mt-1">
               {user?.email ?? ""}
             </Text>
             {!!user?.phone && (
-              <Text className="text-[12px] text-ink-2">{user.phone}</Text>
+              <Text className="text-note text-ink-2">{user.phone}</Text>
             )}
           </View>
           <Pressable
@@ -197,7 +197,7 @@ export default function SettingsScreen() {
             hitSlop={8}
             className="bg-primary rounded-full px-4 py-2 active:opacity-80"
           >
-            <Text className="text-[12px] font-sans-semibold text-white">Edit</Text>
+            <Text className="text-note font-sans-semibold text-white">Edit</Text>
           </Pressable>
         </View>
 
@@ -230,13 +230,13 @@ export default function SettingsScreen() {
                   </View>
                   <View className="flex-1">
                     <Text
-                      className="text-[15px] font-sans-semibold"
+                      className="text-row font-sans-semibold"
                       style={{ color: l.destructive ? tint.fg : "#1a2120" }}
                     >
                       {l.title}
                     </Text>
                     {l.detail && (
-                      <Text className="text-[12px] text-ink-3 mt-1">
+                      <Text className="text-note text-ink-3 mt-1">
                         {l.detail}
                       </Text>
                     )}
@@ -251,7 +251,7 @@ export default function SettingsScreen() {
           </View>
         ))}
 
-        <Text className="text-center text-[11px] text-ink-3 mt-6">
+        <Text className="text-center text-note text-ink-3 mt-6">
           PropertyLoop · v{Constants.expoConfig?.version ?? "1.0.1"}
         </Text>
       </StageScroll>

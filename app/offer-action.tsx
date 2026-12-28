@@ -88,7 +88,7 @@ export default function OfferActionScreen() {
           onPress={() => router.back()}
           className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
-          <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+          <Text className="text-white text-body font-sans-bold">Go back</Text>
         </Pressable>
         </View>
       </Stage>
@@ -134,7 +134,7 @@ export default function OfferActionScreen() {
           className="bg-cream-2 rounded-2xl px-4 py-4 flex-row items-baseline gap-2"
           style={{ borderWidth: 1.5, borderColor: INK }}
         >
-          <Text className="font-sans-bold text-ink" style={{ fontSize: 26, lineHeight: 32 }}>
+          <Text className="text-title font-sans-bold text-ink">
             ₦
           </Text>
           <TextInput
@@ -144,7 +144,7 @@ export default function OfferActionScreen() {
             placeholder="0"
             placeholderTextColor={INK_3}
             className="flex-1 font-sans-bold text-ink"
-            style={{ fontSize: 32, padding: 0, letterSpacing: -1, minWidth: 0 }}
+            style={{ padding: 0, fontSize: 32, letterSpacing: -0.8, minWidth: 0 }}
             accessibilityLabel="Your counter-offer in naira"
           />
         </View>
@@ -155,7 +155,7 @@ export default function OfferActionScreen() {
             onPress={() => setCounter(fmt(String(offer.currentAmountNaira)))}
             className="px-4 py-2 rounded-full bg-tile active:opacity-80"
           >
-            <Text className="text-[12px] font-sans-semibold text-ink-2">
+            <Text className="text-note font-sans-semibold text-ink-2">
               Match {theirCounter}
             </Text>
           </Pressable>
@@ -163,7 +163,7 @@ export default function OfferActionScreen() {
             onPress={() => setCounter(fmt(String(counterAmount + 1_000_000)))}
             className="px-4 py-2 rounded-full bg-tile active:opacity-80"
           >
-            <Text className="text-[12px] font-sans-semibold text-ink-2">+₦1M</Text>
+            <Text className="text-note font-sans-semibold text-ink-2">+₦1M</Text>
           </Pressable>
         </View>
 
@@ -187,7 +187,7 @@ export default function OfferActionScreen() {
               className="bg-primary rounded-full items-center active:opacity-80"
               style={{ paddingVertical: 16 }}
             >
-              <Text className="text-white font-sans-bold text-[15px]">
+              <Text className="text-white font-sans-bold text-row">
                 Send counter · ₦{counter || "0"}
               </Text>
             </Pressable>
@@ -208,7 +208,7 @@ export default function OfferActionScreen() {
               className="bg-primary-soft rounded-full items-center active:opacity-80"
               style={{ paddingVertical: 16 }}
             >
-              <Text className="font-sans-bold text-[15px]" style={{ color: PRIMARY_INK }}>
+              <Text className="font-sans-bold text-row" style={{ color: PRIMARY_INK }}>
                 Accept {theirCounter}
               </Text>
             </Pressable>
@@ -230,7 +230,7 @@ export default function OfferActionScreen() {
               className="rounded-full items-center active:opacity-70"
               style={{ paddingVertical: 16 }}
             >
-              <Text className="font-sans-semibold text-[15px]" style={{ color: DECLINE }}>
+              <Text className="font-sans-semibold text-row" style={{ color: DECLINE }}>
                 Decline
               </Text>
             </Pressable>
@@ -239,7 +239,7 @@ export default function OfferActionScreen() {
 
         <View className="flex-row items-center justify-center gap-2 mt-4">
           <Ionicons name="information-circle-outline" size={12} color={INK_3} />
-          <Text className="text-[11px] text-ink-3 font-sans-medium">
+          <Text className="text-note text-ink-3 font-sans-medium">
             Non-binding · you and the seller settle directly
           </Text>
         </View>
@@ -266,11 +266,10 @@ function LadderRow({
       className="flex-row items-center justify-between py-2"
       style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
     >
-      <Text className="text-[12px] font-sans-medium text-ink-3">{label}</Text>
+      <Text className="text-note font-sans-medium text-ink-3">{label}</Text>
       <Text
-        className="font-sans-bold"
+        className={`font-sans-bold ${highlight ? "text-row" : "text-body"}`}
         style={{
-          fontSize: highlight ? 15 : 13,
           color: highlight ? PRIMARY : muted ? INK_3 : INK_2,
         }}
       >

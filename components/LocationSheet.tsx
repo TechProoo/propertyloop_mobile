@@ -68,7 +68,7 @@ export function LocationSheet({ visible, selected, onClose }: Props) {
           </View>
 
           <View className="flex-row items-center justify-between px-4 pt-2 pb-2">
-            <Text className="text-ink font-sans-bold text-lg">
+            <Text className="text-ink font-sans-bold text-ask">
               Choose location
             </Text>
             <Pressable
@@ -100,7 +100,7 @@ export function LocationSheet({ visible, selected, onClose }: Props) {
                       color={active ? PRIMARY : INK}
                     />
                     <Text
-                      className={`text-[15px] ${
+                      className={`text-row ${
                         active
                           ? "font-sans-bold text-primary"
                           : "font-sans-medium text-ink"

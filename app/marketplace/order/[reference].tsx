@@ -62,7 +62,7 @@ export default function OrderConfirmationScreen() {
       <View className="flex-1 bg-cream items-center justify-center">
         <Stack.Screen options={{ headerShown: false }} />
         <ActivityIndicator color={PRIMARY} />
-        <Text className="text-ink-2 text-[13px] mt-4">Confirming your order…</Text>
+        <Text className="text-ink-2 text-body mt-4">Confirming your order…</Text>
       </View>
     );
   }
@@ -105,7 +105,7 @@ export default function OrderConfirmationScreen() {
         <StageScroll contentContainerStyle={{ paddingBottom: 40 }}>
           {/* Items */}
           <View className="px-4 mt-2">
-            <Text className="text-ink text-[15px] font-sans-semibold mb-2">
+            <Text className="text-ink text-row font-sans-semibold mb-2">
               {order.items.length} item{order.items.length === 1 ? "" : "s"}
             </Text>
             <View className="rounded-2xl bg-tile overflow-hidden">
@@ -120,14 +120,14 @@ export default function OrderConfirmationScreen() {
                     contentFit="cover"
                   />
                   <View className="flex-1 min-w-0">
-                    <Text numberOfLines={2} className="text-ink text-[13px] font-sans-semibold">
+                    <Text numberOfLines={2} className="text-ink text-body font-sans-semibold">
                       {it.name}
                     </Text>
-                    <Text className="text-ink-3 text-[11px] mt-1">
+                    <Text className="text-ink-3 text-note mt-1">
                       {it.storeName} · Qty {it.quantity}
                     </Text>
                   </View>
-                  <Text className="text-ink text-[14px] font-sans-semibold">
+                  <Text className="text-ink text-body font-sans-semibold">
                     {naira(it.lineTotal)}
                   </Text>
                 </View>
@@ -151,9 +151,9 @@ export default function OrderConfirmationScreen() {
           <View className="mx-4 mt-4 rounded-2xl bg-tile p-4">
             <View className="flex-row items-center gap-2 mb-2">
               <Ionicons name="location-outline" size={15} color={PRIMARY} />
-              <Text className="text-ink text-[14px] font-sans-semibold">Deliver to</Text>
+              <Text className="text-ink text-body font-sans-semibold">Deliver to</Text>
             </View>
-            <Text className="text-ink-2 text-[13px] leading-5">
+            <Text className="text-ink-2 text-body">
               {order.buyerName}
               {"\n"}
               {order.address}, {order.city}, {order.state}
@@ -167,12 +167,12 @@ export default function OrderConfirmationScreen() {
             {disputed || order.status === "DISPUTED" ? (
               <View className="flex-row items-center gap-2">
                 <Ionicons name="alert-circle" size={15} color="#b9842c" />
-                <Text className="text-[13px] font-sans-medium text-accent">
+                <Text className="text-body font-sans-medium text-accent">
                   Our team is reviewing your report.
                 </Text>
               </View>
             ) : order.status === "REFUNDED" ? (
-              <Text className="text-[13px] text-ink-3">
+              <Text className="text-note text-ink-3">
                 This order has been refunded.
               </Text>
             ) : canDispute ? (
@@ -184,7 +184,7 @@ export default function OrderConfirmationScreen() {
                 className="flex-row items-center gap-2"
               >
                 <Ionicons name="alert-circle-outline" size={15} color="#6b726b" />
-                <Text className="text-[13px] font-sans-semibold text-ink-2 underline">
+                <Text className="text-body font-sans-semibold text-ink-2 underline">
                   Something wrong? Report a problem
                 </Text>
               </Pressable>
@@ -197,7 +197,7 @@ export default function OrderConfirmationScreen() {
               onPress={() => router.replace("/marketplace" as Href)}
               className="rounded-full bg-primary py-4 items-center"
             >
-              <Text className="text-white font-sans-bold text-[15px]">
+              <Text className="text-white font-sans-bold text-row">
                 Continue shopping
               </Text>
             </PressableScale>
@@ -205,7 +205,7 @@ export default function OrderConfirmationScreen() {
               onPress={() => router.replace("/(tabs)" as Href)}
               className="py-4 items-center"
             >
-              <Text className="text-ink-2 font-sans-semibold text-[14px]">
+              <Text className="text-ink-2 font-sans-semibold text-body">
                 Back to home
               </Text>
             </Pressable>
@@ -237,11 +237,11 @@ function Row({
 }) {
   return (
     <View className="flex-row justify-between py-1">
-      <Text className={`text-[13px] ${bold ? "text-ink font-sans-bold" : "text-ink-2"}`}>
+      <Text className={`text-body ${bold ? "text-ink font-sans-bold" : "text-ink-2"}`}>
         {label}
       </Text>
       <Text
-        className={`${bold ? "text-ink text-[16px] font-sans-bold" : "text-ink text-[13px] font-sans-medium"}`}
+        className={`${bold ? "text-ink text-row font-sans-bold" : "text-ink text-body font-sans-medium"}`}
       >
         {value}
       </Text>
@@ -291,10 +291,10 @@ function DisputeModal({
           <View className="bg-cream rounded-t-3xl px-4 pt-6 pb-8">
             <View className="flex-row items-start justify-between">
               <View className="flex-1 pr-4">
-                <Text className="font-serif text-ink text-[22px]">
+                <Text className="font-serif text-ink text-section">
                   Report a problem
                 </Text>
-                <Text className="text-ink-2 text-[13px] mt-1 leading-5">
+                <Text className="text-ink-2 text-body mt-1">
                   Order {orderNumber}. Our team reviews every report and refunds
                   you if it’s warranted.
                 </Text>
@@ -319,7 +319,7 @@ function DisputeModal({
                     }`}
                   >
                     <Text
-                      className={`text-[12px] font-sans-medium ${
+                      className={`text-note font-sans-medium ${
                         active ? "text-white" : "text-ink-2"
                       }`}
                     >
@@ -339,7 +339,7 @@ function DisputeModal({
               multiline
               placeholder="Describe what happened."
               placeholderTextColor="#6b726b"
-              className="rounded-xl bg-tile px-4 py-4 text-[14px] text-ink"
+              className="rounded-xl bg-tile px-4 py-4 text-field text-ink"
               style={{ minHeight: 96, textAlignVertical: "top" }}
             />
 
@@ -349,7 +349,7 @@ function DisputeModal({
               className="mt-6 rounded-full bg-primary py-4 items-center"
               style={busy ? { opacity: 0.7 } : undefined}
             >
-              <Text className="text-white font-sans-bold text-[15px]">
+              <Text className="text-white font-sans-bold text-row">
                 {busy ? "Submitting…" : "Submit report"}
               </Text>
             </PressableScale>

@@ -322,8 +322,8 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel={`View more, ${kind.count(page.total)}`}
             >
-              <Text className="text-[15px] font-sans-bold text-white">View more</Text>
-              <Text className="text-[13px] font-sans-medium text-white/65">
+              <Text className="text-row font-sans-bold text-white">View more</Text>
+              <Text className="text-body font-sans-medium text-white/65">
                 {kind.count(page.total)}
               </Text>
               <Ionicons name="arrow-forward" size={16} color="#ffffff" />
@@ -375,8 +375,8 @@ function SearchPreferencesCard() {
       className="mx-4 mt-6 flex-row items-center gap-4 rounded-3xl bg-stage px-4 py-4"
     >
       <View className="flex-1">
-        <Text className="font-sans-bold text-[16px] text-white">What are you looking for?</Text>
-        <Text className="mt-1 text-[13px] leading-[18px] text-white/65">
+        <Text className="font-sans-bold text-row text-white">What are you looking for?</Text>
+        <Text className="mt-1 text-body text-white/65">
           Tell us your areas and budget and we’ll start your feed there.
         </Text>
       </View>
@@ -420,7 +420,7 @@ function ModeChips({
             accessibilityLabel={c}
           >
             <Text
-              className={`text-[14px] font-sans-bold ${
+              className={`text-body font-sans-bold ${
                 isOn ? "text-white" : "text-ink-3"
               }`}
             >
@@ -504,7 +504,7 @@ const QUICK_ACTIONS: QuickAction[] = [
     icon: "business",
     tint: "#1f6f43",
     title: "Facilities",
-    caption: "Whole buildings",
+    caption: "Buildings",
     a11y: "Facility management — HVAC, plumbing, fire and electrical for whole buildings",
     onPress: () => router.push("/facility-management" as Href),
   },
@@ -570,12 +570,12 @@ function QuickTile({ action }: { action: QuickAction }) {
         <Ionicons name={action.icon} size={18} color={action.tint} />
       </View>
       <Text
-        className="text-[14px] font-sans-semibold text-ink tracking-tight mt-2"
+        className="text-body font-sans-semibold text-ink mt-2"
         numberOfLines={1}
       >
         {action.title}
       </Text>
-      <Text className="text-[11px] text-ink-3 mt-1" numberOfLines={1}>
+      <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
         {action.caption}
       </Text>
     </PressableScale>
@@ -601,7 +601,7 @@ function SectionHeader({
       </Text>
       {actionLabel && onAction ? (
         <Pressable onPress={onAction} hitSlop={8}>
-          <Text className="text-[14px] font-sans-semibold text-primary">
+          <Text className="text-body font-sans-semibold text-primary">
             {actionLabel}
           </Text>
         </Pressable>
@@ -649,7 +649,7 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
         >
           <Text
             numberOfLines={1}
-            className="text-[12px] font-sans-semibold text-white"
+            className="text-note font-sans-semibold text-white"
           >
             {listing.priceLabel}
             {shortPeriod(listing.period)}
@@ -670,14 +670,14 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
         </View>
       </View>
       <Text
-        className="text-[14px] font-sans-semibold text-ink mt-2"
+        className="text-body font-sans-semibold text-ink mt-2"
         numberOfLines={1}
       >
         {listing.title}
       </Text>
       <View className="flex-row items-center gap-1 mt-1">
         <Ionicons name="location" size={10} color={INK_3} />
-        <Text className="text-[11px] text-ink-3 flex-1" numberOfLines={1}>
+        <Text className="text-note text-ink-3 flex-1" numberOfLines={1}>
           {listing.location}
         </Text>
       </View>
@@ -717,7 +717,7 @@ function AgentRailCard({ agent }: { agent: PublicAgent }) {
         tone="primary"
       />
       <Text
-        className="text-[14px] font-sans-semibold text-ink mt-2 text-center"
+        className="text-body font-sans-semibold text-ink mt-2 text-center"
         numberOfLines={1}
       >
         {agent.name}
@@ -726,13 +726,13 @@ function AgentRailCard({ agent }: { agent: PublicAgent }) {
         {hasRating && (
           <Reveal>
             <Ionicons name="star" size={11} color={ACCENT} />
-            <Text className="text-[11px] font-sans-semibold text-ink">
+            <Text className="text-note font-sans-semibold text-ink">
               {agent.rating}
             </Text>
-            <Text className="text-[11px] text-ink-3">·</Text>
+            <Text className="text-note text-ink-3">·</Text>
           </Reveal>
         )}
-        <Text className="text-[11px] font-sans-medium text-ink-3">
+        <Text className="text-note font-sans-medium text-ink-3">
           {agent.listingsCount} listings
         </Text>
       </View>
@@ -773,10 +773,10 @@ function PLStockNote() {
     >
       <Ionicons name="business-outline" size={18} color={PRIMARY} />
       <View className="flex-1">
-        <Text className="text-[13px] font-sans-semibold" style={{ color: "#134a2d" }}>
+        <Text className="text-body font-sans-semibold" style={{ color: "#134a2d" }}>
           Listed by PropertyLoop
         </Text>
-        <Text className="text-[12px] mt-1" style={{ color: INK_2, lineHeight: 16 }}>
+        <Text className="text-note mt-1" style={{ color: INK_2, lineHeight: 16 }}>
           Know an agent? They can sell these and earn commission. Tap to share.
         </Text>
       </View>
@@ -798,7 +798,7 @@ function EmptyState({ mode }: { mode: Mode }) {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           No PropertyLoop stock yet
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+        <Text className="text-note text-ink-3 mt-2 text-center">
           PropertyLoop&apos;s own properties land here first. Know an agent? They
           can sell them and earn commission.
         </Text>
@@ -810,7 +810,7 @@ function EmptyState({ mode }: { mode: Mode }) {
           className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80 flex-row items-center gap-2"
         >
           <Ionicons name="share-social-outline" size={15} color="#ffffff" />
-          <Text className="text-white text-[13px] font-sans-bold">Share with an agent</Text>
+          <Text className="text-white text-body font-sans-bold">Share with an agent</Text>
         </Pressable>
       </View>
     );
@@ -828,7 +828,7 @@ function EmptyState({ mode }: { mode: Mode }) {
             ? "No shortlets yet"
             : "No rentals here yet"}
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+      <Text className="text-note text-ink-3 mt-2 text-center">
         {"New verified homes land here every week — check back soon."}
       </Text>
     </View>
@@ -844,14 +844,14 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
       <Text className="text-section font-serif text-ink mt-4 text-center">
         Couldn’t load homes
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+      <Text className="text-note text-ink-3 mt-2 text-center">
         Check your connection and try again.
       </Text>
       <Pressable
         onPress={onRetry}
         className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
       >
-        <Text className="text-white text-[13px] font-sans-bold">Try again</Text>
+        <Text className="text-white text-body font-sans-bold">Try again</Text>
       </Pressable>
     </View>
   );
@@ -905,12 +905,12 @@ function MarketplaceSection() {
           <View className="h-8 w-8 items-center justify-center rounded-full bg-[#e2eddc]">
             <Ionicons name="storefront-outline" size={15} color="#1f6f43" />
           </View>
-          <Text className="text-[11px] font-sans-semibold text-[#57705c]">
+          <Text className="text-note font-sans-semibold text-[#57705c]">
             PropertyLoop Marketplace
           </Text>
         </View>
         <View className="mt-2 flex-row items-end justify-between gap-4">
-          <Text className="flex-1 font-serif text-[27px] leading-[31px] text-[#17251b]">
+          <Text className="flex-1 font-serif text-title text-[#17251b]">
             Make yourself{"\n"}
             <Text className="font-serif-italic text-[#38764b]">at home.</Text>
           </Text>
@@ -923,11 +923,11 @@ function MarketplaceSection() {
             accessibilityLabel="Shop the marketplace"
             className="mb-1 flex-row items-center gap-2 rounded-full bg-[#1f6f43] px-4 py-2"
           >
-            <Text className="text-[11px] font-sans-semibold text-white">Shop all</Text>
+            <Text className="text-note font-sans-semibold text-white">Shop all</Text>
             <Ionicons name="arrow-forward" size={14} color="#ffffff" />
           </Pressable>
         </View>
-        <Text className="mt-2 text-[12px] leading-[18px] text-[#69736a]">
+        <Text className="mt-2 text-note text-[#69736a]">
           Furniture, finishes and little details for every room.
         </Text>
       </View>
@@ -972,15 +972,15 @@ function MarketplaceSection() {
         />
         <View className="h-full w-[60%] justify-center px-4 py-4">
           <View className="self-start rounded-full bg-white/15 px-2 py-1">
-            <Text className="text-[11px] font-sans-semibold text-[#d6e9bd]">
+            <Text className="text-note font-sans-semibold text-[#d6e9bd]">
               The home edit
             </Text>
           </View>
-          <Text className="mt-2 font-serif text-[21px] leading-[25px] text-white">
+          <Text className="mt-2 font-serif text-section text-white">
             Good spaces{"\n"}start with details.
           </Text>
           <View className="mt-4 flex-row items-center gap-2">
-            <Text className="text-[11px] font-sans-semibold text-[#c3e890]">
+            <Text className="text-note font-sans-semibold text-[#c3e890]">
               {featured ? "Shop featured find" : "Explore the collection"}
             </Text>
             <Ionicons name="arrow-forward" size={13} color="#c3e890" />
@@ -989,13 +989,13 @@ function MarketplaceSection() {
       </Pressable>
 
       <View className="mt-6 flex-row items-center justify-between px-4">
-        <Text className="font-sans-bold text-[14px] text-[#202b23]">Shop by category</Text>
+        <Text className="font-sans-bold text-body text-[#202b23]">Shop by category</Text>
         <Pressable
           onPress={() => router.push("/marketplace" as Href)}
           accessibilityRole="button"
           className="flex-row items-center gap-1"
         >
-          <Text className="text-[11px] font-sans-semibold text-[#38764b]">View all</Text>
+          <Text className="text-note font-sans-semibold text-[#38764b]">View all</Text>
           <Ionicons name="chevron-forward" size={13} color="#38764b" />
         </Pressable>
       </View>
@@ -1023,7 +1023,7 @@ function MarketplaceSection() {
             </View>
             <Text
               numberOfLines={2}
-              className="mt-2 h-8 text-center text-[10px] font-sans-semibold leading-[13px] text-[#475249]"
+              className="mt-2 h-8 text-center text-micro font-sans-semibold text-[#475249]"
             >
               {c.label}
             </Text>
@@ -1034,13 +1034,13 @@ function MarketplaceSection() {
       {products.length > 0 && (
         <>
           <View className="mt-6 flex-row items-center justify-between px-4">
-            <Text className="font-sans-bold text-[14px] text-[#202b23]">Fresh finds</Text>
+            <Text className="font-sans-bold text-body text-[#202b23]">Fresh finds</Text>
             <Pressable
               onPress={() => router.push("/marketplace" as Href)}
               className="flex-row items-center gap-1"
               accessibilityRole="button"
             >
-              <Text className="text-[11px] font-sans-semibold text-[#38764b]">Shop all</Text>
+              <Text className="text-note font-sans-semibold text-[#38764b]">Shop all</Text>
               <Ionicons name="chevron-forward" size={13} color="#38764b" />
             </Pressable>
           </View>
@@ -1061,7 +1061,7 @@ function MarketplaceSection() {
           accessibilityRole="button"
           accessibilityLabel="Browse all marketplace categories"
         >
-          <Text className="flex-1 text-[12px] leading-[18px] text-[#69736a]">
+          <Text className="flex-1 text-note text-[#69736a]">
             Find trusted local stores and products for your home.
           </Text>
           <Ionicons name="arrow-forward" size={16} color="#38764b" />

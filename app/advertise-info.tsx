@@ -83,13 +83,12 @@ export default function AdvertiseInfoScreen() {
             <Ionicons name="megaphone" size={30} color="#ffffff" />
           </View>
           <Text
-            className="font-serif text-ink text-center mt-4"
-            style={{ fontSize: 26, letterSpacing: -0.5, lineHeight: 30 }}
+            className="text-title font-serif text-ink text-center mt-4"
           >
             Put your brand in front of{" "}
             <Text className="font-serif-italic">home movers</Text>
           </Text>
-          <Text className="text-[14px] text-ink-2 text-center mt-2 leading-5">
+          <Text className="text-body text-ink-2 text-center mt-2">
             Buyers, renters, agents and homeowners use PropertyLoop every day.
             Reach them with a sponsored placement across the app and website.
           </Text>
@@ -112,8 +111,8 @@ export default function AdvertiseInfoScreen() {
                 <Ionicons name={p.icon} size={17} color={PRIMARY} />
               </View>
               <View className="flex-1">
-                <Text className="text-[15px] font-sans-semibold text-ink">{p.title}</Text>
-                <Text className="text-[12px] text-ink-3 mt-1 leading-4">{p.detail}</Text>
+                <Text className="text-row font-sans-semibold text-ink">{p.title}</Text>
+                <Text className="text-note text-ink-3 mt-1">{p.detail}</Text>
               </View>
             </View>
           ))}
@@ -130,10 +129,10 @@ export default function AdvertiseInfoScreen() {
                 return (
                   <View key={p.title} className="flex-row items-center justify-between px-4 py-4" style={{ borderBottomWidth: index === PRICED.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
                     <View>
-                      <Text className="text-[14px] font-sans-semibold text-ink">{p.title}</Text>
-                      <Text className="text-[11px] text-ink-3 mt-1">One-week placement</Text>
+                      <Text className="text-body font-sans-semibold text-ink">{p.title}</Text>
+                      <Text className="text-note text-ink-3 mt-1">One-week placement</Text>
                     </View>
-                    <Text className="text-[13px] font-sans-bold text-primary">
+                    <Text className="text-body font-sans-bold text-primary">
                       {rate ? `From ₦${rate.toLocaleString("en-NG")}` : "See rate"}
                     </Text>
                   </View>
@@ -144,8 +143,8 @@ export default function AdvertiseInfoScreen() {
         )}
 
         <View className="mt-6 rounded-2xl p-4" style={{ backgroundColor: "#e3efe7" }}>
-          <Text className="text-[13px] font-sans-bold" style={{ color: PRIMARY_INK }}>Built for high-intent home movers</Text>
-          <Text className="text-[12px] leading-5 mt-1" style={{ color: PRIMARY_INK }}>
+          <Text className="text-body font-sans-bold" style={{ color: PRIMARY_INK }}>Built for high-intent home movers</Text>
+          <Text className="text-note mt-1" style={{ color: PRIMARY_INK }}>
             Put your brand in front of buyers, renters, agents, and property owners while they actively browse and make decisions.
           </Text>
         </View>
@@ -172,9 +171,9 @@ export default function AdvertiseInfoScreen() {
                 className="w-5 h-5 rounded-full items-center justify-center mt-1"
                 style={{ backgroundColor: PRIMARY }}
               >
-                <Text className="text-[10px] font-sans-semibold text-white">{i + 1}</Text>
+                <Text className="text-micro font-sans-semibold text-white">{i + 1}</Text>
               </View>
-              <Text className="flex-1 text-[13px] text-ink-2 leading-5">{t}</Text>
+              <Text className="flex-1 text-body text-ink-2">{t}</Text>
             </View>
           ))}
         </View>
@@ -186,7 +185,7 @@ export default function AdvertiseInfoScreen() {
             style={{ backgroundColor: ACCENT_BG }}
           >
             <Ionicons name="globe-outline" size={17} color={ACCENT_FG} style={{ marginTop: 1 }} />
-            <Text className="flex-1 text-[12px] leading-5" style={{ color: ACCENT_FG }}>
+            <Text className="flex-1 text-note" style={{ color: ACCENT_FG }}>
               Booking and payment for adverts are handled on our website. Visit{" "}
               <Text className="font-sans-bold">propertyloop.ng/advertise</Text> to see full
               details, pricing, and to book a campaign.
@@ -211,12 +210,12 @@ export default function AdvertiseInfoScreen() {
             className="bg-primary rounded-full items-center justify-center flex-row gap-2 active:opacity-80"
             style={{ paddingVertical: 16 }}
           >
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               View advertising packages
             </Text>
             <Ionicons name="open-outline" size={16} color="#ffffff" />
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-2">
+          <Text className="text-center text-note text-ink-3 mt-2">
             Opens securely inside PropertyLoop
           </Text>
         </View>

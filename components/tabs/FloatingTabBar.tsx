@@ -338,7 +338,7 @@ function TabFace({
           >
             <Text
               allowFontScaling={false}
-              style={{ color: "#ffffff", fontSize: 9.5, lineHeight: 12, fontFamily: "Inter_700Bold" }}
+              style={{ color: "#ffffff", fontSize: 10, lineHeight: 12, fontFamily: "Inter_700Bold" }}
             >
               {item.badge > 99 ? "99+" : item.badge}
             </Text>
@@ -349,7 +349,7 @@ function TabFace({
         numberOfLines={1}
         maxFontSizeMultiplier={1.15}
         style={[
-          { color, fontSize: 10, lineHeight: 13, marginTop: 2, fontFamily: "Inter_600SemiBold" },
+          { color, fontSize: 10, lineHeight: 12, marginTop: 2, fontFamily: "Inter_600SemiBold" },
           labelStyle,
         ]}
       >

@@ -79,7 +79,7 @@ export default function TermsScreen() {
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text className="text-[13px] text-ink-2 mt-4 leading-5">
+        <Text className="text-body text-ink-2 mt-4">
           Please read these Terms carefully, as they govern your use of the
           PropertyLoop platform. By signing up or continuing to use the app, you
           agree to be bound by them.
@@ -87,16 +87,16 @@ export default function TermsScreen() {
 
         {SECTIONS.map((s) => (
           <View key={s.h} className="mt-6">
-            <Text className="text-[15px] font-sans-semibold text-ink">{s.h}</Text>
+            <Text className="text-row font-sans-semibold text-ink">{s.h}</Text>
             {s.b.map((p, i) => (
-              <Text key={i} className="text-[13px] text-ink-2 mt-2 leading-5">
+              <Text key={i} className="text-body text-ink-2 mt-2">
                 {p}
               </Text>
             ))}
           </View>
         ))}
 
-        <Text className="text-[11px] text-ink-3 mt-8 text-center leading-4">
+        <Text className="text-note text-ink-3 mt-8 text-center">
           © 2026 PropertyLoop. All rights reserved.
         </Text>
       </StageScroll>

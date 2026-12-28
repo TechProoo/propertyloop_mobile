@@ -43,7 +43,7 @@ export default function VendorReplyScreen() {
       title="Reply publicly"
       close
       right={<Pressable onPress={onPost} hitSlop={8} disabled={posting}>
-            <Text className="text-[13px] font-sans-bold text-[#a3e635]">{posting ? "Posting…" : "Post"}</Text>
+            <Text className="text-body font-sans-bold text-[#a3e635]">{posting ? "Posting…" : "Post"}</Text>
           </Pressable>}
       bottom
     >
@@ -70,7 +70,7 @@ export default function VendorReplyScreen() {
                 onPress={() => setReply(s)}
                 className="px-4 py-2 rounded-full bg-cream-2 active:opacity-80"
               >
-                <Text className="text-[12px] font-sans-semibold text-ink-2">{s}</Text>
+                <Text className="text-note font-sans-semibold text-ink-2">{s}</Text>
               </Pressable>
             ))}
           </View>
@@ -86,17 +86,17 @@ export default function VendorReplyScreen() {
             textAlignVertical="top"
             placeholder="Keep it warm and professional. Visible to anyone viewing this review."
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-field"
             style={{ minHeight: 120, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
           />
-          <Text className="text-[11px] text-ink-3 mt-2">{reply.length} / 280</Text>
+          <Text className="text-note text-ink-3 mt-2">{reply.length} / 280</Text>
 
           <View
             className="mt-4 rounded-2xl px-4 py-4 flex-row gap-2 items-start"
             style={{ backgroundColor: "#e3efe7" }}
           >
             <Ionicons name="information-circle-outline" size={15} color="#134a2d" style={{ marginTop: 1 }} />
-            <Text className="flex-1 text-[12px] leading-4" style={{ color: "#134a2d" }}>
+            <Text className="flex-1 text-note" style={{ color: "#134a2d" }}>
               Replies are public. You can edit your reply once after posting.
             </Text>
           </View>

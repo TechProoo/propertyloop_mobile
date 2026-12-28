@@ -98,7 +98,7 @@ export default function LoginScreen() {
       }
       right={
         <Pressable onPress={() => router.push("/help" as Href)} hitSlop={12} accessibilityRole="button">
-          <Text className="text-[13px] font-sans-bold text-white/70">Help</Text>
+          <Text className="text-body font-sans-bold text-white/70">Help</Text>
         </Pressable>
       }
       bottom
@@ -176,7 +176,7 @@ export default function LoginScreen() {
               className="items-center justify-center self-center px-4 active:opacity-60"
               style={{ height: 56 }}
             >
-              <Text className="font-sans-bold text-[15px] text-primary">Forgot your password?</Text>
+              <Text className="font-sans-bold text-row text-primary">Forgot your password?</Text>
             </Pressable>
           </Appear>
 
@@ -197,7 +197,7 @@ export default function LoginScreen() {
               >
                 <View className="flex-1">
                   <Text className="font-serif text-section text-ink">New here?</Text>
-                  <Text className="mt-1 text-[14px] text-ink-2">Create an account in a minute.</Text>
+                  <Text className="mt-1 text-body text-ink-2">Create an account in a minute.</Text>
                 </View>
                 <View className="h-12 w-12 items-center justify-center rounded-full bg-white">
                   <Ionicons name="arrow-forward" size={19} color="#1f6f43" />

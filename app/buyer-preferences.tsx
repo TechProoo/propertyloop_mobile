@@ -166,10 +166,10 @@ export default function BuyerPreferencesScreen() {
                     />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-ink font-serif text-base">
+                    <Text className="text-ink font-serif text-row">
                       {opt.title}
                     </Text>
-                    <Text className="text-ink-2 text-[13px] mt-1">
+                    <Text className="text-ink-2 text-body mt-1">
                       {opt.desc}
                     </Text>
                   </View>
@@ -181,7 +181,7 @@ export default function BuyerPreferencesScreen() {
                     }`}
                   >
                     {selected && (
-                      <Text className="text-white text-xs font-sans-semibold">✓</Text>
+                      <Text className="text-white text-note font-sans-semibold">✓</Text>
                     )}
                   </View>
                 </Pressable>
@@ -192,10 +192,10 @@ export default function BuyerPreferencesScreen() {
           {/* Areas */}
           <View className="mt-8">
             <View className="flex-row items-baseline justify-between">
-              <Text className="text-ink font-serif text-base">
+              <Text className="text-ink font-serif text-row">
                 Areas you like
               </Text>
-              <Text className="text-ink-3 text-xs">
+              <Text className="text-ink-3 text-note">
                 pick up to {MAX_AREAS} ·{" "}
                 <Text className="text-primary font-sans-semibold">
                   {areas.length}/{MAX_AREAS}
@@ -221,7 +221,7 @@ export default function BuyerPreferencesScreen() {
                     } active:opacity-80`}
                   >
                     <Text
-                      className={`text-sm font-sans-medium ${
+                      className={`text-body font-sans-medium ${
                         selected ? "text-white" : "text-ink-2"
                       }`}
                     >
@@ -237,10 +237,10 @@ export default function BuyerPreferencesScreen() {
           {BUDGETS[intent].length > 0 && (
             <View className="mt-8">
               <View className="flex-row items-baseline justify-between">
-                <Text className="text-ink font-serif text-base">
+                <Text className="text-ink font-serif text-row">
                   {intent === "RENTING" ? "Yearly budget" : "Budget"}
                 </Text>
-                <Text className="text-ink-3 text-xs">optional</Text>
+                <Text className="text-ink-3 text-note">optional</Text>
               </View>
               <View className="flex-row flex-wrap gap-2 mt-4">
                 {BUDGETS[intent].map((b) => {
@@ -256,7 +256,7 @@ export default function BuyerPreferencesScreen() {
                       } active:opacity-80`}
                     >
                       <Text
-                        className={`text-sm font-sans-medium ${
+                        className={`text-body font-sans-medium ${
                           selected ? "text-white" : "text-ink-2"
                         }`}
                       >

@@ -50,14 +50,14 @@ export function ProductCard({
             className="absolute left-2 top-2 rounded-full px-2 py-1"
             style={{ backgroundColor: product.tag === "sale" ? "#c2410c" : "#1f6f43" }}
           >
-            <Text className="text-white text-[11px] font-sans-semibold">
+            <Text className="text-white text-note font-sans-semibold">
               {TAG_LABEL[product.tag] ?? product.tag}
             </Text>
           </View>
         )}
         {!product.inStock && (
           <View className="absolute inset-0 items-center justify-center bg-black/35">
-            <Text className="text-white text-xs font-sans-semibold">
+            <Text className="text-white text-note font-sans-semibold">
               Sold out
             </Text>
           </View>
@@ -67,21 +67,21 @@ export function ProductCard({
       <View className="p-4">
         <Text
           numberOfLines={2}
-          className="text-ink text-[14px] font-sans-semibold leading-[18px]"
+          className="text-ink text-body font-sans-semibold"
         >
           {product.name}
         </Text>
-        <Text numberOfLines={1} className="text-ink-3 text-[11px] mt-1">
+        <Text numberOfLines={1} className="text-ink-3 text-note mt-1">
           {product.storeName}
         </Text>
 
         <View className="flex-row items-end justify-between mt-2">
           <View className="flex-1 min-w-0">
-            <Text className="text-ink text-[17px] font-sans-bold tracking-tight">
+            <Text className="text-ink text-ask font-sans-bold">
               {naira(product.priceNaira)}
             </Text>
             {onSale && (
-              <Text className="text-ink-3 text-[11px] line-through">
+              <Text className="text-ink-3 text-note line-through">
                 {naira(product.compareAtNaira!)}
               </Text>
             )}
@@ -89,7 +89,7 @@ export function ProductCard({
           {product.rating > 0 && (
             <View className="flex-row items-center gap-1 shrink-0">
               <Ionicons name="star" size={11} color={ACCENT} />
-              <Text className="text-ink-2 text-[11px] font-sans-medium">
+              <Text className="text-ink-2 text-note font-sans-medium">
                 {product.rating.toFixed(1)}
               </Text>
             </View>

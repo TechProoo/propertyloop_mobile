@@ -82,7 +82,7 @@ export default function VendorPayoutSetupScreen() {
             <Label className="mt-8">Bank</Label>
             <View className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-2 mt-2">
               <Ionicons name="search" size={16} color={INK_3} />
-              <TextInput value={query} onChangeText={setQuery} placeholder="Search banks" placeholderTextColor={INK_3} className="flex-1 text-[14px] text-ink" style={{ paddingVertical: 0 }} />
+              <TextInput value={query} onChangeText={setQuery} placeholder="Search banks" placeholderTextColor={INK_3} className="flex-1 text-field text-ink" style={{ paddingVertical: 0 }} />
             </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingTop: 8 }}>
               {filtered.map((b) => {
@@ -94,7 +94,7 @@ export default function VendorPayoutSetupScreen() {
                     className="rounded-full"
                     style={{ paddingHorizontal: 16, paddingVertical: 8, backgroundColor: on ? "#0b1d13" : "#f1f4ee" }}
                   >
-                    <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
+                    <Text className="text-body font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
                   </Pressable>
                 );
               })}
@@ -107,7 +107,7 @@ export default function VendorPayoutSetupScreen() {
               keyboardType="number-pad"
               placeholder="10 digits"
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] font-sans-bold mt-2"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-field font-sans-bold mt-2"
               style={{ letterSpacing: 2 }}
             />
 
@@ -118,12 +118,12 @@ export default function VendorPayoutSetupScreen() {
               placeholder="As shown by your bank"
               placeholderTextColor={INK_3}
               autoCapitalize="words"
-              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
             />
 
             <View className="flex-row items-center justify-center gap-2 mt-6">
               <Ionicons name="shield-checkmark-outline" size={12} color={INK_3} />
-              <Text className="text-[11px] text-ink-3">
+              <Text className="text-note text-ink-3">
                 Bank details secured by <Text className="font-sans-bold text-ink-2">Paystack</Text>
               </Text>
             </View>

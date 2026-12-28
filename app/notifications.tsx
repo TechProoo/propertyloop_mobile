@@ -173,7 +173,7 @@ export default function NotificationsScreen() {
       right={
         <Pressable onPress={markAll} hitSlop={8} disabled={unreadCount === 0}>
           <Text
-            className="text-[13px] font-sans-bold"
+            className="text-body font-sans-bold"
             style={{ color: unreadCount === 0 ? STAGE_TEXT_2 : LIME }}
           >
             Mark all read
@@ -210,7 +210,7 @@ export default function NotificationsScreen() {
               className="bg-tile rounded-2xl py-10 items-center"
             >
               <Ionicons name="cloud-offline-outline" size={26} color={INK_3} />
-              <Text className="text-[14px] font-sans-semibold text-ink mt-2">
+              <Text className="text-body font-sans-semibold text-ink mt-2">
                 Couldn’t load notifications
               </Text>
               <Pressable
@@ -220,7 +220,7 @@ export default function NotificationsScreen() {
                 }}
                 className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
               >
-                <Text className="text-white text-[12px] font-sans-semibold">
+                <Text className="text-white text-note font-sans-semibold">
                   Try again
                 </Text>
               </Pressable>
@@ -230,10 +230,10 @@ export default function NotificationsScreen() {
               className="bg-tile rounded-2xl py-10 items-center"
             >
               <Ionicons name="checkmark-done" size={28} color={PRIMARY} />
-              <Text className="text-[14px] font-sans-semibold text-ink mt-2">
+              <Text className="text-body font-sans-semibold text-ink mt-2">
                 You&apos;re all caught up
               </Text>
-              <Text className="text-[12px] text-ink-3 mt-1">
+              <Text className="text-note text-ink-3 mt-1">
                 {tab === "Unread" ? "No unread notifications." : "Nothing yet."}
               </Text>
             </View>
@@ -260,16 +260,16 @@ export default function NotificationsScreen() {
                   <View className="flex-1">
                     <View className="flex-row items-baseline justify-between gap-2">
                       <Text
-                        className="flex-1 text-[15px] font-sans-semibold text-ink"
+                        className="flex-1 text-row font-sans-semibold text-ink"
                         numberOfLines={1}
                       >
                         {n.title}
                       </Text>
-                      <Text className="text-[11px] font-sans-medium text-ink-3">
+                      <Text className="text-note font-sans-medium text-ink-3">
                         {timeAgo(n.createdAt)}
                       </Text>
                     </View>
-                    <Text className="text-[12px] text-ink-3 mt-1 leading-4" numberOfLines={3}>
+                    <Text className="text-note text-ink-3 mt-1" numberOfLines={3}>
                       {n.body}
                     </Text>
                   </View>

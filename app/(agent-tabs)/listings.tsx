@@ -278,7 +278,7 @@ export default function AgentListingsScreen() {
                   onChangeText={setQuery}
                   placeholder="Search title, area or agent"
                   placeholderTextColor={INK_3}
-                  className="flex-1 ml-2 text-ink text-[13.5px]"
+                  className="flex-1 ml-2 text-ink text-field"
                   returnKeyType="search"
                 />
                 {query.length > 0 && (
@@ -304,7 +304,7 @@ export default function AgentListingsScreen() {
                       }}
                     >
                       <Text
-                        className="text-[13px] font-sans-semibold"
+                        className="text-body font-sans-semibold"
                         style={{ color: on ? "#ffffff" : INK_2 }}
                       >
                         {f.label}
@@ -348,7 +348,7 @@ export default function AgentListingsScreen() {
           ) : (
           <View className="px-4 pt-4 gap-4">
             {allFiltered.length > 0 && (
-              <Text className="text-[12px] font-sans-medium text-ink-3 px-1">
+              <Text className="text-note font-sans-medium text-ink-3 px-1">
                 {allFiltered.length} of {allTotal} live{" "}
                 {allTotal === 1 ? "listing" : "listings"}
               </Text>
@@ -452,8 +452,8 @@ function EmptyState({
         >
           <Ionicons name={icon} size={28} color={PRIMARY} />
         </View>
-        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-[12px] text-ink-3 mt-2 text-center px-8 leading-5">
+        <Text className="text-row font-sans-semibold text-ink">{title}</Text>
+        <Text className="text-note text-ink-3 mt-2 text-center px-8">
           {detail}
         </Text>
         {action && (
@@ -462,7 +462,7 @@ function EmptyState({
             className="rounded-full mt-4 px-4 py-2"
             style={{ backgroundColor: PRIMARY }}
           >
-            <Text className="text-white font-sans-bold text-[13px]">{action.label}</Text>
+            <Text className="text-white font-sans-bold text-body">{action.label}</Text>
           </PressableScale>
         )}
       </View>
@@ -492,13 +492,13 @@ function PortfolioCard({ listing }: { listing: Listing }) {
         style={{ backgroundColor: meta.bg }}
       >
         <Text
-          className="text-[11px] font-sans-semibold"
+          className="text-note font-sans-semibold"
           style={{ color: meta.fg }}
         >
           {meta.label}
         </Text>
         <Text
-          className="text-[11px] font-sans-semibold"
+          className="text-note font-sans-semibold"
           style={{ color: meta.fg, opacity: 0.85 }}
         >
           {listing.viewsCount} views
@@ -513,13 +513,13 @@ function PortfolioCard({ listing }: { listing: Listing }) {
           contentFit="cover"
         />
         <View className="flex-1">
-          <Text className="font-sans-bold text-ink" style={{ fontSize: 18, letterSpacing: -0.5 }} numberOfLines={1}>
+          <Text className="text-ask font-sans-bold text-ink" numberOfLines={1}>
             {listing.priceLabel}
           </Text>
-          <Text className="mt-1 text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
+          <Text className="mt-1 text-body font-sans-semibold text-ink" numberOfLines={1}>
             {listing.title}
           </Text>
-          <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
+          <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
             {listing.location}
           </Text>
           <View className="flex-row gap-4 mt-2">
@@ -566,7 +566,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
         />
         {/* Price */}
         <View className="absolute left-4 bottom-4 bg-stage/90 rounded-full px-4 py-2">
-          <Text className="text-white font-sans-bold text-[13px]">
+          <Text className="text-white font-sans-bold text-body">
             {listing.priceLabel}
             {listing.period ? (
               <Text className="text-white/70 font-sans-medium"> {listing.period}</Text>
@@ -577,7 +577,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
         <View className="absolute right-4 top-4 flex-row gap-2">
           {mine && (
             <View className="bg-primary rounded-full px-2 py-1">
-              <Text className="text-white font-sans-semibold text-[11px]">
+              <Text className="text-white font-sans-semibold text-note">
                 Yours
               </Text>
             </View>
@@ -593,19 +593,19 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
       {/* Body */}
       <View className="p-4">
         <View className="flex-row items-baseline justify-between">
-          <Text className="text-[15px] font-sans-semibold text-ink flex-1" numberOfLines={2} style={{ lineHeight: 19 }}>
+          <Text className="text-row font-sans-semibold text-ink flex-1" numberOfLines={2} style={{ lineHeight: 19 }}>
             {listing.title}
           </Text>
           {listing.rating > 0 && (
             <View className="flex-row items-center gap-1 ml-2">
               <Ionicons name="star" size={11} color="#b9842c" />
-              <Text className="text-[11px] font-sans-semibold text-ink">
+              <Text className="text-note font-sans-semibold text-ink">
                 {listing.rating.toFixed(1)}
               </Text>
             </View>
           )}
         </View>
-        <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
+        <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
           {listing.location}
         </Text>
 
@@ -624,7 +624,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
             style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
           >
             <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl} size={26} tone="primary" />
-            <Text className="text-[12px] font-sans-semibold text-ink-2 flex-1" numberOfLines={1}>
+            <Text className="text-note font-sans-semibold text-ink-2 flex-1" numberOfLines={1}>
               {agent.name}
               {agent.agency ? (
                 <Text className="text-ink-3 font-sans-medium"> · {agent.agency}</Text>
@@ -650,8 +650,8 @@ function MetricChip({
   return (
     <View className="flex-row items-center gap-1">
       <Ionicons name={icon} size={12} color={INK_2} />
-      <Text className="text-[11px] font-sans-semibold text-ink-2">{value}</Text>
-      <Text className="text-[11px] font-sans-medium text-ink-3">{label}</Text>
+      <Text className="text-note font-sans-semibold text-ink-2">{value}</Text>
+      <Text className="text-note font-sans-medium text-ink-3">{label}</Text>
     </View>
   );
 }

@@ -65,7 +65,7 @@ export default function CompsScreen() {
           <Text className="text-section font-serif text-ink mt-4 text-center">
             No comparables yet
           </Text>
-          <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+          <Text className="text-note text-ink-3 mt-2 text-center">
             We couldn’t find similar active listings nearby to compare against.
           </Text>
         </View>
@@ -95,16 +95,16 @@ export default function CompsScreen() {
           <View
             className="mt-4 bg-tile rounded-2xl px-4 py-4"
           >
-            <Text className="text-[15px] font-sans-semibold text-ink">
+            <Text className="text-row font-sans-semibold text-ink">
               This listing
             </Text>
             <View className="flex-row items-baseline gap-2 mt-1">
-              <Text className="font-sans-bold text-ink" style={{ fontSize: 21, letterSpacing: -0.4 }}>
+              <Text className="text-section font-sans-bold text-ink">
                 {data.asking.priceLabel}
               </Text>
               {pct != null && pct !== 0 && (
                 <Text
-                  className="text-[12px] font-sans-semibold"
+                  className="text-note font-sans-semibold"
                   style={{ color: pct > 0 ? "#a8421a" : PRIMARY }}
                 >
                   {pct > 0 ? `${pct}% above` : `${-pct}% below`} median
@@ -143,24 +143,23 @@ function CompCard({ comp }: { comp: Comp }) {
         <View className="flex-1">
           <View className="flex-row items-baseline justify-between">
             <Text
-              className="font-sans-bold text-ink"
-              style={{ fontSize: 17, letterSpacing: -0.3 }}
+              className="text-ask font-sans-bold text-ink"
             >
               {comp.priceLabel}
             </Text>
             <View className="px-2 py-1 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
               <Text
-                className="text-[11px] font-sans-semibold"
+                className="text-note font-sans-semibold"
                 style={{ color: PRIMARY_INK }}
               >
                 Listed {comp.daysListed}d ago
               </Text>
             </View>
           </View>
-          <Text className="text-[14px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
+          <Text className="text-body font-sans-semibold text-ink mt-1" numberOfLines={1}>
             {comp.title}
           </Text>
-          <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
+          <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
             {comp.location}
           </Text>
           <View className="flex-row items-center gap-4 mt-2 flex-wrap">
@@ -168,7 +167,7 @@ function CompCard({ comp }: { comp: Comp }) {
             <MetaChip text={`${comp.baths} bath`} />
             {!!comp.sqft && <MetaChip text={`${comp.sqft} m²`} />}
             {comp.pricePerSqm != null && (
-              <Text className="text-[11px] font-sans-semibold text-ink-2 ml-auto">
+              <Text className="text-note font-sans-semibold text-ink-2 ml-auto">
                 ₦{Math.round(comp.pricePerSqm / 1000)}k/m²
               </Text>
             )}
@@ -189,13 +188,13 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
       <Text
         numberOfLines={1}
         adjustsFontSizeToFit
-        className="font-sans-bold"
-        style={{ fontSize: 17, letterSpacing: -0.3, color: primary ? "#ffffff" : "#1a2120" }}
+        className="text-ask font-sans-bold"
+        style={{ color: primary ? "#ffffff" : "#1a2120" }}
       >
         {n}
       </Text>
       <Text
-        className="text-[11px] font-sans-semibold mt-1"
+        className="text-note font-sans-semibold mt-1"
         style={{ color: primary ? "rgba(255,255,255,0.8)" : INK_3 }}
       >
         {l}
@@ -206,6 +205,6 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
 
 function MetaChip({ text }: { text: string }) {
   return (
-    <Text className="text-[11px] font-sans-medium text-ink-3">{text}</Text>
+    <Text className="text-note font-sans-medium text-ink-3">{text}</Text>
   );
 }

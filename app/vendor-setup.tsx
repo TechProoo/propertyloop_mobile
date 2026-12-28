@@ -134,10 +134,10 @@ export default function VendorSetupScreen() {
                 </View>
               </Pressable>
               <View className="flex-1">
-                <Text className="text-[15px] font-sans-semibold text-ink">
+                <Text className="text-row font-sans-semibold text-ink">
                   Business photo or logo
                 </Text>
-                <Text className="text-[12px] text-ink-3 mt-1">
+                <Text className="text-note text-ink-3 mt-1">
                   Builds trust at a glance
                 </Text>
               </View>
@@ -149,11 +149,11 @@ export default function VendorSetupScreen() {
               value={tagline}
               onChangeText={(t) => setTagline(t.slice(0, 40))}
               placeholder="One short line about what you do"
-              trail={<Text className="text-[11px] text-ink-3">{tagline.length} / 40</Text>}
+              trail={<Text className="text-note text-ink-3">{tagline.length} / 40</Text>}
             />
             <View className="flex-row items-center justify-between mt-4">
               <Label>About</Label>
-              <Text className="text-[11px] text-ink-3">
+              <Text className="text-note text-ink-3">
                 {about.trim().length <= 10
                   ? `${Math.max(0, 11 - about.trim().length)} more characters`
                   : "✓"}
@@ -166,7 +166,7 @@ export default function VendorSetupScreen() {
               textAlignVertical="top"
               placeholder="Who you are, what you do, who you serve."
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px] mt-2"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-field mt-2"
               style={{ minHeight: 88, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             />
 
@@ -204,7 +204,7 @@ export default function VendorSetupScreen() {
                       backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                     }}
                   >
-                    <Text className="text-[13px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                    <Text className="text-body font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
                       {l}
                     </Text>
                   </Pressable>
@@ -236,14 +236,14 @@ function Field({
   return (
     <View className="mt-4">
       <View className="flex-row items-center justify-between">
-        <Text className="text-[15px] font-sans-semibold text-ink">
+        <Text className="text-row font-sans-semibold text-ink">
           {label}
         </Text>
         {trail}
       </View>
       <TextInput
         placeholderTextColor={INK_3}
-        className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
         {...rest}
       />
     </View>
@@ -252,7 +252,7 @@ function Field({
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-semibold text-ink ${className ??""}`}>
+    <Text className={`text-row font-sans-semibold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

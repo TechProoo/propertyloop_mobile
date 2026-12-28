@@ -115,15 +115,14 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
           <View className="flex-row items-end gap-4 px-4">
             <View className="flex-1">
               <Text
-                className="font-serif text-white"
-                style={{ fontSize: 32, lineHeight: 38, letterSpacing: -0.7 }}
+                className="text-hero font-serif text-white"
               >
                 Your{" "}
                 <Text className="font-serif-italic" style={{ color: LIME }}>
                   chats
                 </Text>
               </Text>
-              <Text className="mt-2 text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+              <Text className="mt-2 text-body font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
                 {unreadTotal > 0
                   ? `${unreadTotal} unread`
                   : guest || vendor
@@ -168,7 +167,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
                 onChangeText={setQuery}
                 placeholder="Search by name"
                 placeholderTextColor={STAGE_TEXT_2}
-                className="flex-1 text-[14px] font-sans-medium text-white"
+                className="flex-1 text-field font-sans-medium text-white"
                 style={{ paddingVertical: 0 }}
                 accessibilityLabel="Search conversations"
               />
@@ -276,13 +275,12 @@ function ChatIntro({
       </View>
       <Appear delay={160}>
         <Text
-          className="mt-8 text-center font-serif text-ink"
-          style={{ fontSize: 28, lineHeight: 34, letterSpacing: -0.7 }}
+          className="text-title mt-8 text-center font-serif text-ink"
         >
           {title}
         </Text>
         <Text
-          className="mt-2 self-center text-center text-[14px] font-sans-medium text-ink-3"
+          className="mt-2 self-center text-center text-body font-sans-medium text-ink-3"
           style={{ lineHeight: 21, maxWidth: 300 }}
         >
           {body}
@@ -299,7 +297,7 @@ function ChatIntro({
           }}
           accessibilityRole="button"
         >
-          <Text className="text-[15px] font-sans-bold text-white">{action}</Text>
+          <Text className="text-row font-sans-bold text-white">{action}</Text>
         </PressableScale>
         {second ? (
           <Pressable
@@ -307,7 +305,7 @@ function ChatIntro({
             className="mt-1 h-12 items-center justify-center active:opacity-60"
             accessibilityRole="button"
           >
-            <Text className="text-[14px] font-sans-bold text-primary">{second}</Text>
+            <Text className="text-body font-sans-bold text-primary">{second}</Text>
           </Pressable>
         ) : null}
       </Appear>
@@ -329,7 +327,7 @@ function Bubble({ children, mine = false }: { children: string; mine?: boolean }
         backgroundColor: mine ? PRIMARY : "#f1f4ee",
       }}
     >
-      <Text className="text-[14px] font-sans-medium" style={{ color: mine ? "#ffffff" : INK }}>
+      <Text className="text-body font-sans-medium" style={{ color: mine ? "#ffffff" : INK }}>
         {children}
       </Text>
     </View>
@@ -387,7 +385,7 @@ function ConversationRow({
         <View className="flex-1">
           <View className="flex-row items-center gap-2">
             <Text
-              className={`text-[15px] text-ink ${
+              className={`text-row text-ink ${
                 hasUnread ? "font-sans-bold" : "font-sans-semibold"
               }`}
               numberOfLines={1}
@@ -399,7 +397,7 @@ function ConversationRow({
               <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />
             ) : null}
             <Text
-              className={`ml-auto text-[11px] font-sans-semibold ${
+              className={`ml-auto text-note font-sans-semibold ${
                 hasUnread ? "text-primary" : "text-ink-3"
               }`}
             >
@@ -408,7 +406,7 @@ function ConversationRow({
           </View>
           <View className="flex-row items-center gap-2 mt-1">
             <Text
-              className={`text-[13px] flex-1 ${
+              className={`text-body flex-1 ${
                 hasUnread ? "font-sans-semibold text-ink-2" : "text-ink-3"
               }`}
               numberOfLines={1}
@@ -420,7 +418,7 @@ function ConversationRow({
                 className="bg-primary rounded-full items-center justify-center"
                 style={{ minWidth: 20, height: 20, paddingHorizontal: 8 }}
               >
-                <Text className="text-[11px] font-sans-semibold text-white">
+                <Text className="text-note font-sans-semibold text-white">
                   {conv.unread}
                 </Text>
               </View>
@@ -457,7 +455,7 @@ function Empty({
         <Text className="text-section font-serif text-ink mt-8 text-center">
           {title}
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+        <Text className="text-note text-ink-3 mt-2 text-center">
           {body}
         </Text>
         {actionLabel && onAction && (
@@ -472,7 +470,7 @@ function Empty({
               backgroundColor: "#0b1d13",
             }}
           >
-            <Text className="text-white text-[13px] font-sans-bold">
+            <Text className="text-white text-body font-sans-bold">
               {actionLabel}
             </Text>
           </PressableScale>

@@ -113,9 +113,9 @@ function Empty({
       <View className="h-14 w-14 items-center justify-center rounded-full bg-tile">
         <Ionicons name={icon} size={24} color="#1f6f43" />
       </View>
-      <Text className="mt-4 text-center text-[14px] leading-5 text-ink-2">{text}</Text>
+      <Text className="mt-4 text-center text-body text-ink-2">{text}</Text>
       <Pressable onPress={onPress} className="mt-6 rounded-full bg-stage px-4 py-4 active:opacity-80">
-        <Text className="text-[13px] font-sans-bold text-white">{action}</Text>
+        <Text className="text-body font-sans-bold text-white">{action}</Text>
       </Pressable>
     </View>
   );

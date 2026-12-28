@@ -114,7 +114,7 @@ export default function PrivacyScreen() {
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text className="text-[13px] text-ink-2 mt-4 leading-5">
+        <Text className="text-body text-ink-2 mt-4">
           The short version: we collect what we need to run the service, encrypt
           the sensitive bits, share only with people you've chosen to contact,
           and never sell anything.
@@ -134,10 +134,10 @@ export default function PrivacyScreen() {
                 <Ionicons name={p.icon} size={18} color={PRIMARY} />
               </View>
               <View className="flex-1">
-                <Text className="text-[15px] font-sans-semibold text-ink">
+                <Text className="text-row font-sans-semibold text-ink">
                   {p.title}
                 </Text>
-                <Text className="text-[12px] text-ink-3 mt-1 leading-4">
+                <Text className="text-note text-ink-3 mt-1">
                   {p.detail}
                 </Text>
               </View>
@@ -147,16 +147,16 @@ export default function PrivacyScreen() {
 
         {SECTIONS.map((s) => (
           <View key={s.h} className="mt-6">
-            <Text className="text-[15px] font-sans-semibold text-ink">{s.h}</Text>
+            <Text className="text-row font-sans-semibold text-ink">{s.h}</Text>
             {s.b.map((p, i) => (
-              <Text key={i} className="text-[13px] text-ink-2 mt-2 leading-5">
+              <Text key={i} className="text-body text-ink-2 mt-2">
                 {p}
               </Text>
             ))}
           </View>
         ))}
 
-        <Text className="text-[11px] text-ink-3 mt-8 text-center leading-4">
+        <Text className="text-note text-ink-3 mt-8 text-center">
           Questions? support.propertyloop@propertyloop.ng. We reply within 30
           days.
         </Text>

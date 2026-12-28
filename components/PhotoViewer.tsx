@@ -121,7 +121,7 @@ export function PhotoViewer({ visible, images, initialIndex = 0, onClose }: Prop
                 className="px-4 py-2 rounded-full"
                 style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
               >
-                <Text className="text-white text-[13px] font-sans-bold">
+                <Text className="text-white text-body font-sans-bold">
                   {index + 1} / {images.length}
                 </Text>
               </View>

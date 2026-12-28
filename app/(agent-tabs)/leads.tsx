@@ -344,12 +344,12 @@ function LeadCard({ lead, viewerRole, onChanged }: { lead: Lead; viewerRole?: Co
     <View className="bg-tile rounded-2xl overflow-hidden">
       <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: TONE_BG.neutral }}>
         <Ionicons name="chatbubble-outline" size={13} color={TONE_FG.neutral} />
-        <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.neutral }} numberOfLines={1}>
+        <Text className="text-note font-sans-semibold" style={{ color: TONE_FG.neutral }} numberOfLines={1}>
           Inquiry · {lead.listing?.title ?? "Listing"}
         </Text>
         <View className="ml-auto flex-row items-center gap-2">
           <View style={{ width: 6, height: 6, borderRadius: 6, backgroundColor: meta.dot }} />
-          <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.neutral, opacity: 0.85 }}>{meta.label}</Text>
+          <Text className="text-note font-sans-semibold" style={{ color: TONE_FG.neutral, opacity: 0.85 }}>{meta.label}</Text>
         </View>
       </View>
 
@@ -357,11 +357,11 @@ function LeadCard({ lead, viewerRole, onChanged }: { lead: Lead; viewerRole?: Co
         <PLAvatar initials={initialsOf(lead.name)} size={44} tone="primary" />
         <View className="flex-1">
           <View className="flex-row items-baseline justify-between">
-            <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>{lead.name}</Text>
-            <Text className="text-[11px] font-sans-medium text-ink-3">{formatWhen(lead.createdAt)}</Text>
+            <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>{lead.name}</Text>
+            <Text className="text-note font-sans-medium text-ink-3">{formatWhen(lead.createdAt)}</Text>
           </View>
-          {!!lead.message && <Text className="text-[13px] text-ink-2 mt-1 leading-5" numberOfLines={3}>{lead.message}</Text>}
-          <Text className="text-[12px] font-sans-medium text-ink-3 mt-1">{lead.phone}</Text>
+          {!!lead.message && <Text className="text-body text-ink-2 mt-1" numberOfLines={3}>{lead.message}</Text>}
+          <Text className="text-note font-sans-medium text-ink-3 mt-1">{lead.phone}</Text>
         </View>
       </View>
 
@@ -396,7 +396,7 @@ function OfferCard({ offer, onChanged }: { offer: Offer; onChanged: () => void }
     <View className="bg-tile rounded-2xl overflow-hidden">
       <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: TONE_BG.accent }}>
         <Ionicons name="swap-horizontal-outline" size={13} color={TONE_FG.accent} />
-        <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.accent }} numberOfLines={1}>
+        <Text className="text-note font-sans-semibold" style={{ color: TONE_FG.accent }} numberOfLines={1}>
           Offer · {offer.listing?.title ?? "Listing"}
         </Text>
       </View>
@@ -404,9 +404,9 @@ function OfferCard({ offer, onChanged }: { offer: Offer; onChanged: () => void }
       <Pressable onPress={() => router.push(`/property/${offer.listingId}` as Href)} className="flex-row gap-4 p-4 active:opacity-90">
         <PLAvatar initials={initialsOf(offer.buyer?.name)} size={44} tone="primary" />
         <View className="flex-1">
-          <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>{offer.buyer?.name ?? "Buyer"}</Text>
-          <Text className="text-[12px] text-ink-3 mt-1">Asking {offer.listing?.priceLabel ?? "—"}</Text>
-          <Text className="font-sans-bold mt-1" style={{ fontSize: 17, color: ACCENT_INK, letterSpacing: -0.3 }}>{offer.currentAmountLabel}</Text>
+          <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>{offer.buyer?.name ?? "Buyer"}</Text>
+          <Text className="text-note text-ink-3 mt-1">Asking {offer.listing?.priceLabel ?? "—"}</Text>
+          <Text className="text-ask font-sans-bold mt-1" style={{ color: ACCENT_INK }}>{offer.currentAmountLabel}</Text>
         </View>
       </Pressable>
 
@@ -432,12 +432,12 @@ function ViewingCard({ viewing, busy, onConfirm, onDecline, onReschedule }: { vi
     <View className="bg-tile rounded-2xl overflow-hidden">
       <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: TONE_BG.primary }}>
         <Ionicons name="calendar-outline" size={13} color={TONE_FG.primary} />
-        <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.primary }} numberOfLines={1}>
+        <Text className="text-note font-sans-semibold" style={{ color: TONE_FG.primary }} numberOfLines={1}>
           Viewing · {viewing.listing?.title ?? "Listing"}
         </Text>
         <View className="ml-auto flex-row items-center gap-2">
           <View style={{ width: 6, height: 6, borderRadius: 6, backgroundColor: meta.dot }} />
-          <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.primary, opacity: 0.85 }}>{meta.label}</Text>
+          <Text className="text-note font-sans-semibold" style={{ color: TONE_FG.primary, opacity: 0.85 }}>{meta.label}</Text>
         </View>
       </View>
 
@@ -445,11 +445,11 @@ function ViewingCard({ viewing, busy, onConfirm, onDecline, onReschedule }: { vi
         <PLAvatar initials={initialsOf(viewing.clientName)} size={44} tone="primary" />
         <View className="flex-1">
           <View className="flex-row items-baseline justify-between">
-            <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>{viewing.clientName}</Text>
-            <Text className="text-[11px] font-sans-medium text-ink-3">{formatWhen(viewing.scheduledFor)}</Text>
+            <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>{viewing.clientName}</Text>
+            <Text className="text-note font-sans-medium text-ink-3">{formatWhen(viewing.scheduledFor)}</Text>
           </View>
-          {!!viewing.notes && <Text className="text-[13px] text-ink-2 mt-1 leading-5" numberOfLines={2}>{viewing.notes}</Text>}
-          <Text className="text-[12px] font-sans-medium text-ink-3 mt-1">{viewing.clientPhone}</Text>
+          {!!viewing.notes && <Text className="text-body text-ink-2 mt-1" numberOfLines={2}>{viewing.notes}</Text>}
+          <Text className="text-note font-sans-medium text-ink-3 mt-1">{viewing.clientPhone}</Text>
         </View>
       </View>
 
@@ -460,7 +460,7 @@ function ViewingCard({ viewing, busy, onConfirm, onDecline, onReschedule }: { vi
             style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df", paddingVertical: 16 }}
           >
             <BouncyLoader size="small" color={PRIMARY} />
-            <Text className="text-[13px] font-sans-medium text-ink-3">Working…</Text>
+            <Text className="text-note font-sans-medium text-ink-3">Working…</Text>
           </View>
         ) : (
           <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
@@ -480,7 +480,7 @@ function EmptyHint({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text:
       <View className="w-14 h-14 rounded-full bg-cream-2 items-center justify-center">
         <Ionicons name={icon} size={24} color={INK_2} />
       </View>
-      <Text className="text-[13px] text-ink-3 mt-4 text-center leading-5">{text}</Text>
+      <Text className="text-note text-ink-3 mt-4 text-center">{text}</Text>
     </View>
   );
 }
@@ -490,7 +490,7 @@ function ActionBtn({ label, soft, filled, color, onPress }: { label: string; sof
   const fg = filled ? "#ffffff" : soft ? INK_3 : color ?? "#1a2120";
   return (
     <Pressable onPress={onPress} className="flex-1 items-center justify-center active:opacity-80" style={{ backgroundColor: bg, paddingVertical: 16, borderRightWidth: filled ? 0 : 0.5, borderRightColor: "#e3e7df" }}>
-      <Text className="text-[13px] font-sans-bold" style={{ color: fg }}>{label}</Text>
+      <Text className="text-body font-sans-bold" style={{ color: fg }}>{label}</Text>
     </Pressable>
   );
 }

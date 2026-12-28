@@ -222,7 +222,7 @@ export default function FeedUserScreen() {
                     <View className="flex-row mt-1">
                       <RolePill role={profile.role} />
                     </View>
-                    <Text className="text-ink-3 text-[13px] mt-2">
+                    <Text className="text-ink-3 text-note mt-2">
                       {[
                         ROLE_LABEL[profile.role] ?? profile.role,
                         profile.agency,
@@ -246,7 +246,7 @@ export default function FeedUserScreen() {
                       }
                     >
                       <Text
-                        className="text-[14px] font-sans-bold"
+                        className="text-body font-sans-bold"
                         style={{
                           color: profile.viewer.following ? "#4d524f" : "#fff",
                         }}
@@ -261,7 +261,7 @@ export default function FeedUserScreen() {
                         className="flex-1 rounded-full py-4 items-center"
                         style={{ borderWidth: 1, borderColor: LINE }}
                       >
-                        <Text className="text-ink-2 text-[14px] font-sans-semibold">
+                        <Text className="text-ink-2 text-body font-sans-semibold">
                           View full profile
                         </Text>
                       </Pressable>
@@ -277,10 +277,10 @@ export default function FeedUserScreen() {
                     { n: profile.counts.following, l: "Following" },
                   ].map((s) => (
                     <View key={s.l} className="flex-1 items-center">
-                      <Text className="text-ink text-[18px] font-sans-bold">
+                      <Text className="text-ink text-ask font-sans-bold">
                         {s.n}
                       </Text>
-                      <Text className="text-ink-3 text-[12px] mt-1">
+                      <Text className="text-ink-3 text-note mt-1">
                         {s.l}
                       </Text>
                     </View>
@@ -288,7 +288,7 @@ export default function FeedUserScreen() {
                 </View>
 
                 {!!profile.bio && (
-                  <Text className="text-ink-2 text-[14px] leading-5 mt-4">
+                  <Text className="text-ink-2 text-body mt-4">
                     {profile.bio}
                   </Text>
                 )}
@@ -379,7 +379,7 @@ export default function FeedUserScreen() {
               </View>
             ) : (
               <View className="py-14 items-center">
-                <Text className="text-ink-3 text-[13px]">No posts yet.</Text>
+                <Text className="text-ink-3 text-note">No posts yet.</Text>
               </View>
             )
           }
@@ -417,7 +417,7 @@ function Meta({
     <View className="flex-row items-center gap-2">
       <Ionicons name={icon} size={14} color={tint ?? INK_3} />
       <Text
-        className="text-[13px] flex-1"
+        className="text-body flex-1"
         style={{ color: tint ?? "#4d524f" }}
         numberOfLines={2}
       >

@@ -27,11 +27,11 @@ export function TabPlaceholder({
         <View className="w-16 h-16 rounded-full bg-primary-soft items-center justify-center mb-5">
           <Ionicons name={icon} size={28} color="#1f6f43" />
         </View>
-        <Text className="text-[13px] font-sans-semibold text-primary">
+        <Text className="text-body font-sans-semibold text-primary">
           {eyebrow}
         </Text>
         <Text
-          className="font-serif text-[28px] text-ink mt-2 text-center"
+          className="font-serif text-title text-ink mt-2 text-center"
           style={{ lineHeight: 32 }}
         >
           {title}
@@ -42,7 +42,7 @@ export function TabPlaceholder({
             </>
           ) : null}
         </Text>
-        <Text className="text-[14px] text-ink-3 mt-3 text-center leading-5">
+        <Text className="text-body text-ink-3 mt-3 text-center">
           {body}
         </Text>
       </View>

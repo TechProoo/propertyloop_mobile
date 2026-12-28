@@ -96,7 +96,7 @@ export default function MarketplaceHubScreen() {
             returnKeyType="search"
             placeholder="Stores, categories or products"
             placeholderTextColor="#6b726b"
-            className="flex-1 text-[14px] font-sans-medium text-ink"
+            className="flex-1 text-field font-sans-medium text-ink"
             style={{ paddingVertical: 0 }}
           />
           {query.length > 0 && (
@@ -159,7 +159,7 @@ export default function MarketplaceHubScreen() {
                     color={active ? "#ffffff" : "#4d524f"}
                   />
                   <Text
-                    className={`text-[13px] font-sans-medium ${
+                    className={`text-body font-sans-medium ${
                       active ? "text-white" : "text-ink-2"
                     }`}
                   >
@@ -211,7 +211,7 @@ export default function MarketplaceHubScreen() {
             ) : products.length === 0 ? (
               <View className="py-16 items-center">
                 <Ionicons name="bag-outline" size={30} color="#c7ccc8" />
-                <Text className="text-ink-3 text-sm mt-4">
+                <Text className="text-ink-3 text-body mt-4">
                   Nothing here yet. Check back soon.
                 </Text>
               </View>
@@ -254,17 +254,17 @@ function StoreChip({ store }: { store: StoreTeaser }) {
       </View>
       <View className="p-4 -mt-6">
         <View className="h-10 w-10 rounded-xl overflow-hidden border-2 border-white bg-white">
-          <StoreLogo logo={store.logo} name={store.name} size={13} />
+          <StoreLogo logo={store.logo} name={store.name} size={14} />
         </View>
         <View className="flex-row items-center gap-1 mt-2">
-          <Text numberOfLines={1} className="flex-1 text-ink text-[14px] font-sans-semibold">
+          <Text numberOfLines={1} className="flex-1 text-ink text-body font-sans-semibold">
             {store.name}
           </Text>
           {store.verified && (
             <Ionicons name="checkmark-circle" size={13} color={PRIMARY} />
           )}
         </View>
-        <Text numberOfLines={1} className="text-ink-3 text-[11px] mt-1">
+        <Text numberOfLines={1} className="text-ink-3 text-note mt-1">
           {store.productsCount} products · {store.category}
         </Text>
       </View>

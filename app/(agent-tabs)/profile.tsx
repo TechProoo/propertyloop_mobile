@@ -276,14 +276,14 @@ export default function AgentProfileTab() {
               <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={60} tone="primary" />
               <View className="flex-1">
                 <View className="flex-row items-center gap-2">
-                  <Text className="text-[16px] font-sans-semibold text-ink">
+                  <Text className="text-row font-sans-semibold text-ink">
                     {user?.name ?? "Agent"}
                   </Text>
                   {me?.verified && (
                     <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                   )}
                 </View>
-                <Text className="text-[12px] text-ink-3 mt-1">
+                <Text className="text-note text-ink-3 mt-1">
                   {[me?.agency, me?.location].filter(Boolean).join(" · ") || "Estate agent"}
                 </Text>
                 {((me?.rating ?? 0) > 0 || (me?.listingsCount ?? 0) > 0) && (
@@ -292,13 +292,13 @@ export default function AgentProfileTab() {
                       {(me?.rating ?? 0) > 0 && (
                         <>
                           <Ionicons name="star" size={11} color="#b9842c" />
-                          <Text className="text-[11px] font-sans-semibold text-ink">
+                          <Text className="text-note font-sans-semibold text-ink">
                             {me.rating}
                           </Text>
                         </>
                       )}
                       {(me?.listingsCount ?? 0) > 0 && (
-                        <Text className="text-[12px] text-ink-3">
+                        <Text className="text-note text-ink-3">
                           {(me?.rating ?? 0) > 0 ? "· " : ""}
                           {me.listingsCount} listings
                         </Text>
@@ -341,13 +341,13 @@ export default function AgentProfileTab() {
                     </View>
                     <View className="flex-1">
                       <Text
-                        className="text-[15px] font-sans-semibold"
+                        className="text-row font-sans-semibold"
                         style={{ color: r.destructive ? (ROW_TINTS[r.id]?.fg ?? DESTRUCTIVE) : "#1a2120" }}
                       >
                         {r.title}
                       </Text>
                       {r.detail && (
-                        <Text className="text-[12px] text-ink-3 mt-1">{r.detail}</Text>
+                        <Text className="text-note text-ink-3 mt-1">{r.detail}</Text>
                       )}
                     </View>
                     {!r.destructive && (
@@ -359,7 +359,7 @@ export default function AgentProfileTab() {
             </View>
           ))}
 
-          <Text className="text-center text-[11px] text-ink-3 mt-6">
+          <Text className="text-center text-note text-ink-3 mt-6">
             PropertyLoop · v0.1.0
           </Text>
         </TabScrollView>

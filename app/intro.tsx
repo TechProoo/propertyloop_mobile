@@ -94,7 +94,7 @@ export default function IntroScreen() {
             hitSlop={8}
             className="min-w-16 min-h-12 px-4 rounded-full items-center justify-center active:bg-white/10"
           >
-            <Text className="text-white/80 text-[14px] font-sans-bold">Skip</Text>
+            <Text className="text-white/80 text-body font-sans-bold">Skip</Text>
           </Pressable>
         </View>
 
@@ -116,12 +116,12 @@ export default function IntroScreen() {
         {/* Copy block — re-animates per slide, cascading after the image */}
         <Appear key={`copy-${page}`} delay={90}>
         <View className="px-4 mt-8">
-          <Text className="text-white font-serif text-[2.1rem] leading-[41px]">
+          <Text className="text-white font-serif text-hero">
             {slide.titlePre}
             <Text className="font-serif-italic" style={{ color: LIME }}>{slide.titleItalic}</Text>
             {slide.titlePost}
           </Text>
-          <Text className="text-white/70 text-[15px] leading-6 mt-4">
+          <Text className="text-white/70 text-row leading-6 mt-4">
             {slide.subtitle}
           </Text>
         </View>
@@ -143,7 +143,7 @@ export default function IntroScreen() {
                 backgroundColor: LIME,
               }}
           >
-            <Text className="text-[#12301c] font-sans-bold text-[15px]">
+            <Text className="text-[#12301c] font-sans-bold text-row">
               {isLast ? "Get started" : "Continue"}
             </Text>
             <Ionicons name="arrow-forward" size={17} color="#12301c" />

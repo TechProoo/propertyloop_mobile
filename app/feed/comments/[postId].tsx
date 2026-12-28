@@ -133,7 +133,7 @@ export default function FeedCommentsScreen() {
                     }}
                   >
                     <View className="flex-row items-center gap-2">
-                      <Text className="text-ink text-[15px] font-sans-semibold">
+                      <Text className="text-ink text-row font-sans-semibold">
                         {item.comment.author.name}
                       </Text>
                       {item.comment.author.verified && (
@@ -141,7 +141,7 @@ export default function FeedCommentsScreen() {
                       )}
                       <RolePill role={item.comment.author.role} />
                     </View>
-                    <Text className="text-ink text-sm mt-1 leading-5">
+                    <Text className="text-ink text-body mt-1">
                       {item.comment.body}
                     </Text>
                   </View>
@@ -154,12 +154,12 @@ export default function FeedCommentsScreen() {
                         }}
                         hitSlop={6}
                       >
-                        <Text className="text-ink-3 text-xs font-sans-medium">
+                        <Text className="text-ink-3 text-note font-sans-medium">
                           Reply
                         </Text>
                       </Pressable>
                     )}
-                    <Text className="text-ink-3 text-xs font-sans-medium">
+                    <Text className="text-ink-3 text-note font-sans-medium">
                       {timeAgo(item.comment.createdAt)}
                     </Text>
                   </View>
@@ -174,7 +174,7 @@ export default function FeedCommentsScreen() {
               ) : (
                 <View className="py-16 items-center">
                   <Ionicons name="chatbubble-outline" size={32} color={INK_3} />
-                  <Text className="text-ink-3 text-[13px] mt-4">
+                  <Text className="text-ink-3 text-note mt-4">
                     No comments yet. Say something.
                   </Text>
                 </View>
@@ -189,7 +189,7 @@ export default function FeedCommentsScreen() {
           >
             {replyTo && (
               <View className="flex-row items-center gap-2 pb-2">
-                <Text className="text-ink-3 text-xs flex-1">
+                <Text className="text-ink-3 text-note flex-1">
                   Replying to{" "}
                   <Text className="font-sans-bold text-ink-2">
                     {replyTo.author.name}
@@ -208,7 +208,7 @@ export default function FeedCommentsScreen() {
                 placeholderTextColor="#6b726b"
                 multiline
                 maxLength={2000}
-                className="flex-1 bg-cream-2 rounded-2xl px-4 py-4 text-ink text-[15px] max-h-28"
+                className="flex-1 bg-cream-2 rounded-2xl px-4 py-4 text-ink text-field max-h-28"
               />
               <Pressable
                 onPress={send}

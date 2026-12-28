@@ -9,6 +9,33 @@ module.exports = {
   content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}", "./lib/**/*.{ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
+    // The type scale. These are the only text sizes in the app; Tailwind's own
+    // (text-sm, text-lg…) are switched off. Line heights sit on the grid.
+    //   display  the welcome screen
+    //   hero     the title of a screen, or its one big number
+    //   title    a large title or number inside a page
+    //   section  opens a part of a page (serif), or a price on a card (bold)
+    //   ask      a question on a form, or a number in a row (bold)
+    //   row      row titles (semibold), main buttons, long reading (leading-6)
+    //   body     reading, chips and small buttons
+    //   note     side notes: font-sans-medium text-ink-3
+    //   micro    badges and tab labels, never a sentence
+    // The serif is for words only: its old-style digits read badly in prices.
+    // In style objects write the same numbers. `npm run type` lists strays.
+    fontSize: {
+      micro: ["10px", { lineHeight: "12px" }],
+      note: ["12px", { lineHeight: "16px" }],
+      body: ["14px", { lineHeight: "20px" }],
+      row: ["16px", { lineHeight: "20px" }],
+      ask: ["18px", { lineHeight: "24px", letterSpacing: "-0.3px" }],
+      section: ["22px", { lineHeight: "28px", letterSpacing: "-0.4px" }],
+      title: ["26px", { lineHeight: "32px", letterSpacing: "-0.6px" }],
+      hero: ["32px", { lineHeight: "40px", letterSpacing: "-0.8px" }],
+      display: ["40px", { lineHeight: "48px", letterSpacing: "-1px" }],
+      // What people type into. No line height: on iPhone it would push the
+      // words off centre in the field.
+      field: "16px",
+    },
     extend: {
       colors: {
         primary: {
@@ -52,21 +79,6 @@ module.exports = {
       //   8 = 32   between sections of a page
       //   10, 12, 14, 16 = 40, 48, 56, 64   controls and large gaps
       // `npm run grid` lists anything that has slipped off it.
-      //
-      // Who leads on a screen, loudest first. Bold is kept for the first two
-      // rows and for main buttons; everything else steps back.
-      //   numbers     font-sans-bold, 17 in a row, 21 on a card, 26+ on its own
-      //   headings    text-section font-serif   or   text-ask font-sans-bold
-      //   row titles  text-[15px] font-sans-semibold text-ink
-      //   reading     text-[14px] text-ink-2
-      //   side notes  text-[12px]/text-[13px] font-sans-medium text-ink-3
-      // The serif is for words only: its old-style digits read badly in prices.
-      fontSize: {
-        /** Opens a part of a page you browse. */
-        section: ["22px", { lineHeight: "28px", letterSpacing: "-0.4px" }],
-        /** A question on a form, or the name of a group of settings. */
-        ask: ["17px", { lineHeight: "23px", letterSpacing: "-0.3px" }],
-      },
       borderRadius: {
         xl: "14px",
         "2xl": "22px",

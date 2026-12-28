@@ -39,8 +39,7 @@ export default function WelcomeScreen() {
         {/* Content block — copy cascades in, then the CTAs */}
         <View className="px-6 pb-6">
           <Appear delay={340}>
-            <Text className="text-white font-serif"
-              style={{ fontSize: 38, lineHeight: 45, letterSpacing: -0.9 }}>
+            <Text className="text-display text-white font-serif">
               Find your next home.{"\n"}
               <Text className="font-serif-italic" style={{ color: LIME }}>
                 Close the loop.
@@ -49,7 +48,7 @@ export default function WelcomeScreen() {
           </Appear>
 
           <Appear delay={440}>
-            <Text className="text-white/70 text-[15px] mt-4 leading-6">
+            <Text className="text-white/70 text-row mt-4 leading-6">
               From first search to signed contract — and everything after the
               keys are handed over.
             </Text>
@@ -71,7 +70,7 @@ export default function WelcomeScreen() {
                 backgroundColor: LIME,
               }}
             >
-              <Text className="text-[#12301c] font-sans-bold text-[15px]">
+              <Text className="text-[#12301c] font-sans-bold text-row">
                 Get started
               </Text>
             </PressableScale>
@@ -95,7 +94,7 @@ export default function WelcomeScreen() {
                 borderColor: STAGE_LINE,
               }}
             >
-              <Text className="text-white font-sans-semibold text-base">
+              <Text className="text-white font-sans-semibold text-row">
                 I already have an account
               </Text>
             </PressableScale>
@@ -113,14 +112,14 @@ export default function WelcomeScreen() {
               accessibilityRole="button"
               accessibilityLabel="Browse listings without an account"
             >
-              <Text className="text-white font-sans-semibold text-base underline">
+              <Text className="text-white font-sans-semibold text-row underline">
                 Browse without an account
               </Text>
             </PressableScale>
           </Appear>
 
           <Appear delay={720} from="fade">
-            <Text className="text-white/50 text-xs text-center mt-1">
+            <Text className="text-white/50 text-note text-center mt-1">
               By continuing you agree to our Terms · Privacy Policy
             </Text>
           </Appear>

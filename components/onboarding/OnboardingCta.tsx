@@ -47,7 +47,7 @@ export default function OnboardingCta({
       className="bg-primary rounded-full items-center active:opacity-80"
       style={{ paddingVertical: 16, opacity: ready && !loading ? 1 : 0.5 }}
     >
-      <Text className="text-white font-sans-semibold text-base">
+      <Text className="text-white font-sans-semibold text-row">
         {loading ? loadingLabel : label}
       </Text>
     </Pressable>

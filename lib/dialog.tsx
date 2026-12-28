@@ -170,11 +170,11 @@ export function DialogHost() {
                 <Ionicons name={tone.icon} size={24} color={tone.color} />
               </View>
               <View className="flex-1 pt-1">
-                <Text className="text-[10px] font-sans-bold tracking-widest uppercase" style={{ color: tone.color }}>
+                <Text className="text-micro font-sans-bold tracking-widest uppercase" style={{ color: tone.color }}>
                   {tone === TONES.error ? "Please confirm" : tone === TONES.success ? "All set" : "PropertyLoop"}
                 </Text>
                 {!!current.title && (
-                  <Text className="font-serif text-ink mt-1" style={{ fontSize: 22, lineHeight: 26, letterSpacing: -0.35 }}>
+                  <Text className="text-section font-serif text-ink mt-1">
                     {current.title}
                   </Text>
                 )}
@@ -182,7 +182,7 @@ export function DialogHost() {
             </View>
 
             {!!current.message && (
-              <Text className="text-ink-2 text-[14px] leading-[20px] mt-4">
+              <Text className="text-ink-2 text-body mt-4">
                 {current.message}
               </Text>
             )}
@@ -224,7 +224,7 @@ function DialogButton({
       className={`rounded-full items-center justify-center py-4 active:opacity-80 ${stacked ? "" : "flex-1"}`}
       style={{ backgroundColor: bg }}
     >
-      <Text className="font-sans-bold text-[14.5px]" style={{ color }}>
+      <Text className="font-sans-bold text-body" style={{ color }}>
         {btn.text ?? "OK"}
       </Text>
     </Pressable>

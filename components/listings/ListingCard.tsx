@@ -133,19 +133,19 @@ export const ListingCard = memo(function ListingCard({ listing }: { listing: Lis
 
         {/* Price, then what it is, then where. */}
         <Text
-          className="font-sans-bold text-ink"
-          style={{ fontSize: 26, lineHeight: 32, letterSpacing: -0.9, marginTop: 8 }}
+          className="text-title font-sans-bold text-ink"
+          style={{ marginTop: 8 }}
           numberOfLines={1}
         >
           {listing.priceLabel}
-          <Text className="font-sans-medium text-ink-2" style={{ fontSize: 14, letterSpacing: 0 }}>
+          <Text className="text-body font-sans-medium text-ink-2" style={{ letterSpacing: 0 }}>
             {shortPeriod(listing.period)}
           </Text>
         </Text>
-        <Text className="mt-1 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+        <Text className="mt-1 text-row font-sans-semibold text-ink" numberOfLines={1}>
           {listing.title.trim()}
         </Text>
-        <Text className="mt-1 text-[13px] font-sans-medium text-ink-2" numberOfLines={1}>
+        <Text className="mt-1 text-body font-sans-medium text-ink-2" numberOfLines={1}>
           {listing.address || listing.location}
         </Text>
 
@@ -202,7 +202,7 @@ function Pill({ children, solid = false }: { children: React.ReactNode; solid?: 
 
 function PillText({ children }: { children: React.ReactNode }) {
   return (
-    <Text className="text-[12px] font-sans-medium text-ink" numberOfLines={1}>
+    <Text className="text-note font-sans-medium text-ink" numberOfLines={1}>
       {children}
     </Text>
   );

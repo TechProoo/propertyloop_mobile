@@ -118,7 +118,7 @@ export default function CartScreen() {
               }}
               hitSlop={10}
             >
-              <Text className="text-white/70 text-[13px] font-sans-medium">Clear</Text>
+              <Text className="text-white/70 text-body font-sans-medium">Clear</Text>
             </Pressable>
           )}
       >
@@ -129,14 +129,14 @@ export default function CartScreen() {
             <Text className="text-ink text-section font-serif mt-4">
               Your cart is empty
             </Text>
-            <Text className="text-ink-3 text-[14px] text-center mt-2 leading-5">
+            <Text className="text-ink-3 text-body text-center mt-2">
               Browse the marketplace and add what you need for your home.
             </Text>
             <PressableScale
               onPress={() => router.replace("/marketplace" as Href)}
               className="mt-6 rounded-full bg-primary px-6 py-4"
             >
-              <Text className="text-white font-sans-bold text-[14px]">
+              <Text className="text-white font-sans-bold text-body">
                 Browse marketplace
               </Text>
             </PressableScale>
@@ -205,7 +205,7 @@ export default function CartScreen() {
                 <SummaryRow label="Service fee (est.)" value={naira(platformFee)} />
                 <View className="h-px bg-line my-2" />
                 <SummaryRow label="Total" value={naira(total)} bold />
-                <Text className="text-ink-3 text-[11px] mt-2 leading-4">
+                <Text className="text-ink-3 text-note mt-2">
                   Delivery and fees are confirmed at payment. Held safely until
                   your order is delivered.
                 </Text>
@@ -225,7 +225,7 @@ export default function CartScreen() {
                   style={submitting ? { opacity: 0.7 } : undefined}
                 >
                   <Ionicons name="lock-closed" size={16} color="#ffffff" />
-                  <Text className="text-white font-sans-bold text-[15px]">
+                  <Text className="text-white font-sans-bold text-row">
                     {submitting ? "Starting payment…" : `Pay ${naira(total)}`}
                   </Text>
                 </PressableScale>
@@ -247,18 +247,18 @@ function CartRow({ line }: { line: CartLine }) {
         contentFit="cover"
       />
       <View className="flex-1 min-w-0">
-        <Text numberOfLines={2} className="text-ink text-[14px] font-sans-semibold">
+        <Text numberOfLines={2} className="text-ink text-body font-sans-semibold">
           {line.name}
         </Text>
         {line.options && Object.keys(line.options).length > 0 && (
-          <Text className="text-ink-3 text-[11px] mt-1">
+          <Text className="text-ink-3 text-note mt-1">
             {Object.entries(line.options)
               .map(([k, v]) => `${k}: ${v}`)
               .join(" · ")}
           </Text>
         )}
         <View className="flex-row items-center justify-between mt-2">
-          <Text className="text-primary-ink text-[14px] font-sans-bold">
+          <Text className="text-primary-ink text-body font-sans-bold">
             {naira(line.priceNaira * line.quantity)}
           </Text>
           <View className="flex-row items-center gap-4 rounded-full bg-cream-2 px-2 py-1">
@@ -274,7 +274,7 @@ function CartRow({ line }: { line: CartLine }) {
                 color="#1a2120"
               />
             </Pressable>
-            <Text className="text-ink text-[15px] font-sans-semibold w-5 text-center">
+            <Text className="text-ink text-row font-sans-semibold w-5 text-center">
               {line.quantity}
             </Text>
             <Pressable
@@ -304,13 +304,13 @@ function SummaryRow({
   return (
     <View className="flex-row justify-between py-1">
       <Text
-        className={`text-[13px] ${bold ? "text-ink font-sans-bold" : "text-ink-2"}`}
+        className={`text-body ${bold ? "text-ink font-sans-bold" : "text-ink-2"}`}
       >
         {label}
       </Text>
       <Text
-        className={`text-[13px] ${
-          bold ? "text-ink text-[16px] font-sans-bold" : "text-ink font-sans-medium"
+        className={`text-body ${
+          bold ? "text-ink text-row font-sans-bold" : "text-ink font-sans-medium"
         }`}
       >
         {value}
@@ -334,7 +334,7 @@ function Field({
 }) {
   return (
     <View>
-      <Text className="text-ink-2 text-[13px] font-sans-semibold mb-1">
+      <Text className="text-ink-2 text-body font-sans-semibold mb-1">
         {label}
       </Text>
       <TextInput
@@ -343,7 +343,7 @@ function Field({
         keyboardType={keyboardType}
         multiline={multiline}
         autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"}
-        className="rounded-xl bg-tile px-4 py-4 text-[14px] text-ink"
+        className="rounded-xl bg-tile px-4 py-4 text-field text-ink"
         style={multiline ? { minHeight: 64, textAlignVertical: "top" } : undefined}
       />
     </View>

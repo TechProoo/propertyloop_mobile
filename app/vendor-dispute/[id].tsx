@@ -144,14 +144,14 @@ export default function VendorDisputeScreen() {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           Dispute unavailable
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+        <Text className="text-note text-ink-3 mt-2 text-center">
           This job may no longer be under dispute.
         </Text>
         <Pressable
           onPress={() => router.back()}
           className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
-          <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+          <Text className="text-white text-body font-sans-bold">Go back</Text>
         </Pressable>
       </View>
 </Stage>
@@ -176,33 +176,33 @@ export default function VendorDisputeScreen() {
         >
           <View className="flex-row items-center gap-2">
             <View className="px-2 py-1 rounded-full" style={{ backgroundColor: DISPUTE_PILL }}>
-              <Text className="text-[11px] font-sans-semibold text-white">
+              <Text className="text-note font-sans-semibold text-white">
                 Open dispute
               </Text>
             </View>
-            <Text className="text-[11px] font-sans-semibold" style={{ color: DISPUTE_FG }}>
+            <Text className="text-note font-sans-semibold" style={{ color: DISPUTE_FG }}>
               {naira(dispute.amountHeldNaira)} on hold
             </Text>
           </View>
           <Text
-            className="font-serif mt-2"
-            style={{ fontSize: 19, letterSpacing: -0.3, lineHeight: 22, color: DISPUTE_FG }}
+            className="text-ask font-serif mt-2"
+            style={{ color: DISPUTE_FG }}
           >
             Why the payment&apos;s <Text className="font-serif-italic">on hold</Text>
           </Text>
           {!!dispute.reason && (
             <Text
-              className="text-[14px] mt-2 leading-5"
+              className="text-body mt-2"
               style={{ color: DISPUTE_FG, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             >
               “{dispute.reason}”
             </Text>
           )}
-          <Text className="text-[12px] mt-2 leading-5" style={{ color: DISPUTE_FG, opacity: 0.85 }}>
+          <Text className="text-note mt-2" style={{ color: DISPUTE_FG, opacity: 0.85 }}>
             Respond with evidence. Our team reviews both sides and decides the outcome.
           </Text>
           {hrs != null && (
-            <Text className="text-[11px] font-sans-semibold mt-2" style={{ color: DISPUTE_FG }}>
+            <Text className="text-note font-sans-semibold mt-2" style={{ color: DISPUTE_FG }}>
               ⏱ {hrs} hr{hrs === 1 ? "" : "s"} left to respond
             </Text>
           )}
@@ -219,11 +219,11 @@ export default function VendorDisputeScreen() {
             tone="accent"
           />
           <View className="flex-1">
-            <Text className="text-[14px] font-sans-semibold text-ink">
+            <Text className="text-body font-sans-semibold text-ink">
               {dispute.customer.name ?? "Customer"}
               {dispute.service ? ` · ${dispute.service}` : ""}
             </Text>
-            <Text className="text-[12px] text-ink-3">
+            <Text className="text-note text-ink-3">
               {[shortDate(dispute.scheduledFor ?? dispute.completedAt), dispute.address, naira(dispute.amountTotalNaira)]
                 .filter(Boolean)
                 .join(" · ")}
@@ -252,7 +252,7 @@ export default function VendorDisputeScreen() {
           textAlignVertical="top"
           placeholder="Explain what happened. Be specific."
           placeholderTextColor={INK_3}
-          className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
+          className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-field"
           style={{ minHeight: 88, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
         />
 
@@ -313,7 +313,7 @@ export default function VendorDisputeScreen() {
           {submitting ? (
             <BouncyLoader color="#ffffff" />
           ) : (
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               Submit response & evidence
             </Text>
           )}
@@ -327,7 +327,7 @@ function MessageBubble({ message: m }: { message: DisputeMessage }) {
   if (m.role === "SYSTEM") {
     return (
       <View className="self-center rounded-full px-4 py-2" style={{ backgroundColor: "#e3efe7" }}>
-        <Text className="text-[11px] font-sans-semibold" style={{ color: "#134a2d" }}>
+        <Text className="text-note font-sans-semibold" style={{ color: "#134a2d" }}>
           {m.body}
         </Text>
       </View>
@@ -344,10 +344,10 @@ function MessageBubble({ message: m }: { message: DisputeMessage }) {
         borderBottomLeftRadius: isMine ? 16 : 4,
       }}
     >
-      <Text className="text-[11px] font-sans-medium text-ink-3 mb-1">
+      <Text className="text-note font-sans-medium text-ink-3 mb-1">
         {m.author.toUpperCase()}
       </Text>
-      <Text className="text-[14px] text-ink leading-5">{m.body}</Text>
+      <Text className="text-body text-ink">{m.body}</Text>
       {m.attachments.length > 0 && (
         <View className="flex-row flex-wrap gap-2 mt-2">
           {m.attachments.map((url) => (

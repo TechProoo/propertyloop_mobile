@@ -93,12 +93,12 @@ export default function VerifyEmailSentScreen() {
         </Appear>
 
         {notice && (
-          <Text className="text-primary text-[13px] text-center mt-4">
+          <Text className="text-primary text-body text-center mt-4">
             {notice}
           </Text>
         )}
         {error && (
-          <Text className="text-red-600 text-[13px] text-center mt-4">
+          <Text className="text-red-600 text-body text-center mt-4">
             {error}
           </Text>
         )}
@@ -109,20 +109,20 @@ export default function VerifyEmailSentScreen() {
           className="bg-primary rounded-full items-center mt-8 active:opacity-80"
           style={{ paddingVertical: 16 }}
         >
-          <Text className="text-white font-sans-bold text-[15px]">
+          <Text className="text-white font-sans-bold text-row">
             Go to login
           </Text>
         </Pressable>
 
         {/* Resend */}
         <View className="flex-row items-center justify-center mt-6">
-          <Text className="text-ink-3 text-[13px]">Didn&apos;t get it? </Text>
+          <Text className="text-ink-3 text-note">Didn&apos;t get it? </Text>
           {sending ? (
             <ActivityIndicator size="small" color={PRIMARY} />
           ) : (
             <Pressable onPress={handleResend} disabled={cooldown > 0} hitSlop={8}>
               <Text
-                className="text-[13px] font-sans-bold"
+                className="text-body font-sans-bold"
                 style={{ color: cooldown > 0 ? INK_3 : PRIMARY }}
               >
                 {cooldown > 0 ? `Resend in ${cooldown}s` : "Resend email"}

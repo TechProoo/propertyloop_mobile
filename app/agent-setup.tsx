@@ -152,16 +152,16 @@ export default function AgentSetupScreen() {
                     contentFit="cover"
                   />
                 ) : (
-                  <Text className="text-amber-700 font-sans-bold text-lg">
+                  <Text className="text-amber-700 font-sans-bold text-ask">
                     {initials}
                   </Text>
                 )}
               </Pressable>
               <View className="flex-1">
-                <Text className="text-ink font-sans-semibold text-sm">
+                <Text className="text-ink font-sans-semibold text-body">
                   Profile photo
                 </Text>
-                <Text className="text-ink-3 text-xs mt-1">
+                <Text className="text-ink-3 text-note mt-1">
                   Optional. Buyers see this on your listings.
                 </Text>
               </View>
@@ -181,11 +181,11 @@ export default function AgentSetupScreen() {
             {/* License — with verification pill */}
             <View className="mt-4">
               <View className="flex-row items-center justify-between mb-2">
-                <Text className="text-ink-2 text-xs font-sans-semibold">
+                <Text className="text-ink-2 text-note font-sans-semibold">
                   Reg. number · NIESV or CAC
                 </Text>
                 <View className="bg-amber-100 px-2 py-1 rounded-full">
-                  <Text className="text-amber-700 text-[10px] font-sans-semibold">
+                  <Text className="text-amber-700 text-micro font-sans-semibold">
                     Will be verified
                   </Text>
                 </View>
@@ -196,7 +196,7 @@ export default function AgentSetupScreen() {
                 placeholder="e.g. F1234 (NIESV) or BN1234567 (CAC)"
                 placeholderTextColor="#6b726b"
                 autoCapitalize="characters"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
               />
             </View>
 
@@ -235,7 +235,7 @@ export default function AgentSetupScreen() {
 
             {/* Specialty chips */}
             <View className="mt-6">
-              <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
+              <Text className="text-ink-2 text-note font-sans-semibold mb-2">
                 Speciality · pick up to {MAX_SPECIALTIES}
               </Text>
               <View className="flex-row flex-wrap gap-2">
@@ -257,7 +257,7 @@ export default function AgentSetupScreen() {
                       } active:opacity-80`}
                     >
                       <Text
-                        className={`text-sm font-sans-medium ${
+                        className={`text-body font-sans-medium ${
                           selected ? "text-white" : "text-ink-2"
                         }`}
                       >
@@ -271,7 +271,7 @@ export default function AgentSetupScreen() {
 
             {/* Short bio */}
             <View className="mt-6">
-              <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
+              <Text className="text-ink-2 text-note font-sans-semibold mb-2">
                 Short bio
               </Text>
               <TextInput
@@ -282,11 +282,11 @@ export default function AgentSetupScreen() {
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base min-h-28"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field min-h-28"
               />
             </View>
 
-            <Text className="text-ink-3 text-[11px] text-center mt-4 leading-4">
+            <Text className="text-ink-3 text-note text-center mt-4">
               Listed agents must not act as buyer — we verify both ends to keep
               negotiations honest.
             </Text>
@@ -320,13 +320,13 @@ type FieldProps = React.ComponentProps<typeof TextInput> & { label: string };
 function Field({ label, ...inputProps }: FieldProps) {
   return (
     <View>
-      <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
+      <Text className="text-ink-2 text-note font-sans-semibold mb-2">
         {label}
       </Text>
       <TextInput
         {...inputProps}
         placeholderTextColor="#6b726b"
-        className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
       />
     </View>
   );

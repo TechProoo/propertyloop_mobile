@@ -637,7 +637,7 @@ export default function ConversationScreen() {
           <View className="flex-1">
             <View className="flex-row items-center gap-1">
               <Text
-                className="text-[15px] font-sans-bold text-white"
+                className="text-row font-sans-bold text-white"
                 numberOfLines={1}
               >
                 {title}
@@ -648,7 +648,7 @@ export default function ConversationScreen() {
             </View>
             {subtitle ? (
               <Text
-                className="text-[12px] font-sans-semibold mt-1"
+                className="text-note font-sans-semibold mt-1"
                 style={{
                   color: otherTyping
                     ? LIME
@@ -693,7 +693,7 @@ export default function ConversationScreen() {
                 <Ionicons name="home" size={16} color={PRIMARY} />
               </View>
               <Text
-                className="flex-1 text-[13px] font-sans-semibold"
+                className="flex-1 text-body font-sans-semibold"
                 style={{ color: PRIMARY_INK }}
               >
                 View the property in this chat
@@ -730,7 +730,7 @@ export default function ConversationScreen() {
                   <Text className="text-center text-section font-serif text-ink">
                     Say hello
                   </Text>
-                  <Text className="text-center text-[13px] text-ink-3 mt-2 leading-5">
+                  <Text className="text-center text-note text-ink-3 mt-2">
                     This is the start of your conversation
                     {conv?.name ? ` with ${conv.name}` : ""}.
                   </Text>
@@ -853,7 +853,7 @@ export default function ConversationScreen() {
                     <Ionicons name="document-text" size={20} color={INK_2} />
                     <Text
                       numberOfLines={1}
-                      style={{ fontSize: 8, color: INK_3, marginTop: 2 }}
+                      style={{ fontSize: 10, color: INK_3, marginTop: 2 }}
                     >
                       {a.name}
                     </Text>
@@ -896,7 +896,7 @@ export default function ConversationScreen() {
                 }}
               >
                 <Ionicons name="add" size={18} color={INK_2} />
-                <Text style={{ fontSize: 8, color: INK_3, marginTop: 1 }}>
+                <Text style={{ fontSize: 10, color: INK_3, marginTop: 1 }}>
                   {attachments.length}/{MAX_ATT}
                 </Text>
               </Pressable>
@@ -940,7 +940,7 @@ export default function ConversationScreen() {
               onChangeText={onDraftChange}
               placeholder={`Message ${conv?.name ?? ""}…`}
               placeholderTextColor={INK_3}
-              className="text-[14px] text-ink"
+              className="text-field text-ink"
               style={{
                 fontFamily: "Inter_500Medium",
                 paddingVertical: 0,
@@ -1001,7 +1001,7 @@ function DaySeparator({ iso }: { iso: string }) {
         <Text
           style={{
             fontFamily: "Inter_600SemiBold",
-            fontSize: 11,
+            fontSize: 12,
             color: INK_3,
             letterSpacing: 0.2,
           }}
@@ -1153,7 +1153,7 @@ function Bubble({
                 style={{
                   flex: 1,
                   fontFamily: "Inter_600SemiBold",
-                  fontSize: 12.5,
+                  fontSize: 12,
                   color: textColor,
                 }}
               >
@@ -1168,8 +1168,8 @@ function Bubble({
           <Text
             style={{
               fontFamily: "Inter_500Medium",
-              fontSize: 14.5,
-              lineHeight: 21,
+              fontSize: 14,
+              lineHeight: 20,
               color: textColor,
               paddingHorizontal: atts.length && !message.text ? 8 : 0,
             }}
@@ -1189,7 +1189,7 @@ function Bubble({
               <Text
                 style={{
                   fontFamily: "Inter_600SemiBold",
-                  fontSize: 10.5,
+                  fontSize: 10,
                   color: isMe ? "#ffd3d0" : "#d9534f",
                 }}
               >
@@ -1200,7 +1200,7 @@ function Bubble({
               <Text
                 style={{
                   fontFamily: "Inter_500Medium",
-                  fontSize: 9.5,
+                  fontSize: 10,
                   color: isMe ? "#ffd3d0" : "#d9534f",
                   opacity: 0.9,
                   maxWidth: 220,

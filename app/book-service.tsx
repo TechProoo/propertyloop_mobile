@@ -209,10 +209,10 @@ export default function BookServiceScreen() {
             <PLAvatar initials={initialsOf(vendor?.name)} size={48} tone="primary" />
             <View className="flex-1">
               <View className="flex-row items-center gap-2">
-                <Text className="text-[15px] font-sans-semibold text-ink">{vendor?.name ?? "Vendor"}</Text>
+                <Text className="text-row font-sans-semibold text-ink">{vendor?.name ?? "Vendor"}</Text>
                 {vendor?.verified && <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />}
               </View>
-              <Text className="text-xs text-ink-3">
+              <Text className="text-note text-ink-3">
                 {[vendor?.category, vendor?.rating ? `⭐ ${vendor.rating}` : null, (vendor?.jobsCount ?? 0) > 0 ? `${vendor.jobsCount} jobs` : null].filter(Boolean).join(" · ")}
               </Text>
             </View>
@@ -221,7 +221,7 @@ export default function BookServiceScreen() {
           {/* Service tier */}
           
           {services.length === 0 ? (
-            <Text className="text-[13px] text-ink-3 mt-4">This vendor hasn't listed any services yet.</Text>
+            <Text className="text-note text-ink-3 mt-4">This vendor hasn't listed any services yet.</Text>
           ) : (
             <View className="mt-2 gap-2">
               {services.map((t) => {
@@ -237,10 +237,10 @@ export default function BookServiceScreen() {
                       {isOn && <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: "white" }} />}
                     </View>
                     <View className="flex-1">
-                      <Text className="text-[15px] font-sans-semibold text-ink">{t.name}</Text>
-                      {!!t.duration && <Text className="text-[11px] text-ink-3 mt-1">{t.duration}</Text>}
+                      <Text className="text-row font-sans-semibold text-ink">{t.name}</Text>
+                      {!!t.duration && <Text className="text-note text-ink-3 mt-1">{t.duration}</Text>}
                     </View>
-                    <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{t.priceLabel}</Text>
+                    <Text className="text-ask font-sans-bold text-ink">{t.priceLabel}</Text>
                   </Pressable>
                 );
               })}
@@ -254,7 +254,7 @@ export default function BookServiceScreen() {
             onChangeText={setAddress}
             placeholder="Flat / street / area"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
           />
 
           {/* When */}
@@ -269,11 +269,11 @@ export default function BookServiceScreen() {
                   className={`rounded-2xl items-center ${isOn ? "bg-stage" : "bg-white"}`}
                   style={{ width: 56, paddingVertical: 8 }}
                 >
-                  <Text className={`text-[11px] font-sans-bold ${isOn ?"text-white/70" : "text-ink/60"}`}>
+                  <Text className={`text-note font-sans-bold ${isOn ?"text-white/70" : "text-ink/60"}`}>
                     {WEEKDAYS[d.getDay()]}
                   </Text>
-                  <Text className={`font-sans-bold ${isOn ? "text-white" : "text-ink"}`} style={{ fontSize: 18, letterSpacing: -0.4 }}>{d.getDate()}</Text>
-                  <Text className={`text-[9px] font-sans-semibold ${isOn ? "text-white/60" : "text-ink-3"}`}>{MONTHS[d.getMonth()]}</Text>
+                  <Text className={`font-sans-bold ${isOn ? "text-white" : "text-ink"}`} style={{ fontSize: 18, lineHeight: 24, letterSpacing: -0.3 }}>{d.getDate()}</Text>
+                  <Text className={`text-micro font-sans-semibold ${isOn ? "text-white/60" : "text-ink-3"}`}>{MONTHS[d.getMonth()]}</Text>
                 </Pressable>
               );
             })}
@@ -287,14 +287,14 @@ export default function BookServiceScreen() {
             multiline
             placeholder="What needs doing? Any access details?"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px] mt-2"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
             style={{ minHeight: 72 }}
             textAlignVertical="top"
           />
 
           {/* Photos of what needs fixing */}
           <SectionLabel className="mt-8">Photos · optional</SectionLabel>
-          <Text className="text-[12px] text-ink-3 mt-1">
+          <Text className="text-note text-ink-3 mt-1">
             Show the vendor what needs fixing — up to {MAX_PHOTOS}.
           </Text>
           <View className="flex-row flex-wrap gap-2 mt-2">
@@ -332,7 +332,7 @@ export default function BookServiceScreen() {
                 }}
               >
                 <Ionicons name="camera-outline" size={20} color={INK_2} />
-                <Text className="text-[10px] font-sans-medium text-ink-3 mt-1">Add</Text>
+                <Text className="text-micro font-sans-medium text-ink-3 mt-1">Add</Text>
               </Pressable>
             )}
           </View>
@@ -347,7 +347,7 @@ export default function BookServiceScreen() {
                 placeholder="Full name"
                 placeholderTextColor={INK_3}
                 autoCapitalize="words"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
               />
             </>
           )}
@@ -362,7 +362,7 @@ export default function BookServiceScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
               />
             </>
           )}
@@ -370,12 +370,12 @@ export default function BookServiceScreen() {
           {/* Escrow summary */}
           <View className="mt-4 bg-stage rounded-2xl px-4 py-4">
             <View className="flex-row items-baseline justify-between">
-              <Text className="text-[11px] font-sans-semibold" style={{ color: "rgba(255,255,255,0.7)" }}>You'll pay</Text>
-              <Text className="font-sans-bold text-white" style={{ fontSize: 26, letterSpacing: -0.5 }}>{naira(total)}</Text>
+              <Text className="text-note font-sans-semibold" style={{ color: "rgba(255,255,255,0.7)" }}>You'll pay</Text>
+              <Text className="text-title font-sans-bold text-white">{naira(total)}</Text>
             </View>
             <View className="flex-row gap-2 mt-2 items-start">
               <Ionicons name="shield-checkmark" size={13} color="#7ad296" style={{ marginTop: 2 }} />
-              <Text className="flex-1 text-[12px] leading-4" style={{ color: "rgba(255,255,255,0.75)" }}>
+              <Text className="flex-1 text-note" style={{ color: "rgba(255,255,255,0.75)" }}>
                 Held in escrow and released to the vendor after you confirm the job is done.
               </Text>
             </View>
@@ -390,7 +390,7 @@ export default function BookServiceScreen() {
             style={{ paddingVertical: 16, opacity: submitting || !service || isOwn ? 0.6 : 1 }}
             onPress={book}
           >
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               {isOwn
                 ? "This is your own service"
                 : submitting

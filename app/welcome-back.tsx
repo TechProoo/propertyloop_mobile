@@ -112,18 +112,17 @@ export default function WelcomeBackScreen() {
             }}
           >
             <Text
-              className="text-[11px] font-sans-semibold"
+              className="text-note font-sans-semibold"
               style={{ color: PRIMARY_INK, letterSpacing: 1.3 }}
             >
               Signed in
             </Text>
             <Text
-              className="font-serif text-ink mt-2"
-              style={{ fontSize: 30, lineHeight: 32, letterSpacing: -0.6 }}
+              className="text-hero font-serif text-ink mt-2"
             >
               Welcome back, <Text className="font-serif-italic">Adebayo</Text>.
             </Text>
-            <Text className="text-[14px] text-ink-2 mt-1 leading-5">
+            <Text className="text-body text-ink-2 mt-1">
               3 new homes match your Lekki search since you last looked.
             </Text>
           </LinearGradient>
@@ -170,7 +169,7 @@ export default function WelcomeBackScreen() {
                 <View
                   className="absolute top-2 left-2 bg-white px-2 py-1 rounded-full"
                 >
-                  <Text className="text-[11px] font-sans-semibold text-ink">
+                  <Text className="text-note font-sans-semibold text-ink">
                     {c.tag}
                   </Text>
                 </View>
@@ -178,22 +177,21 @@ export default function WelcomeBackScreen() {
               <View className="px-4 py-4">
                 <View className="flex-row items-baseline gap-1">
                   <Text
-                    className="font-sans-bold text-ink"
-                    style={{ fontSize: 17, letterSpacing: -0.3 }}
+                    className="text-ask font-sans-bold text-ink"
                   >
                     {c.price}
                   </Text>
-                  <Text className="text-[11px] font-sans-medium text-ink-3">
+                  <Text className="text-note font-sans-medium text-ink-3">
                     /yr
                   </Text>
                 </View>
                 <Text
-                  className="text-[13px] font-sans-semibold text-ink mt-1"
+                  className="text-body font-sans-semibold text-ink mt-1"
                   numberOfLines={1}
                 >
                   {c.title}
                 </Text>
-                <Text className="text-[11px] text-ink-3 mt-1">{c.area}</Text>
+                <Text className="text-note text-ink-3 mt-1">{c.area}</Text>
               </View>
             </Pressable>
           ))}
@@ -216,7 +214,7 @@ export default function WelcomeBackScreen() {
           className="bg-primary rounded-full items-center active:opacity-80"
           style={{ paddingVertical: 16 }}
         >
-          <Text className="text-white font-sans-bold text-[15px]">
+          <Text className="text-white font-sans-bold text-row">
             Continue to home
           </Text>
         </Pressable>
@@ -239,16 +237,16 @@ function UpdateRowView({ update }: { update: UpdateRow }) {
       </View>
       <View className="flex-1">
         <Text
-          className="text-[15px] font-sans-semibold text-ink"
+          className="text-row font-sans-semibold text-ink"
           numberOfLines={1}
         >
           {update.title}
         </Text>
-        <Text className="text-xs text-ink-3 mt-1" numberOfLines={1}>
+        <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
           {update.detail}
         </Text>
       </View>
-      <Text className="text-[13px] font-sans-semibold text-primary">
+      <Text className="text-body font-sans-semibold text-primary">
         {update.cta}
       </Text>
     </Pressable>

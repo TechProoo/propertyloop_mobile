@@ -743,7 +743,7 @@ export default function CreateListingScreen() {
                         accessibilityLabel={`${DOC_TYPE_LABELS[d.type]}. Tap to change`}
                         style={{ alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 }}
                       >
-                        <Text className="font-sans-semibold text-[13px] text-primary">{DOC_TYPE_LABELS[d.type]}</Text>
+                        <Text className="font-sans-semibold text-body text-primary">{DOC_TYPE_LABELS[d.type]}</Text>
                         {!d.existingId && <Ionicons name="swap-vertical" size={13} color={PRIMARY} />}
                       </Pressable>
                     </FileRow>
@@ -925,10 +925,10 @@ export default function CreateListingScreen() {
                         className="flex-row items-center active:opacity-60"
                         style={{ minHeight: 48, gap: 16 }}
                       >
-                        <Text className="text-[14px] text-ink-2" style={{ width: 88 }}>
+                        <Text className="text-body text-ink-2" style={{ width: 88 }}>
                           {label}
                         </Text>
-                        <Text numberOfLines={1} className="flex-1 font-sans-semibold text-[15px] text-ink">
+                        <Text numberOfLines={1} className="flex-1 font-sans-semibold text-row text-ink">
                           {value}
                         </Text>
                         <Ionicons name="create-outline" size={17} color="#a3aaa3" />
@@ -959,7 +959,7 @@ export default function CreateListingScreen() {
           {submitting && sending ? (
             <Text
               accessibilityLiveRegion="polite"
-              className="mt-2 text-center font-sans-medium text-[14px] text-ink-2"
+              className="mt-2 text-center font-sans-medium text-body text-ink-2"
             >
               {sending}
             </Text>
@@ -992,7 +992,7 @@ function WordMeter({ words, need, bad }: { words: number; need: number; bad: boo
           ]}
         />
       </View>
-      <Text className="mt-2 pl-1 font-sans-medium text-[13px] text-ink-2">
+      <Text className="mt-2 pl-1 font-sans-medium text-body text-ink-2">
         {full ? `${words} words` : `${need - words} more ${need - words === 1 ? "word" : "words"} to go`}
       </Text>
     </View>
@@ -1049,17 +1049,16 @@ function Published({
         >
           <Text
             accessibilityRole="header"
-            className="text-center font-serif text-white"
-            style={{ fontSize: 34, lineHeight: 41, letterSpacing: -0.7 }}
+            className="text-hero text-center font-serif text-white"
           >
             <StageWords>{edited ? "Changes *saved*" : "Your listing is *live*"}</StageWords>
           </Text>
-          <Text className="mt-2 text-center text-[15px] leading-[22px]" style={{ color: STAGE_TEXT_2 }}>
+          <Text className="mt-2 text-center text-row" style={{ color: STAGE_TEXT_2 }}>
             {edited ? "Buyers see the new details now." : "Buyers can find it now."}
           </Text>
           {note ? (
             <Text
-              className="mt-4 rounded-2xl px-4 py-4 text-[14px] leading-5 text-white"
+              className="mt-4 rounded-2xl px-4 py-4 text-body text-white"
               style={{ backgroundColor: STAGE_SOFT }}
             >
               {note}
@@ -1071,7 +1070,7 @@ function Published({
             <View
               style={{ height: 56, borderRadius: 28, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
             >
-              <Text className="font-sans-bold text-[16px]" style={{ color: LIME_INK }}>
+              <Text className="font-sans-bold text-row" style={{ color: LIME_INK }}>
                 {edited ? "Done" : "See my listings"}
               </Text>
             </View>

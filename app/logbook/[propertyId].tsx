@@ -120,14 +120,14 @@ export default function LogbookScreen() {
           <Text className="text-section font-serif text-ink mt-4 text-center">
             Logbook unavailable
           </Text>
-          <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
+          <Text className="text-note text-ink-3 mt-2 text-center">
             This property may have been removed or is no longer active.
           </Text>
           <Pressable
             onPress={() => router.back()}
             className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
           >
-            <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+            <Text className="text-white text-body font-sans-bold">Go back</Text>
           </Pressable>
         </View>
       ) : (
@@ -147,15 +147,15 @@ export default function LogbookScreen() {
               />
               <View className="flex-1">
                 <Text
-                  className="text-[11px] font-sans-semibold"
+                  className="text-note font-sans-semibold"
                   style={{ color: PRIMARY_INK }}
                 >
                   Property Logbook
                 </Text>
-                <Text className="text-[15px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
+                <Text className="text-row font-sans-semibold text-ink mt-1" numberOfLines={1}>
                   {listing.title}
                 </Text>
-                <Text className="text-[12px] text-ink-3" numberOfLines={1}>
+                <Text className="text-note text-ink-3" numberOfLines={1}>
                   {listing.propertyType} · {listing.location}
                 </Text>
               </View>
@@ -187,10 +187,10 @@ export default function LogbookScreen() {
                 <View className="w-14 h-14 rounded-full bg-cream-2 items-center justify-center">
                   <Ionicons name="construct-outline" size={24} color={INK_2} />
                 </View>
-                <Text className="text-[15px] font-sans-semibold text-ink mt-4 text-center">
+                <Text className="text-row font-sans-semibold text-ink mt-4 text-center">
                   {entries.length === 0 ? "No entries yet" : "Nothing in this view"}
                 </Text>
-                <Text className="text-[13px] text-ink-3 mt-1 text-center leading-5">
+                <Text className="text-note text-ink-3 mt-1 text-center">
                   {entries.length === 0
                     ? "Repairs and upgrades logged against this home will appear here."
                     : "Switch tabs to see other entries."}
@@ -223,7 +223,7 @@ export default function LogbookScreen() {
             style={{ paddingVertical: 16 }}
           >
             <Ionicons name="add" size={18} color="#ffffff" />
-            <Text className="text-white font-sans-bold text-[14px]">
+            <Text className="text-white font-sans-bold text-body">
               Log work on this property
             </Text>
           </Pressable>
@@ -355,7 +355,7 @@ function AddEntryModal({
               className="bg-primary rounded-full items-center active:opacity-80"
               style={{ paddingVertical: 16, opacity: saving ? 0.6 : 1 }}
             >
-              <Text className="text-white font-sans-bold text-[15px]">
+              <Text className="text-white font-sans-bold text-row">
                 {saving ? "Saving…" : "Add to logbook"}
               </Text>
             </Pressable>
@@ -369,7 +369,7 @@ function AddEntryModal({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <View className="mt-4">
-      <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">
+      <Text className="text-body font-sans-semibold text-ink-2 mb-2">
         {label}
       </Text>
       {children}
@@ -381,7 +381,7 @@ function Input(props: React.ComponentProps<typeof TextInput>) {
   return (
     <TextInput
       placeholderTextColor={INK_3}
-      className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
+      className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
       style={props.multiline ? { minHeight: 72, textAlignVertical: "top" } : undefined}
       {...props}
     />
@@ -399,16 +399,12 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
       <Text
         numberOfLines={1}
         adjustsFontSizeToFit
-        className="font-sans-bold"
-        style={{
-          fontSize: 17,
-          letterSpacing: -0.3,
-          color: tone === "primary" ? PRIMARY_INK : "#1a2120",
-        }}
+        className="text-ask font-sans-bold"
+        style={{ color: tone === "primary" ? PRIMARY_INK : "#1a2120" }}
       >
         {n}
       </Text>
-      <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">
+      <Text className="text-note font-sans-medium text-ink-3 mt-1">
         {l}
       </Text>
     </View>
@@ -454,18 +450,18 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
       >
         <View className="flex-row items-baseline justify-between gap-2">
           <Text
-            className="text-[11px] font-sans-semibold"
+            className="text-note font-sans-semibold"
             style={{ color: event.verified ? PRIMARY_INK : ACCENT_INK }}
           >
             {event.category}
           </Text>
-          <Text className="text-[11px] font-sans-medium text-ink-3">
+          <Text className="text-note font-sans-medium text-ink-3">
             {fmtDate(event.completedAt)}
           </Text>
         </View>
-        <Text className="text-[15px] font-sans-semibold text-ink mt-1">{event.title}</Text>
+        <Text className="text-row font-sans-semibold text-ink mt-1">{event.title}</Text>
         {!!event.description && (
-          <Text className="text-[12px] text-ink-3 mt-1 leading-5">
+          <Text className="text-note text-ink-3 mt-1">
             {event.description}
           </Text>
         )}
@@ -473,20 +469,20 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
           {!!event.vendorName && (
             <View className="flex-row items-center gap-1">
               <Ionicons name="person-outline" size={12} color={INK_2} />
-              <Text className="text-[12px] font-sans-semibold text-ink-2">
+              <Text className="text-note font-sans-semibold text-ink-2">
                 {event.vendorName}
               </Text>
             </View>
           )}
           {event.cost > 0 && (
-            <Text className="text-[11px] font-sans-semibold text-ink">
+            <Text className="text-note font-sans-semibold text-ink">
               {naira(event.cost)}
             </Text>
           )}
           {event.verified && (
             <View className="flex-row items-center gap-1 ml-auto">
               <Ionicons name="shield-checkmark" size={12} color={ACCENT} />
-              <Text className="text-[11px] font-sans-semibold text-accent">Escrow-verified</Text>
+              <Text className="text-note font-sans-semibold text-accent">Escrow-verified</Text>
             </View>
           )}
         </View>

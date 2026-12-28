@@ -15,19 +15,18 @@ export function OfferPrice({
 }) {
   return (
     <View className="mt-2">
-      <Text className="text-[12px] font-sans-medium text-ink-2">{label}</Text>
+      <Text className="text-note font-sans-medium text-ink-2">{label}</Text>
       <Text
-        className="font-sans-bold text-ink"
-        style={{ fontSize: 21, lineHeight: 27, letterSpacing: -0.6 }}
+        className="text-section font-sans-bold text-ink"
         numberOfLines={1}
         adjustsFontSizeToFit
       >
         {amount}
       </Text>
       {asking ? (
-        <Text className="mt-1 text-[12px] text-ink-3">Asking {asking}</Text>
+        <Text className="mt-1 text-note text-ink-3">Asking {asking}</Text>
       ) : null}
-      {earlier ? <Text className="mt-1 text-[12px] text-ink-3">{earlier}</Text> : null}
+      {earlier ? <Text className="mt-1 text-note text-ink-3">{earlier}</Text> : null}
     </View>
   );
 }

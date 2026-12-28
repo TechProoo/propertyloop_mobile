@@ -81,10 +81,10 @@ export default function BlockedUsersScreen() {
         ) : error ? (
           <Appear from="fade">
             <View className="items-center pt-16">
-              <Text className="text-[15px] font-sans-semibold text-ink">
+              <Text className="text-row font-sans-semibold text-ink">
                 Couldn't load blocked users
               </Text>
-              <Text className="text-[13px] text-ink-3 mt-1">
+              <Text className="text-note text-ink-3 mt-1">
                 Check your connection and try again.
               </Text>
             </View>
@@ -98,7 +98,7 @@ export default function BlockedUsersScreen() {
               <Text className="text-section font-serif text-ink mt-4">
                 No blocked users
               </Text>
-              <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5 max-w-[260px]">
+              <Text className="text-note text-ink-3 mt-2 text-center max-w-[260px]">
                 When you block someone from a chat or their profile, they'll
                 show up here.
               </Text>
@@ -121,10 +121,10 @@ export default function BlockedUsersScreen() {
                   <PLAvatar initials={initialsOf(u.name)} size={44} tone="primary" />
                 )}
                 <View className="flex-1">
-                  <Text className="text-[15px] font-sans-semibold text-ink">
+                  <Text className="text-row font-sans-semibold text-ink">
                     {u.name}
                   </Text>
-                  <Text className="text-[12px] text-ink-3 mt-1">
+                  <Text className="text-note text-ink-3 mt-1">
                     Blocked ·{" "}
                     {new Date(u.blockedAt).toLocaleDateString()}
                   </Text>
@@ -135,7 +135,7 @@ export default function BlockedUsersScreen() {
                   className="px-4 py-2 rounded-full"
                   style={{ backgroundColor: "#eceee9" }}
                 >
-                  <Text className="text-[12px] font-sans-semibold text-ink-2">
+                  <Text className="text-note font-sans-semibold text-ink-2">
                     {working === u.id ? "…" : "Unblock"}
                   </Text>
                 </PressableScale>

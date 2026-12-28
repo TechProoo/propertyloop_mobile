@@ -159,7 +159,7 @@ export default function VendorEditProfileScreen() {
       title="Edit business profile"
       big="Your business *profile*"
       right={<Pressable onPress={onSave} hitSlop={8} disabled={saving}>
-            <Text className="text-[13px] font-sans-bold text-[#a3e635]">{saving ? "Saving…" : "Save"}</Text>
+            <Text className="text-body font-sans-bold text-[#a3e635]">{saving ? "Saving…" : "Save"}</Text>
           </Pressable>}
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -177,19 +177,19 @@ export default function VendorEditProfileScreen() {
                 <Ionicons name="camera" size={15} color="#ffffff" />
               </View>
             </Pressable>
-            <Text className="text-[15px] font-sans-semibold text-ink mt-4">Business photo</Text>
+            <Text className="text-row font-sans-semibold text-ink mt-4">Business photo</Text>
           </View>
 
           {/* Cover / banner */}
           <View className="mt-6">
-            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">Cover banner</Text>
+            <Text className="text-body font-sans-semibold text-ink-2 mb-2">Cover banner</Text>
             <Pressable onPress={pickBanner} className="relative rounded-2xl overflow-hidden active:opacity-90" style={{ height: 128 }}>
               {bannerUri || bannerUrl ? (
                 <Image source={{ uri: bannerUri ?? bannerUrl ?? undefined }} style={{ width: "100%", height: "100%" }} contentFit="cover" />
               ) : (
                 <View className="flex-1 items-center justify-center bg-white border-line" style={{ borderWidth: 1.5, borderStyle: "dashed", borderColor: "#cfd5ca", borderRadius: 16 }}>
                   <Ionicons name="image-outline" size={22} color={INK_3} />
-                  <Text className="text-[12px] font-sans-semibold text-ink-2 mt-1">Add a cover banner</Text>
+                  <Text className="text-note font-sans-semibold text-ink-2 mt-1">Add a cover banner</Text>
                 </View>
               )}
               {(bannerUri || bannerUrl) && (
@@ -216,7 +216,7 @@ export default function VendorEditProfileScreen() {
           <Field label="Service area / location" value={location} onChangeValue={setLocation} placeholder="e.g. Lekki, Lagos" autoCapitalize="words" />
 
           <View className="mt-4">
-            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">About</Text>
+            <Text className="text-body font-sans-semibold text-ink-2 mb-2">About</Text>
             <TextInput
               value={about}
               onChangeText={setAbout}
@@ -224,7 +224,7 @@ export default function VendorEditProfileScreen() {
               textAlignVertical="top"
               placeholder="What your business does and what makes it stand out."
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-field"
               style={{ minHeight: 104 }}
             />
           </View>
@@ -238,10 +238,10 @@ export default function VendorEditProfileScreen() {
 
           {/* Portfolio / recent work */}
           <View className="mt-6">
-            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">
+            <Text className="text-body font-sans-semibold text-ink-2 mb-2">
               Recent work
             </Text>
-            <Text className="text-[12px] text-ink-3 mb-2">
+            <Text className="text-note text-ink-3 mb-2">
               Show off completed jobs — up to {MAX_PORTFOLIO} photos. These appear on your public profile.
             </Text>
             <View className="flex-row flex-wrap gap-2">
@@ -265,17 +265,17 @@ export default function VendorEditProfileScreen() {
                   style={{ width: "31.5%", height: 104, borderRadius: 12, borderWidth: 1.5, borderStyle: "dashed", borderColor: "#cfd5ca" }}
                 >
                   <Ionicons name="add" size={22} color={INK_2} />
-                  <Text className="text-[11px] font-sans-semibold text-ink-2 mt-1">Add</Text>
+                  <Text className="text-note font-sans-semibold text-ink-2 mt-1">Add</Text>
                 </Pressable>
               )}
             </View>
-            <Text className="text-[12px] text-ink-3 mt-2">{portfolio.length}/{MAX_PORTFOLIO} added</Text>
+            <Text className="text-note text-ink-3 mt-2">{portfolio.length}/{MAX_PORTFOLIO} added</Text>
           </View>
         </StageScroll>
 
         <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
           <Pressable onPress={onSave} disabled={saving} className="bg-primary rounded-full items-center active:opacity-80" style={{ paddingVertical: 16, opacity: saving ? 0.6 : 1 }}>
-            <Text className="text-white font-sans-bold text-[15px]">{saving ? "Saving…" : "Save changes"}</Text>
+            <Text className="text-white font-sans-bold text-row">{saving ? "Saving…" : "Save changes"}</Text>
           </Pressable>
         </View>
       </KeyboardAvoidingView>
@@ -294,14 +294,14 @@ function Field({ label, value, onChangeValue, trail, ...rest }: FieldProps) {
   return (
     <View className="mt-4">
       <View className="flex-row items-center justify-between mb-2">
-        <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
+        <Text className="text-row font-sans-semibold text-ink">{label}</Text>
         {trail}
       </View>
       <TextInput
         value={value}
         onChangeText={onChangeValue}
         placeholderTextColor={INK_3}
-        className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px]"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-field"
         {...rest}
       />
     </View>

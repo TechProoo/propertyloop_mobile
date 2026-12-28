@@ -91,10 +91,10 @@ export default function EscrowInfoScreen() {
                 <View
                   style={{ flex: 1, paddingBottom: last ? 0 : 16 }}
                 >
-                  <Text className="text-[15px] font-sans-semibold text-ink">
+                  <Text className="text-row font-sans-semibold text-ink">
                     {s.title}
                   </Text>
-                  <Text className="text-[13px] text-ink-2 mt-1 leading-5">
+                  <Text className="text-body text-ink-2 mt-1">
                     {s.detail}
                   </Text>
                 </View>
@@ -115,13 +115,13 @@ export default function EscrowInfoScreen() {
           </View>
           <View className="flex-1">
             <Text
-              className="text-[14px] font-sans-bold"
+              className="text-body font-sans-bold"
               style={{ color: AMBER_FG }}
             >
               If something goes wrong
             </Text>
             <Text
-              className="text-[13px] mt-1 leading-5"
+              className="text-body mt-1"
               style={{ color: AMBER_FG, opacity: 0.85 }}
             >
               Raise a dispute before releasing. Our team reviews evidence from
@@ -141,7 +141,7 @@ export default function EscrowInfoScreen() {
           className="bg-primary rounded-full items-center active:opacity-80"
           style={{ paddingVertical: 16 }}
         >
-          <Text className="text-white font-sans-bold text-[15px]">Got it</Text>
+          <Text className="text-white font-sans-bold text-row">Got it</Text>
         </Pressable>
       </View>
     </Stage>

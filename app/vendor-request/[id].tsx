@@ -98,7 +98,7 @@ export default function VendorRequestScreen() {
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-section font-serif text-ink">Request not found</Text>
         <Pressable onPress={() => router.back()} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
-          <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
+          <Text className="text-white text-body font-sans-bold">Go back</Text>
         </Pressable>
       </View>
 </Stage>
@@ -117,8 +117,8 @@ export default function VendorRequestScreen() {
         <View className="bg-tile rounded-2xl p-4 flex-row items-center gap-4">
           <PLAvatar initials={initialsOf(job.clientName)} size={48} tone="primary" />
           <View className="flex-1">
-            <Text className="text-[15px] font-sans-semibold text-ink">{job.clientName ?? "Client"}</Text>
-            {!!job.category && <Text className="text-[12px] text-ink-3 mt-1">{job.category}</Text>}
+            <Text className="text-row font-sans-semibold text-ink">{job.clientName ?? "Client"}</Text>
+            {!!job.category && <Text className="text-note text-ink-3 mt-1">{job.category}</Text>}
           </View>
           {!!job.clientPhone && (
             <Pressable onPress={() => Linking.openURL(`tel:${job.clientPhone}`)} className="w-10 h-10 rounded-full bg-cream-2 items-center justify-center">
@@ -129,12 +129,12 @@ export default function VendorRequestScreen() {
 
         {/* Amount hero */}
         <View className="mt-4 rounded-2xl px-4 py-4" style={{ backgroundColor: "#e3efe7" }}>
-          <Text className="text-[11px] font-sans-semibold" style={{ color: PRIMARY_INK }}>You'll earn</Text>
+          <Text className="text-note font-sans-semibold" style={{ color: PRIMARY_INK }}>You'll earn</Text>
           <View className="flex-row items-baseline gap-2 mt-1">
-            <Text className="font-sans-bold" style={{ fontSize: 34, letterSpacing: -0.6, color: PRIMARY_INK }}>{naira(job.vendorFee)}</Text>
-            <Text className="text-[12px] font-sans-semibold" style={{ color: PRIMARY_INK, opacity: 0.7 }}>after 10% fee</Text>
+            <Text className="text-hero font-sans-bold" style={{ color: PRIMARY_INK }}>{naira(job.vendorFee)}</Text>
+            <Text className="text-note font-sans-semibold" style={{ color: PRIMARY_INK, opacity: 0.7 }}>after 10% fee</Text>
           </View>
-          <Text className="text-[12px] mt-1" style={{ color: PRIMARY_INK, opacity: 0.75 }}>
+          <Text className="text-note mt-1" style={{ color: PRIMARY_INK, opacity: 0.75 }}>
             Customer pays {naira(job.escrowAmount ?? job.amount)} into escrow · PropertyLoop keeps {naira(job.platformFee)} (10%)
           </Text>
         </View>
@@ -152,7 +152,7 @@ export default function VendorRequestScreen() {
           <>
             <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">Customer's note</Text>
             <View className="bg-tile rounded-2xl px-4 py-4">
-              <Text className="font-serif-italic text-ink-2" style={{ fontSize: 14, lineHeight: 21 }}>&quot;{job.description}&quot;</Text>
+              <Text className="text-body font-serif-italic text-ink-2">&quot;{job.description}&quot;</Text>
             </View>
           </>
         )}
@@ -203,14 +203,14 @@ export default function VendorRequestScreen() {
               className="bg-primary rounded-full items-center active:opacity-80"
               style={{ paddingVertical: 16 }}
             >
-              <Text className="text-white font-sans-bold text-[15px]">Accept job</Text>
+              <Text className="text-white font-sans-bold text-row">Accept job</Text>
             </Pressable>
             <Pressable
               onPress={() => act(() => vendorJobsService.decline(job.id), { title: "Decline?", message: "The customer will be notified and can book another vendor.", action: "Decline", destructive: true })}
               className="mt-2 rounded-full items-center active:opacity-80"
               style={{ paddingVertical: 16, borderWidth: 1, borderColor: "#e3e7df" }}
             >
-              <Text className="text-[13px] font-sans-medium text-ink-3">Decline</Text>
+              <Text className="text-note font-sans-medium text-ink-3">Decline</Text>
             </Pressable>
           </>
         ) : (
@@ -219,7 +219,7 @@ export default function VendorRequestScreen() {
             className="bg-primary rounded-full items-center active:opacity-80"
             style={{ paddingVertical: 16 }}
           >
-            <Text className="text-white font-sans-bold text-[15px]">Open job</Text>
+            <Text className="text-white font-sans-bold text-row">Open job</Text>
           </Pressable>
         )}
       </View>
@@ -231,10 +231,10 @@ function DetailRow({ label, value, sub, last }: { label: string; value: string; 
   return (
     <View className="px-4 py-4" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
       <View className="flex-row items-baseline justify-between">
-        <Text className="text-[12px] font-sans-medium text-ink-3">{label}</Text>
-        <Text className="text-[14px] font-sans-semibold text-ink text-right flex-1 ml-4" numberOfLines={2}>{value}</Text>
+        <Text className="text-note font-sans-medium text-ink-3">{label}</Text>
+        <Text className="text-body font-sans-semibold text-ink text-right flex-1 ml-4" numberOfLines={2}>{value}</Text>
       </View>
-      {sub && <Text className="text-[12px] text-ink-3 text-right mt-1">{sub}</Text>}
+      {sub && <Text className="text-note text-ink-3 text-right mt-1">{sub}</Text>}
     </View>
   );
 }

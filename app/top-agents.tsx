@@ -93,7 +93,7 @@ export default function TopAgentsScreen() {
             onPress={() => fetchPage(1, true)}
             className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
           >
-            <Text className="text-white text-[13px] font-sans-bold">Try again</Text>
+            <Text className="text-white text-body font-sans-bold">Try again</Text>
           </Pressable>
         </View>
       ) : (
@@ -112,7 +112,7 @@ export default function TopAgentsScreen() {
           ListEmptyComponent={
             <View className="items-center px-6 py-16">
               <Ionicons name="people-outline" size={28} color={INK_3} />
-              <Text className="text-[13px] text-ink-3 mt-4 text-center">
+              <Text className="text-note text-ink-3 mt-4 text-center">
                 No agents to show yet.
               </Text>
             </View>
@@ -151,13 +151,13 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
         <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl ?? undefined} size={50} tone="primary" />
         {rank <= 3 && (
           <View className="absolute -right-1 -bottom-1 w-5 h-5 rounded-full items-center justify-center" style={{ backgroundColor: ACCENT }}>
-            <Text className="text-[9px] font-sans-semibold text-white">{rank}</Text>
+            <Text className="text-micro font-sans-semibold text-white">{rank}</Text>
           </View>
         )}
       </View>
       <View className="flex-1">
         <View className="flex-row items-center gap-2">
-          <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
+          <Text className="text-row font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
             {agent.name}
           </Text>
           {agent.verified && (
@@ -168,13 +168,13 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
           {hasRating && (
             <>
               <Ionicons name="star" size={11} color={ACCENT} />
-              <Text className="text-[11px] font-sans-semibold text-ink">
+              <Text className="text-note font-sans-semibold text-ink">
                 {agent.rating}
               </Text>
-              <Text className="text-[12px] text-ink-3">·</Text>
+              <Text className="text-note text-ink-3">·</Text>
             </>
           )}
-          <Text className="text-[12px] font-sans-medium text-ink-3" numberOfLines={1}>
+          <Text className="text-note font-sans-medium text-ink-3" numberOfLines={1}>
             {meta}
           </Text>
         </View>

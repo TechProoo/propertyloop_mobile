@@ -40,10 +40,10 @@ export default function AddCardScreen() {
         </View>
         {showWebsite ? (
           <>
-            <Text className="font-serif text-ink text-center mt-6" style={{ fontSize: 22 }}>
+            <Text className="text-section font-serif text-ink text-center mt-6">
               Manage this on the <Text className="font-serif-italic">website</Text>
             </Text>
-            <Text className="text-[14px] text-ink-3 text-center mt-2 leading-5">
+            <Text className="text-body text-ink-3 text-center mt-2">
               Escrow for service bookings is the only payment the app handles. Cards and
               billing details are managed securely at propertyloop.ng — visit the website
               for more information.
@@ -51,10 +51,10 @@ export default function AddCardScreen() {
           </>
         ) : (
           <>
-            <Text className="font-serif text-ink text-center mt-6" style={{ fontSize: 22 }}>
+            <Text className="text-section font-serif text-ink text-center mt-6">
               No saved cards <Text className="font-serif-italic">needed</Text>
             </Text>
-            <Text className="text-[14px] text-ink-3 text-center mt-2 leading-5">
+            <Text className="text-body text-ink-3 text-center mt-2">
               Escrow for service bookings is the only payment the app handles, and
               it&apos;s completed securely at checkout each time — nothing is stored here.
             </Text>
@@ -78,7 +78,7 @@ export default function AddCardScreen() {
             className="bg-primary rounded-full items-center active:opacity-80"
             style={{ paddingVertical: 16 }}
           >
-            <Text className="text-white font-sans-bold text-[15px]">Visit propertyloop.ng</Text>
+            <Text className="text-white font-sans-bold text-row">Visit propertyloop.ng</Text>
           </Pressable>
         </View>
       )}

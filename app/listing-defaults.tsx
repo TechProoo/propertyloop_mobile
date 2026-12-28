@@ -55,7 +55,7 @@ export default function ListingDefaultsScreen() {
       title="Listing defaults"
       big="Listing *defaults*"
       right={<Pressable onPress={onSave} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-[#a3e635]">Save</Text>
+            <Text className="text-body font-sans-bold text-[#a3e635]">Save</Text>
           </Pressable>}
       body="These pre-fill every new listing you publish and govern how buyers see your availability. Per-listing overrides still win."
     >
@@ -102,10 +102,10 @@ export default function ListingDefaultsScreen() {
                       />
                     )}
                   </View>
-                  <Text className="flex-1 text-[15px] font-sans-semibold text-ink">
+                  <Text className="flex-1 text-row font-sans-semibold text-ink">
                     {r.label}
                   </Text>
-                  <Text className="text-[12px] text-ink-3">{r.detail}</Text>
+                  <Text className="text-note text-ink-3">{r.detail}</Text>
                 </Pressable>
               );
             })}
@@ -119,9 +119,9 @@ export default function ListingDefaultsScreen() {
             autoCapitalize="words"
             placeholder="e.g. Lekki Phase 1, Lagos"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
           />
-          <Text className="text-[12px] text-ink-3 mt-2">
+          <Text className="text-note text-ink-3 mt-2">
             Pre-selected when you start a new listing.
           </Text>
 
@@ -132,7 +132,7 @@ export default function ListingDefaultsScreen() {
             onChangeText={setHours}
             placeholder="e.g. 9:00 AM – 6:00 PM"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
           />
 
           {/* Open days */}
@@ -151,7 +151,7 @@ export default function ListingDefaultsScreen() {
                   }}
                 >
                   <Text
-                    className="text-[12px] font-sans-semibold"
+                    className="text-note font-sans-semibold"
                     style={{ color: on ? "#ffffff" : INK_2 }}
                   >
                     {d}
@@ -172,10 +172,10 @@ export default function ListingDefaultsScreen() {
               <Ionicons name="chatbubble-ellipses-outline" size={18} color={PRIMARY} />
             </View>
             <View className="flex-1">
-              <Text className="text-[15px] font-sans-semibold text-ink">
+              <Text className="text-row font-sans-semibold text-ink">
                 Auto-reply to new inquiries
               </Text>
-              <Text className="text-[12px] text-ink-3 mt-1">
+              <Text className="text-note text-ink-3 mt-1">
                 First message sent within seconds
               </Text>
             </View>
@@ -194,7 +194,7 @@ export default function ListingDefaultsScreen() {
               textAlignVertical="top"
               placeholder="Your auto-reply message"
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px] mt-2"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-field mt-2"
               style={{ minHeight: 88 }}
             />
           )}
@@ -210,10 +210,10 @@ export default function ListingDefaultsScreen() {
               <Ionicons name="shield-checkmark-outline" size={18} color="#6b4a16" />
             </View>
             <View className="flex-1">
-              <Text className="text-[15px] font-sans-semibold text-ink">
+              <Text className="text-row font-sans-semibold text-ink">
                 Only accept verified buyers
               </Text>
-              <Text className="text-[12px] text-ink-3 mt-1">
+              <Text className="text-note text-ink-3 mt-1">
                 Filters out inquiries from un-KYC'd accounts
               </Text>
             </View>
@@ -241,7 +241,7 @@ export default function ListingDefaultsScreen() {
             className="bg-primary rounded-full items-center active:opacity-80"
             style={{ paddingVertical: 16 }}
           >
-            <Text className="text-white font-sans-bold text-[15px]">
+            <Text className="text-white font-sans-bold text-row">
               Save defaults
             </Text>
           </Pressable>

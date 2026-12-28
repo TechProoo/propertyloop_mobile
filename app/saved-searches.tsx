@@ -112,7 +112,7 @@ export default function SavedSearchesScreen() {
               onPress={() => requireAuth("save your searches")}
               className="mt-6 rounded-full bg-primary px-6 py-4"
             >
-              <Text className="text-[13px] font-sans-bold text-white">
+              <Text className="text-body font-sans-bold text-white">
                 Sign in
               </Text>
             </Pressable>
@@ -123,7 +123,7 @@ export default function SavedSearchesScreen() {
           </View>
         ) : error ? (
           <View className="items-center py-12">
-            <Text className="text-[15px] font-sans-semibold text-ink">
+            <Text className="text-row font-sans-semibold text-ink">
               Could not load your searches
             </Text>
             <Pressable
@@ -139,14 +139,14 @@ export default function SavedSearchesScreen() {
             <Text className="mt-4 text-section font-serif text-ink">
               Save your next property search
             </Text>
-            <Text className="mt-2 text-center text-[13px] leading-5 text-ink-3">
+            <Text className="mt-2 text-center text-note text-ink-3">
               Choose a location and your filters, then tap “Save this search”.
             </Text>
             <Pressable
               onPress={() => router.push("/search-results" as Href)}
               className="mt-6 rounded-full bg-primary px-6 py-4"
             >
-              <Text className="text-[13px] font-sans-bold text-white">
+              <Text className="text-body font-sans-bold text-white">
                 Find a property
               </Text>
             </Pressable>
@@ -158,10 +158,10 @@ export default function SavedSearchesScreen() {
                 key={item.id}
                 className="rounded-3xl bg-tile p-4"
               >
-                <Text className="text-[18px] font-sans-bold text-ink">
+                <Text className="text-ask font-sans-bold text-ink">
                   {item.location || item.search || "All locations"}
                 </Text>
-                <Text className="mt-2 text-[12px] leading-5 text-ink-3">
+                <Text className="mt-2 text-note text-ink-3">
                   {describeSavedSearch(item)}
                 </Text>
                 <View className="mt-4 flex-row items-center justify-between gap-4">
@@ -170,7 +170,7 @@ export default function SavedSearchesScreen() {
                     accessibilityRole="button"
                     className="flex-row items-center gap-2 rounded-full bg-primary px-4 py-4"
                   >
-                    <Text className="text-[12px] font-sans-semibold text-white">
+                    <Text className="text-note font-sans-semibold text-white">
                       View results
                     </Text>
                     <Ionicons name="arrow-forward" size={14} color="white" />
@@ -183,7 +183,7 @@ export default function SavedSearchesScreen() {
                     className="flex-row items-center gap-2 px-2 py-4"
                   >
                     <Ionicons name="trash-outline" size={15} color="#69736a" />
-                    <Text className="text-[12px] font-sans-medium text-ink-3">
+                    <Text className="text-note font-sans-medium text-ink-3">
                       {removing === item.id ? "Removing…" : "Remove"}
                     </Text>
                   </Pressable>
