@@ -300,7 +300,7 @@ export function PostCard({
 
       {/* Actions */}
       <View
-        className="flex-row items-center gap-1 mt-4 pt-4"
+        className="flex-row items-center mt-4 pt-4"
         style={{ borderTopWidth: 1, borderTopColor: "#e3e7df" }}
       >
         <Action
@@ -323,7 +323,7 @@ export function PostCard({
           onPress={onSave}
         />
         <View className="ml-auto">
-          <Action icon="share-social-outline" label="Share" onPress={onShare} />
+          <Action icon="share-social-outline" label="Share" bare onPress={onShare} />
         </View>
       </View>
     </View>
@@ -347,25 +347,33 @@ function Action({
   icon,
   label,
   active,
+  bare = false,
   onPress,
 }: {
   icon: IonName;
   label: string;
   active?: boolean;
+  /** The icon alone, so the row fits a small phone. */
+  bare?: boolean;
   onPress: () => void;
 }) {
   return (
     <Pressable
       onPress={onPress}
-      className="flex-row items-center gap-2 px-4 py-2 rounded-full active:opacity-60"
+      className="flex-row items-center gap-1 px-2 py-2 rounded-full active:opacity-60"
+      hitSlop={4}
+      accessibilityRole="button"
+      accessibilityLabel={label}
     >
       <Ionicons name={icon} size={18} color={active ? PRIMARY : INK_2} />
-      <Text
-        className="text-body font-sans-bold"
-        style={{ color: active ? PRIMARY : INK_2 }}
-      >
-        {label}
-      </Text>
+      {bare ? null : (
+        <Text
+          className="text-body font-sans-bold"
+          style={{ color: active ? PRIMARY : INK_2 }}
+        >
+          {label}
+        </Text>
+      )}
     </Pressable>
   );
 }

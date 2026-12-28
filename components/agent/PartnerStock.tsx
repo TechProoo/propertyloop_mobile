@@ -372,16 +372,8 @@ export function StockCard({
               {listing.location}
             </Text>
             <View className="flex-row gap-4 mt-2">
-              <MetricChip
-                icon="bed-outline"
-                value={`${listing.beds}`}
-                label="bed"
-              />
-              <MetricChip
-                icon="water-outline"
-                value={`${listing.baths}`}
-                label="bath"
-              />
+              {listing.beds > 0 ? <MetricChip icon="bed-outline" value={`${listing.beds}`} label="bed" /> : null}
+              {listing.baths > 0 ? <MetricChip icon="water-outline" value={`${listing.baths}`} label="bath" /> : null}
               {listing.verified && (
                 <View className="flex-row items-center gap-1">
                   <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />

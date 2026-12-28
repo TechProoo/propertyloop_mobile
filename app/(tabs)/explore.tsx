@@ -821,8 +821,8 @@ function ExploreMapCard({
           {listing.location}
         </Text>
         <View className="flex-row items-center gap-2 mt-2">
-          <Stat icon="bed-outline" value={`${listing.beds}`} />
-          <Stat icon="water-outline" value={`${listing.baths}`} />
+          {listing.beds > 0 ? <Stat icon="bed-outline" value={`${listing.beds}`} /> : null}
+          {listing.baths > 0 ? <Stat icon="water-outline" value={`${listing.baths}`} /> : null}
           {listing.verified ? <Ionicons name="shield-checkmark" size={12} color={PRIMARY} /> : null}
         </View>
       </View>

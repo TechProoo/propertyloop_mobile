@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
@@ -7,13 +7,14 @@ import listingsService, {
   type Comp,
   type CompsResponse,
 } from "@/api/services/listings";
+import { PressableScale, Reveal } from "@/components/anim";
+import { LIME, LIME_INK, STAGE, STAGE_LINE, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { AmbientLight } from "@/components/ui/Ambient";
+import { tapLight } from "@/lib/haptics";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
-const PRIMARY_INK = "#134a2d";
-const ACCENT_INK = "#6b4a16";
-const INK_3 = "#6b726b";
 
 function naira(n: number) {
   return `₦${Math.round(n).toLocaleString("en-NG")}`;
@@ -45,8 +46,6 @@ export default function CompsScreen() {
     };
   }, [id]);
 
-  const pct = data?.askingVsMedianPct ?? null;
-
   return (
     <Stage
       title="Comparable listings"
@@ -75,137 +74,151 @@ export default function CompsScreen() {
           contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
           showsVerticalScrollIndicator={false}
         >
-          {/* Stat strip */}
-          <View className="flex-row gap-2 mt-4">
-            <Stat
-              n={data.medianNaira != null ? compactNaira(data.medianNaira) : "—"}
-              l="Median asking"
-              tone="primary"
-            />
-            <Stat
-              n={pct != null ? `${pct > 0 ? "+" : ""}${pct}%` : "—"}
-              l="This vs median"
-            />
-            <Stat
-              n={data.avgDaysListed != null ? `${data.avgDaysListed}d` : "—"}
-              l="Avg days listed"
-            />
-          </View>
+          <PriceLine data={data} />
 
-          {/* This listing */}
-          <View
-            className="mt-4 bg-tile rounded-2xl px-4 py-4"
-          >
-            <Text className="text-row font-sans-semibold text-ink">
-              This listing
-            </Text>
-            <View className="flex-row items-baseline gap-2 mt-1">
-              <Text className="text-section font-sans-bold text-ink">
-                {data.asking.priceLabel}
-              </Text>
-              {pct != null && pct !== 0 && (
-                <Text
-                  className="text-note font-sans-semibold"
-                  style={{ color: pct > 0 ? "#a8421a" : PRIMARY }}
-                >
-                  {pct > 0 ? `${pct}% above` : `${-pct}% below`} median
-                </Text>
-              )}
-            </View>
-          </View>
-
-          {/* Comp list */}
-          <Text className="text-section font-serif text-ink mt-8 mb-4">
-            Comparable · {data.count}
+          <Text className="mb-2 mt-8 text-section font-serif text-ink">
+            {data.count === 1 ? "The home it’s compared with" : "The homes it’s compared with"}
           </Text>
-          <View className="gap-4">
-            {data.comps.map((c) => (
-              <CompCard key={c.id} comp={c} />
-            ))}
-          </View>
+          {data.comps.map((c, i) => (
+            <Reveal key={c.id}>
+              <CompRow comp={c} asking={data.asking.priceNaira} first={i === 0} />
+            </Reveal>
+          ))}
         </StageScroll>
       )}
     </Stage>
   );
 }
 
-function CompCard({ comp }: { comp: Comp }) {
+/** Every home on one line from cheapest to dearest, with this one picked out. */
+function PriceLine({ data }: { data: CompsResponse }) {
+  const pct = data.askingVsMedianPct;
+  const others = data.comps.map((c) => Number(c.priceNaira)).filter((n) => n > 0);
+  const mine = Number(data.asking.priceNaira);
+  const all = [...others, mine];
+  const low = Math.min(...all);
+  const high = Math.max(...all);
+  const at = (n: number) => (high > low ? ((n - low) / (high - low)) * 100 : 50);
+
   return (
-    <Pressable
-      onPress={() => router.push(`/property/${comp.id}` as Href)}
-      className="bg-tile rounded-2xl overflow-hidden active:opacity-90"
-    >
-      <View className="flex-row gap-4 p-4">
-        <Image
-          source={comp.coverImage}
-          style={{ width: 80, height: 80, borderRadius: 10 }}
-          contentFit="cover"
-        />
-        <View className="flex-1">
-          <View className="flex-row items-baseline justify-between">
-            <Text
-              className="text-ask font-sans-bold text-ink"
-            >
-              {comp.priceLabel}
-            </Text>
-            <View className="px-2 py-1 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
-              <Text
-                className="text-note font-sans-semibold"
-                style={{ color: PRIMARY_INK }}
-              >
-                Listed {comp.daysListed}d ago
-              </Text>
-            </View>
-          </View>
-          <Text className="text-body font-sans-semibold text-ink mt-1" numberOfLines={1}>
-            {comp.title}
+    <View className="overflow-hidden rounded-3xl p-4" style={{ backgroundColor: STAGE }}>
+      <AmbientLight />
+      <Text className="text-note font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+        This home
+      </Text>
+      <Text className="mt-1 text-hero font-sans-bold text-white" numberOfLines={1} adjustsFontSizeToFit>
+        {data.asking.priceLabel}
+      </Text>
+      {pct != null ? (
+        <View className="mt-2 self-start rounded-full px-4 py-1" style={{ backgroundColor: LIME }}>
+          <Text className="text-note font-sans-bold" style={{ color: LIME_INK }}>
+            {pct === 0 ? "Right at the middle price" : `${Math.abs(pct)}% ${pct > 0 ? "above" : "below"} the middle price`}
           </Text>
-          <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
-            {comp.location}
-          </Text>
-          <View className="flex-row items-center gap-4 mt-2 flex-wrap">
-            <MetaChip text={`${comp.beds} bed`} />
-            <MetaChip text={`${comp.baths} bath`} />
-            {!!comp.sqft && <MetaChip text={`${comp.sqft} m²`} />}
-            {comp.pricePerSqm != null && (
-              <Text className="text-note font-sans-semibold text-ink-2 ml-auto">
-                ₦{Math.round(comp.pricePerSqm / 1000)}k/m²
-              </Text>
-            )}
-          </View>
         </View>
+      ) : null}
+
+      <View
+        style={{ height: 24, marginTop: 24, marginHorizontal: 8, justifyContent: "center" }}
+        accessible
+        accessibilityLabel={`Prices run from ${compactNaira(low)} to ${compactNaira(high)}`}
+      >
+        <View style={{ height: 2, borderRadius: 1, backgroundColor: STAGE_LINE }} />
+        {others.map((n, i) => (
+          <Dot key={i} at={at(n)} size={12} color="rgba(255,255,255,0.6)" />
+        ))}
+        <Dot at={at(mine)} size={24} color={LIME} />
       </View>
-    </Pressable>
+      <View className="mt-1 flex-row justify-between">
+        <Text className="text-note font-sans-medium" style={{ color: STAGE_TEXT_2 }}>{compactNaira(low)}</Text>
+        <Text className="text-note font-sans-medium" style={{ color: STAGE_TEXT_2 }}>{compactNaira(high)}</Text>
+      </View>
+
+      <View className="mt-4 flex-row gap-4 pt-4" style={{ borderTopWidth: 1, borderTopColor: STAGE_LINE }}>
+        {data.medianNaira != null ? <Figure n={compactNaira(data.medianNaira)} l="Middle price" /> : null}
+        {data.avgDaysListed != null ? (
+          <Figure n={`${data.avgDaysListed} day${data.avgDaysListed === 1 ? "" : "s"}`} l="Usual time listed" />
+        ) : null}
+      </View>
+    </View>
   );
 }
 
-function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
-  const primary = tone === "primary";
+function Dot({ at, size, color }: { at: number; size: number; color: string }) {
   return (
     <View
-      className="flex-1 rounded-2xl px-2 py-4"
-      style={{ backgroundColor: primary ? PRIMARY : "#f1f4ee" }}
-    >
-      <Text
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        className="text-ask font-sans-bold"
-        style={{ color: primary ? "#ffffff" : "#1a2120" }}
-      >
-        {n}
-      </Text>
-      <Text
-        className="text-note font-sans-semibold mt-1"
-        style={{ color: primary ? "rgba(255,255,255,0.8)" : INK_3 }}
-      >
+      style={{
+        position: "absolute",
+        left: `${at}%`,
+        top: 12 - size / 2,
+        marginLeft: -size / 2,
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        borderWidth: 2,
+        borderColor: STAGE,
+        backgroundColor: color,
+      }}
+    />
+  );
+}
+
+function Figure({ n, l }: { n: string; l: string }) {
+  return (
+    <View className="flex-1">
+      <Text className="text-ask font-sans-bold text-white">{n}</Text>
+      <Text className="mt-1 text-note font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
         {l}
       </Text>
     </View>
   );
 }
 
-function MetaChip({ text }: { text: string }) {
+function CompRow({ comp, asking, first }: { comp: Comp; asking: number; first: boolean }) {
+  const gap = Number(comp.priceNaira) - Number(asking);
+  // Unknown counts are saved as 0, so a zero is left out.
+  const facts = [
+    comp.beds > 0 ? `${comp.beds} bed` : null,
+    comp.baths > 0 ? `${comp.baths} bath` : null,
+    comp.sqft ? `${comp.sqft} m²` : null,
+    comp.pricePerSqm != null ? `₦${Math.round(comp.pricePerSqm / 1000)}k per m²` : null,
+  ].filter(Boolean);
   return (
-    <Text className="text-note font-sans-medium text-ink-3">{text}</Text>
+    <PressableScale
+      onPress={() => {
+        tapLight();
+        router.push(`/property/${comp.id}` as Href);
+      }}
+      activeScale={0.98}
+      className="flex-row items-center gap-4 py-4"
+      style={first ? undefined : { borderTopWidth: 1, borderTopColor: "#eceee9" }}
+      accessibilityRole="button"
+    >
+      <Image
+        source={comp.coverImage}
+        style={{ width: 96, height: 120, borderRadius: 20, backgroundColor: "#dfe3dd" }}
+        contentFit="cover"
+        contentPosition="top"
+        transition={180}
+      />
+      <View className="flex-1">
+        <Text className="text-ask font-sans-bold text-ink" numberOfLines={1} adjustsFontSizeToFit>
+          {comp.priceLabel}
+        </Text>
+        <Text className="mt-1 text-body font-sans-semibold text-ink" numberOfLines={2}>
+          {comp.title.trim()}
+        </Text>
+        <Text className="mt-1 text-note font-sans-medium text-ink-3" numberOfLines={1}>
+          {[comp.location, ...facts].join(" · ")}
+        </Text>
+        {gap ? (
+          <Text
+            className="mt-2 text-note font-sans-bold"
+            style={{ color: gap < 0 ? PRIMARY : "#6b4a16" }}
+          >
+            {compactNaira(Math.abs(gap))} {gap < 0 ? "less" : "more"} than this home
+          </Text>
+        ) : null}
+      </View>
+    </PressableScale>
   );
 }

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { ARTISAN_CORNER, PRODUCT_MARKETPLACE } from "@/config/features";
 import {
   Linking,
@@ -11,11 +11,9 @@ import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { router, type Href } from "expo-router";
-import { PLAvatar } from "@/components/brand/PLAvatar";
 import {
   Appear,
   PressableScale,
-  SaveHeart,
   Reveal,
   RevealScrollView,
 } from "@/components/anim";
@@ -48,41 +46,20 @@ import {
   ListingCard,
   ListingCardSkeleton,
   preloadCovers,
-  shortPeriod,
 } from "@/components/listings/ListingCard";
 import { SideScrollView } from "@/components/tabs/chrome";
+import { PhotoTile, PriceTile } from "@/components/listings/PhotoTile";
+import { JumpBackIn } from "@/components/listings/JumpBackIn";
+import { AgentTile } from "@/components/agent/AgentTile";
+import { TopGlass } from "@/components/ui/TopGlass";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { HomeDeck } from "@/components/deck/HomeDeck";
 import { EmptyScene } from "@/components/ui/EmptyScene";
 
-// The minimal shape the horizontal rail cards render — satisfied by both a full
-// Listing and a stored RecentListing.
-type RailListing = {
-  id: string;
-  title: string;
-  location: string;
-  priceLabel: string;
-  period?: string | null;
-  coverImage: string;
-};
-
-function initialsOf(name?: string | null) {
-  if (!name) return "PL";
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-}
-
 type IonName = keyof typeof Ionicons.glyphMap;
 
 const PRIMARY = "#1f6f43"; // brand green — accent (was blue in the reference)
-const ACCENT = "#b9842c"; // gold — rating stars only
 const INK_2 = "#4d524f";
-const INK_3 = "#6b726b";
 
 // Rentals at/under this yearly price power the "Affordable rentals" rail.
 const AFFORDABLE_MAX = 5_000_000;
@@ -245,8 +222,7 @@ export default function HomeScreen() {
         {/* Jump back in — recently viewed (returning users only) */}
         {recentlyViewed.length > 0 && (
           <Reveal>
-            <SectionHeader title="Jump back in" />
-            <ListingRail items={recentlyViewed} />
+            <JumpBackIn homes={recentlyViewed} />
           </Reveal>
         )}
 
@@ -337,13 +313,21 @@ export default function HomeScreen() {
         {recent.length > 0 && (
           <Reveal>
             <SectionHeader title="Recently added" />
-            <ListingRail items={recent} />
+            <Rail>
+              {recent.map((l) => (
+                <PhotoTile key={l.id} home={l} note={addedOn(l.createdAt)} />
+              ))}
+            </Rail>
           </Reveal>
         )}
         {affordable.length > 0 && (
           <Reveal>
             <SectionHeader title="Affordable rentals" />
-            <ListingRail items={affordable} />
+            <Rail>
+              {affordable.map((l) => (
+                <PriceTile key={l.id} home={l} />
+              ))}
+            </Rail>
           </Reveal>
         )}
         {topAgents.length > 0 && (
@@ -356,10 +340,15 @@ export default function HomeScreen() {
                 router.push("/top-agents" as Href);
               }}
             />
-            <AgentRail items={topAgents} />
+            <Rail>
+              {topAgents.map((a) => (
+                <AgentTile key={a.id} agent={a} />
+              ))}
+            </Rail>
           </Reveal>
         )}
       </RevealScrollView>
+      <TopGlass offset={scrollY} until={stage} />
     </View>
   );
 }
@@ -460,7 +449,6 @@ interface QuickAction {
   icon: IonName;
   tint: string;
   title: string;
-  caption: string;
   a11y: string;
   /** Buyers only — agents and vendors share these tabs. */
   buyerOnly?: boolean;
@@ -473,7 +461,6 @@ const QUICK_ACTIONS: QuickAction[] = [
     icon: "construct",
     tint: PRIMARY,
     title: "Services",
-    caption: "Hire artisans",
     a11y: "Service Loop — hire verified artisans, paid safely via escrow",
     onPress: () => router.push("/services" as Href),
   },
@@ -482,7 +469,6 @@ const QUICK_ACTIONS: QuickAction[] = [
     icon: "logo-whatsapp",
     tint: "#25D366",
     title: "Sell",
-    caption: "List with us",
     a11y: "Have a property to sell? Chat with us on WhatsApp to get it listed",
     buyerOnly: true,
     onPress: () => {
@@ -496,7 +482,6 @@ const QUICK_ACTIONS: QuickAction[] = [
     icon: "chatbubbles",
     tint: "#245a82",
     title: "Community",
-    caption: "Market feed",
     a11y: "Community feed — updates, insights and projects from agents",
     onPress: () => router.push("/feed" as Href),
   },
@@ -505,7 +490,6 @@ const QUICK_ACTIONS: QuickAction[] = [
     icon: "business",
     tint: "#1f6f43",
     title: "Facilities",
-    caption: "Buildings",
     a11y: "Facility management — HVAC, plumbing, fire and electrical for whole buildings",
     onPress: () => router.push("/facility-management" as Href),
   },
@@ -516,7 +500,6 @@ const QUICK_ACTIONS: QuickAction[] = [
     icon: "megaphone",
     tint: "#6b4a16",
     title: "Advertise",
-    caption: "For brands",
     a11y: "Advertise with PropertyLoop — put your brand in front of home movers",
     onPress: () => router.push("/advertise-info" as Href),
   },
@@ -551,33 +534,20 @@ function QuickTile({ action }: { action: QuickAction }) {
         tapLight();
         action.onPress();
       }}
-      activeScale={0.96}
-      className="rounded-2xl px-4 py-4"
-      style={{
-        width: 120,
-        backgroundColor: "#ffffff",
-        borderWidth: 1,
-        borderColor: "#e3e7df",
-      }}
+      activeScale={0.94}
+      style={{ width: 80, alignItems: "center" }}
       accessibilityRole="button"
       accessibilityLabel={action.a11y}
     >
       <View
-        className="w-10 h-10 rounded-xl items-center justify-center"
-        // 14% tint of the action's colour — enough to read as a chip without
-        // five saturated blocks competing down the rail.
-        style={{ backgroundColor: `${action.tint}24` }}
+        className="items-center justify-center rounded-full"
+        // 14% tint of the action's colour.
+        style={{ width: 64, height: 64, backgroundColor: `${action.tint}24` }}
       >
-        <Ionicons name={action.icon} size={18} color={action.tint} />
+        <Ionicons name={action.icon} size={26} color={action.tint} />
       </View>
-      <Text
-        className="text-body font-sans-semibold text-ink mt-2"
-        numberOfLines={1}
-      >
+      <Text className="mt-2 text-note font-sans-semibold text-ink" numberOfLines={1}>
         {action.title}
-      </Text>
-      <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
-        {action.caption}
       </Text>
     </PressableScale>
   );
@@ -601,144 +571,36 @@ function SectionHeader({
         {title}
       </Text>
       {actionLabel && onAction ? (
-        <Pressable onPress={onAction} hitSlop={8}>
-          <Text className="text-body font-sans-semibold text-primary">
-            {actionLabel}
-          </Text>
+        <Pressable
+          onPress={onAction}
+          hitSlop={8}
+          className="flex-row items-center gap-1 active:opacity-60"
+          accessibilityRole="button"
+        >
+          <Text className="text-body font-sans-bold text-primary">{actionLabel}</Text>
+          <Ionicons name="arrow-forward" size={14} color={PRIMARY} />
         </Pressable>
       ) : null}
     </View>
   );
 }
 
-function ListingRail({ items }: { items: RailListing[] }) {
+function Rail({ children }: { children: ReactNode }) {
   return (
     <SideScrollView
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, gap: 16 }}
     >
-      {items.map((l) => (
-        <ListingRailCard key={l.id} listing={l} />
-      ))}
+      {children}
     </SideScrollView>
   );
 }
 
-function ListingRailCard({ listing }: { listing: RailListing }) {
-  return (
-    <PressableScale
-      onPress={() => {
-        tapLight();
-        router.push(`/property/${listing.id}` as Href);
-      }}
-      activeScale={0.96}
-      style={{ width: 176 }}
-    >
-      <View
-        style={{ height: 120 }}
-        className="relative rounded-2xl overflow-hidden"
-      >
-        <Image
-          source={listing.coverImage}
-          style={{ width: "100%", height: "100%" }}
-          contentFit="cover"
-          transition={200}
-        />
-        <View
-          className="absolute top-2 right-2 px-2 py-1 rounded-full"
-          style={{ backgroundColor: "rgba(26,33,32,0.8)", maxWidth: 122 }}
-        >
-          <Text
-            numberOfLines={1}
-            className="text-note font-sans-semibold text-white"
-          >
-            {listing.priceLabel}
-            {shortPeriod(listing.period)}
-          </Text>
-        </View>
-        <View
-          className="absolute top-2 left-2 w-8 h-8 rounded-full items-center justify-center"
-          style={{
-            backgroundColor: "rgba(26,33,32,0.72)",
-            shadowColor: "#000",
-            shadowOpacity: 0.25,
-            shadowRadius: 4,
-            shadowOffset: { width: 0, height: 1 },
-            elevation: 3,
-          }}
-        >
-          <SaveHeart id={listing.id} size={15} />
-        </View>
-      </View>
-      <Text
-        className="text-body font-sans-semibold text-ink mt-2"
-        numberOfLines={1}
-      >
-        {listing.title}
-      </Text>
-      <View className="flex-row items-center gap-1 mt-1">
-        <Ionicons name="location" size={10} color={INK_3} />
-        <Text className="text-note text-ink-3 flex-1" numberOfLines={1}>
-          {listing.location}
-        </Text>
-      </View>
-    </PressableScale>
-  );
-}
-
-function AgentRail({ items }: { items: PublicAgent[] }) {
-  return (
-    <SideScrollView
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, gap: 16 }}
-    >
-      {items.map((a) => (
-        <AgentRailCard key={a.id} agent={a} />
-      ))}
-    </SideScrollView>
-  );
-}
-
-function AgentRailCard({ agent }: { agent: PublicAgent }) {
-  const hasRating = (agent.rating ?? 0) > 0;
-  return (
-    <PressableScale
-      onPress={() => {
-        tapLight();
-        router.push(`/agent-profile/${agent.id}` as Href);
-      }}
-      activeScale={0.96}
-      className="rounded-2xl bg-cream-2 items-center px-4 py-4"
-      style={{ width: 152 }}
-    >
-      <PLAvatar
-        initials={initialsOf(agent.name)}
-        uri={agent.avatarUrl ?? undefined}
-        size={56}
-        tone="primary"
-      />
-      <Text
-        className="text-body font-sans-semibold text-ink mt-2 text-center"
-        numberOfLines={1}
-      >
-        {agent.name}
-      </Text>
-      <View className="flex-row items-center gap-1 mt-1">
-        {hasRating && (
-          <Reveal>
-            <Ionicons name="star" size={11} color={ACCENT} />
-            <Text className="text-note font-sans-semibold text-ink">
-              {agent.rating}
-            </Text>
-            <Text className="text-note text-ink-3">·</Text>
-          </Reveal>
-        )}
-        <Text className="text-note font-sans-medium text-ink-3">
-          {agent.listingsCount} listings
-        </Text>
-      </View>
-    </PressableScale>
-  );
+/** Said for the first week only; after that it is no longer news. */
+function addedOn(iso: string) {
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
+  if (!(days < 7)) return undefined;
+  return days < 1 ? "Added today" : days === 1 ? "Added yesterday" : `Added ${days} days ago`;
 }
 
 // ─────────────────────────────────────────────────────────────────
@@ -983,22 +845,17 @@ function MarketplaceSection() {
               tapLight();
               router.push({ pathname: "/marketplace", params: { category: c.label } } as Href);
             }}
-            className="w-[88px] items-center rounded-[20px] border border-[#e9e6dc] bg-white px-2 pb-2 pt-2"
+            className="h-12 flex-row items-center gap-2 rounded-full bg-white pl-1 pr-4 active:opacity-70"
             accessibilityRole="button"
             accessibilityLabel={`Shop ${c.label}`}
           >
             <View
-              className="h-12 w-12 items-center justify-center rounded-[16px]"
+              className="h-10 w-10 items-center justify-center rounded-full"
               style={{ backgroundColor: c.tint }}
             >
-              <Ionicons name={c.icon} size={22} color="#315c3e" />
+              <Ionicons name={c.icon} size={20} color="#315c3e" />
             </View>
-            <Text
-              numberOfLines={2}
-              className="mt-2 h-8 text-center text-micro font-sans-semibold text-[#475249]"
-            >
-              {c.label}
-            </Text>
+            <Text className="text-body font-sans-semibold text-ink">{c.label}</Text>
           </Pressable>
         ))}
       </SideScrollView>

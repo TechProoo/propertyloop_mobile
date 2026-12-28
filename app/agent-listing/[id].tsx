@@ -2,7 +2,10 @@ import { useCallback, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { Image } from "expo-image";
+import { LinearGradient } from "expo-linear-gradient";
+import { PressableScale } from "@/components/anim";
+import { HomePhoto } from "@/components/deck/HomePhoto";
+import { LIME, LIME_INK } from "@/components/deck/theme";
 import {
   Stack,
   router,
@@ -144,69 +147,82 @@ export default function AgentListingDetailScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll contentContainerStyle={{ paddingBottom: 136 }} showsVerticalScrollIndicator={false}>
-        {/* Hero */}
-        <View style={{ height: 208 }} className="relative">
-          <Image
-            source={listing.coverImage}
-            style={{ width: "100%", height: "100%" }}
-            contentFit="cover"
-          />
-          <View className="absolute top-4 left-4 px-2 py-1 rounded-full" style={{ backgroundColor: meta.bg }}>
-            <Text
-              className="text-note font-sans-semibold"
-              style={{ color: meta.fg }}
-            >
-              {meta.label}
-            </Text>
-          </View>
-        </View>
-
-        <View className="px-4 pt-4">
-          <Text
-            className="text-hero font-sans-bold text-ink"
-            numberOfLines={1}
-            adjustsFontSizeToFit
-          >
-            {listing.priceLabel}
-            <Text className="text-row font-sans-medium text-ink-2" style={{ letterSpacing: 0 }}>
-              {listing.period ?? ""}
-            </Text>
-          </Text>
-          <Text className="mt-1 text-ask font-sans-semibold text-ink" style={{ lineHeight: 23, letterSpacing: -0.3 }}>
-            {listing.title}
-          </Text>
-          <Text className="mt-1 text-note text-ink-3" numberOfLines={1}>
-            {listing.location}
-          </Text>
-
-          {/* Metrics */}
-          <View className="flex-row gap-2 mt-4">
-            <Stat n={`${listing.viewsCount}`} l="Views" tone="primary" />
-            <Stat n={`${listing.beds}`} l="Beds" />
-            <Stat n={`${listing.baths}`} l="Baths" />
-            {!!listing.sqft && <Stat n={`${listing.sqft}`} l="m²" />}
-          </View>
-
-          {/* Edit */}
-          <Pressable
-            onPress={() => router.push(`/create-listing?id=${listing.id}` as Href)}
-            className="mt-6 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
-          >
-            <View className="w-10 h-10 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
-              <Ionicons name="create-outline" size={17} color={PRIMARY} />
-            </View>
-            <View className="flex-1">
-              <Text className="text-row font-sans-semibold text-ink">Edit details</Text>
-              <Text className="text-note text-ink-3 mt-1">
-                Price, photos, description, amenities
+        <View className="px-4">
+          <View style={{ height: 344, borderRadius: 28, overflow: "hidden" }}>
+            <HomePhoto source={listing.coverImage} inset={120} style={{ flex: 1 }} />
+            <LinearGradient
+              pointerEvents="none"
+              colors={["rgba(11,29,19,0)", "rgba(11,29,19,0.86)", "rgba(11,29,19,0.96)"]}
+              locations={[0, 0.5, 1]}
+              style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 208 }}
+            />
+            <View className="absolute left-4 top-4 rounded-full px-4 py-2" style={{ backgroundColor: meta.bg }}>
+              <Text className="text-note font-sans-bold" style={{ color: meta.fg }}>
+                {meta.label}
               </Text>
             </View>
-            <Ionicons name="chevron-forward" size={14} color={INK_3} />
-          </Pressable>
+            <View className="absolute bottom-4 left-4 right-4">
+              <Text className="text-hero font-sans-bold text-white" numberOfLines={1} adjustsFontSizeToFit>
+                {listing.priceLabel}
+                <Text className="text-row font-sans-medium" style={{ letterSpacing: 0 }}>
+                  {listing.period ?? ""}
+                </Text>
+              </Text>
+              <Text className="mt-1 text-row font-sans-semibold text-white" numberOfLines={2}>
+                {listing.title.trim()}
+              </Text>
+              <Text className="mt-1 text-note font-sans-medium text-white/70" numberOfLines={1}>
+                {listing.location}
+              </Text>
+            </View>
+          </View>
+
+          {/* Unknown counts are saved as 0, so a zero is left out. */}
+          <View className="mt-6 flex-row">
+            {[
+              { n: listing.viewsCount.toLocaleString("en-NG"), l: listing.viewsCount === 1 ? "View" : "Views" },
+              listing.beds > 0 && { n: String(listing.beds), l: listing.beds === 1 ? "Bed" : "Beds" },
+              listing.baths > 0 && { n: String(listing.baths), l: listing.baths === 1 ? "Bath" : "Baths" },
+              !!listing.sqft && { n: String(listing.sqft), l: "m²" },
+            ]
+              .filter((x): x is { n: string; l: string } => !!x)
+              .map((x, i) => (
+                <View
+                  key={x.l}
+                  className="flex-1"
+                  style={i ? { borderLeftWidth: 1, borderLeftColor: "#e3e7df", paddingLeft: 16 } : undefined}
+                >
+                  <Text className="text-section font-sans-bold text-ink" numberOfLines={1} adjustsFontSizeToFit>
+                    {x.n}
+                  </Text>
+                  <Text className="text-note font-sans-medium text-ink-3">{x.l}</Text>
+                </View>
+              ))}
+          </View>
+
+          <PressableScale
+            onPress={() => router.push(`/create-listing?id=${listing.id}` as Href)}
+            activeScale={0.98}
+            className="mt-6 flex-row items-center gap-4 rounded-3xl p-4"
+            style={{ backgroundColor: LIME }}
+            accessibilityRole="button"
+          >
+            <View className="flex-1">
+              <Text className="text-ask font-sans-bold" style={{ color: LIME_INK }}>
+                Edit this listing
+              </Text>
+              <Text className="mt-1 text-body font-sans-medium" style={{ color: LIME_INK }}>
+                Price, photos, description and features
+              </Text>
+            </View>
+            <View className="h-12 w-12 items-center justify-center rounded-full bg-stage">
+              <Ionicons name="create-outline" size={18} color={LIME} />
+            </View>
+          </PressableScale>
 
           {/* Lifecycle */}
           <Text className="text-section font-serif text-ink mt-8 mb-4">
-            Manage this listing
+            {isClosed || listing.status === "PENDING_REVIEW" ? "Where it stands" : "Manage this listing"}
           </Text>
           {busy ? (
             <View className="py-4 items-center">
@@ -295,27 +311,6 @@ export default function AgentListingDetailScreen() {
   );
 }
 
-function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
-  return (
-    <View
-      className="flex-1 rounded-2xl px-2 py-2"
-      style={{ backgroundColor: tone === "primary" ? "#e3efe7" : "#f1f4ee" }}
-    >
-      <Text
-        numberOfLines={1}
-        adjustsFontSizeToFit
-        className="text-ask font-sans-bold"
-        style={{ color: tone === "primary" ? PRIMARY_INK : INK }}
-      >
-        {n}
-      </Text>
-      <Text className="text-note font-sans-medium text-ink-3 mt-1">
-        {l}
-      </Text>
-    </View>
-  );
-}
-
 function LifecycleBtn({
   icon,
   label,
@@ -329,21 +324,23 @@ function LifecycleBtn({
   tone?: "primary";
   destructive?: boolean;
 }) {
-  // Quiet next to the main button at the foot of the page.
-  const bg = tone === "primary" ? "#e3efe7" : destructive ? "transparent" : "#f1f4ee";
-  const fg = tone === "primary" ? PRIMARY_INK : destructive ? "#b3261e" : INK;
+  const fg = destructive ? "#b3261e" : INK;
   return (
     <Pressable
       onPress={onPress}
-      className="rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
-      style={{
-        backgroundColor: bg,
-      }}
+      className="flex-row items-center gap-4 py-2 active:opacity-60"
+      accessibilityRole="button"
     >
-      <Ionicons name={icon} size={17} color={fg} />
-      <Text className="text-row font-sans-semibold" style={{ color: fg }}>
+      <View
+        className="h-12 w-12 items-center justify-center rounded-full"
+        style={{ backgroundColor: destructive ? "#fdecea" : tone === "primary" ? "#e3efe7" : "#eceee9" }}
+      >
+        <Ionicons name={icon} size={20} color={tone === "primary" ? PRIMARY_INK : fg} />
+      </View>
+      <Text className="flex-1 text-row font-sans-semibold" style={{ color: fg }}>
         {label}
       </Text>
+      <Ionicons name="chevron-forward" size={16} color={INK_3} />
     </Pressable>
   );
 }

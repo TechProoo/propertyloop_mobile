@@ -5,11 +5,15 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { PLAvatar } from "@/components/brand/PLAvatar";
+import { AgentCard } from "@/components/agent/AgentCard";
+import { AboutHome } from "@/components/property/AboutHome";
+import { HomeBar } from "@/components/property/HomeBar";
+import { HomeFeatures } from "@/components/property/HomeFeatures";
+import { HomePlace } from "@/components/property/HomePlace";
 import listingsService from "@/api/services/listings";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
-import { RevealScrollView } from "@/components/anim";
+import { Reveal, RevealScrollView } from "@/components/anim";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { LIME } from "@/components/deck/theme";
 import { PhotoViewer } from "@/components/PhotoViewer";
@@ -28,25 +32,12 @@ import { tapLight } from "@/lib/haptics";
 import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
-const PRIMARY_INK = "#134a2d";
 const ACCENT = "#b9842c";
 const INK_3 = "#6b726b";
-const SHORTLET_PURPLE = "#3c2d5c";
 
 function naira(n?: number | null) {
   return n != null ? `₦${Math.round(n).toLocaleString("en-NG")}` : "—";
 }
-function initialsOf(name?: string | null) {
-  if (!name) return "PL";
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-}
-
 export default function ShortletDetailScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [listing, setListing] = useState<Listing | null>(null);
@@ -160,17 +151,6 @@ function ShortletDetail({ listing }: { listing: Listing }) {
   };
 
   const agent = listing.agent;
-  const hostBadge =
-    [
-      agent?.verified ? "Verified host" : null,
-      agent?.agency,
-      agent?.yearsExperience
-        ? `${agent.yearsExperience} yr${agent.yearsExperience === 1 ? "" : "s"} on PropertyLoop`
-        : null,
-    ]
-      .filter(Boolean)
-      .join(" · ") || "Verified host";
-  const features = listing.features?.slice(0, 6) ?? [];
   const total = listing.priceNaira * stay.nights;
 
   const handleShare = () =>
@@ -229,117 +209,43 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           className="bg-cream px-4 pt-6"
           style={{ marginTop: -24, borderTopLeftRadius: 24, borderTopRightRadius: 24 }}
         >
-          {/* Tag row */}
-          <View className="flex-row items-center gap-2 mb-2">
-            <View
-              className="px-2 py-1 rounded-full"
-              style={{ backgroundColor: SHORTLET_PURPLE }}
-            >
-              <Text className="text-note font-sans-semibold text-white">
-                Shortlet
-              </Text>
-            </View>
-            {listing.verified && (
-              <View className="bg-primary-soft px-2 py-1 rounded-full flex-row items-center gap-1">
-                <Ionicons name="shield-checkmark" size={10} color={PRIMARY} />
-                <Text
-                  className="text-note font-sans-semibold"
-                  style={{ color: PRIMARY_INK }}
-                >
-                  Verified
-                </Text>
-              </View>
-            )}
-            {listing.rating > 0 && (
-              <View className="ml-auto flex-row items-center gap-1">
-                <Ionicons name="star" size={12} color={ACCENT} />
-                <Text className="text-note font-sans-semibold text-ink">
-                  {listing.rating}
-                </Text>
-              </View>
-            )}
-          </View>
-
-          {/* Booking widget */}
-          <View
-            className="mt-4 bg-tile rounded-[18px] p-4"
-          >
-            <View className="flex-row items-baseline gap-2">
-              <Text
-                className="text-title font-sans-bold text-ink"
-              >
+          <View className="flex-row items-end gap-4">
+            <View className="flex-1">
+              <Text className="text-note font-sans-medium text-ink-3">Shortlet, per night</Text>
+              <Text className="mt-1 text-hero font-sans-bold text-ink" numberOfLines={1} adjustsFontSizeToFit>
                 {listing.priceLabel}
               </Text>
-              <Text className="text-note text-ink-3 font-sans-medium">
-                {listing.period ?? "/ night"}
-              </Text>
             </View>
-
+            {listing.verified ? <Mark icon="shield-checkmark" color={PRIMARY} text="Verified" /> : null}
+            {listing.rating > 0 ? <Mark icon="star" color={ACCENT} text={String(listing.rating)} /> : null}
           </View>
 
           <View className="mt-8">
             <StayPicker stay={stay} taken={taken} onChange={setStay} />
           </View>
 
-          {/* Host */}
-          <Text className="text-section font-serif text-ink mt-8 mb-4">
-            Hosted by
-          </Text>
-          <View
-            className="bg-tile rounded-2xl p-4 flex-row items-center gap-4"
-          >
-            <PLAvatar
-              initials={initialsOf(agent?.name)}
-              uri={agent?.avatarUrl}
-              size={46}
-              tone="primary"
-            />
-            <View className="flex-1">
-              <View className="flex-row items-center gap-2">
-                <Text className="text-row font-sans-semibold text-ink">
-                  {agent?.name ?? "PropertyLoop host"}
-                </Text>
-                {agent?.verified && (
-                  <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
-                )}
-              </View>
-              <Text className="text-note font-sans-medium text-ink-3 mt-1">
-                {hostBadge}
-              </Text>
-            </View>
-          </View>
-
-          {/* What's included */}
-          {features.length > 0 && (
-            <>
-              <Text className="text-section font-serif text-ink mt-8 mb-4">
-                What&apos;s included
-              </Text>
-              <View className="flex-row flex-wrap" style={{ gap: 8 }}>
-                {features.map((f) => (
-                  <View
-                    key={f}
-                    className="bg-tile rounded-xl flex-row items-center gap-2"
-                    style={{
-                      width: "48%",
-                      paddingHorizontal: 16,
-                      paddingVertical: 8,
-                    }}
-                  >
-                    <Ionicons name="checkmark-circle-outline" size={18} color={PRIMARY} />
-                    <Text
-                      className="text-body font-sans-semibold text-ink flex-1"
-                      numberOfLines={1}
-                    >
-                      {f}
-                    </Text>
-                  </View>
-                ))}
-              </View>
-            </>
+          {!!listing.description && (
+            <Reveal>
+              <AboutHome html={listing.description} title="About this place" />
+            </Reveal>
           )}
+          {listing.features?.length > 0 && (
+            <Reveal>
+              <HomeFeatures features={listing.features} title="What’s included" />
+            </Reveal>
+          )}
+          <Reveal>
+            <HomePlace address={listing.address} area={listing.location} />
+          </Reveal>
+          {agent ? (
+            <Reveal>
+              <Text className="mb-4 mt-8 text-section font-serif text-ink">Hosted by</Text>
+              <AgentCard agent={agent} />
+            </Reveal>
+          ) : null}
         </View>
       </RevealScrollView>
+      <HomeBar home={listing} offset={offset} until={heroH} />
       <PhotoViewer
         visible={viewer !== null}
         images={gallery}
@@ -390,6 +296,23 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           </Pressable>
         </View>
       </View>
+    </View>
+  );
+}
+
+function Mark({
+  icon,
+  color,
+  text,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  color: string;
+  text: string;
+}) {
+  return (
+    <View className="mb-2 flex-row items-center gap-1">
+      <Ionicons name={icon} size={16} color={color} />
+      <Text className="text-body font-sans-semibold text-ink">{text}</Text>
     </View>
   );
 }

@@ -15,7 +15,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { StyleSheet, Text, View, type ScrollViewProps } from "react-native";
+import { StyleSheet, Text, View, type FlatListProps, type ScrollViewProps } from "react-native";
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -29,7 +29,7 @@ import Animated, {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { router, type Href } from "expo-router";
-import { PressableScale, RevealScrollView } from "@/components/anim";
+import { PressableScale, RevealFlatList, RevealScrollView } from "@/components/anim";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { LIME, STAGE, STAGE_LINE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { tapLight } from "@/lib/haptics";
@@ -294,6 +294,23 @@ export function StageScroll({
         {children}
       </Animated.View>
     </RevealScrollView>
+  );
+}
+
+/** The same for a long list. Its rows carry their own side margins. */
+export function StageList<T>(
+  props: Omit<FlatListProps<T>, "onScroll" | "CellRendererComponent" | "ListHeaderComponent">,
+) {
+  const stage = useContext(StageContext);
+  const claim = stage?.claim;
+  useLayoutEffect(() => claim?.(), [claim]);
+  return (
+    <RevealFlatList
+      showsVerticalScrollIndicator={false}
+      {...props}
+      offset={stage?.offset}
+      ListHeaderComponent={<>{stage?.top}</>}
+    />
   );
 }
 

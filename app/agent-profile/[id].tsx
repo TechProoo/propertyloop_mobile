@@ -1,33 +1,27 @@
 import { useEffect, useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, Text, useWindowDimensions, View } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { PLAvatar } from "@/components/brand/PLAvatar";
+import { AgentFace } from "@/components/agent/AgentFace";
+import { PressableScale, Reveal } from "@/components/anim";
+import { PhotoTile } from "@/components/listings/PhotoTile";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 import agentsService from "@/api/services/agents";
 import messagesService, { type ConversationRole } from "@/api/services/messages";
 import { useAuth } from "@/context/auth";
 import { blockUser, reportContent } from "@/lib/moderation";
-import { LIME, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { LIME, LIME_INK, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
-const PRIMARY_INK = "#134a2d";
-const ACCENT = "#b9842c";
 
-function initialsOf(name?: string | null) {
-  if (!name) return "PL";
-  return name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-}
+/** Homes shown before "View more", and added by each press. */
+const STEP = 6;
+
 function naira(n?: number) {
   return n != null ? `₦${Math.round(n).toLocaleString("en-NG")}` : "—";
 }
@@ -39,6 +33,8 @@ export default function PublicAgentProfileScreen() {
   const [loading, setLoading] = useState(true);
   const [starting, setStarting] = useState(false);
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const [shown, setShown] = useState(STEP);
 
   useEffect(() => {
     if (!id) { setLoading(false); return; }
@@ -96,6 +92,7 @@ export default function PublicAgentProfileScreen() {
   const listings: any[] = agent.activeListings ?? [];
   const reviews: any[] = agent.reviews ?? [];
   const specialties: string[] = agent.specialty ?? [];
+  const first: string = agent.name?.trim().split(/\s+/)[0] || "this agent";
   const hasUsefulBio = (agent.bio ?? "").trim().length > 12;
 
   return (
@@ -104,17 +101,7 @@ export default function PublicAgentProfileScreen() {
       big={`*${agent.name}*`}
       body={agent.agency || undefined}
       aside={
-        <View className="rounded-full p-1" style={{ backgroundColor: LIME }}>
-          {agent.avatarUrl ? (
-            <Image
-              source={agent.avatarUrl}
-              style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: "#ffffff" }}
-              contentFit="cover"
-            />
-          ) : (
-            <PLAvatar initials={initialsOf(agent.name)} size={72} tone="primary" />
-          )}
-        </View>
+        <AgentFace name={agent.name} uri={agent.avatarUrl} size={72} />
       }
       extra={
         <>
@@ -168,89 +155,90 @@ export default function PublicAgentProfileScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll contentContainerStyle={{ paddingBottom: 136 }} showsVerticalScrollIndicator={false}>
-        {/* Bio */}
         <View className="px-4">
           {hasUsefulBio && (
-            <>
-              <Text className="text-section font-serif text-ink mb-4">About</Text>
-              <Text className="text-body text-ink-2">{agent.bio}</Text>
-            </>
-          )}
-
-          {!hasUsefulBio && (
-            <View className="bg-tile rounded-2xl p-4">
-              <Text className="text-body font-sans-semibold text-ink">A local property specialist</Text>
-              <Text className="text-note text-ink-3 mt-1">
-                Browse active listings or message {agent.name?.split(" ")[0] ?? "this agent"} to discuss your property search.
-              </Text>
+            <View className="mt-2">
+              <Text className="mb-4 text-section font-serif text-ink">About</Text>
+              <Text className="text-row leading-6 text-ink-2">{agent.bio.trim()}</Text>
             </View>
           )}
 
           {specialties.length > 0 && (
-            <View className="flex-row gap-2 flex-wrap mt-4">
+            <View className="mt-4 flex-row flex-wrap gap-2">
               {specialties.map((s) => (
-                <View key={s} className="px-4 py-2 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
-                  <Text className="text-note font-sans-semibold" style={{ color: PRIMARY_INK }}>{s}</Text>
+                <View key={s} className="rounded-full bg-stage px-4 py-2">
+                  <Text className="text-note font-sans-semibold text-white">{s}</Text>
                 </View>
               ))}
             </View>
           )}
 
           {listings.length > 0 && (
-            <Text className="text-section font-serif text-ink mt-8 mb-4">
-              {listings.length} active listings
-            </Text>
-          )}
-        </View>
-
-        {listings.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }}>
-            {listings.map((l) => (
-              <Pressable
-                key={l.id}
-                onPress={() => router.push(`/property/${l.id}` as Href)}
-                className="bg-tile rounded-2xl overflow-hidden active:opacity-90"
-                style={{ width: 208, }}
-              >
-                <Image source={l.coverImage} style={{ width: "100%", height: 136 }} contentFit="cover" />
-                <View className="px-4 py-4">
-                  <Text className="text-ask font-sans-bold text-ink">
-                    {l.priceLabel ?? naira(Number(l.priceNaira))}
+            <>
+              <Text className="mb-4 mt-8 text-section font-serif text-ink">
+                {listings.length === 1 ? "On the market now" : `${first}’s homes`}
+              </Text>
+              <View className="flex-row flex-wrap" style={{ gap: 16 }}>
+                {listings.slice(0, shown).map((l) => (
+                  <Reveal key={l.id}>
+                    <PhotoTile
+                      width={listings.length === 1 ? Math.min(width - 32, 320) : Math.floor((width - 48) / 2)}
+                      home={{ ...l, priceLabel: l.priceLabel ?? naira(Number(l.priceNaira)) }}
+                    />
+                  </Reveal>
+                ))}
+              </View>
+              {listings.length > shown ? (
+                <PressableScale
+                  onPress={() => setShown((n) => n + STEP)}
+                  className="mt-4 h-14 flex-row items-center justify-center gap-2 rounded-full bg-stage"
+                  accessibilityRole="button"
+                >
+                  <Text className="text-row font-sans-bold text-white">View more</Text>
+                  <Text className="text-body font-sans-medium text-white/65">
+                    {listings.length - shown} left
                   </Text>
-                  <Text className="text-note font-sans-semibold text-ink mt-1" numberOfLines={2} style={{ lineHeight: 16 }}>{l.title}</Text>
-                  <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>{l.location}</Text>
-                </View>
-              </Pressable>
-            ))}
-          </ScrollView>
-        )}
+                </PressableScale>
+              ) : null}
+            </>
+          )}
 
-        {/* Reviews */}
-        {reviews.length > 0 && (
-          <View className="px-4 mt-6">
-            <Text className="text-section font-serif text-ink mb-4">Recent reviews</Text>
-            <View className="gap-2">
-              {reviews.map((r, idx) => (
-                <View key={r.id ?? idx} className="bg-tile rounded-2xl p-4">
-                  <View className="flex-row items-center gap-2">
-                    <PLAvatar initials={initialsOf(r.reviewerName ?? r.clientName)} size={32} tone="primary" />
+          {!hasUsefulBio && !listings.length ? (
+            <EmptyScene
+              scene="homes"
+              icon="home-outline"
+              title="No homes listed right now"
+              body={`Message ${first} to ask what is coming up.`}
+            />
+          ) : null}
+
+          {reviews.length > 0 && (
+            <>
+              <Text className="mb-4 mt-8 text-section font-serif text-ink">
+                {reviews.length === 1 ? "What a client said" : "What clients say"}
+              </Text>
+              {reviews.map((r, i) => (
+                <Reveal key={r.id ?? i}>
+                  <View className="flex-row gap-4 py-4" style={i ? { borderTopWidth: 1, borderTopColor: "#eceee9" } : undefined}>
+                    <View className="h-10 w-10 items-center justify-center rounded-full" style={{ backgroundColor: LIME }}>
+                      <Text className="text-body font-sans-bold" style={{ color: LIME_INK }}>
+                        {Math.round(r.rating)}★
+                      </Text>
+                    </View>
                     <View className="flex-1">
-                      <Text className="text-body font-sans-semibold text-ink">{r.reviewerName ?? r.clientName ?? "Buyer"}</Text>
-                      <View className="flex-row items-center gap-1 mt-1">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Ionicons key={i} name={i < Math.round(r.rating) ? "star" : "star-outline"} size={11} color={ACCENT} />
-                        ))}
-                      </View>
+                      {!!(r.comment ?? r.body) && (
+                        <Text className="mb-1 text-row leading-6 text-ink">“{(r.comment ?? r.body).trim()}”</Text>
+                      )}
+                      <Text className="text-note font-sans-semibold text-ink-3">
+                        {r.reviewerName ?? r.clientName ?? "Buyer"}
+                      </Text>
                     </View>
                   </View>
-                  {!!(r.comment ?? r.body) && (
-                    <Text className="text-body text-ink-2 mt-2">{r.comment ?? r.body}</Text>
-                  )}
-                </View>
+                </Reveal>
               ))}
-            </View>
-          </View>
-        )}
+            </>
+          )}
+        </View>
       </StageScroll>
 
       {/* Sticky CTA */}

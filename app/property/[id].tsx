@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import {
-  Linking,
   Pressable,
   Share,
   Text,
@@ -8,11 +7,9 @@ import {
 } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
-import { useVideoPlayer, VideoView } from "expo-video";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { PLAvatar } from "@/components/brand/PLAvatar";
 import {
   Reveal,
   RevealScrollView,
@@ -22,7 +19,13 @@ import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { useSharedValue } from "react-native-reanimated";
 import { PropertyStage } from "@/components/property/PropertyStage";
 import { PhotoViewer } from "@/components/PhotoViewer";
-import { RichText } from "@/lib/richText";
+import { AboutHome } from "@/components/property/AboutHome";
+import { HomeBar } from "@/components/property/HomeBar";
+import { HomeFeatures } from "@/components/property/HomeFeatures";
+import { HomePlace } from "@/components/property/HomePlace";
+import { HomeVideos } from "@/components/property/HomeVideos";
+import { AgentCard } from "@/components/agent/AgentCard";
+import { LIME, LIME_INK } from "@/components/deck/theme";
 import { tapLight, tapMedium } from "@/lib/haptics";
 import listingsService from "@/api/services/listings";
 import messagesService, { type ConversationRole } from "@/api/services/messages";
@@ -35,25 +38,19 @@ import type { Listing } from "@/api/types";
 import { Glass } from "@/components/ui/Glass";
 
 const PRIMARY = "#1f6f43";
-const PRIMARY_INK = "#134a2d";
-const ACCENT = "#b9842c";
-const INK_2 = "#4d524f";
 const INK_3 = "#6b726b";
-
-function initialsOf(name?: string | null) {
-  if (!name) return "PL";
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-}
 
 function daysAgo(iso: string) {
   const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000);
   return Math.max(0, d);
+}
+
+function listedAgo(days: number) {
+  if (days < 1) return "Today";
+  if (days === 1) return "Yesterday";
+  if (days < 14) return `${days} days ago`;
+  if (days < 60) return `${Math.floor(days / 7)} weeks ago`;
+  return `${Math.floor(days / 30)} months ago`;
 }
 
 function formatNaira(amount: number) {
@@ -209,13 +206,6 @@ function ListingDetail({
     }).catch(() => {});
   };
 
-  const openMap = () => {
-    const query = encodeURIComponent(listing.address || listing.location);
-    Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${query}`).catch(() => {
-      Alert.alert("Couldn't open maps", "Please try again in a moment.");
-    });
-  };
-
   const primaryCta =
     listing.type === "SALE"
       ? { label: "Make an offer", pathname: "/make-offer" }
@@ -268,194 +258,99 @@ function ListingDetail({
             borderTopRightRadius: 24,
           }}
         >
-          {/* Tag row */}
-          <View className="flex-row items-center gap-2 mb-4">
-            {/* Rating badge hidden until the listing actually has a rating —
-                a bare "★ 0" reads as a bad score, not "not yet rated". */}
-            {(listing.rating ?? 0) > 0 && (
-              <View className="bg-accent-soft px-2 py-2 rounded-full flex-row items-center gap-1">
-                <Ionicons name="star" size={12} color={ACCENT} />
-                <Text
-                  className="text-body font-sans-semibold"
-                  style={{ color: "#6b4a16" }}
-                >
-                  {listing.rating}
-                </Text>
-              </View>
+          <View className="flex-row">
+            <Fact label="Home type" value={listing.propertyType} />
+            <Fact
+              label="Listed"
+              value={listedAgo(listedDays)}
+              line
+            />
+            {/* A bare "★ 0" reads as a bad score, not "not yet rated". */}
+            {(listing.rating ?? 0) > 0 ? (
+              <Fact label="Rating" value={`★ ${listing.rating}`} line />
+            ) : (
+              <Fact label="Listing ID" value={listing.id.slice(-8).toUpperCase()} line />
             )}
-            <View className="bg-cream-2 px-4 py-2 rounded-full">
-              <Text className="text-note font-sans-semibold text-ink-2">
-                {listing.propertyType}
-              </Text>
-            </View>
-            <Text className="ml-auto text-note font-sans-medium text-ink-3">
-              {listedDays === 0 ? "Listed today" : `Listed ${listedDays} day${listedDays === 1 ? "" : "s"} ago`}
-            </Text>
           </View>
 
           {listing.type === "SALE" && (
-            <View className="flex-row items-center justify-between rounded-2xl bg-primary-soft px-4 py-4">
-              <Text className="text-body" style={{ color: PRIMARY_INK }}>
-                Open to <Text className="font-sans-bold">offers</Text>
-              </Text>
-              <Pressable
-                onPress={() => {
-                  tapLight();
-                  router.push(`/comps?id=${listingId}` as Href);
-                }}
-                hitSlop={8}
-                className="flex-row items-center gap-1"
-                accessibilityRole="button"
-                accessibilityLabel="See comparable sales"
-              >
-                <Text className="text-body font-sans-bold" style={{ color: PRIMARY_INK }}>
-                  Compare prices
+            <PressableScale
+              onPress={() => {
+                tapLight();
+                router.push(`/comps?id=${listingId}` as Href);
+              }}
+              activeScale={0.98}
+              className="mt-6 flex-row items-center gap-4 rounded-3xl p-4"
+              style={{ backgroundColor: LIME }}
+              accessibilityRole="button"
+              accessibilityLabel="Open to offers. Compare with similar homes"
+            >
+              <View className="flex-1">
+                <Text className="text-ask font-sans-bold" style={{ color: LIME_INK }}>
+                  Open to offers
                 </Text>
-                <Ionicons name="arrow-forward" size={12} color={PRIMARY_INK} />
-              </Pressable>
-            </View>
+                <Text className="mt-1 text-body font-sans-medium" style={{ color: LIME_INK }}>
+                  See what similar homes are asking first
+                </Text>
+              </View>
+              <View className="h-12 w-12 items-center justify-center rounded-full bg-stage">
+                <Ionicons name="arrow-forward" size={18} color={LIME} />
+              </View>
+            </PressableScale>
           )}
 
           {listing.type === "RENT" && (
-            <View className="bg-tile rounded-2xl p-4 mt-4">
-              <Text className="text-ask font-sans-bold text-ink">Estimated move-in costs</Text>
-              <CostRow label="Rent" value={`${formatNaira(listing.priceNaira)} per year`} />
-              <CostRow label="Agency fee · 10%" value={formatNaira(fees)} />
-              <CostRow label="Legal fee · 10%" value={formatNaira(fees)} />
-              <CostRow label="Caution fee · 10%" value={formatNaira(fees)} last />
+            <View className="mt-6 rounded-3xl p-4" style={{ backgroundColor: "#e3efe7" }}>
+              <Text className="text-body font-sans-semibold text-primary-ink">Estimated to move in</Text>
+              <Text className="mt-1 text-title font-sans-bold text-ink" numberOfLines={1} adjustsFontSizeToFit>
+                {formatNaira(listing.priceNaira + fees * 3)}
+              </Text>
+              <View className="mt-4 flex-row gap-1" style={{ height: 8 }}>
+                <View style={{ flex: 10, borderRadius: 4, backgroundColor: PRIMARY }} />
+                {[0.8, 0.6, 0.4].map((o) => (
+                  <View key={o} style={{ flex: 1, borderRadius: 4, backgroundColor: PRIMARY, opacity: o }} />
+                ))}
+              </View>
+              <View className="mt-2">
+                <CostRow label="First year’s rent" value={formatNaira(listing.priceNaira)} />
+                <CostRow label="Agency fee, 10%" value={formatNaira(fees)} />
+                <CostRow label="Legal fee, 10%" value={formatNaira(fees)} />
+                <CostRow label="Caution fee, 10%" value={formatNaira(fees)} />
+              </View>
             </View>
           )}
 
-          {/* Description */}
           {!!listing.description && (
             <Reveal>
-              <>
-                <Text className="text-section font-serif text-ink mt-8 mb-4">
-                  About this home
-                </Text>
-                <RichText
-                  html={listing.description}
-                  style={{
-                    fontSize: 16,
-                    lineHeight: 24,
-                    color: INK_2,
-                    fontFamily: "Inter_400Regular",
-                  }}
-                  boldStyle={{ fontFamily: "Inter_700Bold", color: "#1a2120" }}
-                />
-              </>
+              <AboutHome html={listing.description} />
             </Reveal>
           )}
-
-          <View className="bg-tile rounded-2xl p-4 mt-6">
-            <View className="flex-row items-center justify-between">
-              <View>
-                <Text className="text-row font-sans-semibold text-ink">Listing details</Text>
-                <Text className="text-note text-ink-2 mt-1">ID {listing.id.slice(-8).toUpperCase()}</Text>
-              </View>
-              <Pressable onPress={openMap} className="rounded-full px-4 py-2 flex-row items-center gap-2" style={{ backgroundColor: "#e3efe7" }}>
-                <Ionicons name="map-outline" size={14} color={PRIMARY} />
-                <Text className="text-note font-sans-semibold text-primary">View on map</Text>
-              </Pressable>
-            </View>
-          </View>
-
-          {/* Features */}
           {listing.features?.length > 0 && (
             <Reveal>
-              <Text className="text-section font-serif text-ink mt-8 mb-4">
-                Features
-              </Text>
-              <View className="flex-row flex-wrap gap-2">
-                {listing.features.map((f) => (
-                  <View
-                    key={f}
-                    className="bg-cream-2 px-4 py-2 rounded-full flex-row items-center gap-2"
-                  >
-                    <Ionicons name="checkmark-circle" size={13} color={PRIMARY} />
-                    <Text className="text-body font-sans-medium text-ink-2">
-                      {f}
-                    </Text>
-                  </View>
-                ))}
-              </View>
+              <HomeFeatures features={listing.features} />
             </Reveal>
           )}
-
-          {/* Video tour */}
           {videos.length > 0 && (
             <Reveal>
-              <Text className="text-section font-serif text-ink mt-8 mb-4">
-                {videos.length > 1 ? "Video tours" : "Video tour"}
-              </Text>
-              <View className="gap-4">
-                {videos.map((uri) => (
-                  <ListingVideo key={uri} uri={uri} />
-                ))}
-              </View>
+              <HomeVideos videos={videos} />
             </Reveal>
           )}
-
-          {/* Listed by */}
+          <Reveal>
+            <HomePlace address={listing.address} area={listing.location} />
+          </Reveal>
           {listing.agent && (
             <Reveal>
-              <>
-                <Text className="text-section font-serif text-ink mt-8 mb-4">
-                  Listed by
-                </Text>
-                <Pressable
-                  onPress={() =>
-                    router.push(`/agent-profile/${listing.agent!.id}` as Href)
-                  }
-                  className="bg-tile rounded-2xl p-4 flex-row items-center gap-4 active:opacity-90"
-                >
-                  <PLAvatar initials={initialsOf(listing.agent.name)} size={46} tone="primary" />
-                  <View className="flex-1">
-                    <View className="flex-row items-center gap-2">
-                      <Text className="text-row font-sans-semibold text-ink">
-                        {listing.agent.name}
-                      </Text>
-                      {listing.agent.verified && (
-                        <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
-                      )}
-                    </View>
-                    <Text className="text-note font-sans-medium text-ink-3 mt-1">
-                      {[
-                        listing.agent.agency,
-                        listing.agent.soldRentedCount > 0
-                          ? `${listing.agent.soldRentedCount} deals`
-                          : null,
-                        listing.agent.rating > 0
-                          ? `⭐ ${listing.agent.rating}`
-                          : null,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </Text>
-                  </View>
-                  <Pressable
-                    onPress={(e) => {
-                      e.stopPropagation();
-                      messageAgent();
-                    }}
-                    disabled={startingChat}
-                    hitSlop={8}
-                    className="w-10 h-10 rounded-full bg-primary-soft items-center justify-center active:opacity-80"
-                    accessibilityRole="button"
-                    accessibilityLabel="Message agent"
-                  >
-                    {startingChat ? (
-                      <BouncyLoader size="small" color={PRIMARY} />
-                    ) : (
-                      <Ionicons name="chatbubble-ellipses" size={17} color={PRIMARY} />
-                    )}
-                  </Pressable>
-                </Pressable>
-              </>
+              <Text className="mb-4 mt-8 text-section font-serif text-ink">Listed by</Text>
+              <AgentCard
+                agent={listing.agent}
+                busy={startingChat}
+                onMessage={isOwnListing ? undefined : messageAgent}
+              />
             </Reveal>
           )}
         </View>
       </RevealScrollView>
+      <HomeBar home={listing} offset={offset} until={stage} />
 
       {/* ── Sticky dual CTA ─────────────────────────────────────────── */}
       <View
@@ -537,47 +432,25 @@ function ListingDetail({
   );
 }
 
-function CostRow({
-  label,
-  value,
-  last = false,
-}: {
-  label: string;
-  value: string;
-  last?: boolean;
-}) {
+function Fact({ label, value, line = false }: { label: string; value: string; line?: boolean }) {
   return (
     <View
-      className="flex-row items-center justify-between py-2"
-      style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
+      className="flex-1"
+      style={line ? { borderLeftWidth: 1, borderLeftColor: "#e3e7df", paddingLeft: 16 } : undefined}
     >
-      <Text className="text-body text-ink-2">{label}</Text>
-      <Text className="text-body font-sans-semibold text-ink">{value}</Text>
+      <Text className="text-note font-sans-medium text-ink-3">{label}</Text>
+      <Text className="mt-1 text-body font-sans-bold text-ink" numberOfLines={1} adjustsFontSizeToFit>
+        {value}
+      </Text>
     </View>
   );
 }
 
-/**
- * A single listing video. Doesn't autoplay — the buyer taps play, so opening a
- * listing never blasts audio. Native controls give scrub/fullscreen for free.
- */
-function ListingVideo({ uri }: { uri: string }) {
-  const player = useVideoPlayer(uri, (p) => {
-    p.loop = false;
-  });
-
+function CostRow({ label, value }: { label: string; value: string }) {
   return (
-    <VideoView
-      player={player}
-      style={{
-        width: "100%",
-        aspectRatio: 16 / 9,
-        borderRadius: 16,
-        backgroundColor: "#000000",
-      }}
-      nativeControls
-      allowsFullscreen
-      contentFit="contain"
-    />
+    <View className="mt-2 flex-row items-center justify-between">
+      <Text className="text-body text-ink-2">{label}</Text>
+      <Text className="text-body font-sans-semibold text-ink">{value}</Text>
+    </View>
   );
 }
