@@ -26,6 +26,7 @@ import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
 import vendorServicesService from "@/api/services/vendorServices";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { LIME, LIME_INK, STAGE, STAGE_SOFT } from "@/components/deck/theme";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -135,6 +136,7 @@ export default function VendorDashboard({ embedded = false }: { embedded?: boole
               borderBottomRightRadius: 30,
             }}
           >
+            <AmbientLight radius={30} seam={embedded} />
           <View className="flex-1 flex-row items-center gap-2 pr-4">
             <Pressable
               onPress={() => router.push("/(vendor-tabs)/profile" as Href)}

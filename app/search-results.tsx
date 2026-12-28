@@ -36,6 +36,7 @@ import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { LocationSheet } from "@/components/LocationSheet";
 import { tapLight, tapSelection } from "@/lib/haptics";
 import { SaveSearchButton } from "@/components/SaveSearchButton";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -185,6 +186,7 @@ export default function SearchResultsScreen() {
           borderBottomRightRadius: 30,
         }}
       >
+        <AmbientLight radius={30} />
       {/* Search header */}
       <View className="px-4 pb-4">
         <View className="flex-row items-center gap-2">

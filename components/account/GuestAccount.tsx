@@ -1,7 +1,6 @@
 // The Account tab for someone without an account: what signing up gets them,
 // told with homes they've been looking at, plus the help and legal pages.
 import { Pressable, Text, View } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
 import { router, type Href } from "expo-router";
 import { useSharedValue } from "react-native-reanimated";
@@ -18,6 +17,7 @@ import {
 } from "@/components/deck/theme";
 import { useSavedHomes } from "@/lib/favourites";
 import { tapLight } from "@/lib/haptics";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 type IonName = keyof typeof Ionicons.glyphMap;
 
@@ -65,10 +65,7 @@ export function GuestAccount() {
             paddingBottom: 24,
           }}
         >
-          <LinearGradient
-            colors={["rgba(163,230,53,0.20)", "rgba(163,230,53,0)"]}
-            style={{ position: "absolute", left: 0, right: 0, top: 0, height: 320 }}
-          />
+          <AmbientLight />
 
           <PhotoFan />
 

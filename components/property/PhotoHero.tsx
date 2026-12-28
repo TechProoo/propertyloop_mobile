@@ -29,6 +29,7 @@ export function PhotoHero({
   offset,
   actions,
   overlap = 0,
+  onPhoto,
   onOpenPhoto,
   children,
 }: {
@@ -40,6 +41,8 @@ export function PhotoHero({
   /** How much of the bottom edge the next block covers. */
   overlap?: number;
   onOpenPhoto: (index: number) => void;
+  /** Told which photo is showing, so the page can take on its light. */
+  onPhoto?: (index: number) => void;
   /** Words on the photo. */
   children: ReactNode;
 }) {
@@ -66,7 +69,9 @@ export function PhotoHero({
           showsHorizontalScrollIndicator={false}
           onScroll={(e) => {
             const i = Math.round(e.nativeEvent.contentOffset.x / width);
-            if (i !== photo) setPhoto(i);
+            if (i === photo) return;
+            setPhoto(i);
+            onPhoto?.(i);
           }}
           scrollEventThrottle={16}
           scrollEnabled={gallery.length > 1}

@@ -22,6 +22,7 @@ import { useAuth } from "@/context/auth";
 import { saveHome, unsaveHome, useIsSaved } from "@/lib/favourites";
 import { tapLight } from "@/lib/haptics";
 import { passHome } from "@/lib/passedHomes";
+import { AmbientPhoto } from "@/components/ui/Ambient";
 
 type IonName = keyof typeof Ionicons.glyphMap;
 
@@ -50,6 +51,7 @@ export function PropertyStage({
 }) {
   const { requireAuth, isAuthed } = useAuth();
   const saved = useIsSaved(listing.id);
+  const [photo, setPhoto] = useState(0);
   const [burst, setBurst] = useState(0);
 
   const stats = [
@@ -72,11 +74,12 @@ export function PropertyStage({
   };
 
   return (
-    <View style={{ backgroundColor: STAGE, paddingBottom: 48 }}>
+    <View style={{ backgroundColor: STAGE }}>
       <PhotoHero
         gallery={gallery}
         offset={offset}
         onOpenPhoto={onOpenPhoto}
+        onPhoto={setPhoto}
         actions={[
           { icon: "flag-outline", label: "Report this listing", onPress: onReport },
           { icon: "share-outline", label: "Share this home", onPress: onShare },
@@ -115,8 +118,9 @@ export function PropertyStage({
       </PhotoHero>
 
       {/* On its own background, so the drifting photo slides under it. */}
-      <View style={{ backgroundColor: STAGE }}>
-      <View className="flex-row gap-2 px-4" style={{ marginTop: 8 }}>
+      <View style={{ backgroundColor: STAGE, paddingTop: 8, paddingBottom: 48 }}>
+      <AmbientPhoto source={gallery[photo] ?? listing.coverImage} under />
+      <View className="flex-row gap-2 px-4">
         {stats.map((s, i) => (
           <Appear key={s.l} delay={120 + i * 60} style={{ flex: 1 }}>
             <View

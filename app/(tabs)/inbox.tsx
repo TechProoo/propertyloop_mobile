@@ -19,6 +19,7 @@ import {
   STAGE_SOFT,
   STAGE_TEXT_2,
 } from "@/components/deck/theme";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -112,6 +113,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
             borderBottomRightRadius: 30,
           }}
         >
+          <AmbientLight radius={30} />
           <View className="flex-row items-end gap-4 px-4">
             <View className="flex-1">
               <Text

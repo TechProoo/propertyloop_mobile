@@ -46,6 +46,7 @@ import { SubmitButton } from "@/components/form/SubmitButton";
 import { tapLight, tapSelection, tapSuccess } from "@/lib/haptics";
 import { nairaWords, withCommas } from "@/lib/naira";
 import { INDEPENDENT_AGENT } from "@/lib/profileGaps";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const TYPE_TO_ID: Record<string, string> = {
   SALE: "sale",
@@ -1013,6 +1014,7 @@ function Published({
   const insets = useSafeAreaInsets();
   return (
     <View style={{ flex: 1, backgroundColor: STAGE }}>
+      <AmbientLight />
       <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
       <StageStatusBar />
       <ScrollView

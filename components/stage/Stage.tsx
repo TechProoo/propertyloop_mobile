@@ -33,6 +33,7 @@ import { PressableScale, RevealScrollView } from "@/components/anim";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { LIME, STAGE, STAGE_LINE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { tapLight } from "@/lib/haptics";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const CURVE = 24;
 
@@ -169,6 +170,7 @@ export function Stage({
     >
       {/* Keeps the dark going when the page is pulled down. */}
       <View style={styles.above} />
+      <AmbientLight radius={CURVE} seam />
       {step ? <StepBars now={step[0]} total={step[1]} /> : null}
       <Animated.View
         entering={FadeInDown.duration(380).delay(40)}

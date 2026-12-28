@@ -34,6 +34,7 @@ import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { tapLight, tapSelection } from "@/lib/haptics";
 import { labelForLocation, useSelectedLocation } from "@/lib/location";
 import { patchSearchFilters } from "@/lib/searchFilters";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const PRIMARY = "#1f6f43";
 const PAGE = 12;
@@ -112,6 +113,7 @@ export default function HomesScreen() {
           borderBottomRightRadius: 26,
         }}
       >
+        <AmbientLight radius={26} />
         <View className="flex-row items-center px-4" style={{ height: BAR }}>
           <BarButton icon="chevron-back" label="Go back" onPress={() => router.back()} />
           <Animated.View

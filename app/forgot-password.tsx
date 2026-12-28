@@ -15,6 +15,7 @@ import { LiveField } from "@/components/form/LiveField";
 import { PasswordRules, passwordOk } from "@/components/form/PasswordRules";
 import { SubmitButton } from "@/components/form/SubmitButton";
 import { tapLight, tapMedium, tapSuccess } from "@/lib/haptics";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // The server allows three codes a minute.
@@ -310,6 +311,7 @@ function AllSet({ email }: { email: string }) {
   }, []);
   return (
     <View style={{ flex: 1, backgroundColor: STAGE }}>
+      <AmbientLight />
       <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
       <StageStatusBar />
       <ScrollView

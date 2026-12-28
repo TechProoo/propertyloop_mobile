@@ -25,6 +25,7 @@ import { HeartBurst } from "./HeartBurst";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
 import { SwipeCard, type Direction } from "./SwipeCard";
 import { LIME, LIME_INK, STAGE, STAGE_LINE, STAGE_SOFT, STAGE_TEXT_2 } from "./theme";
+import { AmbientLight, AmbientPhoto } from "@/components/ui/Ambient";
 
 const KINDS: { label: string; type?: ListingType }[] = [
   { label: "All" },
@@ -159,6 +160,8 @@ export function HomeDeck() {
         overflow: "hidden",
       }}
     >
+      {/* The home on top lights the room. */}
+      {top ? <AmbientPhoto source={top.coverImage} /> : <AmbientLight />}
       <DeckHeader location={labelForLocation(location)} onPickLocation={() => setPickerOpen(true)} />
       <LocationSheet visible={pickerOpen} selected={location} onClose={() => setPickerOpen(false)} />
 

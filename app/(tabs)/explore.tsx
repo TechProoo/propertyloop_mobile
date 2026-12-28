@@ -50,6 +50,7 @@ import {
 } from "@/components/deck/theme";
 import { ListingCard, ListingCardSkeleton } from "@/components/listings/ListingCard";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
@@ -426,6 +427,7 @@ function ExploreHeader({
         borderBottomRightRadius: 30,
       }}
     >
+      <AmbientLight radius={30} />
       <View className="px-4 flex-row items-center gap-2">
         <Text className="text-hero font-serif text-white flex-1">
           Explore

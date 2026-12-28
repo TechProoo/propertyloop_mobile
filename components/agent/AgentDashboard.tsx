@@ -29,6 +29,7 @@ import notificationsService from "@/api/services/notifications";
 import type { Listing } from "@/api/types";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { LIME, STAGE } from "@/components/deck/theme";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -248,6 +249,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             borderBottomRightRadius: 30,
           }}
         >
+            <AmbientLight radius={30} seam={embedded} />
           <View className="flex-row items-center gap-4">
             <Pressable
               onPress={() => router.push("/(agent-tabs)/profile" as Href)}

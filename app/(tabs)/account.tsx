@@ -29,6 +29,7 @@ import {
   STAGE_SOFT,
   STAGE_TEXT_2,
 } from "@/components/deck/theme";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 type IonName = keyof typeof Ionicons.glyphMap;
 type UpNextTone = "primary" | "accent" | "neutral";
@@ -327,6 +328,7 @@ export default function AccountScreen() {
               borderBottomRightRadius: 34,
             }}
           >
+            <AmbientLight radius={34} />
             <View className="flex-row items-center gap-4">
               <PLAvatar
                 initials={initialsOf(user?.name)}

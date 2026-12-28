@@ -25,6 +25,7 @@ import { PhotoFan } from "@/components/deck/PhotoFan";
 import { LIME, STAGE, STAGE_LINE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { Appear, PressableScale, Reveal, RevealScrollView } from "@/components/anim";
 import { useAuth } from "@/context/auth";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
@@ -98,6 +99,7 @@ export default function SavedScreen() {
             borderBottomRightRadius: 30,
           }}
         >
+          <AmbientLight radius={30} />
           <Appear>
             <View className="px-4">
               <Text

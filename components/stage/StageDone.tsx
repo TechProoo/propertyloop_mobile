@@ -15,6 +15,7 @@ import { Appear } from "@/components/anim";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { LIME, LIME_INK, STAGE, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { StageWords } from "./Stage";
+import { AmbientLight } from "@/components/ui/Ambient";
 
 export function StageDone({
   icon = "checkmark",
@@ -41,6 +42,7 @@ export function StageDone({
 
   return (
     <View style={{ flex: 1, backgroundColor: STAGE }}>
+      <AmbientLight />
       <StageStatusBar />
       <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1 }}>
         <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 24 }}>
