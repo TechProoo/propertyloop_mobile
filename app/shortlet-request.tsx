@@ -1,16 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
-  ScrollView,
   Text,
   TextInput,
   View,
 } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Image } from "expo-image";
-import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
+import { Stack, router, useLocalSearchParams } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
@@ -18,78 +17,54 @@ import shortletsService from "@/api/services/shortlets";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StayPicker } from "@/components/property/StayPicker";
+import { checkOutOf, dayKey, nightsLabel, startingStay, stayPrice } from "@/lib/stay";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK_2 = "#4d524f";
 const INK_3 = "#6b726b";
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-const MONTHS = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-];
-const DAYS_AHEAD = 30;
-
-function buildDates(): Date[] {
-  const out: Date[] = [];
-  const base = new Date();
-  base.setHours(0, 0, 0, 0);
-  for (let i = 1; i <= DAYS_AHEAD; i++) {
-    const d = new Date(base);
-    d.setDate(base.getDate() + i);
-    out.push(d);
-  }
-  return out;
-}
-
-function fmtDate(d: Date) {
-  return `${WEEKDAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
-}
 function naira(n: number) {
   return `₦${Math.round(n).toLocaleString("en-NG")}`;
 }
 
 export default function ShortletRequestScreen() {
-  const { listingId } = useLocalSearchParams<{ listingId?: string }>();
+  const { listingId, ...from } = useLocalSearchParams<{
+    listingId?: string;
+    checkIn?: string;
+    nights?: string;
+    guests?: string;
+  }>();
   const { user } = useAuth();
-  const dates = useMemo(buildDates, []);
 
   const [listing, setListing] = useState<Listing | null>(null);
-  const [checkInIdx, setCheckInIdx] = useState(0);
-  const [nights, setNights] = useState(2);
-  const [guests, setGuests] = useState(2);
+  const [failed, setFailed] = useState(false);
+  const [stay, setStay] = useState(() => startingStay(from));
   const [phone, setPhone] = useState(user?.phone ?? "");
   const [submitting, setSubmitting] = useState(false);
   const insets = useSafeAreaInsets();
 
   useEffect(() => {
-    if (!listingId) return;
+    if (!listingId) {
+      setFailed(true);
+      return;
+    }
     let active = true;
     listingsService
       .getById(listingId)
       .then((l) => active && setListing(l))
-      .catch(() => {});
+      .catch(() => active && setFailed(true));
     return () => {
       active = false;
     };
   }, [listingId]);
 
-  const checkIn = dates[checkInIdx];
-  const checkOut = useMemo(() => {
-    const d = new Date(checkIn);
-    d.setDate(d.getDate() + nights);
-    return d;
-  }, [checkIn, nights]);
-
   const nightly = listing?.priceNaira ?? 0;
-  const subtotal = nightly * nights;
-  const serviceFee = Math.round(subtotal * 0.1);
-  const total = subtotal + serviceFee;
+  const { subtotal, serviceFee, total } = stayPrice(nightly, stay.nights);
   const needsPhone = !(user?.phone ?? "").trim();
 
   const submit = async () => {
-    if (!listingId) return;
+    if (!listingId || !listing) return;
     const phoneToUse = (user?.phone ?? "").trim() || phone.trim();
     if (!phoneToUse) {
       Alert.alert("Add a phone number", "The host needs a number to confirm.");
@@ -99,9 +74,9 @@ export default function ShortletRequestScreen() {
     try {
       await shortletsService.create({
         listingId,
-        guests,
-        checkIn: checkIn.toISOString(),
-        checkOut: checkOut.toISOString(),
+        guests: stay.guests,
+        checkIn: stay.checkIn,
+        checkOut: dayKey(checkOutOf(stay)),
         guestPhone: phoneToUse,
       });
       Alert.alert(
@@ -149,7 +124,7 @@ export default function ShortletRequestScreen() {
                 Shortlet
               </Text>
               <Text className="text-[15px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
-                {listing?.title ?? "Loading…"}
+                {listing?.title ?? (failed ? "Couldn’t load this home" : "Loading…")}
               </Text>
               <Text className="text-xs text-ink-3" numberOfLines={1}>
                 {listing ? `${listing.priceLabel} / night · ${listing.location}` : ""}
@@ -157,63 +132,8 @@ export default function ShortletRequestScreen() {
             </View>
           </View>
 
-          {/* Check-in date */}
-          <SectionLabel className="mt-8">Check-in</SectionLabel>
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 8, paddingVertical: 6 }}
-          >
-            {dates.map((d, i) => {
-              const on = checkInIdx === i;
-              return (
-                <Pressable
-                  key={d.toISOString()}
-                  onPress={() => setCheckInIdx(i)}
-                  className={`rounded-2xl items-center ${on ? "bg-stage" : "bg-tile"}`}
-                  style={{ width: 56, paddingVertical: 9 }}
-                >
-                  <Text
-                    className={`text-[11px] font-sans-bold ${on ?"text-white/70" : "text-ink/60"}`}
-                  >
-                    {WEEKDAYS[d.getDay()]}
-                  </Text>
-                  <Text
-                    className={`font-sans-bold ${on ? "text-white" : "text-ink"}`}
-                    style={{ fontSize: 18, letterSpacing: -0.4 }}
-                  >
-                    {d.getDate()}
-                  </Text>
-                </Pressable>
-              );
-            })}
-          </ScrollView>
-
-          {/* Nights + guests steppers */}
-          <View className="mt-3 gap-2">
-            <Stepper
-              label="Nights"
-              value={nights}
-              onDec={() => setNights((n) => Math.max(1, n - 1))}
-              onInc={() => setNights((n) => Math.min(30, n + 1))}
-            />
-            <Stepper
-              label="Guests"
-              value={guests}
-              onDec={() => setGuests((g) => Math.max(1, g - 1))}
-              onInc={() => setGuests((g) => Math.min(10, g + 1))}
-            />
-          </View>
-
-          {/* Trip summary */}
-          <View className="mt-3 bg-cream-2 rounded-2xl px-4 py-3">
-            <Text className="text-[13px] font-sans-semibold text-ink">
-              {fmtDate(checkIn)} → {fmtDate(checkOut)}
-            </Text>
-            <Text className="text-[12px] text-ink-3 mt-0.5">
-              {nights} night{nights === 1 ? "" : "s"} · {guests} guest
-              {guests === 1 ? "" : "s"}
-            </Text>
+          <View className="mt-8">
+            <StayPicker stay={stay} onChange={setStay} />
           </View>
 
           {/* Price summary */}
@@ -221,7 +141,7 @@ export default function ShortletRequestScreen() {
           <View
             className="mt-2 bg-tile rounded-2xl px-4 py-3.5"
           >
-            <PriceLine label={`${naira(nightly)} × ${nights} nights`} value={naira(subtotal)} />
+            <PriceLine label={`${naira(nightly)} × ${nightsLabel(stay.nights)}`} value={naira(subtotal)} />
             <PriceLine label="Service fee" value={naira(serviceFee)} />
             <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
             <View className="flex-row items-baseline justify-between">
@@ -270,13 +190,19 @@ export default function ShortletRequestScreen() {
           }}
         >
           <Pressable
-            disabled={submitting}
+            disabled={submitting || !listing}
             className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 17, opacity: submitting ? 0.6 : 1 }}
+            style={{ paddingVertical: 17, opacity: submitting || !listing ? 0.6 : 1 }}
             onPress={submit}
           >
             <Text className="text-white font-sans-bold text-[15px]">
-              {submitting ? "Sending…" : `Request to book · ${naira(total)}`}
+              {submitting
+                ? "Sending…"
+                : listing
+                  ? `Request to book · ${naira(total)}`
+                  : failed
+                    ? "Go back and try again"
+                    : "Loading…"}
             </Text>
           </Pressable>
           <Text className="text-center text-[11px] text-ink-3 mt-1.5">
@@ -285,45 +211,6 @@ export default function ShortletRequestScreen() {
         </View>
       </KeyboardAvoidingView>
     </Stage>
-  );
-}
-
-function Stepper({
-  label,
-  value,
-  onDec,
-  onInc,
-}: {
-  label: string;
-  value: number;
-  onDec: () => void;
-  onInc: () => void;
-}) {
-  return (
-    <View
-      className="flex-row items-center justify-between bg-tile rounded-2xl px-4 py-3"
-    >
-      <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
-      <View className="flex-row items-center gap-3">
-        <Pressable
-          onPress={onDec}
-          className="w-7 h-7 rounded-full items-center justify-center"
-          style={{ borderWidth: 1, borderColor: "#e3e7df" }}
-        >
-          <Ionicons name="remove" size={14} color={INK_2} />
-        </Pressable>
-        <Text className="font-sans-bold text-ink" style={{ fontSize: 17, minWidth: 20, textAlign: "center" }}>
-          {value}
-        </Text>
-        <Pressable
-          onPress={onInc}
-          className="w-7 h-7 rounded-full items-center justify-center"
-          style={{ borderWidth: 1, borderColor: "#e3e7df" }}
-        >
-          <Ionicons name="add" size={14} color={INK_2} />
-        </Pressable>
-      </View>
-    </View>
   );
 }
 

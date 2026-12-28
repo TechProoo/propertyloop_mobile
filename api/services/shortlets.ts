@@ -3,8 +3,9 @@ import api from "../client";
 export interface CreateShortletPayload {
   listingId: string;
   guests: number;
-  checkIn: string; // ISO
-  checkOut: string; // ISO
+  /** Calendar days, "2026-12-29". */
+  checkIn: string;
+  checkOut: string;
   guestName?: string;
   guestPhone?: string;
   paymentMethod?: "CARD" | "TRANSFER" | "WALLET";

@@ -19,6 +19,8 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import listingsService from "@/api/services/listings";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
+import { StayPicker } from "@/components/property/StayPicker";
+import { nightsLabel, startingStay, stayPrice } from "@/lib/stay";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -26,13 +28,6 @@ const ACCENT = "#b9842c";
 const INK_2 = "#4d524f";
 const INK_3 = "#6b726b";
 const SHORTLET_PURPLE = "#3c2d5c";
-
-// Example stay window shown in the booking widget — the guest picks real
-// dates on the request screen. Nightly price + total are derived from the
-// listing.
-const NIGHTS = 2;
-const CHECK_IN = "Fri 12 Jun";
-const CHECK_OUT = "Sun 14 Jun";
 
 function naira(n?: number | null) {
   return n != null ? `₦${Math.round(n).toLocaleString("en-NG")}` : "—";
@@ -110,7 +105,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
   const insets = useSafeAreaInsets();
   const { width: screenW } = useWindowDimensions();
   const { requireAuth } = useAuth();
-  const [guests, setGuests] = useState(2);
+  const [stay, setStay] = useState(() => startingStay());
   const [saved, setSaved] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
 
@@ -142,7 +137,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       .filter(Boolean)
       .join(" · ") || "Verified host";
   const features = listing.features?.slice(0, 6) ?? [];
-  const totalLabel = naira(listing.priceNaira * NIGHTS);
+  const { total } = stayPrice(listing.priceNaira, stay.nights);
 
   const handleShare = () =>
     Share.share({
@@ -321,35 +316,10 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               </Text>
             </View>
 
-            <View className="mt-3 flex-row gap-2">
-              <DatePick label="Check-in" value={CHECK_IN} />
-              <DatePick label="Check-out" value={CHECK_OUT} />
-            </View>
+          </View>
 
-            <View className="mt-2 bg-cream-2 rounded-xl px-3 py-2.5 flex-row items-center gap-2">
-              <Text className="text-ask font-sans-bold text-ink">
-                Guests
-              </Text>
-              <Text className="text-[14px] font-sans-semibold text-ink">
-                {guests} {guests === 1 ? "adult" : "adults"}
-              </Text>
-              <View className="ml-auto flex-row items-center gap-1.5">
-                <QtyBtn
-                  glyph="−"
-                  onPress={() => setGuests((g) => Math.max(1, g - 1))}
-                />
-                <Text
-                  className="font-sans-bold text-ink"
-                  style={{ fontSize: 14, minWidth: 14, textAlign: "center" }}
-                >
-                  {guests}
-                </Text>
-                <QtyBtn
-                  glyph="+"
-                  onPress={() => setGuests((g) => Math.min(8, g + 1))}
-                />
-              </View>
-            </View>
+          <View className="mt-9">
+            <StayPicker stay={stay} onChange={setStay} />
           </View>
 
           {/* Host */}
@@ -425,14 +395,14 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       >
         <View className="flex-row items-center gap-3">
           <View className="flex-1">
-            <Text className="text-[15px] font-sans-semibold text-ink">
-              {NIGHTS} nights total
+            <Text className="text-[12px] font-sans-medium text-ink-3">
+              {nightsLabel(stay.nights)}, fees included
             </Text>
             <Text
               className="font-sans-bold text-ink"
               style={{ fontSize: 21, letterSpacing: -0.4, lineHeight: 24 }}
             >
-              {totalLabel}
+              {naira(total)}
             </Text>
           </View>
           <Pressable
@@ -440,7 +410,12 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               if (!requireAuth("book this stay")) return;
               router.push({
                 pathname: "/shortlet-request",
-                params: { shortletId: listing.id },
+                params: {
+                  listingId: listing.id,
+                  checkIn: stay.checkIn,
+                  nights: String(stay.nights),
+                  guests: String(stay.guests),
+                },
               } as Href);
             }}
             className="bg-primary rounded-full active:opacity-80"
@@ -453,31 +428,5 @@ function ShortletDetail({ listing }: { listing: Listing }) {
         </View>
       </View>
     </View>
-  );
-}
-
-function DatePick({ label, value }: { label: string; value: string }) {
-  return (
-    <View className="flex-1 bg-cream-2 rounded-xl px-3 py-2.5">
-      <Text className="text-[11px] font-sans-medium text-ink-3">
-        {label}
-      </Text>
-      <Text className="text-[14px] font-sans-semibold text-ink mt-0.5">
-        {value}
-      </Text>
-    </View>
-  );
-}
-
-function QtyBtn({ glyph, onPress }: { glyph: string; onPress: () => void }) {
-  return (
-    <Pressable
-      onPress={onPress}
-      className="w-[26px] h-[26px] rounded-full bg-tile items-center justify-center"
-    >
-      <Text className="font-sans-bold text-ink" style={{ fontSize: 14, lineHeight: 16 }}>
-        {glyph}
-      </Text>
-    </Pressable>
   );
 }
