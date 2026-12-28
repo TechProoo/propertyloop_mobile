@@ -20,7 +20,14 @@ import listingsService from "@/api/services/listings";
 import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
 import { StayPicker } from "@/components/property/StayPicker";
-import { nightsLabel, startingStay, stayPrice } from "@/lib/stay";
+import {
+  nearestFree,
+  nightsLabel,
+  startingStay,
+  stayPrice,
+  type TakenStay,
+} from "@/lib/stay";
+import shortletsService from "@/api/services/shortlets";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -106,6 +113,24 @@ function ShortletDetail({ listing }: { listing: Listing }) {
   const { width: screenW } = useWindowDimensions();
   const { requireAuth } = useAuth();
   const [stay, setStay] = useState(() => startingStay());
+  const [taken, setTaken] = useState<TakenStay[]>([]);
+  const listingId = listing.id;
+  // Without these the page still works: the server checks every request.
+  useEffect(() => {
+    if (!listingId) return;
+    let active = true;
+    shortletsService
+      .taken(listingId)
+      .then((t) => {
+        if (!active) return;
+        setTaken(t);
+        setStay((s) => nearestFree(s, t));
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [listingId]);
   const [saved, setSaved] = useState(false);
   const [activePhoto, setActivePhoto] = useState(0);
 
@@ -319,7 +344,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           </View>
 
           <View className="mt-9">
-            <StayPicker stay={stay} onChange={setStay} />
+            <StayPicker stay={stay} taken={taken} onChange={setStay} />
           </View>
 
           {/* Host */}

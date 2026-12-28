@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import { Alert } from "@/lib/dialog";
 import { Image } from "expo-image";
-import { Stack, router, useLocalSearchParams } from "expo-router";
+import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import listingsService from "@/api/services/listings";
@@ -18,7 +18,7 @@ import type { Listing } from "@/api/types";
 import { useAuth } from "@/context/auth";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { StayPicker } from "@/components/property/StayPicker";
-import { checkOutOf, dayKey, nightsLabel, startingStay, stayPrice } from "@/lib/stay";
+import { checkOutOf, dayKey, nightsLabel, startingStay, stayIsFree, stayPrice, type TakenStay } from "@/lib/stay";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
@@ -40,6 +40,7 @@ export default function ShortletRequestScreen() {
   const [listing, setListing] = useState<Listing | null>(null);
   const [failed, setFailed] = useState(false);
   const [stay, setStay] = useState(() => startingStay(from));
+  const [taken, setTaken] = useState<TakenStay[]>([]);
   const [phone, setPhone] = useState(user?.phone ?? "");
   const [submitting, setSubmitting] = useState(false);
   const insets = useSafeAreaInsets();
@@ -54,6 +55,11 @@ export default function ShortletRequestScreen() {
       .getById(listingId)
       .then((l) => active && setListing(l))
       .catch(() => active && setFailed(true));
+    // Without these the page still works: the server checks every request.
+    shortletsService
+      .taken(listingId)
+      .then((t) => active && setTaken(t))
+      .catch(() => {});
     return () => {
       active = false;
     };
@@ -61,6 +67,7 @@ export default function ShortletRequestScreen() {
 
   const nightly = listing?.priceNaira ?? 0;
   const { subtotal, serviceFee, total } = stayPrice(nightly, stay.nights);
+  const free = stayIsFree(stay, taken);
   const needsPhone = !(user?.phone ?? "").trim();
 
   const submit = async () => {
@@ -81,13 +88,18 @@ export default function ShortletRequestScreen() {
       });
       Alert.alert(
         "Request sent",
-        "The host will confirm your stay shortly.",
-        [{ text: "Done", onPress: () => router.back() }],
+        "The host has your dates. Your stay is booked once they accept, and we’ll tell you either way.",
+        [
+          { text: "See your stays", onPress: () => router.replace("/stays" as Href) },
+          { text: "Done", onPress: () => router.back() },
+        ],
       );
     } catch (e: any) {
       const msg =
         e?.response?.data?.message ?? "Couldn't request the stay. Try again.";
-      Alert.alert("Request failed", Array.isArray(msg) ? msg.join(", ") : msg);
+      // Someone may have just been given these nights.
+      shortletsService.taken(listingId).then(setTaken).catch(() => {});
+      Alert.alert("Request not sent", Array.isArray(msg) ? msg.join(", ") : msg);
     } finally {
       setSubmitting(false);
     }
@@ -133,7 +145,7 @@ export default function ShortletRequestScreen() {
           </View>
 
           <View className="mt-8">
-            <StayPicker stay={stay} onChange={setStay} />
+            <StayPicker stay={stay} taken={taken} onChange={setStay} />
           </View>
 
           {/* Price summary */}
@@ -172,7 +184,7 @@ export default function ShortletRequestScreen() {
               className="flex-1 text-[12px] leading-4"
               style={{ color: PRIMARY_INK, opacity: 0.8 }}
             >
-              The host reviews and confirms within 24 hrs. Payment and arrival are
+              The host accepts or declines your dates. Payment and arrival are
               arranged directly with them.
             </Text>
           </View>
@@ -190,23 +202,25 @@ export default function ShortletRequestScreen() {
           }}
         >
           <Pressable
-            disabled={submitting || !listing}
+            disabled={submitting || !listing || !free}
             className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 17, opacity: submitting || !listing ? 0.6 : 1 }}
+            style={{ paddingVertical: 17, opacity: submitting || !listing || !free ? 0.6 : 1 }}
             onPress={submit}
           >
             <Text className="text-white font-sans-bold text-[15px]">
               {submitting
                 ? "Sending…"
-                : listing
-                  ? `Request to book · ${naira(total)}`
-                  : failed
-                    ? "Go back and try again"
-                    : "Loading…"}
+                : !free
+                  ? "Pick free dates"
+                  : listing
+                    ? `Request to book · ${naira(total)}`
+                    : failed
+                      ? "Go back and try again"
+                      : "Loading…"}
             </Text>
           </Pressable>
           <Text className="text-center text-[11px] text-ink-3 mt-1.5">
-            You won&apos;t be charged — host confirms within 24 hrs
+            You won&apos;t be charged here
           </Text>
         </View>
       </KeyboardAvoidingView>

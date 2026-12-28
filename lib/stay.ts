@@ -67,3 +67,37 @@ export function startingStay(from: { checkIn?: string; nights?: string; guests?:
     guests: between(from.guests, MAX_GUESTS),
   };
 }
+
+/** Nights already promised to a guest. Leaving on the 5th frees the 5th. */
+export type TakenStay = { checkIn: string; checkOut: string };
+
+const nightTaken = (key: string, taken: TakenStay[]) =>
+  taken.some((t) => t.checkIn.slice(0, 10) <= key && key < t.checkOut.slice(0, 10));
+
+/** How many nights in a row are free from this day, up to the longest stay. */
+export function freeNights(checkIn: string, taken: TakenStay[]) {
+  let n = 0;
+  while (n < MAX_NIGHTS && !nightTaken(dayKey(checkOutOf({ checkIn, nights: n, guests: 1 })), taken)) n++;
+  return n;
+}
+
+export const stayIsFree = (stay: Stay, taken: TakenStay[]) =>
+  freeNights(stay.checkIn, taken) >= stay.nights;
+
+/** The nearest stay that is free: the same day if it can be, else the next one. */
+export function nearestFree(stay: Stay, taken: TakenStay[]): Stay {
+  if (stayIsFree(stay, taken)) return stay;
+  const days = stayDays().map(dayKey);
+  const later = [...days.filter((d) => d >= stay.checkIn), ...days];
+  const checkIn =
+    later.find((d) => freeNights(d, taken) >= stay.nights) ??
+    later.find((d) => freeNights(d, taken) > 0);
+  if (!checkIn) return stay;
+  return { ...stay, checkIn, nights: Math.min(stay.nights, freeNights(checkIn, taken)) };
+}
+
+/** "Tue 29 Dec → Fri 1 Jan", from the server's dates. */
+export const stayRange = (s: TakenStay) =>
+  `${dayLabel(fromKey(s.checkIn.slice(0, 10)))} → ${dayLabel(fromKey(s.checkOut.slice(0, 10)))}`;
+
+export const isOver = (s: TakenStay) => s.checkOut.slice(0, 10) <= dayKey(new Date());

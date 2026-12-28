@@ -6,21 +6,33 @@ import {
   checkOutOf,
   dayKey,
   dayLabel,
+  freeNights,
   fromKey,
   MAX_GUESTS,
   MAX_NIGHTS,
   MONTHS,
   nightsLabel,
   stayDays,
+  stayIsFree,
   weekday,
   type Stay,
+  type TakenStay,
 } from "@/lib/stay";
 import { tapLight } from "@/lib/haptics";
 
 const DAY = 56;
 const GAP = 8;
 
-export function StayPicker({ stay, onChange }: { stay: Stay; onChange: (next: Stay) => void }) {
+export function StayPicker({
+  stay,
+  taken = [],
+  onChange,
+}: {
+  stay: Stay;
+  /** Nights other guests already have. */
+  taken?: TakenStay[];
+  onChange: (next: Stay) => void;
+}) {
   const days = useMemo(stayDays, []);
   const row = useRef<ScrollView>(null);
   // Only where the row starts; it must not jump as days are tapped.
@@ -29,6 +41,8 @@ export function StayPicker({ stay, onChange }: { stay: Stay; onChange: (next: St
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [days],
   );
+
+  const free = stayIsFree(stay, taken);
 
   return (
     <View>
@@ -46,24 +60,30 @@ export function StayPicker({ stay, onChange }: { stay: Stay; onChange: (next: St
         {days.map((d) => {
           const key = dayKey(d);
           const on = key === stay.checkIn;
+          const open = freeNights(key, taken);
           const quiet = on ? "text-white/70" : "text-ink-2";
           return (
             <Pressable
               key={key}
+              disabled={!open}
               onPress={() => {
                 tapLight();
-                onChange({ ...stay, checkIn: key });
+                onChange({ ...stay, checkIn: key, nights: Math.min(stay.nights, open) });
               }}
               className={`items-center rounded-2xl ${on ? "bg-stage" : "bg-tile"}`}
-              style={{ width: DAY, paddingVertical: 9 }}
+              style={{ width: DAY, paddingVertical: 9, opacity: open || on ? 1 : 0.35 }}
               accessibilityRole="radio"
-              accessibilityState={{ checked: on }}
-              accessibilityLabel={`Check in ${dayLabel(d)}`}
+              accessibilityState={{ checked: on, disabled: !open }}
+              accessibilityLabel={open ? `Check in ${dayLabel(d)}` : `${dayLabel(d)}, already booked`}
             >
               <Text className={`text-[11px] font-sans-medium ${quiet}`}>{weekday(d)}</Text>
               <Text
                 className={`font-sans-bold ${on ? "text-white" : "text-ink"}`}
-                style={{ fontSize: 18, letterSpacing: -0.4 }}
+                style={{
+                  fontSize: 18,
+                  letterSpacing: -0.4,
+                  textDecorationLine: open ? "none" : "line-through",
+                }}
               >
                 {d.getDate()}
               </Text>
@@ -77,7 +97,7 @@ export function StayPicker({ stay, onChange }: { stay: Stay; onChange: (next: St
         <Counter
           label="Nights"
           value={stay.nights}
-          max={MAX_NIGHTS}
+          max={free ? freeNights(stay.checkIn, taken) : MAX_NIGHTS}
           onChange={(nights) => onChange({ ...stay, nights })}
         />
         <Counter
@@ -88,12 +108,17 @@ export function StayPicker({ stay, onChange }: { stay: Stay; onChange: (next: St
         />
       </View>
 
-      <View className="mt-2 rounded-2xl bg-primary-soft px-4 py-3">
+      <View
+        className={`mt-2 rounded-2xl px-4 py-3 ${free ? "bg-primary-soft" : ""}`}
+        style={free ? undefined : { backgroundColor: "#fbe9e7" }}
+      >
         <Text className="text-[15px] font-sans-semibold text-ink">
           {dayLabel(fromKey(stay.checkIn))} → {dayLabel(checkOutOf(stay))}
         </Text>
         <Text className="mt-0.5 text-[13px] text-ink-2">
-          {nightsLabel(stay.nights)} · {stay.guests} guest{stay.guests === 1 ? "" : "s"}
+          {free
+            ? `${nightsLabel(stay.nights)} · ${stay.guests} guest${stay.guests === 1 ? "" : "s"}`
+            : "Some of these nights are already booked. Pick another day."}
         </Text>
       </View>
     </View>

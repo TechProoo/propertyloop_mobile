@@ -10,6 +10,8 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
 import bookmarksService from "@/api/services/bookmarks";
 import viewingsService, { type Viewing } from "@/api/services/viewings";
+import shortletsService, { type StayBooking } from "@/api/services/shortlets";
+import { isOver, stayRange } from "@/lib/stay";
 import offersService, {
   type Offer,
   type PropertyPurchase,
@@ -103,12 +105,13 @@ export default function AccountScreen() {
   const [viewings, setViewings] = useState<Viewing[]>([]);
   const [offers, setOffers] = useState<Offer[]>([]);
   const [purchases, setPurchases] = useState<PropertyPurchase[]>([]);
+  const [stays, setStays] = useState<StayBooking[]>([]);
   const [jobs, setJobs] = useState<VendorJob[]>([]);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     try {
-      const [bm, vw, of, pu, jb] = await Promise.all([
+      const [bm, vw, of, pu, jb, st] = await Promise.all([
         bookmarksService.listProperties().catch(() => []),
         viewingsService.listMine().catch(() => ({ items: [] as Viewing[] })),
         offersService.listMine().catch(() => ({ items: [] as Offer[] })),
@@ -116,12 +119,14 @@ export default function AccountScreen() {
         vendorJobsService
           .listMine({ limit: 20 })
           .catch(() => ({ items: [] as VendorJob[] })),
+        shortletsService.listMine().catch(() => ({ items: [] as StayBooking[] })),
       ]);
       setBookmarksCount(bm.length);
       setViewings(vw.items);
       setOffers(of.items);
       setPurchases(pu);
       setJobs(jb.items);
+      setStays(st.items);
     } finally {
       setLoading(false);
     }
@@ -203,6 +208,25 @@ export default function AccountScreen() {
         href: `/property/${nextV.listingId}`,
       });
     }
+    stays
+      .filter((s) => (s.status === "PENDING" || s.status === "CONFIRMED") && !isOver(s))
+      .sort((a, b) => a.checkIn.localeCompare(b.checkIn))
+      .slice(0, 1)
+      .forEach((s) =>
+        items.push({
+          id: `s-${s.id}`,
+          tone: "primary",
+          tag: `Stay · ${stayRange(s)}`,
+          title: s.listing?.title ?? "Shortlet stay",
+          detail:
+            s.status === "CONFIRMED"
+              ? "The host accepted. Arrange payment and arrival with them"
+              : "Waiting for the host to accept",
+          cta: "Open",
+          icon: "bed-outline",
+          href: "/stays",
+        }),
+      );
     offers
       .filter((o) => o.status === "COUNTERED" && o.lastActor === "AGENT")
       .slice(0, 2)
@@ -247,7 +271,7 @@ export default function AccountScreen() {
       });
     }
     return items.slice(0, 4);
-  }, [upcomingViewings, offers, activePurchases]);
+  }, [upcomingViewings, stays, offers, activePurchases]);
 
   const openJobs = jobs.filter(
     (j) =>

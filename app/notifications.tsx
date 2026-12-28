@@ -44,6 +44,7 @@ function iconFor(type: string): {
   if (type.startsWith("WITHDRAWAL")) return { icon: "cash-outline", tone: "primary" };
   if (type.startsWith("JOB")) return { icon: "construct-outline", tone: "primary" };
   if (type.startsWith("VIEWING")) return { icon: "calendar-outline", tone: "primary" };
+  if (type.startsWith("STAY")) return { icon: "bed-outline", tone: "primary" };
   if (type.startsWith("KYC")) return { icon: "shield-checkmark-outline", tone: "accent" };
   if (type === "MESSAGE") return { icon: "chatbubble-outline", tone: "neutral" };
   return { icon: "notifications-outline", tone: "neutral" };
@@ -51,6 +52,12 @@ function iconFor(type: string): {
 
 function hrefFor(n: AppNotification, role?: string): Href | null {
   const d = n.data ?? {};
+  // Shortlet stays: these two go to the host, the rest to the guest. An agent
+  // can be either, so the type decides, not the role.
+  if (d.bookingId && n.type.startsWith("STAY")) {
+    const toHost = n.type === "STAY_REQUESTED" || n.type === "STAY_CANCELLED";
+    return (toHost ? "/(agent-tabs)/leads?tab=stay" : "/stays") as Href;
+  }
   const isAgent = role === "AGENT";
   if (d.purchaseId) return "/purchase-progress" as Href;
   // Offers: agents review and accept/counter/decline on their offers screen;

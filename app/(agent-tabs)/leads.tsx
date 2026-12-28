@@ -13,6 +13,9 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
 import viewingsService, { type Viewing } from "@/api/services/viewings";
 import leadsService, { type Lead, type LeadStatus } from "@/api/services/leads";
+import shortletsService, { type StayBooking } from "@/api/services/shortlets";
+import { StayCard } from "@/components/property/StayCard";
+import { isOver, stayRange } from "@/lib/stay";
 import offersService, { type Offer } from "@/api/services/offers";
 import messagesService, { type ConversationRole } from "@/api/services/messages";
 import { SwipeArea } from "@/components/tabs/SwipeArea";
@@ -29,6 +32,7 @@ const TABS = [
   { id: "all", label: "All" },
   { id: "inquiry", label: "Inquiries" },
   { id: "viewing", label: "Viewings" },
+  { id: "stay", label: "Stays" },
   { id: "offer", label: "Offers" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -89,6 +93,8 @@ export default function AgentLeadsScreen() {
   const [viewings, setViewings] = useState<Viewing[]>([]);
   const [leads, setLeads] = useState<Lead[]>([]);
   const [offers, setOffers] = useState<Offer[]>([]);
+  const [stays, setStays] = useState<StayBooking[]>([]);
+  const [busyStayId, setBusyStayId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   // Which viewing is mid-action (confirm/decline) — drives the card loader so
   // the agent gets feedback while the request is in flight.
@@ -96,14 +102,16 @@ export default function AgentLeadsScreen() {
 
   const load = useCallback(async () => {
     try {
-      const [v, l, o] = await Promise.all([
+      const [v, l, o, s] = await Promise.all([
         viewingsService.listForAgent().catch(() => ({ items: [] as Viewing[] })),
         leadsService.list({ limit: 50 }).catch(() => ({ items: [] as Lead[] })),
         offersService.listReceived().catch(() => ({ items: [] as Offer[] })),
+        shortletsService.listForHost().catch(() => ({ items: [] as StayBooking[] })),
       ]);
       setViewings(v.items);
       setLeads(l.items);
       setOffers(o.items);
+      setStays(s.items);
     } finally {
       setLoading(false);
     }
@@ -123,14 +131,28 @@ export default function AgentLeadsScreen() {
     [viewings],
   );
 
+  // Requests waiting on the host first, then by arrival.
+  const activeStays = useMemo(
+    () =>
+      stays
+        .filter((s) => s.status !== "CANCELLED" && s.status !== "COMPLETED" && !isOver(s))
+        .sort(
+          (a, b) =>
+            Number(b.status === "PENDING") - Number(a.status === "PENDING") ||
+            a.checkIn.localeCompare(b.checkIn),
+        ),
+    [stays],
+  );
+
   const counts = useMemo(
     () => ({
-      all: leads.length + activeViewings.length + offers.length,
+      all: leads.length + activeViewings.length + activeStays.length + offers.length,
       inquiry: leads.length,
       viewing: activeViewings.length,
+      stay: activeStays.length,
       offer: offers.length,
     }),
-    [leads, activeViewings, offers],
+    [leads, activeViewings, activeStays, offers],
   );
 
   // ─── Viewing actions ────────────────────────────────────────────────────
@@ -156,6 +178,35 @@ export default function AgentLeadsScreen() {
   const rescheduleViewing = (v: Viewing) =>
     router.push(`/reschedule-viewing?viewingId=${v.id}&buyer=${encodeURIComponent(v.clientName)}&listing=${encodeURIComponent(v.listing?.title ?? "this listing")}` as Href);
 
+  // ─── Stay actions ───────────────────────────────────────────────────────
+  const answerStay = (s: StayBooking, accept: boolean) => {
+    const confirmed = s.status === "CONFIRMED";
+    const label = accept ? "Accept" : confirmed ? "Cancel stay" : "Decline";
+    Alert.alert(
+      accept ? "Accept this stay?" : confirmed ? "Cancel this stay?" : "Decline this stay?",
+      `${s.guestName} · ${stayRange(s)}${accept ? ". Other requests for these nights will be declined." : ""}`,
+      [
+        { text: "Not now", style: "cancel" },
+        {
+          text: label,
+          style: accept ? "default" : "destructive",
+          onPress: async () => {
+            setBusyStayId(s.id);
+            try {
+              await (accept ? shortletsService.accept(s.id) : shortletsService.decline(s.id));
+            } catch (e: any) {
+              Alert.alert("That didn’t go through", e?.response?.data?.message ?? "Please try again.");
+            }
+            // Accepting one can close others, so read the list again either way.
+            await load();
+            setBusyStayId(null);
+          },
+        },
+      ],
+    );
+  };
+
+  const showStays = tab === "all" || tab === "stay";
   const showInquiries = tab === "all" || tab === "inquiry";
   const showViewings = tab === "all" || tab === "viewing";
   const showOffers = tab === "all" || tab === "offer";
@@ -164,6 +215,7 @@ export default function AgentLeadsScreen() {
     !loading &&
     ((tab === "inquiry" && leads.length === 0) ||
       (tab === "viewing" && activeViewings.length === 0) ||
+      (tab === "stay" && activeStays.length === 0) ||
       (tab === "offer" && offers.length === 0) ||
       (tab === "all" && counts.all === 0));
 
@@ -191,6 +243,9 @@ export default function AgentLeadsScreen() {
           </View>
         ) : (
           <View className="px-4 pt-3 gap-3">
+            {showStays && activeStays.map((s) => (
+              <StayCard key={s.id} host stay={s} busy={busyStayId === s.id} onAccept={() => answerStay(s, true)} onDecline={() => answerStay(s, false)} />
+            ))}
             {showViewings && activeViewings.map((v) => (
               <ViewingCard key={v.id} viewing={v} busy={busyViewingId === v.id} onConfirm={() => confirmViewing(v)} onDecline={() => cancelViewing(v)} onReschedule={() => rescheduleViewing(v)} />
             ))}
@@ -201,7 +256,7 @@ export default function AgentLeadsScreen() {
               <OfferCard key={o.id} offer={o} onChanged={load} />
             ))}
             {empty && (
-              <EmptyHint icon="file-tray-outline" text="Nothing here yet. Inquiries, viewings, and offers on your listings will show up here." />
+              <EmptyHint icon="file-tray-outline" text="Nothing here yet. Inquiries, viewings, stays and offers on your listings will show up here." />
             )}
           </View>
         )}
