@@ -150,8 +150,6 @@ function ApplicationLayout() {
         />
         <Stack.Screen name="feed/user/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="conversation/[id]" options={{ headerShown: false }} />
-        {/* Returning user landing (R4) */}
-        <Stack.Screen name="welcome-back" options={{ headerShown: false }} />
         {/* Linked detail screens (X1–X6) */}
         <Stack.Screen name="offer-action" options={SHEET} />
         <Stack.Screen name="logbook-info" options={SHEET} />
@@ -169,7 +167,6 @@ function ApplicationLayout() {
         {/* Polish-pass screens */}
         <Stack.Screen name="edit-profile" options={{ headerShown: false }} />
         <Stack.Screen name="notification-settings" options={{ headerShown: false }} />
-        <Stack.Screen name="add-card" options={SHEET} />
         <Stack.Screen name="comps" options={{ headerShown: false }} />
         <Stack.Screen name="new-message" options={SHEET} />
         <Stack.Screen name="terms" options={{ headerShown: false }} />
@@ -184,7 +181,6 @@ function ApplicationLayout() {
         <Stack.Screen name="top-agents" options={{ headerShown: false }} />
         <Stack.Screen name="reschedule-viewing" options={SHEET} />
         <Stack.Screen name="payout-bank" options={{ headerShown: false }} />
-        <Stack.Screen name="listing-defaults" options={{ headerShown: false }} />
         {/* Vendor (Service Loop) journey */}
         <Stack.Screen name="vendor-setup" options={{ headerShown: false }} />
         <Stack.Screen name="vendor-categories" options={{ headerShown: false }} />
@@ -208,7 +204,6 @@ function ApplicationLayout() {
         <Stack.Screen name="marketplace/product/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="marketplace/cart" options={{ headerShown: false }} />
         <Stack.Screen name="marketplace/order/[reference]" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
         </Stack>
         <StatusBar style="auto" />
         <DialogHost />
