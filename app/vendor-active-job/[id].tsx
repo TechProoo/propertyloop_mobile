@@ -149,7 +149,7 @@ export default function VendorActiveJobScreen() {
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-section font-serif text-ink">Job not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
       </View>
@@ -172,9 +172,9 @@ export default function VendorActiveJobScreen() {
       big="Your *job*"
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }} showsVerticalScrollIndicator={false}>
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 176 }} showsVerticalScrollIndicator={false}>
         {/* Customer */}
-        <View className="bg-tile rounded-2xl p-3 flex-row items-center gap-3">
+        <View className="bg-tile rounded-2xl p-4 flex-row items-center gap-4">
           <PLAvatar initials={initialsOf(job.clientName)} size={44} tone="primary" />
           <View className="flex-1">
             <Text className="text-[15px] font-sans-semibold text-ink">{job.clientName ?? "Client"}</Text>
@@ -183,7 +183,7 @@ export default function VendorActiveJobScreen() {
           {!!job.clientPhone && (
             <Pressable
               onPress={() => Linking.openURL(`tel:${job.clientPhone}`)}
-              className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center"
+              className="w-10 h-10 rounded-full bg-cream-2 items-center justify-center"
             >
               <Ionicons name="call-outline" size={16} color={INK_2} />
             </Pressable>
@@ -191,7 +191,7 @@ export default function VendorActiveJobScreen() {
         </View>
 
         {!!job.address && (
-          <View className="flex-row items-center gap-1.5 mt-3 px-1">
+          <View className="flex-row items-center gap-2 mt-4 px-1">
             <Ionicons name="location-outline" size={14} color={INK_2} />
             <Text className="text-[13px] text-ink-2 flex-1">{job.address}</Text>
           </View>
@@ -200,23 +200,23 @@ export default function VendorActiveJobScreen() {
         {/* Your earnings — the vendor keeps 90%; PropertyLoop's 10% commission
             comes out of the job price. Shown plainly so the vendor understands
             why they receive ₦180 on a ₦200 job (never surprised at payout). */}
-        <View className="bg-tile rounded-2xl px-4 py-3.5 mt-4">
+        <View className="bg-tile rounded-2xl px-4 py-4 mt-4">
           <Text className="text-[15px] font-sans-semibold text-ink">
             Your earnings
           </Text>
-          <View className="flex-row items-center justify-between mt-2.5">
+          <View className="flex-row items-center justify-between mt-2">
             <Text className="text-[13px] text-ink-2">Job price</Text>
             <Text className="text-[13px] font-sans-semibold text-ink">
               {naira(job.escrowAmount ?? job.vendorFee + job.platformFee)}
             </Text>
           </View>
-          <View className="flex-row items-center justify-between mt-1.5">
+          <View className="flex-row items-center justify-between mt-2">
             <Text className="text-[13px] text-ink-2">PropertyLoop fee (10%)</Text>
             <Text className="text-[13px] font-sans-semibold" style={{ color: DISPUTE }}>
               −{naira(job.platformFee)}
             </Text>
           </View>
-          <View className="h-px bg-line my-2.5" />
+          <View className="h-px bg-line my-2" />
           <View className="flex-row items-center justify-between">
             <Text className="text-[15px] font-sans-semibold text-ink">You keep</Text>
             <Text className="text-[16px] font-sans-bold" style={{ color: PRIMARY }}>
@@ -226,18 +226,18 @@ export default function VendorActiveJobScreen() {
         </View>
 
         {/* Tracker */}
-        <View className="mt-5">
+        <View className="mt-6">
           {track.map((s, i, arr) => {
             const isDisputeNode = disputed && s.key === "DISPUTED";
             const done = i < stageIdx;
             const active = i === stageIdx;
             const todo = i > stageIdx;
             return (
-              <View key={s.key} className="flex-row gap-3.5">
+              <View key={s.key} className="flex-row gap-4">
                 <View className="items-center" style={{ width: 30 }}>
                   <View
                     style={{
-                      width: 30, height: 30, borderRadius: 15, alignItems: "center", justifyContent: "center",
+                      width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center",
                       backgroundColor: isDisputeNode ? DISPUTE : done ? PRIMARY : active ? "#ffffff" : "#eceee9",
                       borderWidth: active && !isDisputeNode ? 2 : 0, borderColor: PRIMARY,
                     }}
@@ -270,13 +270,13 @@ export default function VendorActiveJobScreen() {
         {/* Completion (only while in progress) */}
         {canComplete && (
           <>
-            <View className="flex-row items-baseline justify-between mt-7 mb-2.5">
+            <View className="flex-row items-baseline justify-between mt-8 mb-2">
               <Text className="text-ask font-sans-bold text-ink">
                 Photos of finished work
               </Text>
               <Text className="text-[11px] font-sans-medium text-ink-3">{photos.length} added</Text>
             </View>
-            <View className="flex-row flex-wrap gap-1.5">
+            <View className="flex-row flex-wrap gap-2">
               {photos.map((uri) => (
                 <View key={uri} className="relative" style={{ width: "23.5%" }}>
                   <Image source={{ uri }} style={{ width: "100%", aspectRatio: 1, borderRadius: 10 }} contentFit="cover" />
@@ -301,7 +301,7 @@ export default function VendorActiveJobScreen() {
               )}
             </View>
 
-            <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+            <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
               Note for customer
             </Text>
             <TextInput
@@ -311,8 +311,8 @@ export default function VendorActiveJobScreen() {
               textAlignVertical="top"
               placeholder="All done — a quick note about what you tackled."
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
-              style={{ minHeight: 70 }}
+              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
+              style={{ minHeight: 72 }}
             />
           </>
         )}
@@ -320,25 +320,25 @@ export default function VendorActiveJobScreen() {
         {job.status === "DISPUTED" ? (
           <Pressable
             onPress={() => router.push(`/vendor-dispute/${job.id}` as Href)}
-            className="mt-2 rounded-2xl px-4 py-3.5 flex-row items-center gap-2 active:opacity-90"
+            className="mt-2 rounded-2xl px-4 py-4 flex-row items-center gap-2 active:opacity-90"
             style={{ backgroundColor: "#fdf3eb", borderWidth: 1, borderColor: "#e4a87e" }}
           >
             <View className="flex-1">
               <Text className="text-[13px] font-sans-semibold" style={{ color: "#7a3a13" }}>
                 Customer raised a dispute
               </Text>
-              <Text className="text-[12px] mt-0.5" style={{ color: "#7a3a13", opacity: 0.85 }}>
+              <Text className="text-[12px] mt-1" style={{ color: "#7a3a13", opacity: 0.85 }}>
                 Respond with evidence so our team can review both sides.
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={16} color="#7a3a13" />
           </Pressable>
         ) : job.status === "COMPLETED" ? (
-          <View className="mt-2 bg-primary-soft rounded-2xl px-4 py-3.5">
+          <View className="mt-2 bg-primary-soft rounded-2xl px-4 py-4">
             <Text className="text-[13px] font-sans-semibold" style={{ color: "#134a2d" }}>
               Waiting on the customer to confirm
             </Text>
-            <Text className="text-[12px] mt-0.5" style={{ color: "#134a2d", opacity: 0.8 }}>
+            <Text className="text-[12px] mt-1" style={{ color: "#134a2d", opacity: 0.8 }}>
               Once they confirm, your {naira(job.vendorFee)} is released from escrow to your balance.
             </Text>
           </View>
@@ -348,7 +348,7 @@ export default function VendorActiveJobScreen() {
       {/* Sticky CTA */}
       <View
         className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-        style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+        style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
       >
         {busy ? (
           <View className="items-center" style={{ paddingVertical: 16 }}>
@@ -360,14 +360,14 @@ export default function VendorActiveJobScreen() {
               <Text className="text-white font-sans-bold text-[15px]">Start job</Text>
             </Pressable>
           ) : (
-            <View className="rounded-full items-center" style={{ paddingVertical: 13, backgroundColor: "#eceee9" }}>
+            <View className="rounded-full items-center" style={{ paddingVertical: 16, backgroundColor: "#eceee9" }}>
               <View className="flex-row items-center gap-2">
                 <Ionicons name="lock-closed" size={15} color={INK_2} />
                 <Text className="font-sans-bold text-[14px]" style={{ color: INK_2 }}>
                   Waiting for payment to escrow
                 </Text>
               </View>
-              <Text className="text-[12px] mt-0.5" style={{ color: INK_2, opacity: 0.7 }}>
+              <Text className="text-[12px] mt-1" style={{ color: INK_2, opacity: 0.7 }}>
                 You can start once the customer secures payment.
               </Text>
             </View>

@@ -71,7 +71,7 @@ export default function BlockedUsersScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
         {loading ? (
@@ -98,23 +98,23 @@ export default function BlockedUsersScreen() {
               <Text className="text-section font-serif text-ink mt-4">
                 No blocked users
               </Text>
-              <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5 max-w-[260px]">
+              <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5 max-w-[260px]">
                 When you block someone from a chat or their profile, they'll
                 show up here.
               </Text>
             </View>
           </Appear>
         ) : (
-          <View className="mt-4 gap-2.5">
+          <View className="mt-4 gap-2">
             {items.map((u) => (
               <View
                 key={u.id}
-                className="flex-row items-center gap-3 bg-tile rounded-2xl p-3"
+                className="flex-row items-center gap-4 bg-tile rounded-2xl p-4"
               >
                 {u.avatarUrl ? (
                   <Image
                     source={{ uri: u.avatarUrl }}
-                    style={{ width: 44, height: 44, borderRadius: 22 }}
+                    style={{ width: 48, height: 48, borderRadius: 24 }}
                     contentFit="cover"
                   />
                 ) : (
@@ -124,7 +124,7 @@ export default function BlockedUsersScreen() {
                   <Text className="text-[15px] font-sans-semibold text-ink">
                     {u.name}
                   </Text>
-                  <Text className="text-[12px] text-ink-3 mt-0.5">
+                  <Text className="text-[12px] text-ink-3 mt-1">
                     Blocked ·{" "}
                     {new Date(u.blockedAt).toLocaleDateString()}
                   </Text>
@@ -132,7 +132,7 @@ export default function BlockedUsersScreen() {
                 <PressableScale
                   onPress={() => unblock(u)}
                   disabled={working === u.id}
-                  className="px-3.5 py-2 rounded-full"
+                  className="px-4 py-2 rounded-full"
                   style={{ backgroundColor: "#eceee9" }}
                 >
                   <Text className="text-[12px] font-sans-semibold text-ink-2">

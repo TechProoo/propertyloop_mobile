@@ -18,7 +18,7 @@ export default function OnboardingProgress({
 }) {
   return (
     <View className={className}>
-      <View className="flex-row gap-1.5">
+      <View className="flex-row gap-2">
         {Array.from({ length: total }).map((_, i) => (
           <View
             key={i}
@@ -27,7 +27,7 @@ export default function OnboardingProgress({
           />
         ))}
       </View>
-      <Text className="text-ink-3 text-[11px] font-sans-medium mt-1.5">
+      <Text className="text-ink-3 text-[11px] font-sans-medium mt-2">
         Step {step} of {total}
       </Text>
     </View>

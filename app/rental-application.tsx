@@ -131,14 +131,14 @@ export default function RentalApplicationScreen() {
         style={{ flex: 1 }}
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 150 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 152 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Property mini */}
-          <View className="flex-row gap-3 p-2.5 bg-cream-2 rounded-2xl items-center">
+          <View className="flex-row gap-4 p-2 bg-cream-2 rounded-2xl items-center">
             <Image
               source={listing?.coverImage}
-              style={{ width: 50, height: 50, borderRadius: 10 }}
+              style={{ width: 48, height: 48, borderRadius: 10 }}
               contentFit="cover"
             />
             <View className="flex-1">
@@ -160,7 +160,7 @@ export default function RentalApplicationScreen() {
                 <Pressable
                   key={opt}
                   onPress={() => setLease(opt)}
-                  className={`px-4 py-2.5 rounded-full ${on ? "bg-stage" : "bg-tile"}`}
+                  className={`px-4 py-2 rounded-full ${on ? "bg-stage" : "bg-tile"}`}
                 >
                   <Text
                     className="text-[13px] font-sans-bold"
@@ -178,7 +178,7 @@ export default function RentalApplicationScreen() {
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 8, paddingVertical: 6 }}
+            contentContainerStyle={{ gap: 8, paddingVertical: 8 }}
           >
             {dates.map((d, i) => {
               const on = dateIdx === i;
@@ -187,7 +187,7 @@ export default function RentalApplicationScreen() {
                   key={d.toISOString()}
                   onPress={() => setDateIdx(i)}
                   className={`rounded-2xl items-center ${on ? "bg-stage" : "bg-tile"}`}
-                  style={{ width: 60, paddingVertical: 9 }}
+                  style={{ width: 64, paddingVertical: 8 }}
                 >
                   <Text
                     className={`text-[11px] font-sans-bold ${on ?"text-white/70" : "text-ink/60"}`}
@@ -207,11 +207,11 @@ export default function RentalApplicationScreen() {
 
           {/* The one figure the listing gives us */}
           <SectionLabel className="mt-8">Rent</SectionLabel>
-          <View className="mt-2 bg-tile rounded-2xl px-4 py-3.5">
+          <View className="mt-2 bg-tile rounded-2xl px-4 py-4">
             <Text className="font-sans-bold text-ink" style={{ fontSize: 26, letterSpacing: -0.5 }}>
               {listing?.priceLabel ?? "—"}
             </Text>
-            <Text className="mt-0.5 text-[13px] text-ink-2">
+            <Text className="mt-1 text-[13px] text-ink-2">
               {/mo/i.test(listing?.period ?? "") ? "a month" : "a year"}
             </Text>
           </View>
@@ -225,12 +225,12 @@ export default function RentalApplicationScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-3.5 py-3.5 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
               />
             </>
           )}
 
-          <View className="mt-4 bg-primary-soft rounded-2xl px-3.5 py-3.5 flex-row gap-2.5">
+          <View className="mt-4 bg-primary-soft rounded-2xl px-4 py-4 flex-row gap-2">
             <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
             <Text
               className="flex-1 text-[12px] leading-4"
@@ -249,21 +249,21 @@ export default function RentalApplicationScreen() {
             backgroundColor: "rgba(255,255,255,0.97)",
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
-            paddingTop: 14,
-            paddingBottom: Math.max(insets.bottom, 20) + 10,
+            paddingTop: 16,
+            paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
           <Pressable
             disabled={submitting || !listing}
             className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 17, opacity: submitting || !listing ? 0.6 : 1 }}
+            style={{ paddingVertical: 16, opacity: submitting || !listing ? 0.6 : 1 }}
             onPress={submit}
           >
             <Text className="text-white font-sans-bold text-[15px]">
               {submitting ? "Sending…" : "Send application"}
             </Text>
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-1.5">
+          <Text className="text-center text-[11px] text-ink-3 mt-2">
             The agent answers, and we’ll tell you either way
           </Text>
         </View>

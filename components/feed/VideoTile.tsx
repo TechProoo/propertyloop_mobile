@@ -19,8 +19,8 @@ import { tapLight } from "@/lib/haptics";
  */
 export function VideoTile({ uri }: { uri: string }) {
   const { width } = useWindowDimensions();
-  // Screen padding (20 each side) + card padding (16 each side).
-  const w = width - 40 - 32;
+  // Screen padding (16 each side) + card padding (16 each side).
+  const w = width - 32 - 32;
 
   const [started, setStarted] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -81,7 +81,7 @@ export function VideoTile({ uri }: { uri: string }) {
     return (
       <View
         className="mt-4 rounded-2xl items-center justify-center"
-        style={{ width: w, height: 300, backgroundColor: "#16321f" }}
+        style={{ width: w, height: 296, backgroundColor: "#16321f" }}
       >
         <Ionicons name="cloud-offline-outline" size={26} color="#ffffff" />
         <Text className="text-white text-[13px] mt-2">
@@ -97,7 +97,7 @@ export function VideoTile({ uri }: { uri: string }) {
       accessibilityRole="button"
       accessibilityLabel={playing ? "Pause video" : "Play video"}
       className="mt-4 rounded-2xl overflow-hidden"
-      style={{ width: w, height: 300, backgroundColor: "#16321f" }}
+      style={{ width: w, height: 296, backgroundColor: "#16321f" }}
     >
       <VideoView
         player={player}

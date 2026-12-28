@@ -63,12 +63,12 @@ export function PostCard({
   return (
     <View className="bg-white rounded-[20px] p-4 mb-4">
       {/* Head */}
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-4">
         <Avatar author={post.author} size={48} onPress={onProfile} />
         <View className="flex-1">
           <Pressable
             onPress={onProfile}
-            className="flex-row items-center gap-1.5 active:opacity-70"
+            className="flex-row items-center gap-2 active:opacity-70"
           >
             <Text
               numberOfLines={1}
@@ -79,7 +79,7 @@ export function PostCard({
             {post.author.verified && <VerifiedTick />}
             <RolePill role={post.author.role} />
           </Pressable>
-          <Text numberOfLines={1} className="text-ink-3 text-[13px] mt-0.5">
+          <Text numberOfLines={1} className="text-ink-3 text-[13px] mt-1">
             {authorSubtitle(post.author, post.createdAt)}
           </Text>
         </View>
@@ -88,14 +88,14 @@ export function PostCard({
           hitSlop={10}
           accessibilityRole="button"
           accessibilityLabel="Post options"
-          className="w-[34px] h-[34px] rounded-full items-center justify-center active:opacity-60"
+          className="w-10 h-10 rounded-full items-center justify-center active:opacity-60"
         >
           <Ionicons name="ellipsis-horizontal" size={18} color={INK_3} />
         </Pressable>
       </View>
 
       {tag && (
-        <View className="flex-row items-center gap-1.5 mt-3.5">
+        <View className="flex-row items-center gap-2 mt-4">
           <Ionicons name={tag.icon} size={13} color={tag.color} />
           <Text
             className="text-[11px] font-sans-semibold"
@@ -106,13 +106,13 @@ export function PostCard({
         </View>
       )}
 
-      <View className="mt-3">
+      <View className="mt-4">
         <HashBody text={post.body} onHashtag={onHashtag} />
       </View>
 
       {post.project && (
         <View
-          className="mt-3 self-start flex-row items-center gap-2 px-3.5 py-2 rounded-full"
+          className="mt-4 self-start flex-row items-center gap-2 px-4 py-2 rounded-full"
           style={{ backgroundColor: SURFACE_2 }}
         >
           <Ionicons name="business" size={13} color={INK_3} />
@@ -140,7 +140,7 @@ export function PostCard({
           style={{ borderWidth: 1, borderColor: LINE }}
         >
           <View
-            className="flex-row items-center gap-2.5 px-4 py-3.5"
+            className="flex-row items-center gap-2 px-4 py-4"
             style={{ backgroundColor: PRIMARY_SOFT }}
           >
             <Ionicons name="trending-up" size={17} color={PRIMARY} />
@@ -158,7 +158,7 @@ export function PostCard({
             )}
           </View>
           {post.insight.bars.length > 0 && (
-            <View className="flex-row items-end gap-1.5 px-4 py-4 h-[120px]">
+            <View className="flex-row items-end gap-2 px-4 py-4 h-[120px]">
               {post.insight.bars.map((h, i) => (
                 <View
                   key={i}
@@ -190,7 +190,7 @@ export function PostCard({
             }}
             contentFit="cover"
           />
-          <View className="flex-1 p-3.5">
+          <View className="flex-1 p-4">
             <Text className="text-ink font-sans-bold text-[21px]">
               {post.listing.priceLabel}
               {post.listing.period ? (
@@ -206,7 +206,7 @@ export function PostCard({
             >
               {post.listing.title}
             </Text>
-            <View className="flex-row items-center gap-1 mt-0.5">
+            <View className="flex-row items-center gap-1 mt-1">
               <Ionicons name="location-outline" size={11} color={INK_3} />
               <Text
                 numberOfLines={1}
@@ -215,7 +215,7 @@ export function PostCard({
                 {post.listing.address}
               </Text>
             </View>
-            <View className="flex-row gap-3.5 mt-2.5">
+            <View className="flex-row gap-4 mt-2">
               {post.listing.beds > 0 && (
                 <Stat icon="bed-outline" label={String(post.listing.beds)} />
               )}
@@ -247,7 +247,7 @@ export function PostCard({
                 key={opt.id}
                 disabled={pollEnded}
                 onPress={() => onVote(opt.id)}
-                className="rounded-xl px-4 py-3 overflow-hidden"
+                className="rounded-xl px-4 py-4 overflow-hidden"
                 style={{
                   borderWidth: 1,
                   borderColor: lead || mine ? PRIMARY : LINE,
@@ -269,7 +269,7 @@ export function PostCard({
                     {opt.text}
                   </Text>
                   {mine && (
-                    <View className="ml-1.5">
+                    <View className="ml-2">
                       <Ionicons name="checkmark" size={13} color={PRIMARY} />
                     </View>
                   )}
@@ -283,7 +283,7 @@ export function PostCard({
               </Pressable>
             );
           })}
-          <Text className="text-ink-3 text-xs mt-0.5">
+          <Text className="text-ink-3 text-xs mt-1">
             {post.poll.totalVotes}{" "}
             {post.poll.totalVotes === 1 ? "vote" : "votes"}
             {pollEnded
@@ -300,7 +300,7 @@ export function PostCard({
 
       {/* Actions */}
       <View
-        className="flex-row items-center gap-1 mt-4 pt-3.5"
+        className="flex-row items-center gap-1 mt-4 pt-4"
         style={{ borderTopWidth: 1, borderTopColor: "#e3e7df" }}
       >
         <Action
@@ -357,7 +357,7 @@ function Action({
   return (
     <Pressable
       onPress={onPress}
-      className="flex-row items-center gap-1.5 px-3 py-2 rounded-full active:opacity-60"
+      className="flex-row items-center gap-2 px-4 py-2 rounded-full active:opacity-60"
     >
       <Ionicons name={icon} size={18} color={active ? PRIMARY : INK_2} />
       <Text
@@ -382,8 +382,8 @@ function ImageCollage({
   onPress: (index: number) => void;
 }) {
   const { width } = useWindowDimensions();
-  // Screen padding (20 each side) + card padding (16 each side).
-  const w = width - 40 - 32;
+  // Screen padding (16 each side) + card padding (16 each side).
+  const w = width - 32 - 32;
 
   if (images.length === 1) {
     return (
@@ -393,7 +393,7 @@ function ImageCollage({
       >
         <Image
           source={{ uri: images[0] }}
-          style={{ width: w, height: 300, backgroundColor: "#16321f" }}
+          style={{ width: w, height: 296, backgroundColor: "#16321f" }}
           contentFit="cover"
         />
       </Pressable>
@@ -402,14 +402,14 @@ function ImageCollage({
 
   if (images.length === 2) {
     return (
-      <View className="mt-4 rounded-2xl overflow-hidden flex-row gap-1">
+      <View className="mt-4 rounded-2xl overflow-hidden flex-row gap-2">
         {images.map((src, i) => (
           <Pressable key={i} onPress={() => onPress(i)}>
             <Image
               source={{ uri: src }}
               style={{
-                width: (w - 4) / 2,
-                height: 170,
+                width: (w - 8) / 2,
+                height: 168,
                 backgroundColor: "#16321f",
               }}
               contentFit="cover"
@@ -420,29 +420,29 @@ function ImageCollage({
     );
   }
 
-  const bigW = ((w - 4) * 2) / 3;
-  const smallW = (w - 4) / 3;
+  const bigW = ((w - 8) * 2) / 3;
+  const smallW = (w - 8) / 3;
   return (
-    <View className="mt-4 rounded-2xl overflow-hidden flex-row gap-1">
+    <View className="mt-4 rounded-2xl overflow-hidden flex-row gap-2">
       <Pressable onPress={() => onPress(0)}>
         <Image
           source={{ uri: images[0] }}
-          style={{ width: bigW, height: 300, backgroundColor: "#16321f" }}
+          style={{ width: bigW, height: 296, backgroundColor: "#16321f" }}
           contentFit="cover"
         />
       </Pressable>
-      <View className="gap-1">
+      <View className="gap-2">
         <Pressable onPress={() => onPress(1)}>
           <Image
             source={{ uri: images[1] }}
-            style={{ width: smallW, height: 148, backgroundColor: "#16321f" }}
+            style={{ width: smallW, height: 144, backgroundColor: "#16321f" }}
             contentFit="cover"
           />
         </Pressable>
         <Pressable onPress={() => onPress(2)}>
           <Image
             source={{ uri: images[2] }}
-            style={{ width: smallW, height: 148, backgroundColor: "#16321f" }}
+            style={{ width: smallW, height: 144, backgroundColor: "#16321f" }}
             contentFit="cover"
           />
           {images.length > 3 && (

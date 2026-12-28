@@ -124,7 +124,7 @@ export default function AgentOffersScreen() {
             }
           />
         ) : (
-          <View className="px-5 pt-3.5 gap-3">
+          <View className="px-4 pt-4 gap-4">
             {filtered.map((o) => (
               <OfferCard key={o.id} offer={o} onChanged={load} myTurn={isAgentTurn(o)} />
             ))}
@@ -171,7 +171,7 @@ function OfferCard({
 
   return (
     <View className="bg-tile rounded-[18px] overflow-hidden">
-      <View className="flex-row items-center gap-2 px-3.5 py-2" style={{ backgroundColor: T.bg }}>
+      <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: T.bg }}>
         <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: T.dot }} />
         <Text className="text-[11px] font-sans-semibold" style={{ color: T.fg }}>
           {T.label}
@@ -180,18 +180,18 @@ function OfferCard({
 
       <Pressable
         onPress={() => router.push(`/property/${offer.listingId}` as Href)}
-        className="flex-row gap-3 p-3 active:opacity-90"
+        className="flex-row gap-4 p-4 active:opacity-90"
       >
         <Image
           source={offer.listing?.coverImage}
-          style={{ width: 76, height: 76, borderRadius: 12 }}
+          style={{ width: 80, height: 80, borderRadius: 12 }}
           contentFit="cover"
         />
         <View className="flex-1">
           <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
             {offer.listing?.title ?? "Property"}
           </Text>
-          <Text className="text-xs text-ink-3 mt-0.5" numberOfLines={1}>
+          <Text className="text-xs text-ink-3 mt-1" numberOfLines={1}>
             from {offer.buyer?.name ?? "a buyer"}
           </Text>
           <OfferPrice
@@ -209,7 +209,7 @@ function OfferCard({
       </Pressable>
 
       {busy ? (
-        <View className="py-3 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
+        <View className="py-4 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : myTurn ? (
@@ -243,7 +243,7 @@ function OfferCard({
           />
         </View>
       ) : offer.status === "COUNTERED" ? (
-        <View className="px-3.5 py-2.5" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
+        <View className="px-4 py-2" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <Text className="text-[12px] text-ink-3">
             Waiting on the buyer to respond to your counter.
           </Text>
@@ -274,7 +274,7 @@ function ActionBtn({
       className="flex-1 items-center justify-center active:opacity-80"
       style={{
         backgroundColor: bg,
-        paddingVertical: 13,
+        paddingVertical: 16,
         borderRightWidth: filled ? 0 : 0.5,
         borderRightColor: "#e3e7df",
       }}
@@ -298,12 +298,12 @@ function Empty({
   onAction?: () => void;
 }) {
   return (
-    <View className="px-5 pt-10 items-center">
+    <View className="px-4 pt-10 items-center">
       <View className="bg-tile rounded-2xl px-4 py-10 items-center w-full">
         <Text className="text-section font-serif text-ink">{title}</Text>
-        <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">{body}</Text>
+        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">{body}</Text>
         {actionLabel && onAction && (
-          <Pressable onPress={onAction} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
+          <Pressable onPress={onAction} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
             <Text className="text-white text-[13px] font-sans-bold">{actionLabel}</Text>
           </Pressable>
         )}

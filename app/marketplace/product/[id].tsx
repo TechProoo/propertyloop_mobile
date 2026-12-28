@@ -79,7 +79,7 @@ export default function ProductDetailScreen() {
       <View className="flex-1 bg-cream items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="cube-outline" size={32} color="#c7ccc8" />
-        <Text className="text-ink-2 text-center mt-3">
+        <Text className="text-ink-2 text-center mt-4">
           We couldn’t open this product.
         </Text>
         <Pressable onPress={() => router.back()} className="mt-4">
@@ -122,7 +122,7 @@ export default function ProductDetailScreen() {
 
       {/* Floating controls */}
       <SafeAreaView edges={["top"]} className="absolute left-0 right-0 z-10">
-        <View className="flex-row items-center justify-between px-5 pt-2">
+        <View className="flex-row items-center justify-between px-4 pt-2">
           <GlassButton icon="chevron-back" label="Back" onPress={() => router.back()} />
           <CartButton count={cartCount} glass />
         </View>
@@ -153,7 +153,7 @@ export default function ProductDetailScreen() {
             ))}
           </ScrollView>
           {gallery.length > 1 && (
-            <View className="flex-row justify-center gap-1.5 mt-3">
+            <View className="flex-row justify-center gap-2 mt-4">
               {gallery.map((_, i) => (
                 <View
                   key={i}
@@ -169,13 +169,13 @@ export default function ProductDetailScreen() {
           )}
         </View>
 
-        <View className="px-5 pt-4">
+        <View className="px-4 pt-4">
           {/* Store link */}
           <Pressable
             onPress={() =>
               router.push(`/marketplace/store/${product.storeSlug}` as Href)
             }
-            className="flex-row items-center gap-1.5 self-start"
+            className="flex-row items-center gap-2 self-start"
           >
             <Text className="text-primary text-[13px] font-sans-semibold">
               {product.storeName}
@@ -186,7 +186,7 @@ export default function ProductDetailScreen() {
             <Ionicons name="chevron-forward" size={12} color={PRIMARY} />
           </Pressable>
 
-          <Text className="font-serif text-ink text-[24px] mt-1.5 leading-[30px]">
+          <Text className="font-serif text-ink text-[24px] mt-2 leading-[30px]">
             {product.name}
           </Text>
 
@@ -202,7 +202,7 @@ export default function ProductDetailScreen() {
           </View>
 
           {product.rating > 0 && (
-            <View className="flex-row items-center gap-1 mt-1.5">
+            <View className="flex-row items-center gap-1 mt-2">
               <Ionicons name="star" size={14} color={ACCENT} />
               <Text className="text-ink-2 text-[13px] font-sans-medium">
                 {product.rating.toFixed(1)} · {product.reviews} reviews
@@ -212,8 +212,8 @@ export default function ProductDetailScreen() {
 
           {/* Options */}
           {(product.options ?? []).map((opt) => (
-            <View key={opt.label} className="mt-5">
-              <Text className="text-ask font-sans-bold text-ink mb-2.5">
+            <View key={opt.label} className="mt-6">
+              <Text className="text-ask font-sans-bold text-ink mb-2">
                 {opt.label}
               </Text>
               <View className="flex-row flex-wrap gap-2">
@@ -245,9 +245,9 @@ export default function ProductDetailScreen() {
           ))}
 
           {/* Quantity */}
-          <View className="mt-5 flex-row items-center justify-between">
+          <View className="mt-6 flex-row items-center justify-between">
             <Text className="text-ask font-sans-bold text-ink">Quantity</Text>
-            <View className="flex-row items-center gap-4 rounded-full bg-tile px-3 py-1.5">
+            <View className="flex-row items-center gap-4 rounded-full bg-tile px-4 py-2">
               <Pressable onPress={() => setQty((q) => Math.max(1, q - 1))} hitSlop={8}>
                 <Ionicons name="remove" size={18} color="#1a2120" />
               </Pressable>
@@ -262,7 +262,7 @@ export default function ProductDetailScreen() {
 
           {/* Description */}
           {product.description ? (
-            <View className="mt-9">
+            <View className="mt-8">
               <Text className="text-section font-serif text-ink mb-2">
                 Description
               </Text>
@@ -274,15 +274,15 @@ export default function ProductDetailScreen() {
 
           {/* Specs */}
           {product.specs && product.specs.length > 0 && (
-            <View className="mt-9">
-              <Text className="text-section font-serif text-ink mb-3">
+            <View className="mt-8">
+              <Text className="text-section font-serif text-ink mb-4">
                 Details
               </Text>
               <View className="rounded-2xl bg-tile overflow-hidden">
                 {product.specs.map((s, i) => (
                   <View
                     key={s.label}
-                    className={`flex-row justify-between px-4 py-3 ${
+                    className={`flex-row justify-between px-4 py-4 ${
                       i > 0 ? "border-t border-line" : ""
                     }`}
                   >
@@ -298,14 +298,14 @@ export default function ProductDetailScreen() {
 
           {/* Related */}
           {product.related.length > 0 && (
-            <View className="mt-7">
-              <Text className="text-section font-serif text-ink mb-3">
+            <View className="mt-8">
+              <Text className="text-section font-serif text-ink mb-4">
                 More from {product.storeName}
               </Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerClassName="gap-3 pr-5"
+                contentContainerClassName="gap-4 pr-4"
               >
                 {product.related.map((r, i) => (
                   <Appear key={r.id} delay={i * 50}>
@@ -320,7 +320,7 @@ export default function ProductDetailScreen() {
 
       {/* Sticky add-to-cart bar */}
       <SafeAreaView edges={["bottom"]} className="absolute bottom-0 left-0 right-0 bg-cream border-t border-line">
-        <View className="px-5 py-3">
+        <View className="px-4 py-4">
           {product.inStock ? (
             <PressableScale
               onPress={addToCart}

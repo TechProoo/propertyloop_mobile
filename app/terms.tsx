@@ -76,10 +76,10 @@ export default function TermsScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text className="text-[13px] text-ink-2 mt-3 leading-5">
+        <Text className="text-[13px] text-ink-2 mt-4 leading-5">
           Please read these Terms carefully, as they govern your use of the
           PropertyLoop platform. By signing up or continuing to use the app, you
           agree to be bound by them.

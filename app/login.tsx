@@ -108,9 +108,9 @@ export default function LoginScreen() {
       <StageScroll
         keyboardOffset={136}
         style={{ flex: 1 }}
-        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 26, paddingBottom: 20 }}
+        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingTop: 24, paddingBottom: 24 }}
       >
-        <View style={{ gap: 12 }}>
+        <View style={{ gap: 16 }}>
           <Appear delay={stagger(0, 140)}>
             <LiveField
               label="Email"
@@ -157,7 +157,7 @@ export default function LoginScreen() {
         </View>
 
         <Animated.View layout={LinearTransition.springify().damping(20).stiffness(180)} style={{ flexGrow: 1 }}>
-          <Appear delay={stagger(2, 140)} style={{ marginTop: 18 }}>
+          <Appear delay={stagger(2, 140)} style={{ marginTop: 16 }}>
             <SubmitButton
               label="Sign in"
               busyLabel="Signing you in"
@@ -173,8 +173,8 @@ export default function LoginScreen() {
                 router.push({ pathname: "/forgot-password", params: { email: email.trim() } });
               }}
               accessibilityRole="button"
-              className="items-center justify-center self-center px-5 active:opacity-60"
-              style={{ height: 52 }}
+              className="items-center justify-center self-center px-4 active:opacity-60"
+              style={{ height: 56 }}
             >
               <Text className="font-sans-bold text-[15px] text-primary">Forgot your password?</Text>
             </Pressable>
@@ -193,13 +193,13 @@ export default function LoginScreen() {
             >
               <View
                 className="flex-row items-center rounded-[26px] bg-tile"
-                style={{ paddingLeft: 20, paddingRight: 14, paddingVertical: 15 }}
+                style={{ paddingLeft: 16, paddingRight: 16, paddingVertical: 16 }}
               >
                 <View className="flex-1">
                   <Text className="font-serif text-section text-ink">New here?</Text>
-                  <Text className="mt-0.5 text-[14px] text-ink-2">Create an account in a minute.</Text>
+                  <Text className="mt-1 text-[14px] text-ink-2">Create an account in a minute.</Text>
                 </View>
-                <View className="h-11 w-11 items-center justify-center rounded-full bg-white">
+                <View className="h-12 w-12 items-center justify-center rounded-full bg-white">
                   <Ionicons name="arrow-forward" size={19} color="#1f6f43" />
                 </View>
               </View>

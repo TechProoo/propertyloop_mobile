@@ -113,14 +113,14 @@ export default function VendorEarningsScreen() {
           <Pressable
             onPress={onWithdraw}
             disabled={available <= 0 || withdrawing}
-            className="mt-3 rounded-full items-center justify-center flex-row gap-2"
+            className="mt-4 rounded-full items-center justify-center flex-row gap-2"
             style={{
               backgroundColor: available > 0
                 ? LIME
                 : isProcessing
                   ? "rgba(240,201,142,0.16)"
                   : "rgba(255,255,255,0.12)",
-              paddingVertical: 13,
+              paddingVertical: 16,
               opacity: withdrawing ? 0.7 : 1,
             }}
           >
@@ -158,25 +158,25 @@ export default function VendorEarningsScreen() {
               </>
             )}
           </Pressable>
-          <View className="flex-row gap-2.5 mt-3">
+          <View className="flex-row gap-2 mt-4">
             <DarkStat label="In escrow" value={naira(inEscrow)} />
             <DarkStat label="This month" value={naira(summary?.thisMonth ?? 0)} />
             <DarkStat label="Total" value={naira(summary?.total ?? 0)} />
           </View>
         </View>
       }>
-      <StageScroll contentContainerStyle={{ paddingBottom: 28 }}>
+      <StageScroll contentContainerStyle={{ paddingBottom: 32 }}>
         {/* Payout account */}
         <Pressable
           onPress={() => router.push("/payout-bank" as Href)}
-          className="mx-4 mt-3 bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
+          className="mx-4 mt-4 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
         >
-          <View className="w-9 h-9 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
+          <View className="w-10 h-10 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
             <Ionicons name="wallet-outline" size={16} color={PRIMARY} />
           </View>
           <View className="flex-1">
             <Text className="text-[14px] font-sans-semibold text-ink">Payout account</Text>
-            <Text className="text-[11px] text-ink-3 mt-0.5">Where your withdrawals are sent</Text>
+            <Text className="text-[11px] text-ink-3 mt-1">Where your withdrawals are sent</Text>
           </View>
           <Text className="text-[12px] font-sans-semibold text-primary">Manage</Text>
         </Pressable>
@@ -190,24 +190,24 @@ export default function VendorEarningsScreen() {
             {/* Available to withdraw */}
             {availableJobs.length > 0 && (
               <>
-                <Text className="text-[15px] font-sans-semibold text-ink px-5 pt-5">
+                <Text className="text-[15px] font-sans-semibold text-ink px-4 pt-6">
                   Available · {availableJobs.length}
                 </Text>
                 <View className="px-4 pt-2 gap-2">
                   {availableJobs.map((e) => (
                     <View
                       key={e.id}
-                      className="bg-white rounded-2xl px-3 py-3 flex-row items-center gap-3"
+                      className="bg-white rounded-2xl px-4 py-4 flex-row items-center gap-4"
                       style={{ borderWidth: 1, borderColor: "#cfe6d7" }}
                     >
-                      <View className="w-9 h-9 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
+                      <View className="w-10 h-10 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
                         <Ionicons name="cash-outline" size={16} color={PRIMARY} />
                       </View>
                       <View className="flex-1">
                         <Text className="text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
                           {e.job?.clientName ? `${e.job.clientName} · ` : ""}{e.job?.title ?? "Job"}
                         </Text>
-                        <Text className="text-[11px] font-sans-semibold mt-0.5" style={{ color: PRIMARY_INK }}>
+                        <Text className="text-[11px] font-sans-semibold mt-1" style={{ color: PRIMARY_INK }}>
                           Ready to withdraw
                         </Text>
                       </View>
@@ -219,18 +219,18 @@ export default function VendorEarningsScreen() {
             )}
 
             {/* In escrow / clearing */}
-            <Text className="text-[15px] font-sans-semibold text-ink px-5 pt-5">
+            <Text className="text-[15px] font-sans-semibold text-ink px-4 pt-6">
               In escrow · {clearing.length}
             </Text>
             {clearing.length === 0 ? (
-              <Text className="px-5 pt-2 text-[13px] text-ink-3">Nothing in escrow right now.</Text>
+              <Text className="px-4 pt-2 text-[13px] text-ink-3">Nothing in escrow right now.</Text>
             ) : (
               <View className="px-4 pt-2 gap-2">
                 {clearing.map((e) => {
                   const disputed = e.job?.escrowStatus === "DISPUTED";
                   const row = (
                     <View
-                      className="bg-white rounded-2xl px-3 py-3 flex-row items-center gap-3"
+                      className="bg-white rounded-2xl px-4 py-4 flex-row items-center gap-4"
                       style={{
                         borderWidth: disputed ? 1 : 0.5,
                         borderColor: disputed ? "#e4a87e" : "#e3e7df",
@@ -238,7 +238,7 @@ export default function VendorEarningsScreen() {
                       }}
                     >
                       <View
-                        className="w-9 h-9 rounded-xl items-center justify-center"
+                        className="w-10 h-10 rounded-xl items-center justify-center"
                         style={{ backgroundColor: disputed ? "#f6dcc6" : "#e3efe7" }}
                       >
                         <Ionicons
@@ -252,7 +252,7 @@ export default function VendorEarningsScreen() {
                           {e.job?.clientName ? `${e.job.clientName} · ` : ""}{e.job?.title ?? "Job"}
                         </Text>
                         <Text
-                          className="text-[11px] font-sans-semibold mt-0.5"
+                          className="text-[11px] font-sans-semibold mt-1"
                           style={{ color: disputed ? "#7a3a13" : INK_3 }}
                           numberOfLines={1}
                         >
@@ -285,17 +285,17 @@ export default function VendorEarningsScreen() {
             )}
 
             {/* Past payouts */}
-            <View className="px-5 pt-5">
+            <View className="px-4 pt-6">
               <Text className="text-[15px] font-sans-semibold text-ink">Past payouts · {paid.length}</Text>
             </View>
             {paid.length === 0 ? (
-              <Text className="px-5 pt-2 text-[13px] text-ink-3">No payouts yet.</Text>
+              <Text className="px-4 pt-2 text-[13px] text-ink-3">No payouts yet.</Text>
             ) : (
               <View className="mx-4 mt-2 bg-tile rounded-2xl overflow-hidden">
                 {paid.map((p, i, arr) => (
                   <View
                     key={p.id}
-                    className="flex-row items-center gap-3 px-3.5 py-3"
+                    className="flex-row items-center gap-4 px-4 py-4"
                     style={{ borderBottomWidth: i === arr.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
                   >
                     <View className="w-8 h-8 rounded-lg items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
@@ -321,11 +321,11 @@ export default function VendorEarningsScreen() {
 
 function DarkStat({ label, value }: { label: string; value: string }) {
   return (
-    <View className="flex-1 rounded-xl px-3 py-2.5" style={{ backgroundColor: "rgba(255,255,255,0.08)" }}>
+    <View className="flex-1 rounded-xl px-4 py-2" style={{ backgroundColor: "rgba(255,255,255,0.08)" }}>
       <Text className="text-[11px] font-sans-semibold" style={{ color: "rgba(255,255,255,0.55)" }}>
         {label}
       </Text>
-      <Text className="font-sans-bold text-white mt-0.5" style={{ fontSize: 17 }}>{value}</Text>
+      <Text className="font-sans-bold text-white mt-1" style={{ fontSize: 17 }}>{value}</Text>
     </View>
   );
 }

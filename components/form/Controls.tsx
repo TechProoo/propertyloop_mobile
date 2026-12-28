@@ -54,7 +54,7 @@ export function Note({ text, bad = false }: { text?: string | false; bad?: boole
       entering={FadeInDown.springify().damping(18).stiffness(200)}
       exiting={FadeOut.duration(120)}
       accessibilityLiveRegion="polite"
-      style={{ flexDirection: "row", alignItems: "center", gap: 6, paddingLeft: 14, paddingTop: 7 }}
+      style={{ flexDirection: "row", alignItems: "center", gap: 8, paddingLeft: 16, paddingTop: 8 }}
     >
       {bad && <Ionicons name="alert-circle" size={15} color="#c23b3b" />}
       <Text
@@ -82,13 +82,13 @@ export function Group({
   return (
     <Animated.View
       entering={FadeInDown.springify().damping(19).stiffness(150).delay(60 + at * 70)}
-      style={{ marginBottom: 28 }}
+      style={{ marginBottom: 32 }}
     >
       <Text accessibilityRole="header" className="font-serif text-section text-ink">
         {title}
       </Text>
       {hint ? <Text className="mt-1 text-[14px] leading-5 text-ink-2">{hint}</Text> : null}
-      <View style={{ marginTop: 14, gap: 12 }}>{children}</View>
+      <View style={{ marginTop: 16, gap: 16 }}>{children}</View>
     </Animated.View>
   );
 }
@@ -106,7 +106,7 @@ export function Segmented({
   onChange: (id: string) => void;
 }) {
   const [width, setWidth] = useState(0);
-  const slot = width ? (width - 12) / options.length : 0;
+  const slot = width ? (width - 16) / options.length : 0;
   const at = Math.max(0, options.findIndex((o) => o.id === value));
   const pill = useAnimatedStyle(
     () => ({ transform: [{ translateX: withSpring(at * slot, SPRING) }] }),
@@ -117,18 +117,18 @@ export function Segmented({
       accessibilityRole="radiogroup"
       accessibilityLabel={label}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-      style={{ flexDirection: "row", backgroundColor: TILE, borderRadius: 24, padding: 6 }}
+      style={{ flexDirection: "row", backgroundColor: TILE, borderRadius: 24, padding: 8 }}
     >
       {slot > 0 && (
         <Animated.View
           style={[
             {
               position: "absolute",
-              left: 6,
-              top: 6,
-              bottom: 6,
+              left: 8,
+              top: 8,
+              bottom: 8,
               width: slot,
-              borderRadius: 19,
+              borderRadius: 16,
               backgroundColor: STAGE,
             },
             pill,
@@ -149,11 +149,11 @@ export function Segmented({
             }}
             style={{
               flex: 1,
-              height: 52,
+              height: 56,
               flexDirection: "row",
               alignItems: "center",
               justifyContent: "center",
-              gap: 7,
+              gap: 8,
             }}
           >
             <Ionicons name={o.icon} size={17} color={on ? LIME : INK_2} />
@@ -206,12 +206,12 @@ export function Chip({
     >
       <Animated.View
         style={[
-          { height: 44, borderRadius: 22, paddingHorizontal: 16, flexDirection: "row", alignItems: "center" },
+          { height: 48, borderRadius: 24, paddingHorizontal: 16, flexDirection: "row", alignItems: "center" },
           face,
         ]}
       >
         {icon && (
-          <Ionicons name={icon} size={16} color={on ? "#ffffff" : INK_2} style={{ marginRight: 7 }} />
+          <Ionicons name={icon} size={16} color={on ? "#ffffff" : INK_2} style={{ marginRight: 8 }} />
         )}
         <Text className="font-sans-semibold text-[14px]" style={{ color: on ? "#ffffff" : INK_2 }}>
           {label}
@@ -246,13 +246,13 @@ export function Stepper({
   return (
     <View
       style={{
-        height: 66,
+        height: 72,
         borderRadius: 24,
         backgroundColor: TILE,
         flexDirection: "row",
         alignItems: "center",
-        paddingLeft: 13,
-        paddingRight: 11,
+        paddingLeft: 16,
+        paddingRight: 8,
       }}
     >
       <View
@@ -267,7 +267,7 @@ export function Stepper({
       >
         <Ionicons name={icon} size={18} color={value ? "#ffffff" : PRIMARY} />
       </View>
-      <Text className="ml-3 flex-1 font-sans-semibold text-[15px] text-ink-2">{label}</Text>
+      <Text className="ml-4 flex-1 font-sans-semibold text-[15px] text-ink-2">{label}</Text>
       <Round icon="remove" label={`Fewer ${label.toLowerCase()}`} dim={!value} onPress={() => go(-1)} />
       <View
         accessible
@@ -310,9 +310,9 @@ function Round({
     >
       <View
         style={{
-          width: 42,
-          height: 42,
-          borderRadius: 21,
+          width: 40,
+          height: 40,
+          borderRadius: 20,
           backgroundColor: "#ffffff",
           alignItems: "center",
           justifyContent: "center",
@@ -349,15 +349,15 @@ export function AddTile({
     >
       <View
         style={{
-          minHeight: 66,
+          minHeight: 72,
           borderRadius: 24,
           borderWidth: 1.5,
           borderStyle: "dashed",
           borderColor: "#c3cebf",
           flexDirection: "row",
           alignItems: "center",
-          gap: 12,
-          paddingHorizontal: 13,
+          gap: 16,
+          paddingHorizontal: 16,
         }}
       >
         <View
@@ -374,7 +374,7 @@ export function AddTile({
         </View>
         <View style={{ flex: 1 }}>
           <Text className="font-sans-semibold text-[15px] text-primary">{label}</Text>
-          {hint ? <Text className="mt-0.5 text-[13px] text-ink-2">{hint}</Text> : null}
+          {hint ? <Text className="mt-1 text-[13px] text-ink-2">{hint}</Text> : null}
         </View>
         <Ionicons name="add" size={22} color={PRIMARY} />
       </View>
@@ -399,15 +399,15 @@ export function FileRow({
       entering={FadeInUp.springify().damping(16).stiffness(190)}
       exiting={FadeOut.duration(140)}
       style={{
-        minHeight: 66,
+        minHeight: 72,
         borderRadius: 24,
         backgroundColor: TILE,
         flexDirection: "row",
         alignItems: "center",
-        paddingLeft: 13,
-        paddingRight: 14,
-        paddingVertical: 10,
-        gap: 12,
+        paddingLeft: 16,
+        paddingRight: 16,
+        paddingVertical: 8,
+        gap: 16,
       }}
     >
       <Animated.View
@@ -446,7 +446,7 @@ export function Tag({ text, dark = false }: { text: string; dark?: boolean }) {
       style={{
         height: 28,
         borderRadius: 14,
-        paddingHorizontal: 12,
+        paddingHorizontal: 16,
         justifyContent: "center",
         backgroundColor: dark ? "rgba(0,0,0,0.55)" : "#ffffff",
       }}
@@ -473,10 +473,10 @@ export function Problem({ text }: { text?: string | null }) {
       style={{
         borderRadius: 18,
         backgroundColor: "#fdecec",
-        paddingHorizontal: 14,
-        paddingVertical: 12,
+        paddingHorizontal: 16,
+        paddingVertical: 16,
         flexDirection: "row",
-        gap: 10,
+        gap: 8,
       }}
     >
       <Ionicons name="alert-circle" size={18} color="#c23b3b" />

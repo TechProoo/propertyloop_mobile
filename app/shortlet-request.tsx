@@ -116,16 +116,16 @@ export default function ShortletRequestScreen() {
         style={{ flex: 1 }}
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 150 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 152 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Listing */}
           <View
-            className="flex-row gap-3 p-3 bg-tile rounded-2xl"
+            className="flex-row gap-4 p-4 bg-tile rounded-2xl"
           >
             <Image
               source={listing?.coverImage}
-              style={{ width: 70, height: 70, borderRadius: 12 }}
+              style={{ width: 72, height: 72, borderRadius: 12 }}
               contentFit="cover"
             />
             <View className="flex-1">
@@ -135,7 +135,7 @@ export default function ShortletRequestScreen() {
               >
                 Shortlet
               </Text>
-              <Text className="text-[15px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
+              <Text className="text-[15px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
                 {listing?.title ?? (failed ? "Couldn’t load this home" : "Loading…")}
               </Text>
               <Text className="text-xs text-ink-3" numberOfLines={1}>
@@ -151,10 +151,10 @@ export default function ShortletRequestScreen() {
           {/* Price summary */}
           <SectionLabel className="mt-8">Price summary</SectionLabel>
           <View
-            className="mt-2 bg-tile rounded-2xl px-4 py-3.5"
+            className="mt-2 bg-tile rounded-2xl px-4 py-4"
           >
             <PriceLine label={`${naira(nightly)} × ${nightsLabel(stay.nights)}`} value={naira(total)} />
-            <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
+            <View className="my-2" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
             <View className="flex-row items-baseline justify-between">
               <Text className="text-[15px] font-sans-semibold text-ink">Total · NGN</Text>
               <Text className="font-sans-bold text-ink" style={{ fontSize: 21, letterSpacing: -0.4 }}>
@@ -172,12 +172,12 @@ export default function ShortletRequestScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-3.5 py-3.5 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
               />
             </>
           )}
 
-          <View className="mt-4 bg-primary-soft rounded-2xl px-3.5 py-3.5 flex-row gap-2.5">
+          <View className="mt-4 bg-primary-soft rounded-2xl px-4 py-4 flex-row gap-2">
             <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
             <Text
               className="flex-1 text-[12px] leading-4"
@@ -196,14 +196,14 @@ export default function ShortletRequestScreen() {
             backgroundColor: "rgba(255,255,255,0.97)",
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
-            paddingTop: 14,
-            paddingBottom: Math.max(insets.bottom, 20) + 10,
+            paddingTop: 16,
+            paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
           <Pressable
             disabled={submitting || !listing || !free}
             className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 17, opacity: submitting || !listing || !free ? 0.6 : 1 }}
+            style={{ paddingVertical: 16, opacity: submitting || !listing || !free ? 0.6 : 1 }}
             onPress={submit}
           >
             <Text className="text-white font-sans-bold text-[15px]">
@@ -218,7 +218,7 @@ export default function ShortletRequestScreen() {
                       : "Loading…"}
             </Text>
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-1.5">
+          <Text className="text-center text-[11px] text-ink-3 mt-2">
             You won&apos;t be charged here
           </Text>
         </View>

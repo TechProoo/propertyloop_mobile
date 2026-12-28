@@ -164,13 +164,13 @@ export default function AgentBillingScreen() {
         <StageButton icon="settings-outline" label="Account settings" onPress={() => (busy ? undefined : settings())} />
       }
     >
-      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 28 }}>
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}>
         <View className="mx-auto w-full max-w-[500px]">
           <LinearGradient
             colors={["#285941", "#143b2d"]}
             start={{ x: 1, y: 0 }}
             end={{ x: 0, y: 1 }}
-            style={{ borderRadius: 24, padding: 20 }}
+            style={{ borderRadius: 24, padding: 16 }}
           >
             <View className="flex-row flex-wrap items-center justify-between gap-2">
               <Text className="font-sans-semibold text-[15px] text-[#fffdf5]">
@@ -178,12 +178,12 @@ export default function AgentBillingScreen() {
               </Text>
               <Text
                 accessibilityLiveRegion="polite"
-                className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 font-sans-semibold text-[11px] text-[#e5f1df]"
+                className="rounded-full border border-white/20 bg-white/10 px-2 py-2 font-sans-semibold text-[11px] text-[#e5f1df]"
               >
                 {planStatus}
               </Text>
             </View>
-            <Text className="mt-3 font-sans-bold text-[44px] tracking-tight text-[#fffdf5]">
+            <Text className="mt-4 font-sans-bold text-[44px] tracking-tight text-[#fffdf5]">
               ₦{amount}
               <Text className="font-sans text-[15px] tracking-normal text-[#dceadd]">
                 {" "}
@@ -199,7 +199,7 @@ export default function AgentBillingScreen() {
               accessibilityRole="button"
               accessibilityState={{ disabled: busy || !subscription, busy }}
               disabled={busy || !subscription}
-              className="min-h-[50px] flex-row items-center justify-between gap-3 rounded-xl bg-[#a3e635] px-4 py-3 active:opacity-80 disabled:opacity-70"
+              className="min-h-12 flex-row items-center justify-between gap-4 rounded-xl bg-[#a3e635] px-4 py-4 active:opacity-80 disabled:opacity-70"
               onPress={
                 active
                   ? () => router.replace("/(agent-tabs)" as Href)
@@ -219,7 +219,7 @@ export default function AgentBillingScreen() {
                 <Ionicons name="arrow-forward" size={19} color={GREEN} />
               )}
             </Pressable>
-            <View className="mt-3 flex-row items-center justify-center gap-1.5">
+            <View className="mt-4 flex-row items-center justify-center gap-2">
               <Ionicons name="lock-closed-outline" size={13} color="#dceadd" />
               <Text className="font-sans text-[11px] text-[#dceadd]">
                 Payments are processed by Paystack
@@ -228,7 +228,7 @@ export default function AgentBillingScreen() {
           </LinearGradient>
 
           {error ? (
-            <View className="mt-3 flex-row items-start gap-2 rounded-xl bg-[#fff0e9] p-3">
+            <View className="mt-4 flex-row items-start gap-2 rounded-xl bg-[#fff0e9] p-4">
               <Ionicons name="alert-circle-outline" size={17} color="#922f20" />
               <Text
                 accessibilityRole="alert"
@@ -239,7 +239,7 @@ export default function AgentBillingScreen() {
             </View>
           ) : null}
 
-          <View className="mt-4 rounded-2xl bg-tile px-4 py-3.5">
+          <View className="mt-4 rounded-2xl bg-tile px-4 py-4">
             <Text
               accessibilityRole="header"
               className="mb-1 font-sans-bold text-[15px] text-[#172b22]"
@@ -247,7 +247,7 @@ export default function AgentBillingScreen() {
               What’s included
             </Text>
             {features.map(({ icon, label }) => (
-              <View key={icon} className="flex-row items-center gap-3 py-2">
+              <View key={icon} className="flex-row items-center gap-4 py-2">
                 <View className="h-8 w-8 items-center justify-center rounded-lg bg-[#e9f0e4]">
                   <Ionicons name={icon} size={17} color={GREEN} />
                 </View>
@@ -258,7 +258,7 @@ export default function AgentBillingScreen() {
             ))}
           </View>
 
-          <View className="mt-3">
+          <View className="mt-4">
             <BillingAction
               icon="refresh-outline"
               title="Refresh billing"
@@ -301,7 +301,7 @@ function BillingAction({
     <Pressable
       accessibilityRole="button"
       disabled={disabled}
-      className="min-h-[44px] flex-row items-center gap-3 rounded-lg px-2 active:bg-[#e6eee3] disabled:opacity-60"
+      className="min-h-12 flex-row items-center gap-4 rounded-lg px-2 active:bg-[#e6eee3] disabled:opacity-60"
       onPress={onPress}
     >
       <Ionicons name={icon} size={18} color={GREEN} />

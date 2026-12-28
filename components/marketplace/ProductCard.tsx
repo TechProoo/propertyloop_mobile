@@ -47,7 +47,7 @@ export function ProductCard({
         />
         {product.tag && (
           <View
-            className="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1"
+            className="absolute left-2 top-2 rounded-full px-2 py-1"
             style={{ backgroundColor: product.tag === "sale" ? "#c2410c" : "#1f6f43" }}
           >
             <Text className="text-white text-[11px] font-sans-semibold">
@@ -64,14 +64,14 @@ export function ProductCard({
         )}
       </View>
 
-      <View className="p-3">
+      <View className="p-4">
         <Text
           numberOfLines={2}
           className="text-ink text-[14px] font-sans-semibold leading-[18px]"
         >
           {product.name}
         </Text>
-        <Text numberOfLines={1} className="text-ink-3 text-[11px] mt-0.5">
+        <Text numberOfLines={1} className="text-ink-3 text-[11px] mt-1">
           {product.storeName}
         </Text>
 
@@ -87,7 +87,7 @@ export function ProductCard({
             )}
           </View>
           {product.rating > 0 && (
-            <View className="flex-row items-center gap-0.5 shrink-0">
+            <View className="flex-row items-center gap-1 shrink-0">
               <Ionicons name="star" size={11} color={ACCENT} />
               <Text className="text-ink-2 text-[11px] font-sans-medium">
                 {product.rating.toFixed(1)}

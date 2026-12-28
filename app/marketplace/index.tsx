@@ -87,7 +87,7 @@ export default function MarketplaceHubScreen() {
       body="Furniture, materials and décor from trusted stores."
       right={<CartButton count={cartCount} />}
       extra={
-        <View className="flex-row items-center gap-2.5 rounded-full bg-white px-4" style={{ height: 50 }}>
+        <View className="flex-row items-center gap-2 rounded-full bg-white px-4" style={{ height: 48 }}>
           <Ionicons name="search" size={18} color="#4d524f" />
           <TextInput
             value={query}
@@ -135,7 +135,7 @@ export default function MarketplaceHubScreen() {
           <SideScrollView
             at={CATEGORIES.findIndex((c) => c.label === category) / (CATEGORIES.length - 1)}
             showsHorizontalScrollIndicator={false}
-            contentContainerClassName="gap-2 px-5 py-4"
+            contentContainerClassName="gap-2 px-4 py-4"
           >
             {CATEGORIES.map((c) => {
               const active = category === c.label;
@@ -147,7 +147,7 @@ export default function MarketplaceHubScreen() {
                     setCategory(c.label);
                     setLoading(true);
                   }}
-                  className={`flex-row items-center gap-1.5 rounded-full border px-3.5 py-2 ${
+                  className={`flex-row items-center gap-2 rounded-full border px-4 py-2 ${
                     active
                       ? "bg-primary border-primary"
                       : "bg-tile border-transparent"
@@ -173,12 +173,12 @@ export default function MarketplaceHubScreen() {
           {/* Featured stores */}
           {stores.length > 0 && (
             <View className="mb-2">
-              <Text className="px-5 text-section font-serif text-ink">
+              <Text className="px-4 text-section font-serif text-ink">
                 Featured stores
               </Text>
               <SideScrollView
                 showsHorizontalScrollIndicator={false}
-                contentContainerClassName="gap-3 px-5 py-3"
+                contentContainerClassName="gap-4 px-4 py-4"
               >
                 {stores.map((s, i) => (
                   <Appear key={s.slug} delay={stagger(i, 60)}>
@@ -196,11 +196,11 @@ export default function MarketplaceHubScreen() {
               setCategory(CATEGORIES[i].label);
               setLoading(true);
             }}
-            style={{ minHeight: 420 }}
+            style={{ minHeight: 424 }}
           >
           {/* Products */}
-          <View className="px-5 pt-2">
-            <Text className="text-section font-serif text-ink mb-3">
+          <View className="px-4 pt-2">
+            <Text className="text-section font-serif text-ink mb-4">
               {category === "All" ? "All products" : category}
             </Text>
 
@@ -211,7 +211,7 @@ export default function MarketplaceHubScreen() {
             ) : products.length === 0 ? (
               <View className="py-16 items-center">
                 <Ionicons name="bag-outline" size={30} color="#c7ccc8" />
-                <Text className="text-ink-3 text-sm mt-3">
+                <Text className="text-ink-3 text-sm mt-4">
                   Nothing here yet. Check back soon.
                 </Text>
               </View>
@@ -220,7 +220,7 @@ export default function MarketplaceHubScreen() {
                 {products.map((p) => (
                   <Reveal
                     key={p.id}
-                    style={{ width: "48.5%", marginBottom: 14 }}
+                    style={{ width: "48.5%", marginBottom: 16 }}
                   >
                     <ProductCard product={p} />
                   </Reveal>
@@ -243,7 +243,7 @@ function StoreChip({ store }: { store: StoreTeaser }) {
       }}
       className="w-44 rounded-3xl overflow-hidden bg-tile"
     >
-      <View style={{ height: 84, backgroundColor: store.accent }}>
+      <View style={{ height: 88, backgroundColor: store.accent }}>
         {store.banner ? (
           <Image
             source={{ uri: store.banner }}
@@ -252,7 +252,7 @@ function StoreChip({ store }: { store: StoreTeaser }) {
           />
         ) : null}
       </View>
-      <View className="p-3 -mt-6">
+      <View className="p-4 -mt-6">
         <View className="h-10 w-10 rounded-xl overflow-hidden border-2 border-white bg-white">
           <StoreLogo logo={store.logo} name={store.name} size={13} />
         </View>
@@ -264,7 +264,7 @@ function StoreChip({ store }: { store: StoreTeaser }) {
             <Ionicons name="checkmark-circle" size={13} color={PRIMARY} />
           )}
         </View>
-        <Text numberOfLines={1} className="text-ink-3 text-[11px] mt-0.5">
+        <Text numberOfLines={1} className="text-ink-3 text-[11px] mt-1">
           {store.productsCount} products · {store.category}
         </Text>
       </View>

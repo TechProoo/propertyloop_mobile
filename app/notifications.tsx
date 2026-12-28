@@ -202,7 +202,7 @@ export default function NotificationsScreen() {
         </View>
       ) : (
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 14, gap: 8 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingVertical: 16, gap: 8 }}
           showsVerticalScrollIndicator={false}
         >
           {error ? (
@@ -218,7 +218,7 @@ export default function NotificationsScreen() {
                   setLoading(true);
                   load();
                 }}
-                className="mt-3 px-4 py-2 rounded-full bg-stage active:opacity-80"
+                className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
               >
                 <Text className="text-white text-[12px] font-sans-semibold">
                   Try again
@@ -245,7 +245,7 @@ export default function NotificationsScreen() {
                 <Pressable
                   key={n.id}
                   onPress={() => onTap(n)}
-                  className="bg-tile rounded-2xl px-3.5 py-3 flex-row gap-3 active:opacity-90"
+                  className="bg-tile rounded-2xl px-4 py-4 flex-row gap-4 active:opacity-90"
                   style={{
                     borderLeftWidth: unread ? 3 : 0.5,
                     borderLeftColor: unread ? PRIMARY : "#e3e7df",
@@ -269,7 +269,7 @@ export default function NotificationsScreen() {
                         {timeAgo(n.createdAt)}
                       </Text>
                     </View>
-                    <Text className="text-[12px] text-ink-3 mt-0.5 leading-4" numberOfLines={3}>
+                    <Text className="text-[12px] text-ink-3 mt-1 leading-4" numberOfLines={3}>
                       {n.body}
                     </Text>
                   </View>

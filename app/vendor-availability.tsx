@@ -86,12 +86,12 @@ export default function VendorAvailabilityScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Status */}
         <View
-          className="rounded-2xl px-4 py-3.5 flex-row items-center gap-3"
+          className="rounded-2xl px-4 py-4 flex-row items-center gap-4"
           style={{ backgroundColor: "#e3efe7" }}
         >
           <View
@@ -132,7 +132,7 @@ export default function VendorAvailabilityScreen() {
           {schedule.map((row, i, arr) => (
             <View
               key={row.day}
-              className="flex-row items-center gap-3 px-3.5 py-3"
+              className="flex-row items-center gap-4 px-4 py-4"
               style={{
                 borderBottomWidth: i === arr.length - 1 ? 0 : 0.5,
                 borderBottomColor: "#e3e7df",
@@ -165,12 +165,12 @@ export default function VendorAvailabilityScreen() {
         <View
           className="bg-tile rounded-2xl overflow-hidden mt-2"
         >
-          <View className="flex-row items-center justify-between px-3.5 py-3">
+          <View className="flex-row items-center justify-between px-4 py-4">
             <Text className="text-[14px] font-sans-semibold text-ink">Max jobs per day</Text>
-            <View className="flex-row items-center gap-3">
+            <View className="flex-row items-center gap-4">
               <Pressable
                 onPress={() => setMaxJobs((n) => Math.max(1, n - 1))}
-                className="w-7 h-7 rounded-full items-center justify-center"
+                className="w-8 h-8 rounded-full items-center justify-center"
                 style={{ borderWidth: 1, borderColor: "#e3e7df", backgroundColor: "#ffffff" }}
               >
                 <Ionicons name="remove" size={14} color={INK_2} />
@@ -180,7 +180,7 @@ export default function VendorAvailabilityScreen() {
               </Text>
               <Pressable
                 onPress={() => setMaxJobs((n) => n + 1)}
-                className="w-7 h-7 rounded-full items-center justify-center"
+                className="w-8 h-8 rounded-full items-center justify-center"
                 style={{ borderWidth: 1, borderColor: "#e3e7df", backgroundColor: "#ffffff" }}
               >
                 <Ionicons name="add" size={14} color={INK_2} />
@@ -195,7 +195,7 @@ export default function VendorAvailabilityScreen() {
           {blackouts.map((b) => (
             <View
               key={b.id}
-              className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5"
+              className="flex-row items-center gap-2 rounded-full px-4 py-2"
               style={{ backgroundColor: "#0b1d13" }}
             >
               <Text className="text-[12px] font-sans-semibold text-white">{b.date}</Text>
@@ -203,7 +203,7 @@ export default function VendorAvailabilityScreen() {
           ))}
           <Pressable
             onPress={() => router.push("/vendor-blackout" as Href)}
-            className="flex-row items-center gap-1.5 rounded-full px-3.5 py-1.5"
+            className="flex-row items-center gap-2 rounded-full px-4 py-2"
             style={{
               borderWidth: 1, borderStyle: "dashed", borderColor: "#cfd5ca",
               backgroundColor: "transparent",

@@ -97,7 +97,7 @@ export default function VendorRequestScreen() {
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-section font-serif text-ink">Request not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
       </View>
@@ -112,23 +112,23 @@ export default function VendorRequestScreen() {
       title="Booking request"
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }} showsVerticalScrollIndicator={false}>
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 176 }} showsVerticalScrollIndicator={false}>
         {/* Customer */}
-        <View className="bg-tile rounded-2xl p-3 flex-row items-center gap-3">
+        <View className="bg-tile rounded-2xl p-4 flex-row items-center gap-4">
           <PLAvatar initials={initialsOf(job.clientName)} size={48} tone="primary" />
           <View className="flex-1">
             <Text className="text-[15px] font-sans-semibold text-ink">{job.clientName ?? "Client"}</Text>
-            {!!job.category && <Text className="text-[12px] text-ink-3 mt-0.5">{job.category}</Text>}
+            {!!job.category && <Text className="text-[12px] text-ink-3 mt-1">{job.category}</Text>}
           </View>
           {!!job.clientPhone && (
-            <Pressable onPress={() => Linking.openURL(`tel:${job.clientPhone}`)} className="w-9 h-9 rounded-full bg-cream-2 items-center justify-center">
+            <Pressable onPress={() => Linking.openURL(`tel:${job.clientPhone}`)} className="w-10 h-10 rounded-full bg-cream-2 items-center justify-center">
               <Ionicons name="call-outline" size={16} color={INK_2} />
             </Pressable>
           )}
         </View>
 
         {/* Amount hero */}
-        <View className="mt-3 rounded-2xl px-4 py-4" style={{ backgroundColor: "#e3efe7" }}>
+        <View className="mt-4 rounded-2xl px-4 py-4" style={{ backgroundColor: "#e3efe7" }}>
           <Text className="text-[11px] font-sans-semibold" style={{ color: PRIMARY_INK }}>You'll earn</Text>
           <View className="flex-row items-baseline gap-2 mt-1">
             <Text className="font-sans-bold" style={{ fontSize: 34, letterSpacing: -0.6, color: PRIMARY_INK }}>{naira(job.vendorFee)}</Text>
@@ -140,7 +140,7 @@ export default function VendorRequestScreen() {
         </View>
 
         {/* Details */}
-        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">Job details</Text>
+        <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">Job details</Text>
         <View className="bg-tile rounded-2xl overflow-hidden">
           <DetailRow label="Service" value={job.title} />
           <DetailRow label="When" value={whenOf(job.scheduledFor)} />
@@ -150,8 +150,8 @@ export default function VendorRequestScreen() {
         {/* Note */}
         {!!job.description && (
           <>
-            <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">Customer's note</Text>
-            <View className="bg-tile rounded-2xl px-3.5 py-3">
+            <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">Customer's note</Text>
+            <View className="bg-tile rounded-2xl px-4 py-4">
               <Text className="font-serif-italic text-ink-2" style={{ fontSize: 14, lineHeight: 21 }}>&quot;{job.description}&quot;</Text>
             </View>
           </>
@@ -160,7 +160,7 @@ export default function VendorRequestScreen() {
         {/* Photos the customer attached — what needs fixing */}
         {!!job.attachments?.length && (
           <>
-            <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+            <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
               Photos · {job.attachments.length}
             </Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
@@ -191,7 +191,7 @@ export default function VendorRequestScreen() {
       />
 
       {/* Sticky actions */}
-      <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}>
+      <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
         {busy ? (
           <View className="items-center" style={{ paddingVertical: 16 }}>
             <BouncyLoader color={PRIMARY} />
@@ -208,7 +208,7 @@ export default function VendorRequestScreen() {
             <Pressable
               onPress={() => act(() => vendorJobsService.decline(job.id), { title: "Decline?", message: "The customer will be notified and can book another vendor.", action: "Decline", destructive: true })}
               className="mt-2 rounded-full items-center active:opacity-80"
-              style={{ paddingVertical: 13, borderWidth: 1, borderColor: "#e3e7df" }}
+              style={{ paddingVertical: 16, borderWidth: 1, borderColor: "#e3e7df" }}
             >
               <Text className="text-[13px] font-sans-medium text-ink-3">Decline</Text>
             </Pressable>
@@ -229,10 +229,10 @@ export default function VendorRequestScreen() {
 
 function DetailRow({ label, value, sub, last }: { label: string; value: string; sub?: string; last?: boolean }) {
   return (
-    <View className="px-3.5 py-3" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
+    <View className="px-4 py-4" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
       <View className="flex-row items-baseline justify-between">
         <Text className="text-[12px] font-sans-medium text-ink-3">{label}</Text>
-        <Text className="text-[14px] font-sans-semibold text-ink text-right flex-1 ml-3" numberOfLines={2}>{value}</Text>
+        <Text className="text-[14px] font-sans-semibold text-ink text-right flex-1 ml-4" numberOfLines={2}>{value}</Text>
       </View>
       {sub && <Text className="text-[12px] text-ink-3 text-right mt-1">{sub}</Text>}
     </View>

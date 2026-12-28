@@ -40,7 +40,7 @@ export default function AddCardScreen() {
         </View>
         {showWebsite ? (
           <>
-            <Text className="font-serif text-ink text-center mt-5" style={{ fontSize: 22 }}>
+            <Text className="font-serif text-ink text-center mt-6" style={{ fontSize: 22 }}>
               Manage this on the <Text className="font-serif-italic">website</Text>
             </Text>
             <Text className="text-[14px] text-ink-3 text-center mt-2 leading-5">
@@ -51,7 +51,7 @@ export default function AddCardScreen() {
           </>
         ) : (
           <>
-            <Text className="font-serif text-ink text-center mt-5" style={{ fontSize: 22 }}>
+            <Text className="font-serif text-ink text-center mt-6" style={{ fontSize: 22 }}>
               No saved cards <Text className="font-serif-italic">needed</Text>
             </Text>
             <Text className="text-[14px] text-ink-3 text-center mt-2 leading-5">
@@ -69,8 +69,8 @@ export default function AddCardScreen() {
           style={{
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
-            paddingTop: 14,
-            paddingBottom: Math.max(insets.bottom, 20) + 10,
+            paddingTop: 16,
+            paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
           <Pressable

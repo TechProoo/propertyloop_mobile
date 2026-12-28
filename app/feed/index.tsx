@@ -230,7 +230,7 @@ export default function FeedScreen() {
         <RevealFlatList
           data={posts}
           keyExtractor={(p) => p.id}
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -242,9 +242,9 @@ export default function FeedScreen() {
               {/* Composer prompt */}
               <Pressable
                 onPress={() => openComposer()}
-                className="bg-white rounded-[20px] p-4 mt-3 mb-4 active:opacity-90"
+                className="bg-white rounded-[20px] p-4 mt-4 mb-4 active:opacity-90"
               >
-                <View className="flex-row items-center gap-3">
+                <View className="flex-row items-center gap-4">
                   <Avatar
                     author={{
                       name: user?.name ?? "You",
@@ -257,14 +257,14 @@ export default function FeedScreen() {
                   </Text>
                 </View>
                 <View
-                  className="flex-row gap-1.5 mt-3.5 pt-3.5"
+                  className="flex-row gap-2 mt-4 pt-4"
                   style={{ borderTopWidth: 1, borderTopColor: "#e3e7df" }}
                 >
                   {COMPOSER_SHORTCUTS.map((b) => (
                     <Pressable
                       key={b.label}
                       onPress={() => openComposer(b.type)}
-                      className="flex-1 flex-row items-center justify-center gap-1.5 py-2.5 rounded-xl active:opacity-70"
+                      className="flex-1 flex-row items-center justify-center gap-2 py-2 rounded-xl active:opacity-70"
                     >
                       <Ionicons name={b.icon} size={17} color={b.color} />
                       <Text className="text-ink-2 text-[13px] font-sans-semibold">
@@ -277,7 +277,7 @@ export default function FeedScreen() {
 
               {hashtag ? (
                 <View
-                  className="flex-row items-center gap-3 bg-tile rounded-full pl-5 pr-2 py-2 mb-4"
+                  className="flex-row items-center gap-4 bg-tile rounded-full pl-4 pr-2 py-2 mb-4"
                 >
                   <Text
                     className="text-[15px] font-sans-bold"
@@ -288,7 +288,7 @@ export default function FeedScreen() {
                   <Text className="text-ink-3 text-[13px]">Tagged posts</Text>
                   <Pressable
                     onPress={() => selectFilter("for-you")}
-                    className="ml-auto flex-row items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cream-2 active:opacity-70"
+                    className="ml-auto flex-row items-center gap-2 px-4 py-2 rounded-full bg-cream-2 active:opacity-70"
                   >
                     <Ionicons name="close" size={13} color="#4d524f" />
                     <Text className="text-ink-2 text-[13px] font-sans-semibold">
@@ -301,7 +301,7 @@ export default function FeedScreen() {
               {/* Trending now */}
               {!hashtag && !!meta?.trending.length && (
                 <View className="mb-4">
-                  <View className="flex-row items-center gap-1.5 mb-2">
+                  <View className="flex-row items-center gap-2 mb-2">
                     <Ionicons name="trending-up" size={14} color={INK_3} />
                     <Text className="text-ink text-section font-serif">
                       Trending now
@@ -318,7 +318,7 @@ export default function FeedScreen() {
                           tapLight();
                           setHashtag(t.tag.replace(/^#/, ""));
                         }}
-                        className="bg-tile px-3.5 py-2 rounded-full active:opacity-80"
+                        className="bg-tile px-4 py-2 rounded-full active:opacity-80"
                       >
                         <Text
                           className="text-[13px] font-sans-bold"
@@ -371,7 +371,7 @@ export default function FeedScreen() {
             ) : (
               <View className="py-16 items-center px-8">
                 <Ionicons name="chatbubbles-outline" size={40} color={INK_3} />
-                <Text className="text-ink font-serif text-base mt-3 text-center">
+                <Text className="text-ink font-serif text-base mt-4 text-center">
                   {filter === "saved"
                     ? "Nothing saved yet"
                     : filter === "following"
@@ -419,15 +419,15 @@ function Suggestions({
 }) {
   return (
     <View className="bg-white rounded-[20px] p-4 mb-4">
-      <View className="flex-row items-center gap-1.5 mb-3">
+      <View className="flex-row items-center gap-2 mb-4">
         <Ionicons name="person-add-outline" size={14} color={INK_3} />
         <Text className="text-ink text-section font-serif">
           People to follow
         </Text>
       </View>
-      <View className="gap-3">
+      <View className="gap-4">
         {meta.suggestions.slice(0, 4).map((s) => (
-          <View key={s.id} className="flex-row items-center gap-3">
+          <View key={s.id} className="flex-row items-center gap-4">
             <Avatar author={s} size={40} onPress={() => onProfile(s.id)} />
             <Pressable
               onPress={() => onProfile(s.id)}
@@ -447,7 +447,7 @@ function Suggestions({
             </Pressable>
             <Pressable
               onPress={() => onFollow(s.id)}
-              className="px-3.5 py-1.5 rounded-full active:opacity-80"
+              className="px-4 py-2 rounded-full active:opacity-80"
               style={{ backgroundColor: PRIMARY }}
             >
               <Text className="text-white text-[13px] font-sans-semibold">

@@ -167,7 +167,7 @@ export default function NewMessageScreen() {
       <Appear delay={50} from="down">
       <View className="px-4 pt-4">
         <View
-          className="bg-tile rounded-full px-3.5 py-2.5 flex-row items-center gap-2.5"
+          className="bg-tile rounded-full px-4 py-2 flex-row items-center gap-2"
         >
           <Ionicons name="search" size={16} color={INK_2} />
           <TextInput
@@ -207,7 +207,7 @@ export default function NewMessageScreen() {
           <Text className="text-section font-serif text-ink mt-4 text-center">
             No one to message yet
           </Text>
-          <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+          <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
             Message an agent straight from a property, viewing, or offer and they’ll appear here.
           </Text>
         </View>
@@ -243,7 +243,7 @@ export default function NewMessageScreen() {
           </SectionLabel>
           <View className="px-2 pt-1">
             {filtered.length === 0 ? (
-              <Text className="text-[13px] text-ink-3 px-3 py-6 text-center">
+              <Text className="text-[13px] text-ink-3 px-4 py-6 text-center">
                 No matches for “{query}”.
               </Text>
             ) : (
@@ -269,7 +269,7 @@ export default function NewMessageScreen() {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Text className="text-[13px] font-sans-semibold text-ink-2 mt-5 mb-1.5 px-5">
+    <Text className="text-[13px] font-sans-semibold text-ink-2 mt-6 mb-2 px-4">
       {children}
     </Text>
   );
@@ -295,9 +295,9 @@ function ContactRow({
         style={{
           flexDirection: "row",
           alignItems: "center",
-          gap: 12,
-          paddingHorizontal: 10,
-          paddingVertical: 10,
+          gap: 16,
+          paddingHorizontal: 8,
+          paddingVertical: 8,
           borderRadius: 18,
           opacity: busy ? 0.6 : 1,
         }}
@@ -309,7 +309,7 @@ function ContactRow({
           tone={recipient.tone}
         />
         <View className="flex-1">
-          <View className="flex-row items-center gap-1.5">
+          <View className="flex-row items-center gap-2">
             <Text className="text-[15px] font-sans-semibold text-ink">
               {recipient.name}
             </Text>
@@ -317,7 +317,7 @@ function ContactRow({
               <Ionicons name="shield-checkmark" size={12} color={PRIMARY} />
             )}
           </View>
-          <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+          <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
             {recipient.subtitle}
           </Text>
         </View>
@@ -326,9 +326,9 @@ function ContactRow({
         ) : (
           <View
             style={{
-              width: 28,
-              height: 28,
-              borderRadius: 14,
+              width: 32,
+              height: 32,
+              borderRadius: 16,
               backgroundColor: "#eceee9",
               alignItems: "center",
               justifyContent: "center",

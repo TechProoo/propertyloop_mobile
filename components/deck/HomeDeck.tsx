@@ -140,10 +140,10 @@ export function HomeDeck() {
   // Everything but the card has a fixed height; the card takes the rest. Small
   // phones drop the saved row rather than squeeze the photo.
   const total = height - tabSpace + 2;
-  const fixed = insets.top + 8 + 48 + 14 + 44 + 22 + 20 + 64 + 14;
-  const showSaved = total - fixed - 86 >= 330;
-  const cardH = Math.max(total - fixed - (showSaved ? 86 : 0), 250);
-  const cardW = Math.min(width - 52, 440);
+  const fixed = insets.top + 8 + 48 + 16 + 48 + 24 + 24 + 64 + 16;
+  const showSaved = total - fixed - 88 >= 330;
+  const cardH = Math.max(total - fixed - (showSaved ? 88 : 0), 250);
+  const cardW = Math.min(width - 48, 440);
 
   const cards = deck.slice(0, 3);
   const top = cards[0];
@@ -167,8 +167,8 @@ export function HomeDeck() {
       {/* What to look at. The cards use the swipe, so slide on the strip itself. */}
       <SwipeArea still index={kind} count={KINDS.length} onChange={showKind}>
       <View
-        className="mx-5 mt-3.5 flex-row rounded-full"
-        style={{ height: 44, padding: 4, backgroundColor: STAGE_SOFT }}
+        className="mx-4 mt-4 flex-row rounded-full"
+        style={{ height: 48, padding: 4, backgroundColor: STAGE_SOFT }}
         accessibilityRole="tablist"
       >
         {KINDS.map((k, i) => {
@@ -200,7 +200,7 @@ export function HomeDeck() {
       </SwipeArea>
 
       {/* The stack */}
-      <View style={{ height: cardH, marginTop: 22, alignItems: "center" }}>
+      <View style={{ height: cardH, marginTop: 24, alignItems: "center" }}>
         <View style={{ width: cardW, height: cardH }}>
           {top || exits.length ? (
             [...exits.map((e) => e.listing), ...cards].map((listing) => {
@@ -263,7 +263,7 @@ export function HomeDeck() {
       </View>
 
       {/* Buttons do everything a swipe does */}
-      <View className="flex-row items-center justify-center gap-5" style={{ marginTop: 20, height: 64, marginBottom: 14 }}>
+      <View className="flex-row items-center justify-center gap-6" style={{ marginTop: 24, height: 64, marginBottom: 16 }}>
         <RoundButton
           icon="close"
           label="Pass on this home"
@@ -366,13 +366,13 @@ function DeckMessage({
       style={{ borderWidth: 1, borderColor: STAGE_LINE, backgroundColor: "rgba(255,255,255,0.04)" }}
     >
       <Ionicons name={icon} size={34} color={LIME} />
-      <Text className="mt-3 text-center text-[18px] font-sans-bold text-white">{title}</Text>
-      <Text className="mt-1.5 text-center text-[13px] leading-5" style={{ color: STAGE_TEXT_2 }}>
+      <Text className="mt-4 text-center text-[18px] font-sans-bold text-white">{title}</Text>
+      <Text className="mt-2 text-center text-[13px] leading-5" style={{ color: STAGE_TEXT_2 }}>
         {body}
       </Text>
       <Pressable
         onPress={onAction}
-        className="mt-5 rounded-full px-5 py-3 active:opacity-80"
+        className="mt-6 rounded-full px-4 py-4 active:opacity-80"
         style={{ backgroundColor: LIME }}
         accessibilityRole="button"
       >
@@ -412,7 +412,7 @@ function DeckHeader({
   );
 
   return (
-    <View className="flex-row items-center gap-3 px-5" style={{ height: 48 }}>
+    <View className="flex-row items-center gap-4 px-4" style={{ height: 48 }}>
       <Pressable
         onPress={() => {
           tapLight();
@@ -456,7 +456,7 @@ function DeckHeader({
         <Text className="text-[16px] font-sans-bold text-white" numberOfLines={1}>
           Hello, {firstName(user?.name)}
         </Text>
-        <View className="mt-0.5 flex-row items-center gap-1">
+        <View className="mt-1 flex-row items-center gap-1">
           <Ionicons name="location-outline" size={13} color={LIME} />
           <Text className="text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
             {location}
@@ -469,7 +469,7 @@ function DeckHeader({
           tapLight();
           router.push("/search-results?focus=1" as Href);
         }}
-        className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
+        className="h-12 w-12 items-center justify-center rounded-full active:opacity-70"
         style={{ backgroundColor: STAGE_SOFT }}
         accessibilityRole="search"
         accessibilityLabel="Search properties by city or area"
@@ -497,8 +497,8 @@ function SavedRow() {
   return (
     <SideScrollView
       showsHorizontalScrollIndicator={false}
-      style={{ height: 72, marginTop: 14, flexGrow: 0 }}
-      contentContainerStyle={{ paddingHorizontal: 20, gap: 12, alignItems: "center" }}
+      style={{ height: 72, marginTop: 16, flexGrow: 0 }}
+      contentContainerStyle={{ paddingHorizontal: 16, gap: 16, alignItems: "center" }}
     >
       <Pressable
         onPress={() => {
@@ -506,7 +506,7 @@ function SavedRow() {
           router.push("/(tabs)/saved" as Href);
         }}
         className="items-center justify-center rounded-full active:opacity-70"
-        style={{ width: 60, height: 60, backgroundColor: STAGE_SOFT }}
+        style={{ width: 56, height: 56, backgroundColor: STAGE_SOFT }}
         accessibilityRole="button"
         accessibilityLabel={`Your saved homes, ${homes.length}`}
       >
@@ -522,13 +522,13 @@ function SavedRow() {
               router.push(`/property/${h.id}` as Href);
             }}
             className="active:opacity-80"
-            style={{ borderRadius: 30, borderWidth: 2, borderColor: LIME, padding: 3 }}
+            style={{ borderRadius: 30, borderWidth: 2, borderColor: LIME, padding: 4 }}
             accessibilityRole="button"
             accessibilityLabel={`Saved: ${h.title}`}
           >
             <Image
               source={h.coverImage}
-              style={{ width: 50, height: 50, borderRadius: 25, backgroundColor: "#16321f" }}
+              style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: "#16321f" }}
               contentFit="cover"
               transition={160}
             />

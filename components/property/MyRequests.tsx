@@ -71,7 +71,7 @@ export function MyRequests<T extends { id: string }>({
   return (
     <Stage title={title} big={big}>
       <Stack.Screen options={{ headerShown: false }} />
-      <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40, gap: 12 }}>
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40, gap: 16 }}>
         {items?.length ? (
           items.map((item) => (
             <View key={item.id}>
@@ -113,8 +113,8 @@ function Empty({
       <View className="h-14 w-14 items-center justify-center rounded-full bg-tile">
         <Ionicons name={icon} size={24} color="#1f6f43" />
       </View>
-      <Text className="mt-3 text-center text-[14px] leading-5 text-ink-2">{text}</Text>
-      <Pressable onPress={onPress} className="mt-5 rounded-full bg-stage px-5 py-3 active:opacity-80">
+      <Text className="mt-4 text-center text-[14px] leading-5 text-ink-2">{text}</Text>
+      <Pressable onPress={onPress} className="mt-6 rounded-full bg-stage px-4 py-4 active:opacity-80">
         <Text className="text-[13px] font-sans-bold text-white">{action}</Text>
       </Pressable>
     </View>

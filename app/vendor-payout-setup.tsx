@@ -78,9 +78,9 @@ export default function VendorPayoutSetupScreen() {
         body="Escrow releases land here, usually within 24 hours of a confirmed job."
       >
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-          <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+          <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 136 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             <Label className="mt-8">Bank</Label>
-            <View className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5 mt-1.5">
+            <View className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-2 mt-2">
               <Ionicons name="search" size={16} color={INK_3} />
               <TextInput value={query} onChangeText={setQuery} placeholder="Search banks" placeholderTextColor={INK_3} className="flex-1 text-[14px] text-ink" style={{ paddingVertical: 0 }} />
             </View>
@@ -92,7 +92,7 @@ export default function VendorPayoutSetupScreen() {
                     key={b.code}
                     onPress={() => { setBankName(b.name); setBankCode(b.code); }}
                     className="rounded-full"
-                    style={{ paddingHorizontal: 14, paddingVertical: 10, backgroundColor: on ? "#0b1d13" : "#f1f4ee" }}
+                    style={{ paddingHorizontal: 16, paddingVertical: 8, backgroundColor: on ? "#0b1d13" : "#f1f4ee" }}
                   >
                     <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
                   </Pressable>
@@ -107,7 +107,7 @@ export default function VendorPayoutSetupScreen() {
               keyboardType="number-pad"
               placeholder="10 digits"
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] font-sans-bold mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] font-sans-bold mt-2"
               style={{ letterSpacing: 2 }}
             />
 
@@ -118,10 +118,10 @@ export default function VendorPayoutSetupScreen() {
               placeholder="As shown by your bank"
               placeholderTextColor={INK_3}
               autoCapitalize="words"
-              className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
             />
 
-            <View className="flex-row items-center justify-center gap-1.5 mt-5">
+            <View className="flex-row items-center justify-center gap-2 mt-6">
               <Ionicons name="shield-checkmark-outline" size={12} color={INK_3} />
               <Text className="text-[11px] text-ink-3">
                 Bank details secured by <Text className="font-sans-bold text-ink-2">Paystack</Text>
@@ -129,7 +129,7 @@ export default function VendorPayoutSetupScreen() {
             </View>
           </StageScroll>
 
-          <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}>
+          <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
             <OnboardingCta
               label={submitting ? "Submitting…" : "Finish & submit for review"}
               ready={canContinue && !submitting}

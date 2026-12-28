@@ -24,7 +24,7 @@ import { TAB_BAR_HEIGHT as H } from "@/hooks/use-tab-bar";
 const GREEN = "#1f6f43";
 const GREY = "#5f6660";
 const RED = "#e5484d";
-const EDGE = 14; // gap to the sides of the screen
+const EDGE = 16; // gap to the sides of the screen
 const GAP = 8; // gap between the pill and the separate circle
 const PAD = 4; // white rim around the capsule
 const CAPSULE = H - PAD * 2;

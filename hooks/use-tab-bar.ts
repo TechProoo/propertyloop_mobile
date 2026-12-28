@@ -2,7 +2,7 @@ import { Platform } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 /** Height of the floating bar, and the diameter of the circle it shrinks to. */
-export const TAB_BAR_HEIGHT = 62;
+export const TAB_BAR_HEIGHT = 64;
 
 // Standard Android 3-button navigation bar height (dp) — the safe fallback.
 const ANDROID_NAV_FALLBACK = 48;
@@ -21,8 +21,8 @@ export function useTabBarMetrics(): { bottom: number; space: number } {
   const bottom =
     Platform.OS === "android"
       ? (insets.bottom || ANDROID_NAV_FALLBACK) + 8
-      : Math.max(insets.bottom - 10, 12);
+      : Math.max(insets.bottom - 8, 16);
 
   // `space` is what a screen must keep clear so its last item isn't covered.
-  return { bottom, space: bottom + TAB_BAR_HEIGHT + 14 };
+  return { bottom, space: bottom + TAB_BAR_HEIGHT + 16 };
 }

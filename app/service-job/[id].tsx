@@ -235,7 +235,7 @@ export default function ServiceJobScreen() {
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-section font-serif text-ink">Job not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
       </View>
@@ -275,23 +275,23 @@ export default function ServiceJobScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 190 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 192 }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={PRIMARY} colors={[PRIMARY]} />
         }
       >
         {/* Vendor header */}
-        <View className="flex-row items-center gap-3 mt-1">
+        <View className="flex-row items-center gap-4 mt-1">
           <PLAvatar initials={initialsOf(job.vendor?.name)} size={44} tone="primary" />
           <View className="flex-1">
             <Text className="text-[15px] font-sans-semibold text-ink">{job.vendor?.name ?? "Vendor"}</Text>
-            <Text className="text-[12px] text-ink-3 mt-0.5">{job.category ?? job.vendor?.category ?? "Service"}</Text>
+            <Text className="text-[12px] text-ink-3 mt-1">{job.category ?? job.vendor?.category ?? "Service"}</Text>
           </View>
         </View>
 
         {/* Status hero */}
-        <View className="mt-4 rounded-2xl px-4 py-5" style={{ backgroundColor: "#0b1d13" }}>
+        <View className="mt-4 rounded-2xl px-4 py-6" style={{ backgroundColor: "#0b1d13" }}>
           <View className="flex-row items-center gap-2">
             <Ionicons name={isDisputed ? "alert-circle" : needsPayment ? "lock-open" : "shield-checkmark"} size={14} color={isDisputed ? "#f0a98e" : needsPayment ? "#f0c98e" : "#7ad296"} />
             <Text className="text-[11px] font-sans-semibold text-white/70">
@@ -325,7 +325,7 @@ export default function ServiceJobScreen() {
         </View>
 
         {/* Escrow steps */}
-        <View className="mt-5 flex-row items-center">
+        <View className="mt-6 flex-row items-center">
           {STEPS.map((label, i) => {
             const done = i <= Math.min(stageIdx - 1, 3) || (job.status === "CONFIRMED" && i <= 3);
             return (
@@ -333,9 +333,9 @@ export default function ServiceJobScreen() {
                 <View style={{ width: 22, height: 22, borderRadius: 11, borderWidth: done ? 0 : 1.5, borderStyle: done ? "solid" : "dashed", borderColor: done ? PRIMARY : "#cfd5ca", backgroundColor: done ? PRIMARY : "transparent", alignItems: "center", justifyContent: "center" }}>
                   {done && <Ionicons name="checkmark" size={12} color="#ffffff" />}
                 </View>
-                <Text className="mt-1.5 text-[11px] font-sans-semibold" style={{ color: done ? PRIMARY_INK : INK_3 }}>{label}</Text>
+                <Text className="mt-2 text-[11px] font-sans-semibold" style={{ color: done ? PRIMARY_INK : INK_3 }}>{label}</Text>
                 {i < STEPS.length - 1 && (
-                  <View style={{ position: "absolute", top: 10, left: "60%", right: "-40%", height: 2, backgroundColor: done ? PRIMARY : "#e3e7df" }} />
+                  <View style={{ position: "absolute", top: 8, left: "60%", right: "-40%", height: 2, backgroundColor: done ? PRIMARY : "#e3e7df" }} />
                 )}
               </View>
             );
@@ -344,11 +344,11 @@ export default function ServiceJobScreen() {
 
         {/* Dispute notice */}
         {isDisputed && (
-          <View className="mt-5 rounded-2xl px-4 py-3.5 flex-row gap-2.5 items-start" style={{ backgroundColor: "#fdecea", borderWidth: 1, borderColor: "#f1b5ab" }}>
+          <View className="mt-6 rounded-2xl px-4 py-4 flex-row gap-2 items-start" style={{ backgroundColor: "#fdecea", borderWidth: 1, borderColor: "#f1b5ab" }}>
             <Ionicons name="alert-circle" size={16} color={DISPUTE} style={{ marginTop: 1 }} />
             <View className="flex-1">
               <Text className="text-[13px] font-sans-semibold" style={{ color: "#7a1d12" }}>Dispute under review</Text>
-              <Text className="text-[12px] mt-0.5 leading-4" style={{ color: "#7a1d12", opacity: 0.85 }}>
+              <Text className="text-[12px] mt-1 leading-4" style={{ color: "#7a1d12", opacity: 0.85 }}>
                 We&apos;ve paused the escrow release. Our team will reach out to you and the vendor to resolve it.
               </Text>
             </View>
@@ -358,30 +358,30 @@ export default function ServiceJobScreen() {
         {/* Dispute conversation — the customer can read our team's replies and
             the resolution here, both during and after the dispute. */}
         {dispute && dispute.thread.length > 0 && (
-          <View className="mt-5">
-            <Text className="text-ask font-sans-bold text-ink mb-2.5">
+          <View className="mt-6">
+            <Text className="text-ask font-sans-bold text-ink mb-2">
               Dispute conversation
             </Text>
-            <View className="bg-tile rounded-2xl" style={{ paddingHorizontal: 12, paddingVertical: 14, gap: 12 }}>
+            <View className="bg-tile rounded-2xl" style={{ paddingHorizontal: 16, paddingVertical: 16, gap: 16 }}>
               {dispute.thread.map((m) => (
                 <DisputeBubble key={m.id} msg={m} vendorName={job.vendor?.name} />
               ))}
             </View>
             {isDisputed && (
-              <View className="flex-row items-center gap-2 mt-2.5">
+              <View className="flex-row items-center gap-2 mt-2">
                 <TextInput
                   value={reply}
                   onChangeText={setReply}
                   placeholder="Reply to our team…"
                   placeholderTextColor={INK_3}
                   multiline
-                  className="flex-1 bg-tile rounded-2xl px-4 py-2.5 text-ink text-[14px]"
+                  className="flex-1 bg-tile rounded-2xl px-4 py-2 text-ink text-[14px]"
                   style={{ maxHeight: 100 }}
                 />
                 <Pressable
                   onPress={sendReply}
                   disabled={!reply.trim() || sendingReply}
-                  className="w-11 h-11 rounded-full items-center justify-center active:opacity-80"
+                  className="w-12 h-12 rounded-full items-center justify-center active:opacity-80"
                   style={{ backgroundColor: PRIMARY, opacity: !reply.trim() || sendingReply ? 0.5 : 1 }}
                 >
                   <Ionicons name="send" size={17} color="#ffffff" />
@@ -392,7 +392,7 @@ export default function ServiceJobScreen() {
         )}
 
         {/* Details */}
-        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">Details</Text>
+        <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">Details</Text>
         <View className="bg-tile rounded-2xl overflow-hidden">
           <DetailRow label="Booked" value={dateOf(job.createdAt)} />
           <DetailRow label="Completed" value={dateOf(job.completedAt)} />
@@ -403,8 +403,8 @@ export default function ServiceJobScreen() {
         {/* Vendor note */}
         {!!job.completionNotes && (
           <>
-            <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">Vendor&apos;s note</Text>
-            <View className="bg-cream-2 rounded-2xl px-4 py-3.5">
+            <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">Vendor&apos;s note</Text>
+            <View className="bg-cream-2 rounded-2xl px-4 py-4">
               <Text className="font-serif-italic text-ink-2" style={{ fontSize: 14, lineHeight: 21 }}>&quot;{job.completionNotes}&quot;</Text>
             </View>
           </>
@@ -412,9 +412,9 @@ export default function ServiceJobScreen() {
 
         {/* Photos */}
         {photos.length > 0 && (
-          <View className="flex-row gap-2 mt-3">
+          <View className="flex-row gap-2 mt-4">
             {photos.slice(0, 3).map((url, i) => (
-              <Image key={i} source={url} style={{ flex: 1, height: 86, borderRadius: 12 }} contentFit="cover" />
+              <Image key={i} source={url} style={{ flex: 1, height: 88, borderRadius: 12 }} contentFit="cover" />
             ))}
           </View>
         )}
@@ -422,9 +422,9 @@ export default function ServiceJobScreen() {
 
       {/* Sticky footer — fund escrow */}
       {needsPayment && (
-        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10, gap: 8 }}>
+        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
           {busy ? (
-            <View className="items-center" style={{ paddingVertical: 12 }}><BouncyLoader color={PRIMARY} /></View>
+            <View className="items-center" style={{ paddingVertical: 16 }}><BouncyLoader color={PRIMARY} /></View>
           ) : (
             <>
               <Pressable onPress={payEscrow} className="bg-primary rounded-full items-center active:opacity-80" style={{ paddingVertical: 16 }}>
@@ -439,12 +439,12 @@ export default function ServiceJobScreen() {
       )}
 
       {paymentNeedsVerification && (
-        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10, gap: 8 }}>
-          <View className="rounded-2xl px-4 py-3 flex-row gap-3" style={{ backgroundColor: "#f5ead4" }}>
+        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
+          <View className="rounded-2xl px-4 py-4 flex-row gap-4" style={{ backgroundColor: "#f5ead4" }}>
             <Ionicons name="shield-checkmark" size={20} color="#6b4a16" />
             <View className="flex-1">
               <Text className="text-[13px] font-sans-bold" style={{ color: "#6b4a16" }}>Payment verification in progress</Text>
-              <Text className="text-[12px] mt-0.5 leading-4" style={{ color: "#7a5a25" }}>Do not pay again. Pull to refresh shortly; contact support if this does not update.</Text>
+              <Text className="text-[12px] mt-1 leading-4" style={{ color: "#7a5a25" }}>Do not pay again. Pull to refresh shortly; contact support if this does not update.</Text>
             </View>
           </View>
         </View>
@@ -452,9 +452,9 @@ export default function ServiceJobScreen() {
 
       {/* Sticky footer — confirm / dispute */}
       {awaitingConfirm && (
-        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10, gap: 10 }}>
+        <View className="absolute left-0 right-0 bottom-0 border-line bg-cream" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8, gap: 8 }}>
           {busy ? (
-            <View className="items-center" style={{ paddingVertical: 12 }}><BouncyLoader color={PRIMARY} /></View>
+            <View className="items-center" style={{ paddingVertical: 16 }}><BouncyLoader color={PRIMARY} /></View>
           ) : disputing ? (
             <>
               <TextInput
@@ -463,15 +463,15 @@ export default function ServiceJobScreen() {
                 multiline
                 placeholder="Describe what went wrong…"
                 placeholderTextColor={INK_3}
-                className="bg-tile rounded-2xl px-3.5 py-3 text-ink text-[14px]"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
                 style={{ minHeight: 64 }}
                 textAlignVertical="top"
               />
               <View className="flex-row gap-2">
-                <Pressable onPress={() => setDisputing(false)} className="flex-1 rounded-full items-center bg-cream-2" style={{ paddingVertical: 13 }}>
+                <Pressable onPress={() => setDisputing(false)} className="flex-1 rounded-full items-center bg-cream-2" style={{ paddingVertical: 16 }}>
                   <Text className="text-[13px] font-sans-semibold text-ink-2">Cancel</Text>
                 </Pressable>
-                <Pressable onPress={submitDispute} className="flex-1 rounded-full items-center" style={{ paddingVertical: 13, backgroundColor: DISPUTE }}>
+                <Pressable onPress={submitDispute} className="flex-1 rounded-full items-center" style={{ paddingVertical: 16, backgroundColor: DISPUTE }}>
                   <Text className="text-[13px] font-sans-bold text-white">Submit dispute</Text>
                 </Pressable>
               </View>
@@ -494,7 +494,7 @@ export default function ServiceJobScreen() {
 
 function DetailRow({ label, value, last }: { label: string; value: string; last?: boolean }) {
   return (
-    <View className="flex-row items-center justify-between px-4 py-3" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
+    <View className="flex-row items-center justify-between px-4 py-4" style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
       <Text className="text-xs font-sans-medium text-ink-3">{label}</Text>
       <Text className="text-[14px] font-sans-semibold text-ink">{value}</Text>
     </View>
@@ -521,13 +521,13 @@ function DisputeBubble({ msg, vendorName }: { msg: DisputeMessage; vendorName?: 
     <View className={isYou ? "items-end" : "items-start"}>
       <View style={{ maxWidth: "86%" }}>
         <Text
-          className="text-[11px] font-sans-semibold mb-0.5"
+          className="text-[11px] font-sans-semibold mb-1"
           style={{ color: isAdmin ? PRIMARY_INK : INK_3 }}
         >
           {label}
         </Text>
         <View
-          className="rounded-2xl px-3 py-2"
+          className="rounded-2xl px-4 py-2"
           style={{ backgroundColor: isYou ? PRIMARY : isAdmin ? "#e3efe7" : "#eceee9" }}
         >
           <Text className="text-[13px] leading-5" style={{ color: isYou ? "#ffffff" : INK }}>
@@ -535,12 +535,12 @@ function DisputeBubble({ msg, vendorName }: { msg: DisputeMessage; vendorName?: 
           </Text>
         </View>
         {msg.attachments?.length > 0 && (
-          <View className="flex-row flex-wrap gap-1.5 mt-1.5">
+          <View className="flex-row flex-wrap gap-2 mt-2">
             {msg.attachments.map((url) => (
               <Image
                 key={url}
                 source={{ uri: url }}
-                style={{ width: 84, height: 84, borderRadius: 10 }}
+                style={{ width: 88, height: 88, borderRadius: 10 }}
                 contentFit="cover"
               />
             ))}

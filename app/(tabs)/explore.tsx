@@ -237,7 +237,7 @@ export default function ExploreScreen() {
       ) : null}
 
       <View
-        className="px-5 pb-1 pt-3 flex-row items-center"
+        className="px-4 pb-1 pt-4 flex-row items-center"
         style={{ zIndex: 20 }}
       >
         <View className="flex-1">
@@ -245,7 +245,7 @@ export default function ExploreScreen() {
             {loading ? "Finding homes…" : `${total} home${total === 1 ? "" : "s"}`}
           </Text>
           {!loading && (debouncedSearch || location) ? (
-            <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
+            <Text className="text-[11px] font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
               {[debouncedSearch ? `“${debouncedSearch}”` : null, location ? labelForLocation(location) : null]
                 .filter(Boolean)
                 .join(" · ")}
@@ -259,7 +259,7 @@ export default function ExploreScreen() {
               tapLight();
               setSortMenuOpen((open) => !open);
             }}
-            className="h-11 px-3 flex-row items-center gap-1.5 rounded-full bg-cream-2"
+            className="h-12 px-4 flex-row items-center gap-2 rounded-full bg-cream-2"
             accessibilityRole="button"
             accessibilityLabel={`Sort listings, currently ${sortLabel}`}
             accessibilityState={{ expanded: sortMenuOpen }}
@@ -290,7 +290,7 @@ export default function ExploreScreen() {
           ) : null}
         </View>
 
-        <View className="ml-2 flex-row rounded-full bg-cream-2 p-0.5">
+        <View className="ml-2 flex-row rounded-full bg-cream-2 p-1">
           <ViewToggle
             active={view === "list"}
             icon="list-outline"
@@ -356,7 +356,7 @@ export default function ExploreScreen() {
           keyboardShouldPersistTaps="handled"
           ListFooterComponent={
             loadingMore ? (
-              <BouncyLoader color={PRIMARY} style={{ alignSelf: "center", marginVertical: 10 }} />
+              <BouncyLoader color={PRIMARY} style={{ alignSelf: "center", marginVertical: 8 }} />
             ) : !hasMore ? (
               <Text className="text-center text-[12px] font-sans-medium text-ink-3 py-2">
                 You’ve seen all {total} home{total === 1 ? "" : "s"}
@@ -426,13 +426,13 @@ function ExploreHeader({
         borderBottomRightRadius: 30,
       }}
     >
-      <View className="px-5 flex-row items-center gap-2.5">
+      <View className="px-4 flex-row items-center gap-2">
         <Text className="font-serif text-white flex-1" style={{ fontSize: 31, letterSpacing: -0.8 }}>
           Explore
         </Text>
         <Pressable
           onPress={onOpenLocation}
-          className="h-11 max-w-[150px] px-3 flex-row items-center gap-1.5 rounded-full"
+          className="h-12 max-w-[150px] px-4 flex-row items-center gap-2 rounded-full"
           style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
           accessibilityRole="button"
           accessibilityLabel={`Location: ${locationLabel}`}
@@ -451,7 +451,7 @@ function ExploreHeader({
               `/filters?from=explore&q=${encodeURIComponent(search.trim())}` as Href,
             );
           }}
-          className="w-11 h-11 rounded-full items-center justify-center"
+          className="w-12 h-12 rounded-full items-center justify-center"
           style={{ backgroundColor: LIME }}
           accessibilityRole="button"
           accessibilityLabel={`Filters${filterCount ? `, ${filterCount} active` : ""}`}
@@ -465,7 +465,7 @@ function ExploreHeader({
                 right: -3,
                 minWidth: 17,
                 height: 17,
-                paddingHorizontal: 3,
+                paddingHorizontal: 4,
                 borderRadius: 9,
                 backgroundColor: PRIMARY,
                 borderWidth: 1.5,
@@ -480,7 +480,7 @@ function ExploreHeader({
         </Pressable>
       </View>
 
-      <View className="mx-4 mb-3 mt-3 h-[50px] rounded-full bg-white px-4 flex-row items-center gap-2.5">
+      <View className="mx-4 mb-4 mt-4 h-12 rounded-full bg-white px-4 flex-row items-center gap-2">
         <Ionicons name="search" size={18} color={INK_2} />
         <TextInput
           value={search}
@@ -514,7 +514,7 @@ function ExploreHeader({
       <SideScrollView
         keyboardShouldPersistTaps="handled"
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 12 }}
+        contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingTop: 16 }}
       >
         {PROPERTY_CHIPS.map((chip) => {
           const active =
@@ -548,7 +548,7 @@ function PropertyChip({
   return (
     <Pressable
       onPress={onPress}
-      className="h-9 px-3.5 rounded-full flex-row items-center gap-1.5"
+      className="h-10 px-4 rounded-full flex-row items-center gap-2"
       style={{ backgroundColor: active ? "#ffffff" : STAGE_SOFT }}
       accessibilityRole="button"
       accessibilityState={{ selected: active }}
@@ -564,9 +564,9 @@ function PropertyChip({
 function SortMenu({ selected, onSelect }: { selected: Sort; onSelect: (sort: Sort) => void }) {
   return (
     <View
-      className="absolute right-0 top-11 bg-white rounded-2xl overflow-hidden"
+      className="absolute right-0 top-12 bg-white rounded-2xl overflow-hidden"
       style={{
-        width: 210,
+        width: 208,
         borderWidth: 0.5,
         borderColor: LINE,
         shadowColor: "#000000",
@@ -582,7 +582,7 @@ function SortMenu({ selected, onSelect }: { selected: Sort; onSelect: (sort: Sor
           <Pressable
             key={option.value}
             onPress={() => onSelect(option.value)}
-            className="px-3.5 py-3 flex-row items-center gap-2.5 active:bg-cream-2"
+            className="px-4 py-4 flex-row items-center gap-2 active:bg-cream-2"
             style={{ borderTopWidth: index ? 0.5 : 0, borderTopColor: LINE }}
             accessibilityRole="menuitem"
             accessibilityState={{ selected: active }}
@@ -613,7 +613,7 @@ function ViewToggle({
   return (
     <Pressable
       onPress={onPress}
-      className="w-11 h-11 rounded-full items-center justify-center"
+      className="w-12 h-12 rounded-full items-center justify-center"
       style={{ backgroundColor: active ? "#0b1d13" : "transparent" }}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -732,7 +732,7 @@ function MapResults({
           horizontal
           keyboardShouldPersistTaps="handled"
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 10, paddingHorizontal: 14 }}
+          contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}
           keyExtractor={(listing) => listing.id}
           renderItem={({ item: listing }) => (
             <ExploreMapCard
@@ -774,7 +774,7 @@ function ExploreMapCard({
       activeScale={0.98}
       className="bg-white rounded-2xl overflow-hidden flex-row"
       style={{
-        width: 286,
+        width: 288,
         height: 112,
         borderWidth: selected ? 2 : 0.5,
         borderColor: selected ? PRIMARY : "transparent",
@@ -802,23 +802,23 @@ function ExploreMapCard({
           <Text className="text-[9px] font-sans-semibold text-white">{TYPE_TAG[listing.type]}</Text>
         </View>
       </View>
-      <View className="flex-1 px-3 py-2.5">
+      <View className="flex-1 px-4 py-2">
         <View className="flex-row items-start gap-1">
           <ListingPrice listing={listing} size={17} periodSize={9} />
           <View
-            className="w-7 h-7 rounded-full items-center justify-center"
+            className="w-8 h-8 rounded-full items-center justify-center"
             style={{ backgroundColor: CREAM_2 }}
           >
             <SaveHeart id={listing.id} size={15} color={INK_2} hitSlop={7} />
           </View>
         </View>
-        <Text className="text-[12px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
+        <Text className="text-[12px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
           {listing.title}
         </Text>
-        <Text className="text-[10px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
+        <Text className="text-[10px] font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
           {listing.location}
         </Text>
-        <View className="flex-row items-center gap-2.5 mt-2">
+        <View className="flex-row items-center gap-2 mt-2">
           <Stat icon="bed-outline" value={`${listing.beds}`} />
           <Stat icon="water-outline" value={`${listing.baths}`} />
           {listing.verified ? <Ionicons name="shield-checkmark" size={12} color={PRIMARY} /> : null}
@@ -845,7 +845,7 @@ function MapControl({
         tapLight();
         onPress();
       }}
-      className="w-11 h-11 rounded-full bg-white items-center justify-center"
+      className="w-12 h-12 rounded-full bg-white items-center justify-center"
       style={{
         shadowColor: "#000000",
         shadowOpacity: 0.12,
@@ -861,11 +861,11 @@ function MapControl({
   );
 }
 
-const LIST_STYLE = { padding: 16, gap: 15 };
+const LIST_STYLE = { padding: 16, gap: 16 };
 
 function ExploreSkeleton() {
   return (
-    <TabScrollView contentContainerStyle={{ padding: 16, gap: 15 }} showsVerticalScrollIndicator={false}>
+    <TabScrollView contentContainerStyle={{ padding: 16, gap: 16 }} showsVerticalScrollIndicator={false}>
       <ListingCardSkeleton />
       <ListingCardSkeleton />
     </TabScrollView>
@@ -891,12 +891,12 @@ function StateView({
         <Ionicons name={icon} size={27} color={INK_2} />
       </View>
       <Text className="text-section font-serif text-ink mt-4 text-center">{title}</Text>
-      <Text className="text-[13px] font-sans-medium text-ink-3 mt-1.5 leading-5 text-center">
+      <Text className="text-[13px] font-sans-medium text-ink-3 mt-2 leading-5 text-center">
         {body}
       </Text>
       <Pressable
         onPress={onAction}
-        className="mt-5 px-6 py-3 rounded-full bg-primary active:opacity-85"
+        className="mt-6 px-6 py-4 rounded-full bg-primary active:opacity-85"
         accessibilityRole="button"
       >
         <Text className="text-white text-[13px] font-sans-bold">{actionLabel}</Text>

@@ -39,7 +39,7 @@ export default function VendorMenuScreen() {
       title="Service menu"
       right={<Pressable
           onPress={() => router.push("/vendor-first-service?mode=add" as Href)}
-          className="flex-row items-center gap-1 px-3 py-1.5 rounded-full"
+          className="flex-row items-center gap-1 px-4 py-2 rounded-full"
           style={{ backgroundColor: LIME }}
         >
           <Ionicons name="add" size={14} color="#ffffff" />
@@ -53,7 +53,7 @@ export default function VendorMenuScreen() {
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : (
-        <StageScroll contentContainerStyle={{ padding: 16, paddingBottom: 28 }} showsVerticalScrollIndicator={false}>
+        <StageScroll contentContainerStyle={{ padding: 16, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
           {services.length === 0 ? (
             <View className="bg-tile rounded-2xl py-12 items-center">
               <Ionicons name="list-outline" size={26} color={INK_3} />
@@ -64,10 +64,10 @@ export default function VendorMenuScreen() {
             </View>
           ) : (
             <>
-              <Text className="text-ask font-sans-bold text-ink mb-2.5 px-1">
+              <Text className="text-ask font-sans-bold text-ink mb-2 px-1">
                 Active · {active.length}
               </Text>
-              <View className="gap-2.5">
+              <View className="gap-2">
                 {active.map((s) => (
                   <ServiceCard key={s.id} service={s} onChanged={load} />
                 ))}
@@ -75,10 +75,10 @@ export default function VendorMenuScreen() {
 
               {archived.length > 0 && (
                 <>
-                  <Text className="text-ask font-sans-bold text-ink mb-2.5 mt-7 px-1">
+                  <Text className="text-ask font-sans-bold text-ink mb-2 mt-8 px-1">
                     Archived · {archived.length}
                   </Text>
-                  <View className="gap-2.5">
+                  <View className="gap-2">
                     {archived.map((s) => (
                       <ServiceCard key={s.id} service={s} onChanged={load} />
                     ))}
@@ -125,7 +125,7 @@ function ServiceCard({ service, onChanged }: { service: VendorService; onChanged
 
   return (
     <View className="bg-tile rounded-2xl overflow-hidden" style={{ opacity: archived ? 0.55 : 1 }}>
-      <View className="p-3.5 flex-row items-start gap-3">
+      <View className="p-4 flex-row items-start gap-4">
         <View className="flex-1">
           <Text className="text-[15px] font-sans-semibold text-ink">{service.name}</Text>
           <Text className="text-[12px] text-ink-3 mt-1 leading-4">{service.description}</Text>
@@ -133,20 +133,20 @@ function ServiceCard({ service, onChanged }: { service: VendorService; onChanged
         <View className="items-end">
           <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{service.priceLabel}</Text>
           {!!service.duration && (
-            <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">{service.duration}</Text>
+            <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">{service.duration}</Text>
           )}
         </View>
       </View>
       {busy ? (
-        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
+        <View className="py-2 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : (
         <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
-          <Pressable onPress={edit} className="flex-1 items-center py-2.5 active:opacity-80" style={{ borderRightWidth: 0.5, borderRightColor: "#e3e7df" }}>
+          <Pressable onPress={edit} className="flex-1 items-center py-2 active:opacity-80" style={{ borderRightWidth: 0.5, borderRightColor: "#e3e7df" }}>
             <Text className="text-[13px] font-sans-semibold text-ink">Edit</Text>
           </Pressable>
-          <Pressable onPress={toggle} className="flex-1 items-center py-2.5 active:opacity-80">
+          <Pressable onPress={toggle} className="flex-1 items-center py-2 active:opacity-80">
             <Text className="text-[13px] font-sans-medium text-ink-3">{archived ? "Restore" : "Archive"}</Text>
           </Pressable>
         </View>

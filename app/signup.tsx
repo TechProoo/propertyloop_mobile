@@ -264,15 +264,15 @@ export default function SignupScreen() {
           behavior={Platform.OS === "ios" ? "padding" : undefined}
           style={{ flex: 1 }}
         >
-          <StageScroll contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 20, paddingBottom: 24 }}>
+          <StageScroll contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingBottom: 24 }}>
             {role === "AGENT" && (
-              <Text className="mt-3 text-sm leading-5 text-ink-2">
+              <Text className="mt-4 text-sm leading-5 text-ink-2">
                 Agent access costs ₦5,000 per month. Subscribe after verifying your email.
               </Text>
             )}
 
             {/* Core fields */}
-            <View className="mt-3" style={{ gap: 12 }}>
+            <View className="mt-4" style={{ gap: 16 }}>
               <Appear delay={stagger(0, 140)}>
                 <LiveField
                   label="Full name"
@@ -403,11 +403,11 @@ export default function SignupScreen() {
               </AgreeRow>
             </Appear>
 
-            <View style={{ marginTop: problem ? 12 : 0 }}>
+            <View style={{ marginTop: problem ? 16 : 0 }}>
               <Problem text={problem} />
             </View>
 
-            <Appear delay={stagger(4, 140)} style={{ marginTop: 18 }}>
+            <Appear delay={stagger(4, 140)} style={{ marginTop: 16 }}>
               <SubmitButton
                 label="Create account"
                 busyLabel="Creating your account"
@@ -417,7 +417,7 @@ export default function SignupScreen() {
               />
             </Appear>
 
-            <View className="flex-row justify-center mt-5">
+            <View className="flex-row justify-center mt-6">
               <Text className="text-ink-2 text-sm">
                 Already have an account?{" "}
               </Text>
@@ -473,14 +473,14 @@ function AgreeRow({
       onPress={onToggle}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: agreed }}
-      style={{ marginTop: 12 }}
+      style={{ marginTop: 16 }}
     >
       <Animated.View
-        style={[{ flexDirection: "row", gap: 12, borderRadius: 24, padding: 14 }, row]}
+        style={[{ flexDirection: "row", gap: 16, borderRadius: 24, padding: 16 }, row]}
       >
         <Animated.View
           style={[
-            { width: 28, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center" },
+            { width: 32, height: 32, borderRadius: 16, alignItems: "center", justifyContent: "center" },
             box,
           ]}
         >

@@ -119,7 +119,7 @@ export default function AgentListingDetailScreen() {
         <Text className="text-section font-serif text-ink mt-4">Listing not found</Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+          className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -142,15 +142,15 @@ export default function AgentListingDetailScreen() {
         </Pressable>}
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <StageScroll contentContainerStyle={{ paddingBottom: 130 }} showsVerticalScrollIndicator={false}>
+      <StageScroll contentContainerStyle={{ paddingBottom: 136 }} showsVerticalScrollIndicator={false}>
         {/* Hero */}
-        <View style={{ height: 210 }} className="relative">
+        <View style={{ height: 208 }} className="relative">
           <Image
             source={listing.coverImage}
             style={{ width: "100%", height: "100%" }}
             contentFit="cover"
           />
-          <View className="absolute top-3 left-3 px-2 py-1 rounded-full" style={{ backgroundColor: meta.bg }}>
+          <View className="absolute top-4 left-4 px-2 py-1 rounded-full" style={{ backgroundColor: meta.bg }}>
             <Text
               className="text-[11px] font-sans-semibold"
               style={{ color: meta.fg }}
@@ -160,7 +160,7 @@ export default function AgentListingDetailScreen() {
           </View>
         </View>
 
-        <View className="px-5 pt-4">
+        <View className="px-4 pt-4">
           <Text
             className="font-sans-bold text-ink"
             style={{ fontSize: 32, lineHeight: 40, letterSpacing: -1.2 }}
@@ -190,14 +190,14 @@ export default function AgentListingDetailScreen() {
           {/* Edit */}
           <Pressable
             onPress={() => router.push(`/create-listing?id=${listing.id}` as Href)}
-            className="mt-5 bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
+            className="mt-6 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
           >
-            <View className="w-9 h-9 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
+            <View className="w-10 h-10 rounded-xl items-center justify-center" style={{ backgroundColor: "#e3efe7" }}>
               <Ionicons name="create-outline" size={17} color={PRIMARY} />
             </View>
             <View className="flex-1">
               <Text className="text-[15px] font-sans-semibold text-ink">Edit details</Text>
-              <Text className="text-[12px] text-ink-3 mt-0.5">
+              <Text className="text-[12px] text-ink-3 mt-1">
                 Price, photos, description, amenities
               </Text>
             </View>
@@ -205,7 +205,7 @@ export default function AgentListingDetailScreen() {
           </Pressable>
 
           {/* Lifecycle */}
-          <Text className="text-section font-serif text-ink mt-9 mb-3">
+          <Text className="text-section font-serif text-ink mt-8 mb-4">
             Manage this listing
           </Text>
           {busy ? (
@@ -256,14 +256,14 @@ export default function AgentListingDetailScreen() {
                 />
               )}
               {listing.status === "PENDING_REVIEW" && (
-                <View className="bg-tile rounded-2xl px-3.5 py-3">
+                <View className="bg-tile rounded-2xl px-4 py-4">
                   <Text className="text-[13px] text-ink-2">
                     This listing is awaiting review. You&apos;ll be notified once it goes live.
                   </Text>
                 </View>
               )}
               {isClosed && (
-                <View className="bg-tile rounded-2xl px-3.5 py-3">
+                <View className="bg-tile rounded-2xl px-4 py-4">
                   <Text className="text-[13px] text-ink-2">
                     This listing is {meta.label.toLowerCase()}.
                   </Text>
@@ -278,7 +278,7 @@ export default function AgentListingDetailScreen() {
       {/* Sticky CTA */}
       <View
         className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-        style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+        style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
       >
         <Pressable
           onPress={() => router.push("/(agent-tabs)/leads" as Href)}
@@ -297,7 +297,7 @@ export default function AgentListingDetailScreen() {
 function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   return (
     <View
-      className="flex-1 rounded-2xl px-2.5 py-2.5"
+      className="flex-1 rounded-2xl px-2 py-2"
       style={{ backgroundColor: tone === "primary" ? "#e3efe7" : "#f1f4ee" }}
     >
       <Text
@@ -308,7 +308,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
       >
         {n}
       </Text>
-      <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">
+      <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">
         {l}
       </Text>
     </View>
@@ -334,7 +334,7 @@ function LifecycleBtn({
   return (
     <Pressable
       onPress={onPress}
-      className="rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
+      className="rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
       style={{
         backgroundColor: bg,
       }}

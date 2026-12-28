@@ -144,12 +144,12 @@ export default function VendorDisputeScreen() {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           Dispute unavailable
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
           This job may no longer be under dispute.
         </Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+          className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -166,16 +166,16 @@ export default function VendorDisputeScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 150 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 152 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Status banner */}
         <View
-          className="rounded-2xl px-4 py-3.5"
+          className="rounded-2xl px-4 py-4"
           style={{ backgroundColor: DISPUTE_BG, borderWidth: 1, borderColor: DISPUTE_BORDER }}
         >
           <View className="flex-row items-center gap-2">
-            <View className="px-2 py-0.5 rounded-full" style={{ backgroundColor: DISPUTE_PILL }}>
+            <View className="px-2 py-1 rounded-full" style={{ backgroundColor: DISPUTE_PILL }}>
               <Text className="text-[11px] font-sans-semibold text-white">
                 Open dispute
               </Text>
@@ -192,7 +192,7 @@ export default function VendorDisputeScreen() {
           </Text>
           {!!dispute.reason && (
             <Text
-              className="text-[14px] mt-1.5 leading-5"
+              className="text-[14px] mt-2 leading-5"
               style={{ color: DISPUTE_FG, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             >
               “{dispute.reason}”
@@ -202,7 +202,7 @@ export default function VendorDisputeScreen() {
             Respond with evidence. Our team reviews both sides and decides the outcome.
           </Text>
           {hrs != null && (
-            <Text className="text-[11px] font-sans-semibold mt-2.5" style={{ color: DISPUTE_FG }}>
+            <Text className="text-[11px] font-sans-semibold mt-2" style={{ color: DISPUTE_FG }}>
               ⏱ {hrs} hr{hrs === 1 ? "" : "s"} left to respond
             </Text>
           )}
@@ -210,7 +210,7 @@ export default function VendorDisputeScreen() {
 
         {/* Job summary */}
         <View
-          className="mt-3.5 bg-tile rounded-2xl p-3 flex-row items-center gap-3"
+          className="mt-4 bg-tile rounded-2xl p-4 flex-row items-center gap-4"
         >
           <PLAvatar
             initials={initialsOf(dispute.customer.name)}
@@ -232,7 +232,7 @@ export default function VendorDisputeScreen() {
         </View>
 
         {/* Conversation */}
-        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+        <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
           Conversation
         </Text>
         <View className="gap-2">
@@ -242,7 +242,7 @@ export default function VendorDisputeScreen() {
         </View>
 
         {/* Your response */}
-        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+        <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
           Your response
         </Text>
         <TextInput
@@ -252,12 +252,12 @@ export default function VendorDisputeScreen() {
           textAlignVertical="top"
           placeholder="Explain what happened. Be specific."
           placeholderTextColor={INK_3}
-          className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
-          style={{ minHeight: 90, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
+          className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
+          style={{ minHeight: 88, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
         />
 
         {/* Evidence photos */}
-        <View className="flex-row flex-wrap gap-1.5 mt-3">
+        <View className="flex-row flex-wrap gap-2 mt-4">
           {photos.map((uri) => (
             <View key={uri} className="relative" style={{ width: "23.5%" }}>
               <Image
@@ -300,15 +300,15 @@ export default function VendorDisputeScreen() {
         style={{
           borderTopWidth: 0.5,
           paddingHorizontal: 16,
-          paddingTop: 14,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
         <Pressable
           onPress={submit}
           disabled={submitting}
           className="bg-primary rounded-full items-center justify-center active:opacity-80"
-          style={{ paddingVertical: 16, minHeight: 54, opacity: submitting ? 0.7 : 1 }}
+          style={{ paddingVertical: 16, minHeight: 56, opacity: submitting ? 0.7 : 1 }}
         >
           {submitting ? (
             <BouncyLoader color="#ffffff" />
@@ -326,7 +326,7 @@ export default function VendorDisputeScreen() {
 function MessageBubble({ message: m }: { message: DisputeMessage }) {
   if (m.role === "SYSTEM") {
     return (
-      <View className="self-center rounded-full px-3 py-1.5" style={{ backgroundColor: "#e3efe7" }}>
+      <View className="self-center rounded-full px-4 py-2" style={{ backgroundColor: "#e3efe7" }}>
         <Text className="text-[11px] font-sans-semibold" style={{ color: "#134a2d" }}>
           {m.body}
         </Text>
@@ -336,7 +336,7 @@ function MessageBubble({ message: m }: { message: DisputeMessage }) {
   const isMine = m.role === "VENDOR";
   return (
     <View
-      className={isMine ? "self-end rounded-2xl px-3.5 py-2.5" : "self-start rounded-2xl px-3.5 py-2.5"}
+      className={isMine ? "self-end rounded-2xl px-4 py-2" : "self-start rounded-2xl px-4 py-2"}
       style={{
         backgroundColor: isMine ? "#e3efe7" : "#eceee9",
         maxWidth: "85%",
@@ -349,7 +349,7 @@ function MessageBubble({ message: m }: { message: DisputeMessage }) {
       </Text>
       <Text className="text-[14px] text-ink leading-5">{m.body}</Text>
       {m.attachments.length > 0 && (
-        <View className="flex-row flex-wrap gap-1.5 mt-2">
+        <View className="flex-row flex-wrap gap-2 mt-2">
           {m.attachments.map((url) => (
             <Image
               key={url}

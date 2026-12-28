@@ -46,7 +46,7 @@ export function StayPicker({
 
   return (
     <View>
-      <Text className="mb-2.5 text-ask font-sans-bold text-ink">Check-in</Text>
+      <Text className="mb-2 text-ask font-sans-bold text-ink">Check-in</Text>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
@@ -54,8 +54,8 @@ export function StayPicker({
         onContentSizeChange={() => {
           if (start) row.current?.scrollTo({ x: start, animated: false });
         }}
-        style={{ marginHorizontal: -20 }}
-        contentContainerStyle={{ gap: GAP, paddingHorizontal: 20 }}
+        style={{ marginHorizontal: -16 }}
+        contentContainerStyle={{ gap: GAP, paddingHorizontal: 16 }}
       >
         {days.map((d) => {
           const key = dayKey(d);
@@ -71,7 +71,7 @@ export function StayPicker({
                 onChange({ ...stay, checkIn: key, nights: Math.min(stay.nights, open) });
               }}
               className={`items-center rounded-2xl ${on ? "bg-stage" : "bg-tile"}`}
-              style={{ width: DAY, paddingVertical: 9, opacity: open || on ? 1 : 0.35 }}
+              style={{ width: DAY, paddingVertical: 8, opacity: open || on ? 1 : 0.35 }}
               accessibilityRole="radio"
               accessibilityState={{ checked: on, disabled: !open }}
               accessibilityLabel={open ? `Check in ${dayLabel(d)}` : `${dayLabel(d)}, already booked`}
@@ -93,7 +93,7 @@ export function StayPicker({
         })}
       </ScrollView>
 
-      <View className="mt-3 gap-2">
+      <View className="mt-4 gap-2">
         <Counter
           label="Nights"
           value={stay.nights}
@@ -109,13 +109,13 @@ export function StayPicker({
       </View>
 
       <View
-        className={`mt-2 rounded-2xl px-4 py-3 ${free ? "bg-primary-soft" : ""}`}
+        className={`mt-2 rounded-2xl px-4 py-4 ${free ? "bg-primary-soft" : ""}`}
         style={free ? undefined : { backgroundColor: "#fbe9e7" }}
       >
         <Text className="text-[15px] font-sans-semibold text-ink">
           {dayLabel(fromKey(stay.checkIn))} → {dayLabel(checkOutOf(stay))}
         </Text>
-        <Text className="mt-0.5 text-[13px] text-ink-2">
+        <Text className="mt-1 text-[13px] text-ink-2">
           {free
             ? `${nightsLabel(stay.nights)} · ${stay.guests} guest${stay.guests === 1 ? "" : "s"}`
             : "Some of these nights are already booked. Pick another day."}
@@ -146,7 +146,7 @@ function Counter({
           onChange(next);
         }}
         hitSlop={6}
-        className="h-9 w-9 items-center justify-center rounded-full bg-white active:opacity-70"
+        className="h-10 w-10 items-center justify-center rounded-full bg-white active:opacity-70"
         style={{ opacity: off ? 0.4 : 1 }}
         accessibilityRole="button"
         accessibilityLabel={name}
@@ -156,9 +156,9 @@ function Counter({
     );
   };
   return (
-    <View className="flex-row items-center justify-between rounded-2xl bg-tile px-4 py-2.5">
+    <View className="flex-row items-center justify-between rounded-2xl bg-tile px-4 py-2">
       <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
-      <View className="flex-row items-center gap-3">
+      <View className="flex-row items-center gap-4">
         {button("remove", value - 1, `Fewer ${label.toLowerCase()}`)}
         <Text
           className="font-sans-bold text-ink"

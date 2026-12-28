@@ -137,7 +137,7 @@ export function RolePill({ role }: { role: string }) {
   const tone = ROLE_PILL[role] ?? ROLE_PILL.ADMIN;
   return (
     <View
-      className="px-2 py-0.5 rounded-full"
+      className="px-2 py-1 rounded-full"
       style={{ backgroundColor: tone.bg }}
     >
       <Text

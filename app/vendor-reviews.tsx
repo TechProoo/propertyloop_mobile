@@ -74,19 +74,19 @@ export default function VendorReviewsScreen() {
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : (
-        <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
           {/* Rating hero */}
           <View className="bg-tile rounded-2xl p-4 flex-row items-center gap-4">
             <View className="items-center">
               <Text className="font-sans-bold text-ink" style={{ fontSize: 36, letterSpacing: -1 }}>{avg}</Text>
-              <View className="flex-row gap-0.5 mt-1">
+              <View className="flex-row gap-1 mt-1">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Ionicons key={i} name="star" size={12} color={i < Math.round(avg) ? ACCENT : "#e3e7df"} />
                 ))}
               </View>
               <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">{total} reviews</Text>
             </View>
-            <View className="flex-1 gap-1.5">
+            <View className="flex-1 gap-2">
               {breakdown.map((r) => (
                 <View key={r.stars} className="flex-row items-center gap-2">
                   <Text className="text-[10px] font-sans-medium text-ink-3" style={{ width: 8 }}>{r.stars}</Text>
@@ -99,7 +99,7 @@ export default function VendorReviewsScreen() {
           </View>
 
           {/* Reviews */}
-          <Text className="text-section font-serif text-ink mt-9 mb-3">
+          <Text className="text-section font-serif text-ink mt-8 mb-4">
             Recent reviews
           </Text>
           {total === 0 ? (
@@ -109,7 +109,7 @@ export default function VendorReviewsScreen() {
               <Text className="text-[12px] text-ink-3 mt-1">Completed jobs earn you reviews here.</Text>
             </View>
           ) : (
-            <View className="gap-2.5">
+            <View className="gap-2">
               {reviews.map((r) => (
                 <ReviewCard key={r.id} review={r} />
               ))}
@@ -123,33 +123,33 @@ export default function VendorReviewsScreen() {
 
 function ReviewCard({ review }: { review: Review }) {
   return (
-    <View className="bg-tile rounded-2xl p-3.5">
-      <View className="flex-row items-center gap-2.5">
+    <View className="bg-tile rounded-2xl p-4">
+      <View className="flex-row items-center gap-2">
         <PLAvatar initials={initialsOf(review.clientName)} size={34} tone="primary" />
         <View className="flex-1">
           <Text className="text-[14px] font-sans-semibold text-ink">{review.clientName ?? "Customer"}</Text>
           <Text className="text-[11px] font-sans-medium text-ink-3">{whenOf(review.createdAt)}</Text>
         </View>
-        <View className="flex-row gap-0.5">
+        <View className="flex-row gap-1">
           {Array.from({ length: Math.round(review.rating) }).map((_, i) => (
             <Ionicons key={i} name="star" size={12} color={ACCENT} />
           ))}
         </View>
       </View>
       {!!review.comment && (
-        <Text className="font-serif-italic text-ink-2 mt-2.5" style={{ fontSize: 14, lineHeight: 21 }}>
+        <Text className="font-serif-italic text-ink-2 mt-2" style={{ fontSize: 14, lineHeight: 21 }}>
           &quot;{review.comment}&quot;
         </Text>
       )}
       {review.reply ? (
-        <View className="mt-2.5 rounded-xl px-3 py-2.5" style={{ backgroundColor: "#eceee9", borderLeftWidth: 2, borderLeftColor: PRIMARY }}>
-          <Text className="text-[11px] font-sans-semibold text-primary mb-0.5">YOUR REPLY</Text>
+        <View className="mt-2 rounded-xl px-4 py-2" style={{ backgroundColor: "#eceee9", borderLeftWidth: 2, borderLeftColor: PRIMARY }}>
+          <Text className="text-[11px] font-sans-semibold text-primary mb-1">YOUR REPLY</Text>
           <Text className="text-[13px] text-ink-2 leading-4">{review.reply}</Text>
         </View>
       ) : (
         <Pressable
           onPress={() => router.push(`/vendor-reply?reviewId=${review.id}` as Href)}
-          className="mt-2.5 self-start rounded-full px-3.5 py-1.5"
+          className="mt-2 self-start rounded-full px-4 py-2"
           style={{ backgroundColor: "#eceee9" }}
         >
           <Text className="text-[12px] font-sans-semibold text-ink">Reply publicly</Text>

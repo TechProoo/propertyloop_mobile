@@ -168,7 +168,7 @@ export function FacilityGallery() {
       >
         From the field
       </Text>
-      <Text className="text-[13px] text-ink-2 mt-1 mb-3 leading-5">
+      <Text className="text-[13px] text-ink-2 mt-1 mb-4 leading-5">
         Plant rooms, chiller yards and risers photographed on live sites.
       </Text>
 
@@ -210,7 +210,7 @@ export function FacilityGallery() {
 
           {/* Counter */}
           <View
-            className="absolute top-3.5 right-3.5 rounded-full px-3 py-1.5"
+            className="absolute top-4 right-4 rounded-full px-4 py-2"
             style={{ backgroundColor: "rgba(255,255,255,0.16)" }}
           >
             <Text className="text-white font-sans-semibold text-[11px]">
@@ -233,7 +233,7 @@ export function FacilityGallery() {
               {active.title}
             </Text>
             <Text
-              className="text-[12px] mt-1.5 leading-4"
+              className="text-[12px] mt-2 leading-4"
               style={{ color: "rgba(255,255,255,0.78)" }}
               numberOfLines={2}
             >
@@ -243,7 +243,7 @@ export function FacilityGallery() {
         </Pressable>
 
         {/* Prev / next */}
-        <View className="absolute left-3.5 bottom-28 flex-row gap-2">
+        <View className="absolute left-4 bottom-28 flex-row gap-2">
           {(
             [
               { dir: -1, icon: "chevron-back" as const, label: "Previous frame" },
@@ -259,7 +259,7 @@ export function FacilityGallery() {
               hitSlop={8}
               accessibilityRole="button"
               accessibilityLabel={b.label}
-              className="w-9 h-9 rounded-full items-center justify-center active:opacity-70"
+              className="w-10 h-10 rounded-full items-center justify-center active:opacity-70"
               style={{
                 backgroundColor: "rgba(255,255,255,0.18)",
                 borderWidth: 1,
@@ -280,7 +280,7 @@ export function FacilityGallery() {
         onScrollBeginDrag={() => setPaused(true)}
         onMomentumScrollEnd={() => setPaused(false)}
         onScrollEndDrag={() => setPaused(false)}
-        contentContainerStyle={{ gap: 8, paddingVertical: 10, paddingRight: 8 }}
+        contentContainerStyle={{ gap: 8, paddingVertical: 8, paddingRight: 8 }}
         className="mt-1"
       >
         {FRAMES.map((f, i) => {
@@ -297,7 +297,7 @@ export function FacilityGallery() {
               className="rounded-2xl overflow-hidden"
               style={{
                 width: 96,
-                height: 68,
+                height: 72,
                 opacity: on ? 1 : 0.55,
                 borderWidth: on ? 2 : 0,
                 borderColor: PRIMARY,
@@ -315,7 +315,7 @@ export function FacilityGallery() {
         })}
       </ScrollView>
 
-      <Text className="text-[11px] text-ink-3 mt-0.5">
+      <Text className="text-[11px] text-ink-3 mt-1">
         Tap any frame to open it full screen.
       </Text>
 

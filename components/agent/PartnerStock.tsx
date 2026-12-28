@@ -68,7 +68,7 @@ export function JoinPartnerPrompt() {
             Sell PropertyLoop stock
           </Text>
           <Text
-            className="text-[14px] mt-2.5"
+            className="text-[14px] mt-2"
             style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
           >
             Register free and you can sell property PropertyLoop holds a
@@ -76,13 +76,13 @@ export function JoinPartnerPrompt() {
             the commission.
           </Text>
 
-          <View className="gap-2.5 mt-5">
+          <View className="gap-2 mt-6">
             {[
               "Agent access with your PropertyLoop subscription",
               "Commission paid through escrow",
               "Your own referral link",
             ].map((line) => (
-              <View key={line} className="flex-row items-center gap-2.5">
+              <View key={line} className="flex-row items-center gap-2">
                 <Ionicons name="checkmark-circle" size={16} color="#fcd34d" />
                 <Text
                   className="text-[13px]"
@@ -101,7 +101,7 @@ export function JoinPartnerPrompt() {
                   WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
               })
             }
-            className="rounded-2xl mt-6 py-3.5 items-center"
+            className="rounded-2xl mt-6 py-4 items-center"
             style={{ backgroundColor: "#fcd34d" }}
           >
             <Text
@@ -113,7 +113,7 @@ export function JoinPartnerPrompt() {
           </PressableScale>
 
           <Text
-            className="text-[12px] text-center mt-3"
+            className="text-[12px] text-center mt-4"
             style={{ color: "rgba(255,255,255,0.55)" }}
           >
             Opens propertyloop.ng — takes about two minutes
@@ -172,7 +172,7 @@ export function NoStockYet({
 
   return (
     <Appear from="fade">
-      <View className="gap-3">
+      <View className="gap-4">
         <View className="rounded-3xl overflow-hidden" style={{ backgroundColor: PRIMARY_INK }}>
           <View className="p-6 items-center">
             <View
@@ -194,7 +194,7 @@ export function NoStockYet({
               No PropertyLoop stock yet
             </Text>
             <Text
-              className="text-[14px] text-center mt-2.5"
+              className="text-[14px] text-center mt-2"
               style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
             >
               The team has not published a property for partners to sell yet.
@@ -203,7 +203,7 @@ export function NoStockYet({
             </Text>
             <PressableScale
               onPress={onRefresh}
-              className="rounded-2xl mt-5 px-5 py-3 flex-row items-center gap-2"
+              className="rounded-2xl mt-6 px-4 py-4 flex-row items-center gap-2"
               style={{ backgroundColor: "rgba(255,255,255,0.12)" }}
             >
               <Ionicons name="refresh" size={15} color="#ffffff" />
@@ -212,7 +212,7 @@ export function NoStockYet({
           </View>
         </View>
 
-        <View className="bg-white rounded-3xl p-5" style={card}>
+        <View className="bg-white rounded-3xl p-4" style={card}>
           <Text
             className="text-[11px] font-sans-semibold"
             style={{ color: INK_3 }}
@@ -220,9 +220,9 @@ export function NoStockYet({
             How it works
           </Text>
           {HOW_IT_WORKS.map((step, i) => (
-            <View key={step.title} className="flex-row gap-3 mt-4">
+            <View key={step.title} className="flex-row gap-4 mt-4">
               <View
-                className="w-9 h-9 rounded-full items-center justify-center"
+                className="w-10 h-10 rounded-full items-center justify-center"
                 style={{ backgroundColor: "#e3efe7" }}
               >
                 <Ionicons name={step.icon} size={17} color={PRIMARY} />
@@ -231,7 +231,7 @@ export function NoStockYet({
                 <Text className="text-[15px] font-sans-semibold" style={{ color: INK }}>
                   {i + 1}. {step.title}
                 </Text>
-                <Text className="text-[12px] mt-0.5" style={{ color: INK_3, lineHeight: 17 }}>
+                <Text className="text-[12px] mt-1" style={{ color: INK_3, lineHeight: 17 }}>
                   {step.detail}
                 </Text>
               </View>
@@ -241,7 +241,7 @@ export function NoStockYet({
 
         <PressableScale
           onPress={onShareLink}
-          className="bg-white rounded-2xl px-4 py-3.5 flex-row items-center gap-3"
+          className="bg-white rounded-2xl px-4 py-4 flex-row items-center gap-4"
           style={card}
         >
           <View
@@ -254,7 +254,7 @@ export function NoStockYet({
             <Text className="text-[15px] font-sans-semibold" style={{ color: INK }}>
               Meanwhile, grow your network
             </Text>
-            <Text className="text-[12px] mt-0.5" style={{ color: INK_3, lineHeight: 17 }}>
+            <Text className="text-[12px] mt-1" style={{ color: INK_3, lineHeight: 17 }}>
               Share your referral link — partners you bring in are credited to you.
             </Text>
           </View>
@@ -279,9 +279,9 @@ export function StockIntro({
 
   return (
     <Appear from="fade">
-      <View className="gap-2.5">
+      <View className="gap-2">
         <View
-          className="rounded-2xl px-4 py-3 flex-row items-center justify-between"
+          className="rounded-2xl px-4 py-4 flex-row items-center justify-between"
           style={{ backgroundColor: "#e3efe7" }}
         >
           <View className="flex-1">
@@ -291,7 +291,7 @@ export function StockIntro({
             >
               Partner {partner.code}
             </Text>
-            <Text className="text-[13px] mt-0.5" style={{ color: INK_2 }}>
+            <Text className="text-[13px] mt-1" style={{ color: INK_2 }}>
               {count} {count === 1 ? "property" : "properties"} you can sell ·
               commission agreed per property
             </Text>
@@ -311,7 +311,7 @@ export function StockIntro({
 
         {blocked && (
           <View
-            className="rounded-2xl px-4 py-3 flex-row gap-2.5"
+            className="rounded-2xl px-4 py-4 flex-row gap-2"
             style={{ backgroundColor: "#f5ead4" }}
           >
             <Ionicons name="alert-circle" size={17} color={GOLD} />
@@ -354,10 +354,10 @@ export function StockCard({
         onPress={() => router.push(`/property/${listing.id}` as Href)}
         activeScale={0.985}
       >
-        <View className="flex-row gap-3 p-3">
+        <View className="flex-row gap-4 p-4">
           <Image
             source={listing.coverImage}
-            style={{ width: 82, height: 82, borderRadius: 14 }}
+            style={{ width: 80, height: 80, borderRadius: 14 }}
             contentFit="cover"
           />
           <View className="flex-1">
@@ -368,13 +368,13 @@ export function StockCard({
             >
               {listing.priceLabel}
             </Text>
-            <Text className="mt-0.5 text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
+            <Text className="mt-1 text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
               {listing.title}
             </Text>
-            <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+            <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
               {listing.location}
             </Text>
-            <View className="flex-row gap-3 mt-2">
+            <View className="flex-row gap-4 mt-2">
               <MetricChip
                 icon="bed-outline"
                 value={`${listing.beds}`}
@@ -400,7 +400,7 @@ export function StockCard({
 
       {/* The action this screen exists for. */}
       <View
-        className="flex-row items-center justify-between px-3.5 py-2.5"
+        className="flex-row items-center justify-between px-4 py-2"
         style={{ borderTopWidth: 1, borderTopColor: "#f0eee9" }}
       >
         <View>
@@ -432,7 +432,7 @@ export function StockCard({
             }).toString();
             router.push(`/bring-buyer?${q}` as Href);
           }}
-          className="rounded-xl px-4 py-2.5 flex-row items-center gap-1.5"
+          className="rounded-xl px-4 py-2 flex-row items-center gap-2"
           style={{ backgroundColor: PRIMARY }}
         >
           <Ionicons name="person-add-outline" size={14} color="#ffffff" />

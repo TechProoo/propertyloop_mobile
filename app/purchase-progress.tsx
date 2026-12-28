@@ -69,12 +69,12 @@ export default function PurchaseProgressScreen() {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           No active purchase
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
           When an offer is accepted, your purchase journey shows up here.
         </Text>
         <Pressable
           onPress={() => router.replace("/offers" as Href)}
-          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+          className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Your offers</Text>
         </Pressable>
@@ -100,12 +100,12 @@ export default function PurchaseProgressScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Property header */}
         <View
-          className="flex-row gap-3 p-3 bg-tile rounded-2xl items-center"
+          className="flex-row gap-4 p-4 bg-tile rounded-2xl items-center"
         >
           <Image
             source={purchase.listing?.coverImage}
@@ -116,7 +116,7 @@ export default function PurchaseProgressScreen() {
             <Text className="text-[13px] font-sans-semibold text-primary">
               {purchase.status === "COMPLETED" ? "Completed" : "In progress"}
             </Text>
-            <Text className="text-[15px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
+            <Text className="text-[15px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
               {purchase.listing?.title ?? "Your purchase"}
             </Text>
             <Text className="text-[12px] font-sans-medium text-ink-3" numberOfLines={1}>
@@ -140,7 +140,7 @@ export default function PurchaseProgressScreen() {
             style={{ height: 8, width: `${Math.round(progressPct * 100)}%` }}
           />
         </View>
-        <View className="mt-1.5 flex-row justify-between">
+        <View className="mt-2 flex-row justify-between">
           <Text className="text-[11px] font-sans-medium text-ink-3">
             Offer accepted
           </Text>
@@ -159,11 +159,11 @@ export default function PurchaseProgressScreen() {
         {/* Team */}
         {purchase.agent && (
           <>
-            <Text className="text-section font-serif text-ink mt-9 mb-3">
+            <Text className="text-section font-serif text-ink mt-8 mb-4">
               Your agent
             </Text>
             <View
-              className="flex-row items-center gap-3 p-3 bg-tile rounded-2xl"
+              className="flex-row items-center gap-4 p-4 bg-tile rounded-2xl"
             >
               <PLAvatar initials={initialsOf(purchase.agent.name)} size={38} tone="primary" />
               <View className="flex-1">
@@ -178,7 +178,7 @@ export default function PurchaseProgressScreen() {
                 onPress={() =>
                   router.push(`/agent-profile/${purchase.agentId}` as Href)
                 }
-                className="w-[34px] h-[34px] rounded-full bg-cream-2 items-center justify-center"
+                className="w-10 h-10 rounded-full bg-cream-2 items-center justify-center"
               >
                 <Ionicons name="person-outline" size={16} color={INK_2} />
               </Pressable>
@@ -237,7 +237,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
         )}
       </View>
 
-      <View style={{ flex: 1, paddingLeft: 14, paddingBottom: 18 }}>
+      <View style={{ flex: 1, paddingLeft: 16, paddingBottom: 16 }}>
         <View className="flex-row items-center gap-2">
           <Text
             className="text-[15px] font-sans-semibold"
@@ -246,7 +246,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
             {step.title}
           </Text>
           {step.eta ? (
-            <View className="bg-primary-soft px-1.5 py-0.5 rounded-full">
+            <View className="bg-primary-soft px-2 py-1 rounded-full">
               <Text
                 className="text-[11px] font-sans-semibold"
                 style={{ color: PRIMARY_INK }}
@@ -256,7 +256,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
             </View>
           ) : null}
         </View>
-        <Text className="text-xs text-ink-3 mt-0.5">{step.detail}</Text>
+        <Text className="text-xs text-ink-3 mt-1">{step.detail}</Text>
       </View>
     </View>
   );

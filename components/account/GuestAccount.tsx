@@ -61,8 +61,8 @@ export function GuestAccount() {
             borderBottomLeftRadius: 34,
             borderBottomRightRadius: 34,
             overflow: "hidden",
-            paddingTop: insets.top + 22,
-            paddingBottom: 26,
+            paddingTop: insets.top + 24,
+            paddingBottom: 24,
           }}
         >
           <LinearGradient
@@ -73,7 +73,7 @@ export function GuestAccount() {
           <PhotoFan />
 
           <Appear delay={140}>
-            <View style={{ paddingHorizontal: 24, marginTop: 22, alignItems: "center" }}>
+            <View style={{ paddingHorizontal: 24, marginTop: 24, alignItems: "center" }}>
               <Text
                 className="text-center font-serif text-white"
                 style={{ fontSize: 34, lineHeight: 40, letterSpacing: -0.9 }}
@@ -93,7 +93,7 @@ export function GuestAccount() {
           </Appear>
 
           <Appear delay={200}>
-            <View style={{ paddingHorizontal: 20, marginTop: 22, gap: 10 }}>
+            <View style={{ paddingHorizontal: 16, marginTop: 24, gap: 8 }}>
               <PressableScale
                 onPress={() => {
                   tapLight();
@@ -122,8 +122,8 @@ export function GuestAccount() {
                   router.push("/login" as Href);
                 }}
                 style={{
-                  height: 52,
-                  borderRadius: 26,
+                  height: 56,
+                  borderRadius: 28,
                   borderWidth: 1,
                   borderColor: STAGE_LINE,
                   backgroundColor: "rgba(255,255,255,0.06)",
@@ -150,10 +150,10 @@ export function GuestAccount() {
             style={{
               borderRadius: 26,
               backgroundColor: "#e3efe7",
-              padding: 18,
+              padding: 16,
               flexDirection: "row",
               alignItems: "center",
-              gap: 14,
+              gap: 16,
             }}
             accessibilityRole="button"
           >
@@ -164,13 +164,13 @@ export function GuestAccount() {
               <Text className="text-[16px] font-sans-bold" style={{ color: PRIMARY_INK, letterSpacing: -0.3 }}>
                 {count ? `${count} home${count === 1 ? "" : "s"} saved` : "Save as you swipe"}
               </Text>
-              <Text className="mt-0.5 text-[13px] font-sans-medium text-ink-2" style={{ lineHeight: 18 }}>
+              <Text className="mt-1 text-[13px] font-sans-medium text-ink-2" style={{ lineHeight: 18 }}>
                 {count
                   ? "On this phone only. Sign up to keep them."
                   : "Swipe right on any home you like."}
               </Text>
             </View>
-            <View style={{ ...ROUND, width: 38, height: 38, backgroundColor: "#0b1d13" }}>
+            <View style={{ ...ROUND, width: 40, height: 40, backgroundColor: "#0b1d13" }}>
               <Ionicons
                 name="arrow-forward"
                 size={17}
@@ -181,24 +181,24 @@ export function GuestAccount() {
           </PressableScale>
         </Reveal>
 
-        <Reveal style={{ flexDirection: "row", gap: 10, paddingHorizontal: 16, marginTop: 10 }}>
+        <Reveal style={{ flexDirection: "row", gap: 8, paddingHorizontal: 16, marginTop: 8 }}>
           {PERKS.map((p) => (
             <View
               key={p.title}
-              style={{ flex: 1, borderRadius: 24, backgroundColor: "#f4f4f1", padding: 14 }}
+              style={{ flex: 1, borderRadius: 24, backgroundColor: "#f4f4f1", padding: 16 }}
             >
               <Ionicons name={p.icon} size={21} color={PRIMARY} />
-              <Text className="mt-5 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+              <Text className="mt-6 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
                 {p.title}
               </Text>
-              <Text className="mt-0.5 text-[12px] font-sans-medium text-ink-3" numberOfLines={2}>
+              <Text className="mt-1 text-[12px] font-sans-medium text-ink-3" numberOfLines={2}>
                 {p.detail}
               </Text>
             </View>
           ))}
         </Reveal>
 
-        <Reveal style={{ paddingHorizontal: 16, marginTop: 22 }}>
+        <Reveal style={{ paddingHorizontal: 16, marginTop: 24 }}>
           {LINKS.map((row) => (
             <Pressable
               key={row.href}
@@ -207,7 +207,7 @@ export function GuestAccount() {
                 router.push(row.href as Href);
               }}
               className="active:opacity-60"
-              style={{ height: 58, flexDirection: "row", alignItems: "center", gap: 14, paddingHorizontal: 4 }}
+              style={{ height: 56, flexDirection: "row", alignItems: "center", gap: 16, paddingHorizontal: 4 }}
               accessibilityRole="button"
               accessibilityLabel={row.label}
             >
@@ -225,9 +225,9 @@ export function GuestAccount() {
 }
 
 const ROUND = {
-  width: 46,
-  height: 46,
-  borderRadius: 23,
+  width: 48,
+  height: 48,
+  borderRadius: 24,
   alignItems: "center",
   justifyContent: "center",
 } as const;

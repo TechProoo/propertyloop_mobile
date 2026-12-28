@@ -84,7 +84,7 @@ export default function PublicAgentProfileScreen() {
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-section font-serif text-ink">Agent not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
       </View>
@@ -103,7 +103,7 @@ export default function PublicAgentProfileScreen() {
       big={`*${agent.name}*`}
       body={agent.agency || undefined}
       aside={
-        <View className="rounded-full p-[3px]" style={{ backgroundColor: LIME }}>
+        <View className="rounded-full p-1" style={{ backgroundColor: LIME }}>
           {agent.avatarUrl ? (
             <Image
               source={agent.avatarUrl}
@@ -134,7 +134,7 @@ export default function PublicAgentProfileScreen() {
           {((agent.yearsExperience ?? 0) > 0 ||
             (agent.soldRentedCount ?? 0) > 0 ||
             (agent.listingsCount ?? 0) > 0) && (
-            <View className="flex-row gap-2 mt-3.5">
+            <View className="flex-row gap-2 mt-4">
               {(agent.listingsCount ?? 0) > 0 && <Stat n={`${agent.listingsCount}`} l="Listings" />}
               {(agent.soldRentedCount ?? 0) > 0 && <Stat n={`${agent.soldRentedCount}`} l="Closed" />}
               {(agent.yearsExperience ?? 0) > 0 && <Stat n={`${agent.yearsExperience}y`} l="Experience" />}
@@ -158,7 +158,7 @@ export default function PublicAgentProfileScreen() {
               { text: "Cancel", style: "cancel" },
             ]);
           }}
-          className="w-9 h-9 rounded-full bg-white/10 items-center justify-center"
+          className="w-10 h-10 rounded-full bg-white/10 items-center justify-center"
           accessibilityRole="button"
           accessibilityLabel="Report or block"
         >
@@ -166,12 +166,12 @@ export default function PublicAgentProfileScreen() {
         </Pressable>}
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <StageScroll contentContainerStyle={{ paddingBottom: 130 }} showsVerticalScrollIndicator={false}>
+      <StageScroll contentContainerStyle={{ paddingBottom: 136 }} showsVerticalScrollIndicator={false}>
         {/* Bio */}
-        <View className="px-5">
+        <View className="px-4">
           {hasUsefulBio && (
             <>
-              <Text className="text-section font-serif text-ink mb-3">About</Text>
+              <Text className="text-section font-serif text-ink mb-4">About</Text>
               <Text className="text-[14px] text-ink-2 leading-5">{agent.bio}</Text>
             </>
           )}
@@ -188,7 +188,7 @@ export default function PublicAgentProfileScreen() {
           {specialties.length > 0 && (
             <View className="flex-row gap-2 flex-wrap mt-4">
               {specialties.map((s) => (
-                <View key={s} className="px-3 py-1.5 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
+                <View key={s} className="px-4 py-2 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
                   <Text className="text-[12px] font-sans-semibold" style={{ color: PRIMARY_INK }}>{s}</Text>
                 </View>
               ))}
@@ -196,28 +196,28 @@ export default function PublicAgentProfileScreen() {
           )}
 
           {listings.length > 0 && (
-            <Text className="text-section font-serif text-ink mt-9 mb-3">
+            <Text className="text-section font-serif text-ink mt-8 mb-4">
               {listings.length} active listings
             </Text>
           )}
         </View>
 
         {listings.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 12 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 16 }}>
             {listings.map((l) => (
               <Pressable
                 key={l.id}
                 onPress={() => router.push(`/property/${l.id}` as Href)}
                 className="bg-tile rounded-2xl overflow-hidden active:opacity-90"
-                style={{ width: 210, }}
+                style={{ width: 208, }}
               >
                 <Image source={l.coverImage} style={{ width: "100%", height: 136 }} contentFit="cover" />
-                <View className="px-3.5 py-3">
+                <View className="px-4 py-4">
                   <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>
                     {l.priceLabel ?? naira(Number(l.priceNaira))}
                   </Text>
-                  <Text className="text-[12px] font-sans-semibold text-ink mt-0.5" numberOfLines={2} style={{ lineHeight: 16 }}>{l.title}</Text>
-                  <Text className="text-[11px] text-ink-3 mt-0.5" numberOfLines={1}>{l.location}</Text>
+                  <Text className="text-[12px] font-sans-semibold text-ink mt-1" numberOfLines={2} style={{ lineHeight: 16 }}>{l.title}</Text>
+                  <Text className="text-[11px] text-ink-3 mt-1" numberOfLines={1}>{l.location}</Text>
                 </View>
               </Pressable>
             ))}
@@ -226,16 +226,16 @@ export default function PublicAgentProfileScreen() {
 
         {/* Reviews */}
         {reviews.length > 0 && (
-          <View className="px-5 mt-6">
-            <Text className="text-section font-serif text-ink mb-3">Recent reviews</Text>
-            <View className="gap-2.5">
+          <View className="px-4 mt-6">
+            <Text className="text-section font-serif text-ink mb-4">Recent reviews</Text>
+            <View className="gap-2">
               {reviews.map((r, idx) => (
-                <View key={r.id ?? idx} className="bg-tile rounded-2xl p-3.5">
-                  <View className="flex-row items-center gap-2.5">
+                <View key={r.id ?? idx} className="bg-tile rounded-2xl p-4">
+                  <View className="flex-row items-center gap-2">
                     <PLAvatar initials={initialsOf(r.reviewerName ?? r.clientName)} size={32} tone="primary" />
                     <View className="flex-1">
                       <Text className="text-[14px] font-sans-semibold text-ink">{r.reviewerName ?? r.clientName ?? "Buyer"}</Text>
-                      <View className="flex-row items-center gap-1 mt-0.5">
+                      <View className="flex-row items-center gap-1 mt-1">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Ionicons key={i} name={i < Math.round(r.rating) ? "star" : "star-outline"} size={11} color={ACCENT} />
                         ))}
@@ -256,9 +256,9 @@ export default function PublicAgentProfileScreen() {
       <View
         className="absolute left-0 right-0 bottom-0 bg-cream"
         style={{
-          paddingHorizontal: 20,
-          paddingTop: 14,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingHorizontal: 16,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
           shadowColor: "#1a2120",
           shadowOpacity: 0.06,
           shadowRadius: 12,
@@ -281,11 +281,11 @@ export default function PublicAgentProfileScreen() {
 
 function Stat({ n, l }: { n: string; l: string }) {
   return (
-    <View className="flex-1 rounded-2xl items-center py-3" style={{ backgroundColor: STAGE_SOFT }}>
+    <View className="flex-1 rounded-2xl items-center py-4" style={{ backgroundColor: STAGE_SOFT }}>
       <Text className="font-sans-bold" style={{ fontSize: 21, letterSpacing: -0.3, color: LIME }}>
         {n}
       </Text>
-      <Text className="text-[12px] font-sans-semibold mt-0.5" style={{ color: STAGE_TEXT_2 }}>
+      <Text className="text-[12px] font-sans-semibold mt-1" style={{ color: STAGE_TEXT_2 }}>
         {l}
       </Text>
     </View>
@@ -295,7 +295,7 @@ function Stat({ n, l }: { n: string; l: string }) {
 function TopPill({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label: string }) {
   return (
     <View
-      className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5"
+      className="flex-row items-center gap-2 rounded-full px-4 py-2"
       style={{ backgroundColor: STAGE_SOFT }}
     >
       <Ionicons name={icon} size={12} color={LIME} />

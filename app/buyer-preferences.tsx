@@ -131,13 +131,13 @@ export default function BuyerPreferencesScreen() {
         body="We’ll start your home feed there. You can change this any time."
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: footerH + 24 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: footerH + 24 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Heading */}
 
           {/* Intent cards */}
-          <View className="mt-6 gap-3">
+          <View className="mt-6 gap-4">
             {INTENTS.map((opt) => {
               const selected = intent === opt.id;
               return (
@@ -148,14 +148,14 @@ export default function BuyerPreferencesScreen() {
                     // Rent and buy bands differ — clear a stale pick on switch.
                     setBudget(null);
                   }}
-                  className={`rounded-3xl p-4 flex-row items-center gap-3 border-2 active:opacity-80 ${
+                  className={`rounded-3xl p-4 flex-row items-center gap-4 border-2 active:opacity-80 ${
                     selected
                       ? "bg-primary-soft border-primary"
                       : "bg-tile border-transparent"
                   }`}
                 >
                   <View
-                    className={`w-11 h-11 rounded-2xl items-center justify-center ${
+                    className={`w-12 h-12 rounded-2xl items-center justify-center ${
                       selected ? "bg-primary" : "bg-primary-soft"
                     }`}
                   >
@@ -169,7 +169,7 @@ export default function BuyerPreferencesScreen() {
                     <Text className="text-ink font-serif text-base">
                       {opt.title}
                     </Text>
-                    <Text className="text-ink-2 text-[13px] mt-0.5">
+                    <Text className="text-ink-2 text-[13px] mt-1">
                       {opt.desc}
                     </Text>
                   </View>
@@ -190,7 +190,7 @@ export default function BuyerPreferencesScreen() {
           </View>
 
           {/* Areas */}
-          <View className="mt-7">
+          <View className="mt-8">
             <View className="flex-row items-baseline justify-between">
               <Text className="text-ink font-serif text-base">
                 Areas you like
@@ -203,7 +203,7 @@ export default function BuyerPreferencesScreen() {
               </Text>
             </View>
 
-            <View className="flex-row flex-wrap gap-2 mt-3">
+            <View className="flex-row flex-wrap gap-2 mt-4">
               {AREAS.map((a) => {
                 const selected = areas.includes(a);
                 const disabled = !selected && areas.length >= MAX_AREAS;
@@ -235,14 +235,14 @@ export default function BuyerPreferencesScreen() {
 
           {/* Budget — optional, bands adapt to rent vs buy. Hidden for browsers. */}
           {BUDGETS[intent].length > 0 && (
-            <View className="mt-7">
+            <View className="mt-8">
               <View className="flex-row items-baseline justify-between">
                 <Text className="text-ink font-serif text-base">
                   {intent === "RENTING" ? "Yearly budget" : "Budget"}
                 </Text>
                 <Text className="text-ink-3 text-xs">optional</Text>
               </View>
-              <View className="flex-row flex-wrap gap-2 mt-3">
+              <View className="flex-row flex-wrap gap-2 mt-4">
                 {BUDGETS[intent].map((b) => {
                   const selected = budget === b;
                   return (
@@ -273,8 +273,8 @@ export default function BuyerPreferencesScreen() {
         {/* Sticky bottom CTA — bottom padding tracks the safe-area inset so the
             button clears the Android nav bar / gesture area (edge-to-edge). */}
         <View
-          className="absolute bottom-0 left-0 right-0 px-5 pt-3 bg-cream"
-          style={{ paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+          className="absolute bottom-0 left-0 right-0 px-4 pt-4 bg-cream"
+          style={{ paddingBottom: Math.max(insets.bottom, 24) + 8 }}
           onLayout={(e) => setFooterH(e.nativeEvent.layout.height)}
         >
           <OnboardingCta

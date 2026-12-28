@@ -180,14 +180,14 @@ export function SwipeCard({
             if (e.nativeEvent.actionName === "pass") onSwipe(-1);
           }}
         >
-          <HomePhoto source={listing.coverImage} inset={PANEL + 14} style={{ flex: 1 }} />
+          <HomePhoto source={listing.coverImage} inset={PANEL + 16} style={{ flex: 1 }} />
 
           <View
             style={{
               position: "absolute",
-              left: 14,
-              right: 14,
-              top: 14,
+              left: 16,
+              right: 16,
+              top: 16,
               flexDirection: "row",
               justifyContent: "space-between",
               gap: 8,
@@ -200,23 +200,23 @@ export function SwipeCard({
           <View
             style={{
               position: "absolute",
-              left: 10,
-              right: 10,
-              bottom: 10,
+              left: 8,
+              right: 8,
+              bottom: 8,
               height: PANEL,
               borderRadius: 22,
               borderWidth: 1,
               borderColor: STAGE_LINE,
               backgroundColor: "rgba(11,29,19,0.84)",
               paddingLeft: 16,
-              paddingRight: 12,
+              paddingRight: 16,
               flexDirection: "row",
               alignItems: "center",
-              gap: 12,
+              gap: 16,
             }}
           >
             <View style={{ flex: 1 }}>
-              <View className="flex-row items-center gap-1.5">
+              <View className="flex-row items-center gap-2">
                 <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: LIME }} />
                 <Text className="text-[12px] font-sans-semibold text-white/75" numberOfLines={1}>
                   {TYPE_LABEL[listing.type]} · {homeFacts(listing)}
@@ -226,7 +226,7 @@ export function SwipeCard({
                 ) : null}
               </View>
               <Text
-                className="font-sans-bold text-white mt-0.5"
+                className="font-sans-bold text-white mt-1"
                 style={{ fontSize: 23, letterSpacing: -0.6 }}
                 numberOfLines={1}
                 adjustsFontSizeToFit
@@ -237,7 +237,7 @@ export function SwipeCard({
                   {listing.period ?? ""}
                 </Text>
               </Text>
-              <Text className="text-[13px] font-sans-medium text-white/80 mt-0.5" numberOfLines={1}>
+              <Text className="text-[13px] font-sans-medium text-white/80 mt-1" numberOfLines={1}>
                 {listing.title.trim()}
               </Text>
             </View>
@@ -268,12 +268,12 @@ export function SwipeCard({
   );
 }
 
-const PANEL = 98;
+const PANEL = 96;
 
 function Chip({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text: string }) {
   return (
     <View
-      className="flex-row items-center gap-1 rounded-full px-3 py-1.5"
+      className="flex-row items-center gap-1 rounded-full px-4 py-2"
       style={{ backgroundColor: "rgba(11,29,19,0.72)", flexShrink: 1 }}
     >
       <Ionicons name={icon} size={13} color="#ffffff" />
@@ -303,12 +303,12 @@ function Stamp({
       style={[
         {
           position: "absolute",
-          top: 62,
-          [side]: 22,
+          top: 64,
+          [side]: 24,
           flexDirection: "row",
           alignItems: "center",
-          gap: 6,
-          paddingHorizontal: 14,
+          gap: 8,
+          paddingHorizontal: 16,
           paddingVertical: 8,
           borderRadius: 14,
           borderWidth: 3,

@@ -245,7 +245,7 @@ export default function AgentListingsScreen() {
         </PressableScale>
       }
       extra={
-        <View style={{ gap: 12 }}>
+        <View style={{ gap: 16 }}>
           <View style={{ marginHorizontal: -16 }}>
             <StageSegments
               labels={SCOPES.map((s) => s.label)}
@@ -263,13 +263,13 @@ export default function AgentListingsScreen() {
         </View>
       }
     >
-      <StageScroll contentContainerStyle={{ paddingBottom: 100, paddingTop: 6 }}>
+      <StageScroll contentContainerStyle={{ paddingBottom: 104, paddingTop: 8 }}>
         <View className="px-4">
           {/* All: search + type chips */}
           {scope === "all" && (
-            <View style={{ paddingTop: 12 }}>
+            <View style={{ paddingTop: 16 }}>
               <View
-                className="flex-row items-center bg-tile rounded-full px-3.5"
+                className="flex-row items-center bg-tile rounded-full px-4"
                 style={{ height: 40 }}
               >
                 <Ionicons name="search" size={16} color={INK_3} />
@@ -290,7 +290,7 @@ export default function AgentListingsScreen() {
               <SideScrollView
                 at={TYPE_FILTERS.findIndex((t) => t.id === typeFilter) / (TYPE_FILTERS.length - 1)}
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ gap: 8, paddingTop: 10, paddingBottom: 2 }}
+                contentContainerStyle={{ gap: 8, paddingTop: 8, paddingBottom: 2 }}
               >
                 {TYPE_FILTERS.map((f) => {
                   const on = typeFilter === f.id;
@@ -298,7 +298,7 @@ export default function AgentListingsScreen() {
                     <Pressable
                       key={f.id}
                       onPress={() => setTypeFilter(f.id)}
-                      className="px-3.5 py-1.5 rounded-full"
+                      className="px-4 py-2 rounded-full"
                       style={{
                         backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                       }}
@@ -317,13 +317,13 @@ export default function AgentListingsScreen() {
           )}
         </View>
 
-        <SwipeArea index={stop} count={STOPS.length} onChange={goToStop} style={{ minHeight: 460 }}>
+        <SwipeArea index={stop} count={STOPS.length} onChange={goToStop} style={{ minHeight: 464 }}>
         {/* List */}
         {scope === "mine" ? (
           loadingMine && mine.length === 0 ? (
             <Loader />
           ) : (
-            <View className="px-4 pt-3 gap-3">
+            <View className="px-4 pt-4 gap-4">
               {mineFiltered.map((l, i) => (
                 <Appear key={l.id} delay={stagger(Math.min(i, 8))}>
                   <PortfolioCard listing={l} />
@@ -346,7 +346,7 @@ export default function AgentListingsScreen() {
           loadingAll && all.length === 0 ? (
             <Loader />
           ) : (
-          <View className="px-4 pt-3 gap-3.5">
+          <View className="px-4 pt-4 gap-4">
             {allFiltered.length > 0 && (
               <Text className="text-[12px] font-sans-medium text-ink-3 px-1">
                 {allFiltered.length} of {allTotal} live{" "}
@@ -376,11 +376,11 @@ export default function AgentListingsScreen() {
           (loadingStock ? (
             <Loader />
           ) : !partner ? (
-            <View className="px-4 pt-3">
+            <View className="px-4 pt-4">
               <JoinPartnerPrompt />
             </View>
           ) : stockFailed ? (
-            <View className="px-4 pt-3">
+            <View className="px-4 pt-4">
               <EmptyState
                 icon="cloud-offline-outline"
                 title="Couldn't load stock"
@@ -389,7 +389,7 @@ export default function AgentListingsScreen() {
               />
             </View>
           ) : stock.length === 0 ? (
-            <View className="px-4 pt-3">
+            <View className="px-4 pt-4">
               <NoStockYet
                 partner={partner}
                 onRefresh={() => void loadStock()}
@@ -397,7 +397,7 @@ export default function AgentListingsScreen() {
               />
             </View>
           ) : (
-            <View className="px-4 pt-3 gap-3.5">
+            <View className="px-4 pt-4 gap-4">
               <StockIntro
                 partner={partner}
                 count={stock.length}
@@ -447,19 +447,19 @@ function EmptyState({
         }}
       >
         <View
-          className="w-16 h-16 rounded-full items-center justify-center mb-3"
+          className="w-16 h-16 rounded-full items-center justify-center mb-4"
           style={{ backgroundColor: "#e3efe7" }}
         >
           <Ionicons name={icon} size={28} color={PRIMARY} />
         </View>
         <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-[12px] text-ink-3 mt-1.5 text-center px-8 leading-5">
+        <Text className="text-[12px] text-ink-3 mt-2 text-center px-8 leading-5">
           {detail}
         </Text>
         {action && (
           <PressableScale
             onPress={action.onPress}
-            className="rounded-full mt-4 px-5 py-2.5"
+            className="rounded-full mt-4 px-4 py-2"
             style={{ backgroundColor: PRIMARY }}
           >
             <Text className="text-white font-sans-bold text-[13px]">{action.label}</Text>
@@ -488,7 +488,7 @@ function PortfolioCard({ listing }: { listing: Listing }) {
     >
       {/* Status header */}
       <View
-        className="flex-row items-center justify-between px-3.5 py-2"
+        className="flex-row items-center justify-between px-4 py-2"
         style={{ backgroundColor: meta.bg }}
       >
         <Text
@@ -506,23 +506,23 @@ function PortfolioCard({ listing }: { listing: Listing }) {
       </View>
 
       {/* Body */}
-      <View className="flex-row gap-3 p-3">
+      <View className="flex-row gap-4 p-4">
         <Image
           source={listing.coverImage}
-          style={{ width: 82, height: 82, borderRadius: 14 }}
+          style={{ width: 80, height: 80, borderRadius: 14 }}
           contentFit="cover"
         />
         <View className="flex-1">
           <Text className="font-sans-bold text-ink" style={{ fontSize: 18, letterSpacing: -0.5 }} numberOfLines={1}>
             {listing.priceLabel}
           </Text>
-          <Text className="mt-0.5 text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
+          <Text className="mt-1 text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
             {listing.title}
           </Text>
-          <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+          <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
             {listing.location}
           </Text>
-          <View className="flex-row gap-3 mt-2">
+          <View className="flex-row gap-4 mt-2">
             <MetricChip icon="bed-outline" value={`${listing.beds}`} label="bed" />
             <MetricChip icon="water-outline" value={`${listing.baths}`} label="bath" />
             {!!listing.sqft && (
@@ -555,7 +555,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
       <View>
         <Image
           source={listing.coverImage}
-          style={{ width: "100%", height: 178 }}
+          style={{ width: "100%", height: 176 }}
           contentFit="cover"
         />
         <LinearGradient
@@ -565,7 +565,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
           style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}
         />
         {/* Price */}
-        <View className="absolute left-3 bottom-3 bg-stage/90 rounded-full px-3 py-1.5">
+        <View className="absolute left-4 bottom-4 bg-stage/90 rounded-full px-4 py-2">
           <Text className="text-white font-sans-bold text-[13px]">
             {listing.priceLabel}
             {listing.period ? (
@@ -574,9 +574,9 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
           </Text>
         </View>
         {/* Yours / type badge */}
-        <View className="absolute right-3 top-3 flex-row gap-1.5">
+        <View className="absolute right-4 top-4 flex-row gap-2">
           {mine && (
-            <View className="bg-primary rounded-full px-2.5 py-1">
+            <View className="bg-primary rounded-full px-2 py-1">
               <Text className="text-white font-sans-semibold text-[11px]">
                 Yours
               </Text>
@@ -591,7 +591,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
       </View>
 
       {/* Body */}
-      <View className="p-3.5">
+      <View className="p-4">
         <View className="flex-row items-baseline justify-between">
           <Text className="text-[15px] font-sans-semibold text-ink flex-1" numberOfLines={2} style={{ lineHeight: 19 }}>
             {listing.title}
@@ -605,11 +605,11 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
             </View>
           )}
         </View>
-        <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+        <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
           {listing.location}
         </Text>
 
-        <View className="flex-row gap-3.5 mt-2.5">
+        <View className="flex-row gap-4 mt-2">
           <MetricChip icon="bed-outline" value={`${listing.beds}`} label="bed" />
           <MetricChip icon="water-outline" value={`${listing.baths}`} label="bath" />
           {!!listing.sqft && (
@@ -620,7 +620,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
         {/* Agent */}
         {agent && (
           <View
-            className="flex-row items-center gap-2 mt-3 pt-3"
+            className="flex-row items-center gap-2 mt-4 pt-4"
             style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
           >
             <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl} size={26} tone="primary" />

@@ -65,7 +65,7 @@ export default function ListingDefaultsScreen() {
         style={{ flex: 1 }}
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 144 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
@@ -78,7 +78,7 @@ export default function ListingDefaultsScreen() {
                 <Pressable
                   key={r.id}
                   onPress={() => setResponseTime(r.id)}
-                  className="flex-row items-center gap-3 rounded-2xl px-3.5 py-3"
+                  className="flex-row items-center gap-4 rounded-2xl px-4 py-4"
                   style={{
                     backgroundColor: on ? "#e3efe7" : "#f1f4ee",
                     borderWidth: on ? 1.5 : 1,
@@ -119,9 +119,9 @@ export default function ListingDefaultsScreen() {
             autoCapitalize="words"
             placeholder="e.g. Lekki Phase 1, Lagos"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
           />
-          <Text className="text-[12px] text-ink-3 mt-1.5">
+          <Text className="text-[12px] text-ink-3 mt-2">
             Pre-selected when you start a new listing.
           </Text>
 
@@ -132,12 +132,12 @@ export default function ListingDefaultsScreen() {
             onChangeText={setHours}
             placeholder="e.g. 9:00 AM – 6:00 PM"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
           />
 
           {/* Open days */}
           <Label className="mt-8">Open days</Label>
-          <View className="flex-row gap-1.5 mt-1.5 flex-wrap">
+          <View className="flex-row gap-2 mt-2 flex-wrap">
             {DAYS.map((d) => {
               const on = openDays.includes(d);
               return (
@@ -146,7 +146,7 @@ export default function ListingDefaultsScreen() {
                   onPress={() => toggleDay(d)}
                   className="rounded-xl items-center justify-center"
                   style={{
-                    width: 44, height: 44,
+                    width: 48, height: 48,
                     backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                   }}
                 >
@@ -163,7 +163,7 @@ export default function ListingDefaultsScreen() {
 
           {/* Auto-reply */}
           <View
-            className="mt-6 bg-tile rounded-2xl px-4 py-3 flex-row items-center gap-3"
+            className="mt-6 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4"
           >
             <View
               className="w-10 h-10 rounded-xl items-center justify-center"
@@ -175,7 +175,7 @@ export default function ListingDefaultsScreen() {
               <Text className="text-[15px] font-sans-semibold text-ink">
                 Auto-reply to new inquiries
               </Text>
-              <Text className="text-[12px] text-ink-3 mt-0.5">
+              <Text className="text-[12px] text-ink-3 mt-1">
                 First message sent within seconds
               </Text>
             </View>
@@ -194,14 +194,14 @@ export default function ListingDefaultsScreen() {
               textAlignVertical="top"
               placeholder="Your auto-reply message"
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px] mt-2"
-              style={{ minHeight: 90 }}
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px] mt-2"
+              style={{ minHeight: 88 }}
             />
           )}
 
           {/* Verified only */}
           <View
-            className="mt-3 bg-tile rounded-2xl px-4 py-3 flex-row items-center gap-3"
+            className="mt-4 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4"
           >
             <View
               className="w-10 h-10 rounded-xl items-center justify-center"
@@ -213,7 +213,7 @@ export default function ListingDefaultsScreen() {
               <Text className="text-[15px] font-sans-semibold text-ink">
                 Only accept verified buyers
               </Text>
-              <Text className="text-[12px] text-ink-3 mt-0.5">
+              <Text className="text-[12px] text-ink-3 mt-1">
                 Filters out inquiries from un-KYC'd accounts
               </Text>
             </View>
@@ -232,8 +232,8 @@ export default function ListingDefaultsScreen() {
           style={{
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
-            paddingTop: 14,
-            paddingBottom: Math.max(insets.bottom, 20) + 10,
+            paddingTop: 16,
+            paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
           <Pressable

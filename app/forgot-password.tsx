@@ -189,12 +189,12 @@ export default function ForgotPasswordScreen() {
       <StageScroll
         keyboardOffset={step === "password" ? 190 : 136}
         style={{ flex: 1 }}
-        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 26, paddingBottom: 20 }}
+        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingTop: 24, paddingBottom: 24 }}
       >
         <Animated.View
           key={step}
           entering={(forward ? FadeInRight : FadeInLeft).springify().damping(20).stiffness(150)}
-          style={{ gap: 14 }}
+          style={{ gap: 16 }}
         >
           {step === "email" && (
             <>
@@ -252,7 +252,7 @@ export default function ForgotPasswordScreen() {
                 disabled={!!wait || busy}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !!wait || busy }}
-                className="items-center justify-center self-center px-5 active:opacity-60"
+                className="items-center justify-center self-center px-4 active:opacity-60"
                 style={{ height: 48 }}
               >
                 <Text className={`font-sans-bold text-[15px] ${wait ? "text-ink-2" : "text-primary"}`}>
@@ -317,7 +317,7 @@ function AllSet({ email }: { email: string }) {
           flexGrow: 1,
           justifyContent: "center",
           alignItems: "center",
-          paddingHorizontal: 28,
+          paddingHorizontal: 24,
           paddingTop: insets.top + 24,
           paddingBottom: insets.bottom + 24,
         }}
@@ -325,7 +325,7 @@ function AllSet({ email }: { email: string }) {
         <Animated.View entering={ZoomIn.springify().damping(15).stiffness(130)}>
           <Doorway size={176} lamp door={open ? "open" : "ajar"} />
         </Animated.View>
-        <Animated.View entering={FadeInDown.springify().damping(18).delay(380)} style={{ marginTop: 38 }}>
+        <Animated.View entering={FadeInDown.springify().damping(18).delay(380)} style={{ marginTop: 40 }}>
           <Text
             accessibilityRole="header"
             className="text-center font-serif text-white"
@@ -339,7 +339,7 @@ function AllSet({ email }: { email: string }) {
         </Animated.View>
         <Animated.View
           entering={FadeInDown.springify().damping(18).delay(520)}
-          style={{ marginTop: 30, alignSelf: "stretch" }}
+          style={{ marginTop: 32, alignSelf: "stretch" }}
         >
           <PressableScale
             accessibilityRole="button"
@@ -349,7 +349,7 @@ function AllSet({ email }: { email: string }) {
             }}
           >
             <View
-              style={{ height: 58, borderRadius: 29, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
+              style={{ height: 56, borderRadius: 28, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
             >
               <Text className="font-sans-bold text-[16px]" style={{ color: LIME_INK }}>
                 Sign in

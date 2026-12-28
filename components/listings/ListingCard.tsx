@@ -14,9 +14,9 @@ import { Skeleton } from "@/components/brand/Skeleton";
 import { HomePhoto } from "@/components/deck/HomePhoto";
 import { tapLight } from "@/lib/haptics";
 
-export const CARD_GAP = 14;
-const PANEL = 158;
-const OVERSCAN = 14;
+export const CARD_GAP = 16;
+const PANEL = 160;
+const OVERSCAN = 16;
 const INK = "#1a2120";
 const TYPE_LABEL: Record<Listing["type"], string> = {
   SALE: "For sale",
@@ -92,11 +92,11 @@ export const ListingCard = memo(function ListingCard({ listing }: { listing: Lis
         pointerEvents="none"
         colors={["rgba(242,242,239,0)", "rgba(242,242,239,0.9)", "rgba(242,242,239,0.98)"]}
         locations={[0, 0.5, 1]}
-        style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: PANEL + 70 }}
+        style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: PANEL + 72 }}
       />
 
       <View
-        style={{ position: "absolute", top: 14, right: 14, flexDirection: "row", gap: 8 }}
+        style={{ position: "absolute", top: 16, right: 16, flexDirection: "row", gap: 8 }}
       >
         <View style={{ ...ROUND, backgroundColor: "rgba(250,250,248,0.94)" }}>
           <SaveHeart id={listing.id} home={listing} size={20} color={INK} hitSlop={12} />
@@ -112,7 +112,7 @@ export const ListingCard = memo(function ListingCard({ listing }: { listing: Lis
       </View>
 
       <View style={{ position: "absolute", left: 16, right: 16, bottom: 16 }}>
-        <View style={{ flexDirection: "row", gap: 6 }}>
+        <View style={{ flexDirection: "row", gap: 8 }}>
           <Pill solid>
             <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: "#0b1d13" }} />
             <PillText>{TYPE_LABEL[listing.type]}</PillText>
@@ -142,14 +142,14 @@ export const ListingCard = memo(function ListingCard({ listing }: { listing: Lis
             {shortPeriod(listing.period)}
           </Text>
         </Text>
-        <Text className="mt-0.5 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+        <Text className="mt-1 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
           {listing.title.trim()}
         </Text>
-        <Text className="mt-0.5 text-[13px] font-sans-medium text-ink-2" numberOfLines={1}>
+        <Text className="mt-1 text-[13px] font-sans-medium text-ink-2" numberOfLines={1}>
           {listing.address || listing.location}
         </Text>
 
-        <View style={{ flexDirection: "row", gap: 6, marginTop: 10, overflow: "hidden" }}>
+        <View style={{ flexDirection: "row", gap: 8, marginTop: 8, overflow: "hidden" }}>
           {facts.map((f) => (
             <Pill key={f}>
               <PillText>{f}</PillText>
@@ -173,9 +173,9 @@ export function ListingCardSkeleton() {
 }
 
 const ROUND = {
-  width: 42,
-  height: 42,
-  borderRadius: 21,
+  width: 40,
+  height: 40,
+  borderRadius: 20,
   alignItems: "center",
   justifyContent: "center",
 } as const;
@@ -184,12 +184,12 @@ function Pill({ children, solid = false }: { children: React.ReactNode; solid?: 
   return (
     <View
       style={{
-        height: 27,
-        paddingHorizontal: 11,
-        borderRadius: 14,
+        height: 24,
+        paddingHorizontal: 8,
+        borderRadius: 12,
         flexDirection: "row",
         alignItems: "center",
-        gap: 5,
+        gap: 4,
         backgroundColor: solid ? "rgba(250,250,248,0.92)" : "rgba(255,255,255,0.55)",
         borderWidth: solid ? 0 : 1,
         borderColor: "rgba(26,33,32,0.1)",

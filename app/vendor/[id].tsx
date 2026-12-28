@@ -88,7 +88,7 @@ export default function PublicVendorProfileScreen() {
         <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Text className="text-section font-serif text-ink">Vendor not found</Text>
-        <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
+        <Pressable onPress={() => router.back()} className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
       </View>
@@ -114,7 +114,7 @@ export default function PublicVendorProfileScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <ScrollView contentContainerStyle={{ paddingBottom: 120 }} showsVerticalScrollIndicator={false}>
         {/* Cover */}
-        <View style={{ height: 190, backgroundColor: "#0b1d13", borderBottomLeftRadius: 26, borderBottomRightRadius: 26, overflow: "hidden" }} className="relative">
+        <View style={{ height: 192, backgroundColor: "#0b1d13", borderBottomLeftRadius: 26, borderBottomRightRadius: 26, overflow: "hidden" }} className="relative">
           {!!vendor.bannerImage && (
             <Image source={vendor.bannerImage} style={{ width: "100%", height: "100%" }} contentFit="cover" />
           )}
@@ -151,7 +151,7 @@ export default function PublicVendorProfileScreen() {
         </View>
 
         {/* Header card */}
-        <View className="px-5" style={{ marginTop: -34 }}>
+        <View className="px-4" style={{ marginTop: -32 }}>
           <View className="self-start rounded-full overflow-hidden" style={{ borderWidth: 4, borderColor: "#ffffff", backgroundColor: "#ffffff" }}>
             {vendor.avatarUrl ? (
               <Image source={vendor.avatarUrl} style={{ width: 72, height: 72, borderRadius: 36 }} contentFit="cover" />
@@ -160,7 +160,7 @@ export default function PublicVendorProfileScreen() {
             )}
           </View>
 
-          <View className="flex-row items-center gap-1.5 mt-2.5">
+          <View className="flex-row items-center gap-2 mt-2">
             <Text className="font-serif text-ink shrink" style={{ fontSize: 27, lineHeight: 33, letterSpacing: -0.5 }}>{vendor.name}</Text>
             {vendor.verified && <Ionicons name="shield-checkmark" size={16} color={PRIMARY} />}
           </View>
@@ -173,7 +173,7 @@ export default function PublicVendorProfileScreen() {
               <Text className="text-[13px] text-ink-3">{vendor.serviceArea}</Text>
             </View>
           )}
-          <View className="self-start mt-2 rounded-full px-2.5 py-1 flex-row items-center gap-1.5" style={{ backgroundColor: "#e3efe7" }}>
+          <View className="self-start mt-2 rounded-full px-2 py-1 flex-row items-center gap-2" style={{ backgroundColor: "#e3efe7" }}>
             <View style={{ width: 6, height: 6, borderRadius: 6, backgroundColor: "#2f9e61" }} />
             <Text className="text-[11px] font-sans-semibold" style={{ color: PRIMARY_INK }}>Available for work</Text>
           </View>
@@ -189,24 +189,24 @@ export default function PublicVendorProfileScreen() {
               { n: (vendor.jobsCount ?? 0) > 0 ? `${vendor.jobsCount}` : "—", l: "Jobs" },
               { n: `${String(vendor.yearsExperience ?? 0).replace(/\s*(years?|yrs?)$/i, "")} yr`, l: "Exp." },
             ].map((s, i) => (
-              <View key={s.l} className="flex-1 items-center py-3" style={{ borderLeftWidth: i > 0 ? 0.5 : 0, borderLeftColor: "#e3e7df" }}>
+              <View key={s.l} className="flex-1 items-center py-4" style={{ borderLeftWidth: i > 0 ? 0.5 : 0, borderLeftColor: "#e3e7df" }}>
                 <View className="flex-row items-center gap-1">
                   {s.star && <Ionicons name="star" size={11} color={ACCENT} />}
                   <Text className="font-sans-bold text-ink" style={{ fontSize: 17 }}>{s.n}</Text>
                 </View>
-                <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">{s.l}</Text>
+                <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">{s.l}</Text>
               </View>
             ))}
           </View>
 
           {/* Empty profile — vendor hasn't finished setting up */}
           {profileEmpty && (
-            <View className="rounded-3xl px-5 py-7 items-center mt-4" style={{ backgroundColor: "#f1f4ee" }}>
-              <View className="w-14 h-14 rounded-2xl items-center justify-center mb-3" style={{ backgroundColor: "#e3efe7" }}>
+            <View className="rounded-3xl px-4 py-8 items-center mt-4" style={{ backgroundColor: "#f1f4ee" }}>
+              <View className="w-14 h-14 rounded-2xl items-center justify-center mb-4" style={{ backgroundColor: "#e3efe7" }}>
                 <Ionicons name="construct-outline" size={24} color={PRIMARY} />
               </View>
               <Text className="text-section font-serif text-ink">This profile is being prepared</Text>
-              <Text className="text-[13px] mt-1.5 text-center leading-5 text-ink-3">
+              <Text className="text-[13px] mt-2 text-center leading-5 text-ink-3">
                 {vendor.name?.split(/\s+/)[0] ?? "This vendor"} is finalising services and availability. Send an enquiry to discuss your needs now.
               </Text>
             </View>
@@ -215,7 +215,7 @@ export default function PublicVendorProfileScreen() {
           {/* Bio */}
           {!!vendor.bio && (
             <>
-              <Text className="text-section font-serif text-ink mt-8 mb-3">About this provider</Text>
+              <Text className="text-section font-serif text-ink mt-8 mb-4">About this provider</Text>
               <Text className="text-[14px] text-ink-2 leading-5">{vendor.bio}</Text>
             </>
           )}
@@ -223,13 +223,13 @@ export default function PublicVendorProfileScreen() {
           {/* Services */}
           {services.length > 0 && (
             <>
-              <Text className="text-section font-serif text-ink mt-8 mb-3">Services</Text>
+              <Text className="text-section font-serif text-ink mt-8 mb-4">Services</Text>
               <View className="gap-2">
                 {services.map((s) => (
-                  <View key={s.id} className="bg-tile rounded-2xl px-3.5 py-3.5 flex-row items-center gap-3">
+                  <View key={s.id} className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4">
                     <View className="flex-1">
                       <Text className="text-[15px] font-sans-semibold text-ink">{s.name}</Text>
-                      {!!s.duration && <Text className="text-[11px] text-ink-3 mt-0.5">{s.duration}</Text>}
+                      {!!s.duration && <Text className="text-[11px] text-ink-3 mt-1">{s.duration}</Text>}
                     </View>
                     <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{s.priceLabel}</Text>
                     <Ionicons name="chevron-forward" size={14} color={INK_3} />
@@ -239,14 +239,14 @@ export default function PublicVendorProfileScreen() {
             </>
           )}
 
-          {portfolio.length > 0 && <Text className="text-section font-serif text-ink mt-8 mb-3">Recent work</Text>}
+          {portfolio.length > 0 && <Text className="text-section font-serif text-ink mt-8 mb-4">Recent work</Text>}
         </View>
 
         {portfolio.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}>
             {portfolio.map((url, i) => (
               <Pressable key={i} onPress={() => setViewerIndex(i)} accessibilityRole="imagebutton">
-                <Image source={url} style={{ width: 130, height: 130, borderRadius: 14 }} contentFit="cover" />
+                <Image source={url} style={{ width: 128, height: 128, borderRadius: 14 }} contentFit="cover" />
               </Pressable>
             ))}
           </ScrollView>
@@ -254,13 +254,13 @@ export default function PublicVendorProfileScreen() {
 
         {/* Reviews preview */}
         {firstReview && (
-          <View className="px-5 mt-5">
-            <Text className="text-section font-serif text-ink mb-3">Reviews · {reviews.length}</Text>
-            <View className="bg-tile rounded-2xl p-3.5">
+          <View className="px-4 mt-6">
+            <Text className="text-section font-serif text-ink mb-4">Reviews · {reviews.length}</Text>
+            <View className="bg-tile rounded-2xl p-4">
               <View className="flex-row items-center gap-2">
                 <PLAvatar initials={initialsOf(firstReview.clientName)} size={30} tone="primary" />
                 <Text className="flex-1 text-[14px] font-sans-semibold text-ink">{firstReview.clientName ?? "Customer"}</Text>
-                <View className="flex-row gap-0.5">
+                <View className="flex-row gap-1">
                   {Array.from({ length: Math.round(firstReview.rating) }).map((_, i) => (
                     <Ionicons key={i} name="star" size={11} color={ACCENT} />
                   ))}
@@ -279,7 +279,7 @@ export default function PublicVendorProfileScreen() {
       {/* Sticky hire — hidden when viewing your own profile (you can't book yourself) */}
       {user?.id !== id && (
         <SafeAreaView edges={["bottom"]} style={{ position: "absolute", left: 0, right: 0, bottom: 0 }} pointerEvents="box-none">
-          <View className="bg-cream border-line flex-row items-center gap-3 px-4" style={{ borderTopWidth: 0.5, paddingTop: 14, paddingBottom: 14 }}>
+          <View className="bg-cream border-line flex-row items-center gap-4 px-4" style={{ borderTopWidth: 0.5, paddingTop: 16, paddingBottom: 16 }}>
             <View className="flex-1">
               {services.length > 0 ? (
                 <>
@@ -300,7 +300,7 @@ export default function PublicVendorProfileScreen() {
                   if (!requireAuth("hire this vendor")) return;
                   router.push(`/book-service?vendorId=${id}` as Href);
                 }}
-                className="bg-primary rounded-full px-6 py-3.5 active:opacity-80"
+                className="bg-primary rounded-full px-6 py-4 active:opacity-80"
               >
                 <Text className="text-white font-sans-bold text-[14px]">Hire {vendor.name?.split(/\s+/)[0] ?? "vendor"}</Text>
               </Pressable>
@@ -308,7 +308,7 @@ export default function PublicVendorProfileScreen() {
               <Pressable
                 onPress={enquire}
                 disabled={starting}
-                className="bg-primary rounded-full px-5 py-3.5 flex-row items-center gap-2 active:opacity-80"
+                className="bg-primary rounded-full px-4 py-4 flex-row items-center gap-2 active:opacity-80"
                 style={{ opacity: starting ? 0.6 : 1 }}
               >
                 <Ionicons name="chatbubble-ellipses-outline" size={15} color="#ffffff" />
@@ -322,10 +322,10 @@ export default function PublicVendorProfileScreen() {
       {/* Own profile — the hire bar is hidden, so offer a quick edit action */}
       {user?.id === id && (
         <SafeAreaView edges={["bottom"]} style={{ position: "absolute", left: 0, right: 0, bottom: 0 }} pointerEvents="box-none">
-          <View className="bg-cream border-line px-4" style={{ borderTopWidth: 0.5, paddingTop: 14, paddingBottom: 14 }}>
+          <View className="bg-cream border-line px-4" style={{ borderTopWidth: 0.5, paddingTop: 16, paddingBottom: 16 }}>
             <Pressable
               onPress={() => router.push("/vendor-edit-profile" as Href)}
-              className="bg-primary rounded-full py-3.5 flex-row items-center justify-center gap-2 active:opacity-80"
+              className="bg-primary rounded-full py-4 flex-row items-center justify-center gap-2 active:opacity-80"
               accessibilityRole="button"
               accessibilityLabel="Edit your profile"
             >

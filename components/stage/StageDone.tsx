@@ -44,7 +44,7 @@ export function StageDone({
       <StageStatusBar />
       <SafeAreaView edges={["top", "bottom"]} style={{ flex: 1 }}>
         <View style={{ flex: 1, justifyContent: "center", paddingHorizontal: 24 }}>
-          <View style={{ alignItems: "center", marginBottom: 28 }}>
+          <View style={{ alignItems: "center", marginBottom: 32 }}>
             <Animated.View
               style={[
                 { position: "absolute", width: 96, height: 96, borderRadius: 48, borderWidth: 2, borderColor: LIME },
@@ -76,7 +76,7 @@ export function StageDone({
               <StageWords>{title}</StageWords>
             </Text>
             <Text
-              className="mt-3 text-center text-[15px] font-sans-medium"
+              className="mt-4 text-center text-[15px] font-sans-medium"
               style={{ color: STAGE_TEXT_2, lineHeight: 22 }}
             >
               {body}

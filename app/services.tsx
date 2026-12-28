@@ -67,7 +67,7 @@ export default function ServicesScreen() {
   // Clear the edge-to-edge Android nav bar (falls back to 48dp before the
   // inset resolves) so the escrow strip isn't tucked under the nav buttons.
   const bottomPad =
-    (insets.bottom > 0 ? insets.bottom : Platform.OS === "android" ? 48 : 0) + 20;
+    (insets.bottom > 0 ? insets.bottom : Platform.OS === "android" ? 48 : 0) + 24;
   const [selected, setSelected] = useState("all");
   const [vendors, setVendors] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -164,7 +164,7 @@ export default function ServicesScreen() {
       big="Hire *trusted* professionals"
       body="Every booking is held in escrow. You pay only when the work is done."
       extra={
-        <View className="flex-row items-center gap-2.5 rounded-full bg-white px-4" style={{ height: 50 }}>
+        <View className="flex-row items-center gap-2 rounded-full bg-white px-4" style={{ height: 48 }}>
           <Ionicons name="search" size={18} color={INK_2} />
           <TextInput
             value={query}
@@ -204,7 +204,7 @@ export default function ServicesScreen() {
         <SideScrollView
           at={FILTERS.findIndex((c) => c.id === selected) / (FILTERS.length - 1)}
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 14, gap: 8 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, gap: 8 }}
           keyboardShouldPersistTaps="handled"
         >
           {FILTERS.map((c) => {
@@ -214,11 +214,11 @@ export default function ServicesScreen() {
               <Pressable
                 key={c.id}
                 onPress={() => setSelected(c.id)}
-                className={`flex-row items-center gap-1.5 rounded-full px-3.5 ${
+                className={`flex-row items-center gap-2 rounded-full px-4 ${
                   isOn ? "bg-stage" : "bg-tile"
                 }`}
                 style={{
-                  height: 38,
+                  height: 40,
                 }}
               >
                 <Ionicons
@@ -235,7 +235,7 @@ export default function ServicesScreen() {
                 </Text>
                 {!loading && n > 0 && (
                   <View
-                    className="rounded-full px-1.5"
+                    className="rounded-full px-2"
                     style={{
                       minWidth: 18,
                       alignItems: "center",
@@ -260,10 +260,10 @@ export default function ServicesScreen() {
           index={FILTERS.findIndex((c) => c.id === selected)}
           count={FILTERS.length}
           onChange={(i) => setSelected(FILTERS[i].id)}
-          style={{ minHeight: 260 }}
+          style={{ minHeight: 264 }}
         >
         {/* Vendors header */}
-        <View className="px-5 pt-4 flex-row items-baseline justify-between">
+        <View className="px-4 pt-4 flex-row items-baseline justify-between">
           <Text className="text-[15px] font-sans-semibold text-ink tracking-tight">
             {selected === "all" ? "All vendors" : selectedFilter.label}
           </Text>
@@ -280,11 +280,11 @@ export default function ServicesScreen() {
             <BouncyLoader color={PRIMARY} />
           </View>
         ) : filtered.length === 0 ? (
-          <View className="items-center px-8 pt-9">
+          <View className="items-center px-8 pt-8">
             <View className="w-14 h-14 rounded-2xl bg-cream-2 items-center justify-center">
               <Ionicons name="search-outline" size={24} color={INK_3} />
             </View>
-            <Text className="text-[15px] font-sans-semibold text-ink mt-3">
+            <Text className="text-[15px] font-sans-semibold text-ink mt-4">
               No vendors found
             </Text>
             <Text className="text-[13px] text-ink-3 mt-1 text-center leading-5">
@@ -298,7 +298,7 @@ export default function ServicesScreen() {
                   setSelected("all");
                   setQuery("");
                 }}
-                className="mt-4 bg-stage rounded-full px-5 py-2.5 active:opacity-90"
+                className="mt-4 bg-stage rounded-full px-4 py-2 active:opacity-90"
               >
                 <Text className="text-white font-sans-semibold text-[13px]">
                   View all services
@@ -307,7 +307,7 @@ export default function ServicesScreen() {
             )}
           </View>
         ) : (
-          <View className="px-4 pt-2.5 gap-2.5">
+          <View className="px-4 pt-2 gap-2">
             {filtered.map((v) => (
               <VendorCard
                 key={v.id}
@@ -325,7 +325,7 @@ export default function ServicesScreen() {
             Ultramodern rather than booked per-job like the artisans above. */}
         <Pressable
           onPress={() => router.push("/facility-management" as Href)}
-          className="mx-4 mt-3.5 rounded-2xl px-3.5 py-3.5 flex-row items-center gap-3 active:opacity-90"
+          className="mx-4 mt-4 rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
           style={{
             backgroundColor: "#e3efe7",
             borderWidth: 0.5,
@@ -335,7 +335,7 @@ export default function ServicesScreen() {
           accessibilityLabel="Facility management — HVAC, plumbing, fire and electrical for whole buildings"
         >
           <View
-            className="w-9 h-9 rounded-[10px] items-center justify-center"
+            className="w-10 h-10 rounded-[10px] items-center justify-center"
             style={{ backgroundColor: PRIMARY }}
           >
             <Ionicons name="business" size={18} color="#ffffff" />
@@ -344,7 +344,7 @@ export default function ServicesScreen() {
             <Text className="text-[14px] font-sans-semibold text-ink">
               Managing a whole building?
             </Text>
-            <Text className="text-[11px] text-ink-2 mt-0.5 leading-4">
+            <Text className="text-[11px] text-ink-2 mt-1 leading-4">
               HVAC, plumbing, fire and electrical under one facility management
               contract.
             </Text>
@@ -355,10 +355,10 @@ export default function ServicesScreen() {
         {/* Escrow trust strip */}
         <Pressable
           onPress={() => router.push("/escrow-info" as Href)}
-          className="mx-4 mt-3.5 bg-stage rounded-2xl px-3.5 py-3.5 flex-row items-center gap-3 active:opacity-90"
+          className="mx-4 mt-4 bg-stage rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
         >
           <View
-            className="w-9 h-9 rounded-[10px] items-center justify-center"
+            className="w-10 h-10 rounded-[10px] items-center justify-center"
             style={{ backgroundColor: "rgba(255,255,255,0.14)" }}
           >
             <Ionicons name="shield-checkmark" size={18} color="#7ad296" />
@@ -368,7 +368,7 @@ export default function ServicesScreen() {
               Escrow-protected payments
             </Text>
             <Text
-              className="text-[11px] mt-0.5 leading-4"
+              className="text-[11px] mt-1 leading-4"
               style={{ color: "rgba(255,255,255,0.7)" }}
             >
               Money's locked until you confirm the job is done.
@@ -402,12 +402,12 @@ function VendorCard({
     <Pressable
       onPress={goToProfile}
       className="bg-tile rounded-[20px] active:opacity-95"
-      style={{ padding: 13 }}
+      style={{ padding: 16 }}
     >
       {/* Top row — avatar, name/category, favourite heart */}
-      <View className="flex-row gap-3">
+      <View className="flex-row gap-4">
         {vendor.avatarUrl ? (
-          <Image source={vendor.avatarUrl} style={{ width: 54, height: 54, borderRadius: 27 }} contentFit="cover" />
+          <Image source={vendor.avatarUrl} style={{ width: 56, height: 56, borderRadius: 28 }} contentFit="cover" />
         ) : (
           <PLAvatar initials={initialsOf(vendor.name)} size={54} tone="primary" />
         )}
@@ -418,7 +418,7 @@ function VendorCard({
               <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
                 {vendor.name}
               </Text>
-              <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+              <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
                 {vendor.category ?? "Service provider"}
               </Text>
             </View>
@@ -427,7 +427,7 @@ function VendorCard({
             <Pressable
               onPress={onToggleSave}
               hitSlop={10}
-              className="w-9 h-9 rounded-full items-center justify-center"
+              className="w-10 h-10 rounded-full items-center justify-center"
               style={{ backgroundColor: saved ? "#fdecec" : "#f3f1ec" }}
             >
               <Ionicons
@@ -439,7 +439,7 @@ function VendorCard({
           </View>
 
           {/* Badges — verified + availability */}
-          <View className="flex-row flex-wrap items-center gap-1.5 mt-2">
+          <View className="flex-row flex-wrap items-center gap-2 mt-2">
             {vendor.verified && (
               <View
                 className="flex-row items-center gap-1 rounded-full px-2 py-1"
@@ -475,7 +475,7 @@ function VendorCard({
       </View>
 
       {/* Meta row — rating (hidden when none), jobs, service area */}
-      <View className="flex-row items-center gap-3 mt-2.5">
+      <View className="flex-row items-center gap-4 mt-2">
         {rating > 0 && (
           <View className="flex-row items-center gap-1">
             <Ionicons name="star" size={12} color={ACCENT} />
@@ -499,7 +499,7 @@ function VendorCard({
       </View>
 
       {/* Footer — price + View profile CTA */}
-      <View className="flex-row items-center justify-between mt-3 pt-3" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
+      <View className="flex-row items-center justify-between mt-4 pt-4" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
         {priceLabel ? (
           <View>
             <Text className="text-[11px] font-sans-medium text-ink-3">From</Text>
@@ -512,7 +512,7 @@ function VendorCard({
         )}
         <Pressable
           onPress={goToProfile}
-          className="flex-row items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 active:opacity-85"
+          className="flex-row items-center gap-2 rounded-full bg-primary px-4 py-2 active:opacity-85"
         >
           <Text className="text-white text-[13px] font-sans-semibold">View profile</Text>
           <Ionicons name="arrow-forward" size={13} color="#ffffff" />

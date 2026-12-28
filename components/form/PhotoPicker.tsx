@@ -45,7 +45,7 @@ export function PhotoPicker({
           borderStyle: "dashed",
           borderColor: wrong ? "#d64545" : "#c3cebf",
           backgroundColor: "#f1f4ee",
-          padding: 6,
+          padding: 8,
         }}
       >
         {photos.map((uri, i) => (
@@ -54,7 +54,7 @@ export function PhotoPicker({
             layout={LinearTransition.springify().damping(18).stiffness(180)}
             entering={FadeInUp.springify().damping(13).stiffness(170).delay(Math.min(i, 5) * 50)}
             exiting={ZoomOut.duration(160)}
-            style={{ width: i === 0 ? "100%" : "50%", height: i === 0 ? 206 : 126, padding: 5 }}
+            style={{ width: i === 0 ? "100%" : "50%", height: i === 0 ? 206 : 126, padding: 4 }}
           >
             <Image
               source={{ uri }}
@@ -66,10 +66,10 @@ export function PhotoPicker({
               <View
                 style={{
                   position: "absolute",
-                  left: 15,
-                  bottom: 15,
+                  left: 16,
+                  bottom: 16,
                   height: 28,
-                  paddingHorizontal: 13,
+                  paddingHorizontal: 16,
                   borderRadius: 14,
                   justifyContent: "center",
                   backgroundColor: LIME,
@@ -90,10 +90,10 @@ export function PhotoPicker({
                 }}
                 style={{
                   position: "absolute",
-                  left: 13,
-                  bottom: 13,
+                  left: 16,
+                  bottom: 16,
                   height: 28,
-                  paddingHorizontal: 11,
+                  paddingHorizontal: 8,
                   borderRadius: 14,
                   justifyContent: "center",
                   backgroundColor: "rgba(255,255,255,0.92)",
@@ -112,8 +112,8 @@ export function PhotoPicker({
               }}
               style={{
                 position: "absolute",
-                right: 12,
-                top: 12,
+                right: 16,
+                top: 16,
                 width: 32,
                 height: 32,
                 borderRadius: 16,
@@ -132,7 +132,7 @@ export function PhotoPicker({
             style={{
               width: photos.length === 0 || photos.length % 2 ? "100%" : "50%",
               height: photos.length === 0 ? 206 : photos.length % 2 ? 84 : 126,
-              padding: 5,
+              padding: 4,
             }}
           >
             <PressableScale
@@ -152,7 +152,7 @@ export function PhotoPicker({
                   backgroundColor: "#ffffff",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: photos.length ? 6 : 12,
+                  gap: photos.length ? 8 : 16,
                   flexDirection: photos.length % 2 ? "row" : "column",
                 }}
               >

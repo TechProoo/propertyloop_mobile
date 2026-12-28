@@ -197,7 +197,7 @@ export default function FeedUserScreen() {
         <FlatList
           data={posts}
           keyExtractor={(p) => p.id}
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
           showsVerticalScrollIndicator={false}
           refreshControl={
             <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
@@ -206,11 +206,11 @@ export default function FeedUserScreen() {
           onEndReachedThreshold={0.6}
           ListHeaderComponent={
             profile ? (
-              <View className="bg-white rounded-[20px] p-5 mt-3 mb-4">
-                <View className="flex-row items-start gap-3">
+              <View className="bg-white rounded-[20px] p-4 mt-4 mb-4">
+                <View className="flex-row items-start gap-4">
                   <Avatar author={profile} size={64} />
                   <View className="flex-1">
-                    <View className="flex-row items-center gap-1.5">
+                    <View className="flex-row items-center gap-2">
                       <Text
                         numberOfLines={1}
                         className="text-ink text-section font-serif shrink"
@@ -222,7 +222,7 @@ export default function FeedUserScreen() {
                     <View className="flex-row mt-1">
                       <RolePill role={profile.role} />
                     </View>
-                    <Text className="text-ink-3 text-[13px] mt-1.5">
+                    <Text className="text-ink-3 text-[13px] mt-2">
                       {[
                         ROLE_LABEL[profile.role] ?? profile.role,
                         profile.agency,
@@ -238,7 +238,7 @@ export default function FeedUserScreen() {
                   <View className="flex-row gap-2 mt-4">
                     <Pressable
                       onPress={onFollow}
-                      className="flex-1 rounded-full py-3 items-center"
+                      className="flex-1 rounded-full py-4 items-center"
                       style={
                         profile.viewer.following
                           ? { borderWidth: 1, borderColor: LINE }
@@ -258,7 +258,7 @@ export default function FeedUserScreen() {
                       (ARTISAN_CORNER && profile.role === "VENDOR")) && (
                       <Pressable
                         onPress={openRoleProfile}
-                        className="flex-1 rounded-full py-3 items-center"
+                        className="flex-1 rounded-full py-4 items-center"
                         style={{ borderWidth: 1, borderColor: LINE }}
                       >
                         <Text className="text-ink-2 text-[14px] font-sans-semibold">
@@ -270,7 +270,7 @@ export default function FeedUserScreen() {
                 )}
 
                 {/* Counts */}
-                <View className="flex-row mt-5">
+                <View className="flex-row mt-6">
                   {[
                     { n: profile.counts.posts, l: "Posts" },
                     { n: profile.counts.followers, l: "Followers" },
@@ -280,7 +280,7 @@ export default function FeedUserScreen() {
                       <Text className="text-ink text-[18px] font-sans-bold">
                         {s.n}
                       </Text>
-                      <Text className="text-ink-3 text-[12px] mt-0.5">
+                      <Text className="text-ink-3 text-[12px] mt-1">
                         {s.l}
                       </Text>
                     </View>
@@ -293,7 +293,7 @@ export default function FeedUserScreen() {
                   </Text>
                 )}
 
-                <View className="mt-3 gap-1.5">
+                <View className="mt-4 gap-2">
                   {!!profile.location && (
                     <Meta icon="location-outline" text={profile.location} />
                   )}

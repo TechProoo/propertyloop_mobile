@@ -111,21 +111,21 @@ export default function PrivacyScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 40 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}
         showsVerticalScrollIndicator={false}
       >
-        <Text className="text-[13px] text-ink-2 mt-3 leading-5">
+        <Text className="text-[13px] text-ink-2 mt-4 leading-5">
           The short version: we collect what we need to run the service, encrypt
           the sensitive bits, share only with people you've chosen to contact,
           and never sell anything.
         </Text>
 
         {/* Principles */}
-        <View className="mt-5 gap-2">
+        <View className="mt-6 gap-2">
           {PRINCIPLES.map((p) => (
             <View
               key={p.title}
-              className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3"
+              className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4"
             >
               <View
                 className="w-10 h-10 rounded-xl items-center justify-center"
@@ -137,7 +137,7 @@ export default function PrivacyScreen() {
                 <Text className="text-[15px] font-sans-semibold text-ink">
                   {p.title}
                 </Text>
-                <Text className="text-[12px] text-ink-3 mt-0.5 leading-4">
+                <Text className="text-[12px] text-ink-3 mt-1 leading-4">
                   {p.detail}
                 </Text>
               </View>

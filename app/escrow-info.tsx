@@ -47,7 +47,7 @@ export default function EscrowInfoScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 140 }}
+        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 144 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Shield emblem */}
@@ -58,12 +58,12 @@ export default function EscrowInfoScreen() {
             const active = i === 2;
             const last = i === STEPS.length - 1;
             return (
-              <View key={s.title} className="flex-row gap-3.5">
-                <View className="items-center" style={{ width: 44 }}>
+              <View key={s.title} className="flex-row gap-4">
+                <View className="items-center" style={{ width: 48 }}>
                   <View
                     style={{
-                      width: 44,
-                      height: 44,
+                      width: 48,
+                      height: 48,
                       borderRadius: 12,
                       backgroundColor: active ? PRIMARY : "#eceee9",
                       alignItems: "center",
@@ -89,7 +89,7 @@ export default function EscrowInfoScreen() {
                   )}
                 </View>
                 <View
-                  style={{ flex: 1, paddingBottom: last ? 0 : 18 }}
+                  style={{ flex: 1, paddingBottom: last ? 0 : 16 }}
                 >
                   <Text className="text-[15px] font-sans-semibold text-ink">
                     {s.title}
@@ -105,11 +105,11 @@ export default function EscrowInfoScreen() {
 
         {/* Dispute callout */}
         <View
-          className="mt-3 rounded-2xl px-4 py-3.5 flex-row gap-3 items-start"
+          className="mt-4 rounded-2xl px-4 py-4 flex-row gap-4 items-start"
           style={{ backgroundColor: AMBER_BG }}
         >
           <View
-            className="w-9 h-9 rounded-xl bg-white items-center justify-center"
+            className="w-10 h-10 rounded-xl bg-white items-center justify-center"
           >
             <Ionicons name="warning-outline" size={18} color={AMBER_FG} />
           </View>
@@ -134,7 +134,7 @@ export default function EscrowInfoScreen() {
       {/* Sticky CTA */}
       <View
         className="absolute left-0 right-0 bottom-0 bg-cream"
-        style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+        style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
       >
         <Pressable
           onPress={() => router.back()}

@@ -81,7 +81,7 @@ export default function IntroScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
         {/* Top bar — logo left, Skip right */}
-        <View className="flex-row items-center justify-between px-5 pt-2">
+        <View className="flex-row items-center justify-between px-4 pt-2">
           <Image
             source={require("@/assets/images/logo.png")}
             style={{ width: 120, height: 48 }}
@@ -100,7 +100,7 @@ export default function IntroScreen() {
 
         {/* Photo — re-animates per slide */}
         <Appear key={`img-${page}`} from="fade" duration={420}>
-        <View className="px-5 mt-4">
+        <View className="px-4 mt-4">
           <View className="rounded-3xl overflow-hidden bg-white/10">
             <Image
               source={slide.image}
@@ -115,7 +115,7 @@ export default function IntroScreen() {
 
         {/* Copy block — re-animates per slide, cascading after the image */}
         <Appear key={`copy-${page}`} delay={90}>
-        <View className="px-5 mt-8">
+        <View className="px-4 mt-8">
           <Text className="text-white font-serif text-[2.1rem] leading-[41px]">
             {slide.titlePre}
             <Text className="font-serif-italic" style={{ color: LIME }}>{slide.titleItalic}</Text>
@@ -129,14 +129,14 @@ export default function IntroScreen() {
 
         {/* Bottom row — animated page dots + Continue */}
         <View className="flex-1" />
-        <View className="px-5 pb-2 flex-row items-center justify-between">
+        <View className="px-4 pb-2 flex-row items-center justify-between">
           <Dots count={SLIDES.length} active={page} />
           <PressableScale
             onPress={onContinue}
             style={{
-                height: 54,
-                paddingHorizontal: 26,
-                borderRadius: 27,
+                height: 56,
+                paddingHorizontal: 24,
+                borderRadius: 28,
                 flexDirection: "row",
                 alignItems: "center",
                 gap: 8,
@@ -158,7 +158,7 @@ export default function IntroScreen() {
 // as you move between slides; the others stay small and grey.
 function Dots({ count, active }: { count: number; active: number }) {
   return (
-    <View className="flex-row items-center gap-1.5">
+    <View className="flex-row items-center gap-2">
       {Array.from({ length: count }).map((_, i) => (
         <Dot key={i} on={i === active} />
       ))}

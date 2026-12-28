@@ -106,13 +106,13 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
           }}
           style={{
             backgroundColor: STAGE,
-            paddingTop: insets.top + 14,
-            paddingBottom: 22,
+            paddingTop: insets.top + 16,
+            paddingBottom: 24,
             borderBottomLeftRadius: 30,
             borderBottomRightRadius: 30,
           }}
         >
-          <View className="flex-row items-end gap-3 px-5">
+          <View className="flex-row items-end gap-4 px-4">
             <View className="flex-1">
               <Text
                 className="font-serif text-white"
@@ -123,7 +123,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
                   chats
                 </Text>
               </Text>
-              <Text className="mt-1.5 text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+              <Text className="mt-2 text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
                 {unreadTotal > 0
                   ? `${unreadTotal} unread`
                   : guest || vendor
@@ -159,7 +159,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
           {/* Only once there's something to search */}
           {!guest && items.length > 0 ? (
             <View
-              className="mx-4 mt-4 flex-row items-center gap-2.5 rounded-full px-4"
+              className="mx-4 mt-4 flex-row items-center gap-2 rounded-full px-4"
               style={{ height: 48, backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
             >
               <Ionicons name="search" size={17} color={STAGE_TEXT_2} />
@@ -229,7 +229,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
             }
           />
         ) : (
-          <View className="px-2.5 pt-3.5">
+          <View className="px-2 pt-4">
             {filtered.map((c, i) => (
               <ConversationRow key={c.id} conv={c} index={i} />
             ))}
@@ -257,12 +257,12 @@ function ChatIntro({
   onSecond?: () => void;
 }) {
   return (
-    <View style={{ paddingHorizontal: 20, paddingTop: 26 }}>
+    <View style={{ paddingHorizontal: 16, paddingTop: 24 }}>
       <View
         aria-hidden
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={{ borderRadius: 30, backgroundColor: "#f4f4f1", padding: 18, gap: 10 }}
+        style={{ borderRadius: 30, backgroundColor: "#f4f4f1", padding: 16, gap: 8 }}
       >
         <Appear delay={80}>
           <Bubble mine>Is this home still available?</Bubble>
@@ -276,7 +276,7 @@ function ChatIntro({
       </View>
       <Appear delay={160}>
         <Text
-          className="mt-7 text-center font-serif text-ink"
+          className="mt-8 text-center font-serif text-ink"
           style={{ fontSize: 28, lineHeight: 34, letterSpacing: -0.7 }}
         >
           {title}
@@ -290,7 +290,7 @@ function ChatIntro({
         <PressableScale
           onPress={onAction}
           style={{
-            marginTop: 22,
+            marginTop: 24,
             height: 56,
             borderRadius: 28,
             backgroundColor: PRIMARY,
@@ -321,8 +321,8 @@ function Bubble({ children, mine = false }: { children: string; mine?: boolean }
       style={{
         alignSelf: mine ? "flex-end" : "flex-start",
         maxWidth: "82%",
-        paddingHorizontal: 15,
-        paddingVertical: 11,
+        paddingHorizontal: 16,
+        paddingVertical: 8,
         borderRadius: 22,
         borderBottomRightRadius: mine ? 6 : 22,
         borderBottomLeftRadius: mine ? 22 : 6,
@@ -353,9 +353,9 @@ function ConversationRow({
         style={{
           flexDirection: "row",
           alignItems: "center",
-          gap: 12,
-          paddingHorizontal: 10,
-          paddingVertical: 11,
+          gap: 16,
+          paddingHorizontal: 8,
+          paddingVertical: 8,
           borderRadius: 20,
           marginBottom: 2,
           backgroundColor: hasUnread ? "rgba(31,111,67,0.06)" : "transparent",
@@ -385,7 +385,7 @@ function ConversationRow({
           ) : null}
         </View>
         <View className="flex-1">
-          <View className="flex-row items-center gap-1.5">
+          <View className="flex-row items-center gap-2">
             <Text
               className={`text-[15px] text-ink ${
                 hasUnread ? "font-sans-bold" : "font-sans-semibold"
@@ -418,7 +418,7 @@ function ConversationRow({
             {hasUnread && (
               <View
                 className="bg-primary rounded-full items-center justify-center"
-                style={{ minWidth: 20, height: 20, paddingHorizontal: 6 }}
+                style={{ minWidth: 20, height: 20, paddingHorizontal: 8 }}
               >
                 <Text className="text-[11px] font-sans-semibold text-white">
                   {conv.unread}
@@ -465,9 +465,9 @@ function Empty({
             onPress={onAction}
             activeScale={0.95}
             style={{
-              marginTop: 18,
-              paddingHorizontal: 20,
-              paddingVertical: 11,
+              marginTop: 16,
+              paddingHorizontal: 16,
+              paddingVertical: 8,
               borderRadius: 999,
               backgroundColor: "#0b1d13",
             }}

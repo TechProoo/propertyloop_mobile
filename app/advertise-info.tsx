@@ -71,11 +71,11 @@ export default function AdvertiseInfoScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 150 }}
+        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 152 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Emblem */}
-        <View className="items-center mt-3">
+        <View className="items-center mt-4">
           <View
             className="w-16 h-16 rounded-2xl items-center justify-center"
             style={{ backgroundColor: PRIMARY }}
@@ -96,24 +96,24 @@ export default function AdvertiseInfoScreen() {
         </View>
 
         {/* Placements */}
-        <Text className="text-section font-serif text-ink mt-9 mb-3">
+        <Text className="text-section font-serif text-ink mt-8 mb-4">
           Where your brand shows
         </Text>
         <View className="gap-2">
           {PLACEMENTS.map((p) => (
             <View
               key={p.title}
-              className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3"
+              className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4"
             >
               <View
-                className="w-9 h-9 rounded-xl items-center justify-center"
+                className="w-10 h-10 rounded-xl items-center justify-center"
                 style={{ backgroundColor: "#e3efe7" }}
               >
                 <Ionicons name={p.icon} size={17} color={PRIMARY} />
               </View>
               <View className="flex-1">
                 <Text className="text-[15px] font-sans-semibold text-ink">{p.title}</Text>
-                <Text className="text-[12px] text-ink-3 mt-0.5 leading-4">{p.detail}</Text>
+                <Text className="text-[12px] text-ink-3 mt-1 leading-4">{p.detail}</Text>
               </View>
             </View>
           ))}
@@ -121,17 +121,17 @@ export default function AdvertiseInfoScreen() {
 
         {showBooking && (
           <>
-            <Text className="text-section font-serif text-ink mt-9 mb-3">
+            <Text className="text-section font-serif text-ink mt-8 mb-4">
               Simple campaign pricing
             </Text>
             <View className="bg-tile rounded-2xl overflow-hidden">
               {PRICED.map((p, index) => {
                 const rate = pricing?.weeklyRates[p.rateKey!];
                 return (
-                  <View key={p.title} className="flex-row items-center justify-between px-4 py-3" style={{ borderBottomWidth: index === PRICED.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
+                  <View key={p.title} className="flex-row items-center justify-between px-4 py-4" style={{ borderBottomWidth: index === PRICED.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
                     <View>
                       <Text className="text-[14px] font-sans-semibold text-ink">{p.title}</Text>
-                      <Text className="text-[11px] text-ink-3 mt-0.5">One-week placement</Text>
+                      <Text className="text-[11px] text-ink-3 mt-1">One-week placement</Text>
                     </View>
                     <Text className="text-[13px] font-sans-bold text-primary">
                       {rate ? `From ₦${rate.toLocaleString("en-NG")}` : "See rate"}
@@ -143,7 +143,7 @@ export default function AdvertiseInfoScreen() {
           </>
         )}
 
-        <View className="mt-5 rounded-2xl p-4" style={{ backgroundColor: "#e3efe7" }}>
+        <View className="mt-6 rounded-2xl p-4" style={{ backgroundColor: "#e3efe7" }}>
           <Text className="text-[13px] font-sans-bold" style={{ color: PRIMARY_INK }}>Built for high-intent home movers</Text>
           <Text className="text-[12px] leading-5 mt-1" style={{ color: PRIMARY_INK }}>
             Put your brand in front of buyers, renters, agents, and property owners while they actively browse and make decisions.
@@ -151,10 +151,10 @@ export default function AdvertiseInfoScreen() {
         </View>
 
         {/* How it works — on iOS the steps stay generic (no pricing/payment talk) */}
-        <Text className="text-section font-serif text-ink mt-9 mb-3">
+        <Text className="text-section font-serif text-ink mt-8 mb-4">
           How it works
         </Text>
-        <View className="bg-tile rounded-2xl px-4 py-3.5 gap-3">
+        <View className="bg-tile rounded-2xl px-4 py-4 gap-4">
           {(showBooking
             ? [
                 "Pick a placement and how long it runs — simple flat weekly pricing.",
@@ -167,9 +167,9 @@ export default function AdvertiseInfoScreen() {
                 "Our team reviews it, and it goes live to thousands of users.",
               ]
           ).map((t, i) => (
-            <View key={i} className="flex-row gap-2.5">
+            <View key={i} className="flex-row gap-2">
               <View
-                className="w-5 h-5 rounded-full items-center justify-center mt-0.5"
+                className="w-5 h-5 rounded-full items-center justify-center mt-1"
                 style={{ backgroundColor: PRIMARY }}
               >
                 <Text className="text-[10px] font-sans-semibold text-white">{i + 1}</Text>
@@ -182,7 +182,7 @@ export default function AdvertiseInfoScreen() {
         {/* Website note */}
         {showBooking && (
           <View
-            className="mt-6 rounded-2xl px-4 py-3.5 flex-row gap-2.5 items-start"
+            className="mt-6 rounded-2xl px-4 py-4 flex-row gap-2 items-start"
             style={{ backgroundColor: ACCENT_BG }}
           >
             <Ionicons name="globe-outline" size={17} color={ACCENT_FG} style={{ marginTop: 1 }} />
@@ -202,8 +202,8 @@ export default function AdvertiseInfoScreen() {
           style={{
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
-            paddingTop: 14,
-            paddingBottom: Math.max(insets.bottom, 20) + 10,
+            paddingTop: 16,
+            paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
           <Pressable

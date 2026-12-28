@@ -68,12 +68,12 @@ export default function NotificationSettingsScreen() {
             {ROWS.map((r, i) => (
               <View
                 key={r.key}
-                className="flex-row items-center gap-3 px-3.5 py-3.5"
+                className="flex-row items-center gap-4 px-4 py-4"
                 style={{ borderBottomWidth: i === ROWS.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
               >
                 <View className="flex-1">
                   <Text className="text-[15px] font-sans-semibold text-ink">{r.title}</Text>
-                  <Text className="text-[12px] text-ink-3 mt-0.5">{r.detail}</Text>
+                  <Text className="text-[12px] text-ink-3 mt-1">{r.detail}</Text>
                 </View>
                 <Switch
                   value={!!settings[r.key]}
@@ -84,7 +84,7 @@ export default function NotificationSettingsScreen() {
               </View>
             ))}
           </View>
-          <Text className="text-[11px] text-ink-3 px-1 mt-3 leading-4" style={{ color: INK_3 }}>
+          <Text className="text-[11px] text-ink-3 px-1 mt-4 leading-4" style={{ color: INK_3 }}>
             Changes save automatically.
           </Text>
         </StageScroll>

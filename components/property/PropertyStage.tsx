@@ -89,9 +89,9 @@ export function PropertyStage({
   };
 
   return (
-    <View style={{ backgroundColor: STAGE, paddingBottom: 46 }}>
+    <View style={{ backgroundColor: STAGE, paddingBottom: 48 }}>
       {/* Glow from the photo on show */}
-      <View style={{ position: "absolute", left: 0, right: 0, top: 0, height: frameH + insets.top + 90 }}>
+      <View style={{ position: "absolute", left: 0, right: 0, top: 0, height: frameH + insets.top + 88 }}>
         <Image
           source={gallery[photo] ?? listing.coverImage}
           style={{ flex: 1, opacity: 0.55 }}
@@ -106,11 +106,11 @@ export function PropertyStage({
       </View>
 
       <View
-        className="flex-row items-center justify-between px-5"
-        style={{ paddingTop: insets.top + 8, height: insets.top + 60 }}
+        className="flex-row items-center justify-between px-4"
+        style={{ paddingTop: insets.top + 8, height: insets.top + 56 }}
       >
         <TopButton icon="chevron-back" label="Go back" onPress={() => router.back()} />
-        <View className="flex-row gap-2.5">
+        <View className="flex-row gap-2">
           <TopButton icon="flag-outline" label="Report this listing" onPress={onReport} />
           <TopButton icon="share-outline" label="Share this home" onPress={onShare} />
         </View>
@@ -160,7 +160,7 @@ export function PropertyStage({
             {gallery.length > 1 ? (
               <View
                 pointerEvents="none"
-                className="absolute bottom-3 right-3 flex-row items-center gap-1 rounded-full px-2.5 py-1"
+                className="absolute bottom-4 right-4 flex-row items-center gap-1 rounded-full px-2 py-1"
                 style={{ backgroundColor: "rgba(11,29,19,0.75)" }}
               >
                 <Ionicons name="images-outline" size={12} color="#ffffff" />
@@ -175,7 +175,7 @@ export function PropertyStage({
 
       {/* Price, name, place */}
       <Appear delay={60}>
-        <View className="items-center px-6" style={{ marginTop: 20 }}>
+        <View className="items-center px-6" style={{ marginTop: 24 }}>
           <Text
             className="font-sans-bold text-white"
             style={{ fontSize: 36, lineHeight: 44, letterSpacing: -1.4 }}
@@ -188,7 +188,7 @@ export function PropertyStage({
             </Text>
           </Text>
           <Text
-            className="mt-1.5 text-center font-sans-semibold text-white"
+            className="mt-2 text-center font-sans-semibold text-white"
             style={{ fontSize: 17, lineHeight: 23, letterSpacing: -0.3 }}
           >
             {listing.title.trim()}
@@ -199,7 +199,7 @@ export function PropertyStage({
               </>
             ) : null}
           </Text>
-          <View className="mt-1.5 flex-row items-center gap-1">
+          <View className="mt-2 flex-row items-center gap-1">
             <Ionicons name="location-outline" size={14} color={LIME} />
             <Text
               className="text-center text-[13px] font-sans-medium"
@@ -211,12 +211,12 @@ export function PropertyStage({
         </View>
       </Appear>
 
-      <View className="flex-row gap-2.5 px-5" style={{ marginTop: 18 }}>
+      <View className="flex-row gap-2 px-4" style={{ marginTop: 16 }}>
         {stats.map((s, i) => (
           <Appear key={s.l} delay={120 + i * 60} style={{ flex: 1 }}>
             <View
               className="items-center rounded-2xl"
-              style={{ paddingVertical: 12, backgroundColor: STAGE_SOFT }}
+              style={{ paddingVertical: 16, backgroundColor: STAGE_SOFT }}
             >
               <Text
                 className="text-[17px] font-sans-bold"
@@ -225,7 +225,7 @@ export function PropertyStage({
               >
                 {s.n}
               </Text>
-              <Text className="mt-0.5 text-[11px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+              <Text className="mt-1 text-[11px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
                 {s.l}
               </Text>
             </View>
@@ -234,7 +234,7 @@ export function PropertyStage({
       </View>
 
       {own ? null : (
-        <View className="flex-row items-center justify-center gap-6" style={{ marginTop: 22 }}>
+        <View className="flex-row items-center justify-center gap-6" style={{ marginTop: 24 }}>
           <StageButton
             icon="close"
             label="Pass on this home"
@@ -253,8 +253,8 @@ export function PropertyStage({
                 alignItems: "center",
                 justifyContent: "center",
                 borderRadius: 999,
-                width: 68,
-                height: 68,
+                width: 72,
+                height: 72,
                 backgroundColor: saved ? LIME : "transparent",
                 borderWidth: 2,
                 borderColor: LIME,
@@ -273,7 +273,7 @@ export function PropertyStage({
                 color={saved ? LIME_INK : LIME}
               />
             </PressableScale>
-            <View pointerEvents="none" style={{ position: "absolute", left: 34, top: 22 }}>
+            <View pointerEvents="none" style={{ position: "absolute", left: 34, top: 24 }}>
               {burst > 0 ? <HeartBurst key={burst} /> : null}
             </View>
           </View>
@@ -315,7 +315,7 @@ function TopButton({ icon, label, onPress }: { icon: IonName; label: string; onP
   return (
     <Pressable
       onPress={onPress}
-      className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
+      className="h-12 w-12 items-center justify-center rounded-full active:opacity-70"
       style={{ backgroundColor: "rgba(11,29,19,0.55)", borderWidth: 1, borderColor: STAGE_LINE }}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -346,8 +346,8 @@ function StageButton({
         alignItems: "center",
         justifyContent: "center",
         borderRadius: 999,
-        width: 54,
-        height: 54,
+        width: 56,
+        height: 56,
         backgroundColor: STAGE_SOFT,
         borderWidth: 1,
         borderColor: STAGE_LINE,

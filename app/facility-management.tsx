@@ -160,8 +160,8 @@ export default function FacilityManagementScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
         contentContainerStyle={{
-          paddingHorizontal: 20,
-          paddingBottom: 150 + insets.bottom,
+          paddingHorizontal: 16,
+          paddingBottom: 152 + insets.bottom,
         }}
         showsVerticalScrollIndicator={false}
       >
@@ -169,7 +169,7 @@ export default function FacilityManagementScreen() {
         <Appear>
           <View
             className="rounded-3xl overflow-hidden bg-stage"
-            style={{ height: 230 }}
+            style={{ height: 232 }}
           >
             <Image
               source={`${CDN}/site-3.jpg`}
@@ -184,7 +184,7 @@ export default function FacilityManagementScreen() {
             />
             <View className="absolute left-4 right-4 bottom-4">
               <View
-                className="self-start rounded-full px-3 py-1.5 mb-2"
+                className="self-start rounded-full px-4 py-2 mb-2"
                 style={{ backgroundColor: "rgba(255,255,255,0.18)" }}
               >
                 <Text className="text-white font-sans-semibold text-[11px]">
@@ -217,7 +217,7 @@ export default function FacilityManagementScreen() {
           {STATS.map((s) => (
             <View
               key={s.label}
-              className="flex-1 rounded-2xl px-3 py-3 items-center"
+              className="flex-1 rounded-2xl px-4 py-4 items-center"
               style={{ backgroundColor: "#e3efe7" }}
             >
               <Text
@@ -227,7 +227,7 @@ export default function FacilityManagementScreen() {
                 {s.value}
               </Text>
               <Text
-                className="text-[11px] text-ink-2 mt-0.5 text-center leading-3.5"
+                className="text-[11px] text-ink-2 mt-1 text-center leading-3.5"
                 numberOfLines={2}
               >
                 {s.label}
@@ -243,21 +243,21 @@ export default function FacilityManagementScreen() {
         >
           <Image
             source={`${CDN}/logo.jpeg`}
-            style={{ width: 150, height: 42 }}
+            style={{ width: 152, height: 42 }}
             contentFit="contain"
             transition={300}
             cachePolicy="disk"
           />
-          <Text className="text-[13px] text-ink-2 mt-3 leading-5">
+          <Text className="text-[13px] text-ink-2 mt-4 leading-5">
             An incorporated electromechanical company and a leading MEP
             contractor in Nigeria, working across government, banking,
             healthcare, hospitality, real estate and oil &amp; gas.
           </Text>
-          <View className="flex-row flex-wrap gap-1.5 mt-3">
+          <View className="flex-row flex-wrap gap-2 mt-4">
             {SECTORS.map((s) => (
               <View
                 key={s}
-                className="rounded-full px-2.5 py-1"
+                className="rounded-full px-2 py-1"
                 style={{ backgroundColor: "#eceee9" }}
               >
                 <Text className="text-[11px] text-ink-2">{s}</Text>
@@ -269,7 +269,7 @@ export default function FacilityManagementScreen() {
               tapLight();
               Linking.openURL(CONTACT.website).catch(() => {});
             }}
-            className="flex-row items-center gap-1.5 mt-3.5 active:opacity-70"
+            className="flex-row items-center gap-2 mt-4 active:opacity-70"
             accessibilityRole="link"
           >
             <Text className="text-[13px] font-sans-semibold text-primary">
@@ -281,7 +281,7 @@ export default function FacilityManagementScreen() {
 
         {/* Disciplines */}
         <SectionLabel>Four systems, one contract</SectionLabel>
-        <View className="mt-2 gap-3">
+        <View className="mt-2 gap-4">
           {DISCIPLINES.map((d, i) => (
             <Appear key={d.name} delay={i * 50}>
               <View
@@ -304,25 +304,25 @@ export default function FacilityManagementScreen() {
                       left: 0,
                       right: 0,
                       bottom: 0,
-                      height: 70,
+                      height: 72,
                     }}
                   />
-                  <View className="absolute left-3.5 bottom-3 flex-row items-center gap-2">
+                  <View className="absolute left-4 bottom-4 flex-row items-center gap-2">
                     <Ionicons name={d.icon} size={16} color="#ffffff" />
                     <Text className="text-white font-sans-bold text-[14px]">
                       {d.name}
                     </Text>
                   </View>
                 </View>
-                <View className="px-4 py-3.5">
+                <View className="px-4 py-4">
                   <Text className="text-[13px] text-ink-2 leading-5">
                     {d.blurb}
                   </Text>
-                  <View className="flex-row flex-wrap gap-1.5 mt-2.5">
+                  <View className="flex-row flex-wrap gap-2 mt-2">
                     {d.scope.map((s) => (
                       <View
                         key={s}
-                        className="rounded-full px-2.5 py-1"
+                        className="rounded-full px-2 py-1"
                         style={{ backgroundColor: "#e3efe7" }}
                       >
                         <Text className="text-[11px] text-primary-ink">
@@ -339,17 +339,17 @@ export default function FacilityManagementScreen() {
 
         {/* What a contract covers */}
         <SectionLabel>What a contract covers</SectionLabel>
-        <View className="mt-2 gap-3.5">
+        <View className="mt-2 gap-4">
           {COVERS.map((c) => (
-            <View key={c.title} className="flex-row gap-3.5">
-              <View className="w-11 h-11 rounded-xl bg-primary-soft items-center justify-center">
+            <View key={c.title} className="flex-row gap-4">
+              <View className="w-12 h-12 rounded-xl bg-primary-soft items-center justify-center">
                 <Ionicons name={c.icon} size={20} color={PRIMARY_INK} />
               </View>
               <View className="flex-1">
                 <Text className="text-[15px] font-sans-semibold text-ink">
                   {c.title}
                 </Text>
-                <Text className="text-[13px] text-ink-2 mt-0.5 leading-5">
+                <Text className="text-[13px] text-ink-2 mt-1 leading-5">
                   {c.detail}
                 </Text>
               </View>
@@ -359,7 +359,7 @@ export default function FacilityManagementScreen() {
 
         {/* Live maintenance contract — the strongest proof point */}
         <View
-          className="mt-6 rounded-2xl px-4 py-3.5 flex-row gap-3"
+          className="mt-6 rounded-2xl px-4 py-4 flex-row gap-4"
           style={{ backgroundColor: "#e3efe7" }}
         >
           <Ionicons
@@ -393,7 +393,7 @@ export default function FacilityManagementScreen() {
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 10, paddingTop: 10, paddingRight: 8 }}
+          contentContainerStyle={{ gap: 8, paddingTop: 8, paddingRight: 8 }}
         >
           {PROJECTS.map((p) => (
             <View
@@ -415,10 +415,10 @@ export default function FacilityManagementScreen() {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  height: 68,
+                  height: 72,
                 }}
               />
-              <View className="absolute left-3 right-3 bottom-2.5">
+              <View className="absolute left-4 right-4 bottom-2">
                 <Text
                   className="text-white font-sans-semibold text-[12px]"
                   numberOfLines={1}
@@ -445,13 +445,13 @@ export default function FacilityManagementScreen() {
           <Text className="text-[15px] font-sans-semibold text-ink">
             Engr Oyewo Yinusa
           </Text>
-          <Text className="text-[12px] text-ink-3 mt-0.5">
+          <Text className="text-[12px] text-ink-3 mt-1">
             Chairman, Ultramodern Engineering Limited
           </Text>
 
           <Pressable
             onPress={() => email(CONTACT.email)}
-            className="flex-row items-center gap-2.5 mt-3.5 active:opacity-70"
+            className="flex-row items-center gap-2 mt-4 active:opacity-70"
             accessibilityRole="button"
           >
             <Ionicons name="mail-outline" size={15} color={PRIMARY} />
@@ -459,22 +459,22 @@ export default function FacilityManagementScreen() {
           </Pressable>
           <Pressable
             onPress={() => email(CONTACT.emailAlt)}
-            className="flex-row items-center gap-2.5 mt-2 active:opacity-70"
+            className="flex-row items-center gap-2 mt-2 active:opacity-70"
             accessibilityRole="button"
           >
             <Ionicons name="mail-outline" size={15} color={PRIMARY} />
             <Text className="text-[13px] text-ink-2">{CONTACT.emailAlt}</Text>
           </Pressable>
 
-          <View className="h-px bg-line my-3.5" />
+          <View className="h-px bg-line my-4" />
 
-          <View className="flex-row items-start gap-2.5">
+          <View className="flex-row items-start gap-2">
             <Ionicons name="location-outline" size={15} color={PRIMARY} />
             <Text className="flex-1 text-[12px] text-ink-3 leading-4">
               {CONTACT.address}
             </Text>
           </View>
-          <View className="flex-row items-start gap-2.5 mt-2">
+          <View className="flex-row items-start gap-2 mt-2">
             <Ionicons name="time-outline" size={15} color={PRIMARY} />
             <Text className="flex-1 text-[12px] text-ink-3 leading-4">
               {CONTACT.hours}
@@ -488,14 +488,14 @@ export default function FacilityManagementScreen() {
         className="absolute left-0 right-0 bottom-0 bg-cream"
         style={{
           paddingHorizontal: 16,
-          paddingTop: 12,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
         <Pressable
           onPress={call}
           className="bg-primary rounded-full flex-row items-center justify-center gap-2 active:opacity-80"
-          style={{ paddingVertical: 16, minHeight: 52 }}
+          style={{ paddingVertical: 16, minHeight: 56 }}
           accessibilityRole="button"
           accessibilityLabel={`Call Ultramodern Engineering on ${CONTACT.phone}`}
         >

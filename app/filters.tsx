@@ -163,14 +163,14 @@ export default function FiltersScreen() {
       {/* Drag handle */}
 
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 160 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 160 }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         showsVerticalScrollIndicator={false}
       >
         {/* Price */}
         <SectionLabel>Price range</SectionLabel>
-        <View className="flex-row gap-2.5 mt-2">
+        <View className="flex-row gap-2 mt-2">
           <PriceField
             label="Min"
             value={minPrice}
@@ -228,8 +228,8 @@ export default function FiltersScreen() {
         style={{
           borderTopWidth: 0.5,
           paddingHorizontal: 16,
-          paddingTop: 14,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
         <Pressable
@@ -281,7 +281,7 @@ function PriceField({
 }) {
   return (
     <View className="flex-1">
-      <Text className="text-[11px] font-sans-medium text-ink-3 mb-1.5">
+      <Text className="text-[11px] font-sans-medium text-ink-3 mb-2">
         {label}
       </Text>
       <TextInput
@@ -290,7 +290,7 @@ function PriceField({
         placeholder={placeholder}
         placeholderTextColor={INK_3}
         keyboardType="number-pad"
-        className="bg-tile rounded-2xl px-3.5 py-3 text-ink text-[14px] font-sans-bold"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px] font-sans-bold"
       />
     </View>
   );
@@ -318,7 +318,7 @@ function ChipRow({
           <Pressable
             key={v}
             onPress={() => onSelect(v)}
-            className="px-4 py-2.5 rounded-full"
+            className="px-4 py-2 rounded-full"
             style={{
               backgroundColor: on ? "#0b1d13" : "#f1f4ee",
             }}

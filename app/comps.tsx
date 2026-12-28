@@ -65,13 +65,13 @@ export default function CompsScreen() {
           <Text className="text-section font-serif text-ink mt-4 text-center">
             No comparables yet
           </Text>
-          <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+          <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
             We couldn’t find similar active listings nearby to compare against.
           </Text>
         </View>
       ) : (
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 32 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Stat strip */}
@@ -93,7 +93,7 @@ export default function CompsScreen() {
 
           {/* This listing */}
           <View
-            className="mt-4 bg-tile rounded-2xl px-3.5 py-3"
+            className="mt-4 bg-tile rounded-2xl px-4 py-4"
           >
             <Text className="text-[15px] font-sans-semibold text-ink">
               This listing
@@ -114,10 +114,10 @@ export default function CompsScreen() {
           </View>
 
           {/* Comp list */}
-          <Text className="text-section font-serif text-ink mt-9 mb-3">
+          <Text className="text-section font-serif text-ink mt-8 mb-4">
             Comparable · {data.count}
           </Text>
-          <View className="gap-3">
+          <View className="gap-4">
             {data.comps.map((c) => (
               <CompCard key={c.id} comp={c} />
             ))}
@@ -134,10 +134,10 @@ function CompCard({ comp }: { comp: Comp }) {
       onPress={() => router.push(`/property/${comp.id}` as Href)}
       className="bg-tile rounded-2xl overflow-hidden active:opacity-90"
     >
-      <View className="flex-row gap-3 p-3">
+      <View className="flex-row gap-4 p-4">
         <Image
           source={comp.coverImage}
-          style={{ width: 76, height: 76, borderRadius: 10 }}
+          style={{ width: 80, height: 80, borderRadius: 10 }}
           contentFit="cover"
         />
         <View className="flex-1">
@@ -148,7 +148,7 @@ function CompCard({ comp }: { comp: Comp }) {
             >
               {comp.priceLabel}
             </Text>
-            <View className="px-1.5 py-0.5 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
+            <View className="px-2 py-1 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
               <Text
                 className="text-[11px] font-sans-semibold"
                 style={{ color: PRIMARY_INK }}
@@ -157,13 +157,13 @@ function CompCard({ comp }: { comp: Comp }) {
               </Text>
             </View>
           </View>
-          <Text className="text-[14px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
+          <Text className="text-[14px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
             {comp.title}
           </Text>
-          <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+          <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
             {comp.location}
           </Text>
-          <View className="flex-row items-center gap-3 mt-1.5 flex-wrap">
+          <View className="flex-row items-center gap-4 mt-2 flex-wrap">
             <MetaChip text={`${comp.beds} bed`} />
             <MetaChip text={`${comp.baths} bath`} />
             {!!comp.sqft && <MetaChip text={`${comp.sqft} m²`} />}
@@ -183,7 +183,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   const primary = tone === "primary";
   return (
     <View
-      className="flex-1 rounded-2xl px-2.5 py-3"
+      className="flex-1 rounded-2xl px-2 py-4"
       style={{ backgroundColor: primary ? PRIMARY : "#f1f4ee" }}
     >
       <Text
@@ -195,7 +195,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
         {n}
       </Text>
       <Text
-        className="text-[11px] font-sans-semibold mt-0.5"
+        className="text-[11px] font-sans-semibold mt-1"
         style={{ color: primary ? "rgba(255,255,255,0.8)" : INK_3 }}
       >
         {l}

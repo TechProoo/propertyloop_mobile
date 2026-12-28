@@ -128,14 +128,14 @@ export default function AgentSetupScreen() {
           style={{ flex: 1 }}
         >
           <StageScroll
-            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 128 }}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 128 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
             {/* Heading */}
 
             {/* Profile photo */}
-            <View className="flex-row items-center gap-3 mt-7">
+            <View className="flex-row items-center gap-4 mt-8">
               <Pressable
                 onPress={pickPhoto}
                 className="w-16 h-16 rounded-full items-center justify-center active:opacity-80"
@@ -161,7 +161,7 @@ export default function AgentSetupScreen() {
                 <Text className="text-ink font-sans-semibold text-sm">
                   Profile photo
                 </Text>
-                <Text className="text-ink-3 text-xs mt-0.5">
+                <Text className="text-ink-3 text-xs mt-1">
                   Optional. Buyers see this on your listings.
                 </Text>
               </View>
@@ -180,11 +180,11 @@ export default function AgentSetupScreen() {
 
             {/* License — with verification pill */}
             <View className="mt-4">
-              <View className="flex-row items-center justify-between mb-1.5">
+              <View className="flex-row items-center justify-between mb-2">
                 <Text className="text-ink-2 text-xs font-sans-semibold">
                   Reg. number · NIESV or CAC
                 </Text>
-                <View className="bg-amber-100 px-2 py-0.5 rounded-full">
+                <View className="bg-amber-100 px-2 py-1 rounded-full">
                   <Text className="text-amber-700 text-[10px] font-sans-semibold">
                     Will be verified
                   </Text>
@@ -196,7 +196,7 @@ export default function AgentSetupScreen() {
                 placeholder="e.g. F1234 (NIESV) or BN1234567 (CAC)"
                 placeholderTextColor="#6b726b"
                 autoCapitalize="characters"
-                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
               />
             </View>
 
@@ -212,7 +212,7 @@ export default function AgentSetupScreen() {
             </View>
 
             {/* Years + Languages — two columns */}
-            <View className="flex-row gap-3 mt-4">
+            <View className="flex-row gap-4 mt-4">
               <View className="flex-1">
                 <Field
                   label="Years experience"
@@ -234,7 +234,7 @@ export default function AgentSetupScreen() {
             </View>
 
             {/* Specialty chips */}
-            <View className="mt-5">
+            <View className="mt-6">
               <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
                 Speciality · pick up to {MAX_SPECIALTIES}
               </Text>
@@ -270,8 +270,8 @@ export default function AgentSetupScreen() {
             </View>
 
             {/* Short bio */}
-            <View className="mt-5">
-              <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">
+            <View className="mt-6">
+              <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
                 Short bio
               </Text>
               <TextInput
@@ -282,7 +282,7 @@ export default function AgentSetupScreen() {
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
-                className="bg-tile rounded-2xl px-4 py-3 text-ink text-base min-h-[110px]"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base min-h-28"
               />
             </View>
 
@@ -293,7 +293,7 @@ export default function AgentSetupScreen() {
           </StageScroll>
 
           {/* Sticky CTA */}
-          <View className="absolute bottom-0 left-0 right-0 px-5 pb-6 pt-3 bg-cream">
+          <View className="absolute bottom-0 left-0 right-0 px-4 pb-6 pt-4 bg-cream">
             <OnboardingCta
               label="Continue to verification"
               ready={!!canContinue}
@@ -320,13 +320,13 @@ type FieldProps = React.ComponentProps<typeof TextInput> & { label: string };
 function Field({ label, ...inputProps }: FieldProps) {
   return (
     <View>
-      <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">
+      <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
         {label}
       </Text>
       <TextInput
         {...inputProps}
         placeholderTextColor="#6b726b"
-        className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
       />
     </View>
   );

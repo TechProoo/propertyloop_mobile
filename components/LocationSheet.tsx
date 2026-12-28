@@ -60,14 +60,14 @@ export function LocationSheet({ visible, selected, onClose }: Props) {
         }}
       >
         <SafeAreaView edges={["bottom"]}>
-          <View className="items-center pt-3 pb-1">
+          <View className="items-center pt-4 pb-1">
             <View
               className="rounded-full"
               style={{ width: 40, height: 4, backgroundColor: "#e3e7df" }}
             />
           </View>
 
-          <View className="flex-row items-center justify-between px-5 pt-2 pb-2">
+          <View className="flex-row items-center justify-between px-4 pt-2 pb-2">
             <Text className="text-ink font-sans-bold text-lg">
               Choose location
             </Text>
@@ -88,12 +88,12 @@ export function LocationSheet({ visible, selected, onClose }: Props) {
                 <Pressable
                   key={r.key}
                   onPress={() => choose(r.token)}
-                  className="flex-row items-center justify-between px-5 py-3.5 active:opacity-70"
+                  className="flex-row items-center justify-between px-4 py-4 active:opacity-70"
                   accessibilityRole="button"
                   accessibilityState={{ selected: active }}
                   accessibilityLabel={r.label}
                 >
-                  <View className="flex-row items-center gap-3">
+                  <View className="flex-row items-center gap-4">
                     <Ionicons
                       name={r.token === null ? "globe-outline" : "location-outline"}
                       size={20}

@@ -110,22 +110,22 @@ export default function MakeOfferScreen() {
         style={{ flex: 1 }}
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 144 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Property pin */}
-          <View className="flex-row gap-3 p-2.5 bg-cream-2 rounded-2xl">
+          <View className="flex-row gap-4 p-2 bg-cream-2 rounded-2xl">
             {loadingListing ? (
               <View
                 className="items-center justify-center"
-                style={{ width: 60, height: 60, borderRadius: 10 }}
+                style={{ width: 56, height: 56, borderRadius: 10 }}
               >
                 <BouncyLoader color={PRIMARY} />
               </View>
             ) : (
               <Image
                 source={listing?.coverImage}
-                style={{ width: 60, height: 60, borderRadius: 10 }}
+                style={{ width: 56, height: 56, borderRadius: 10 }}
                 contentFit="cover"
               />
             )}
@@ -134,7 +134,7 @@ export default function MakeOfferScreen() {
                 For sale
               </Text>
               <Text
-                className="text-[15px] font-sans-semibold text-ink mt-0.5"
+                className="text-[15px] font-sans-semibold text-ink mt-1"
                 numberOfLines={1}
               >
                 {listing?.title ?? "Loading…"}
@@ -146,7 +146,7 @@ export default function MakeOfferScreen() {
           </View>
 
           {/* Your offer */}
-          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+          <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
             Your offer
           </Text>
           <View
@@ -154,8 +154,8 @@ export default function MakeOfferScreen() {
             style={{
               borderWidth: 1.5,
               borderColor: "#1a2120",
-              paddingHorizontal: 18,
-              paddingVertical: 20,
+              paddingHorizontal: 16,
+              paddingVertical: 24,
             }}
           >
             <View className="flex-row items-baseline gap-1">
@@ -174,19 +174,19 @@ export default function MakeOfferScreen() {
             <Text className="mt-1 text-[13px] font-sans-medium text-ink-2">
               {nairaWords(amount) || "Tap to type an amount"}
             </Text>
-            <View className="mt-3.5 flex-row items-center justify-between">
+            <View className="mt-4 flex-row items-center justify-between">
               <Text className="text-[13px] font-sans-medium text-ink-3">
                 <Text style={{ color: offerColor, fontFamily: "Inter_700Bold" }}>
                   {asking ? offerLabel : "Set your amount"}
                 </Text>
               </Text>
-              <View className="flex-row gap-1.5">
+              <View className="flex-row gap-2">
                 {QUICK_ADJUSTMENTS.map((q) => (
                   <Pressable
                     key={q.label}
                     onPress={() => setAmount((a) => Math.max(0, a + q.delta))}
                     hitSlop={6}
-                    className="bg-cream-2 rounded-full px-2.5 py-1.5"
+                    className="bg-cream-2 rounded-full px-2 py-2"
                   >
                     <Text className="text-[11px] font-sans-semibold text-ink">
                       {q.label}
@@ -198,7 +198,7 @@ export default function MakeOfferScreen() {
           </View>
 
           {/* Financing */}
-          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+          <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
             How you&apos;ll pay the seller
           </Text>
           <View className="gap-2">
@@ -219,7 +219,7 @@ export default function MakeOfferScreen() {
           </View>
 
           {/* Note */}
-          <View className="flex-row items-baseline gap-1 mt-7 mb-2.5">
+          <View className="flex-row items-baseline gap-1 mt-8 mb-2">
             <Text className="text-ask font-sans-bold text-ink">
               Note to seller
             </Text>
@@ -233,9 +233,9 @@ export default function MakeOfferScreen() {
             multiline
             placeholder='"Looking to relocate by August — happy to be flexible on close date."'
             placeholderTextColor={INK_3}
-            className="bg-cream-2 rounded-2xl px-3.5 py-3 text-ink-2 text-[14px]"
+            className="bg-cream-2 rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
             style={{
-              minHeight: 70,
+              minHeight: 72,
               fontFamily: "PlayfairDisplay_400Regular_Italic",
             }}
             textAlignVertical="top"
@@ -249,15 +249,15 @@ export default function MakeOfferScreen() {
             backgroundColor: "rgba(255,255,255,0.96)",
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
-            paddingTop: 14,
-            paddingBottom: Math.max(insets.bottom, 20) + 10,
+            paddingTop: 16,
+            paddingBottom: Math.max(insets.bottom, 24) + 8,
           }}
         >
           <Pressable
             disabled={submitting || loadingListing}
             className="bg-primary rounded-full items-center active:opacity-80"
             style={{
-              paddingVertical: 17,
+              paddingVertical: 16,
               opacity: submitting || loadingListing ? 0.6 : 1,
             }}
             onPress={submit}
@@ -266,7 +266,7 @@ export default function MakeOfferScreen() {
               {submitting ? "Sending…" : "Send offer to agent"}
             </Text>
           </Pressable>
-          <Text className="text-center text-[11px] text-ink-3 mt-1.5">
+          <Text className="text-center text-[11px] text-ink-3 mt-2">
             Non-binding · you and the seller settle directly
           </Text>
         </View>
@@ -291,7 +291,7 @@ function FinancingOption({
   return (
     <Pressable
       onPress={onPress}
-      className={`flex-row items-center gap-3 rounded-2xl px-3.5 py-3.5 ${
+      className={`flex-row items-center gap-4 rounded-2xl px-4 py-4 ${
         selected ? "bg-primary-soft" : "bg-tile"
       }`}
       style={{
@@ -300,7 +300,7 @@ function FinancingOption({
       }}
     >
       <View
-        className={`w-9 h-9 rounded-xl items-center justify-center ${
+        className={`w-10 h-10 rounded-xl items-center justify-center ${
           selected ? "bg-white" : "bg-cream-2"
         }`}
       >
@@ -308,7 +308,7 @@ function FinancingOption({
       </View>
       <View className="flex-1">
         <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
-        <Text className="text-xs text-ink-3 mt-0.5">{detail}</Text>
+        <Text className="text-xs text-ink-3 mt-1">{detail}</Text>
       </View>
       <View
         className="w-5 h-5 rounded-full items-center justify-center"

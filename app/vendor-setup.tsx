@@ -110,24 +110,24 @@ export default function VendorSetupScreen() {
           style={{ flex: 1 }}
         >
           <StageScroll
-            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 136 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
             {/* Avatar */}
-            <View className="flex-row items-center gap-3.5 mt-6">
+            <View className="flex-row items-center gap-4 mt-6">
               <Pressable onPress={pickPhoto} className="relative active:opacity-90">
                 {photoUri ? (
                   <Image
                     source={{ uri: photoUri }}
-                    style={{ width: 68, height: 68, borderRadius: 34 }}
+                    style={{ width: 72, height: 72, borderRadius: 36 }}
                     contentFit="cover"
                   />
                 ) : (
                   <PLAvatar initials={initials} size={68} tone="primary" />
                 )}
                 <View
-                  className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-stage items-center justify-center"
+                  className="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-stage items-center justify-center"
                   style={{ borderWidth: 3, borderColor: "#ffffff" }}
                 >
                   <Ionicons name="add" size={14} color="#ffffff" />
@@ -137,7 +137,7 @@ export default function VendorSetupScreen() {
                 <Text className="text-[15px] font-sans-semibold text-ink">
                   Business photo or logo
                 </Text>
-                <Text className="text-[12px] text-ink-3 mt-0.5">
+                <Text className="text-[12px] text-ink-3 mt-1">
                   Builds trust at a glance
                 </Text>
               </View>
@@ -166,11 +166,11 @@ export default function VendorSetupScreen() {
               textAlignVertical="top"
               placeholder="Who you are, what you do, who you serve."
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px] mt-1.5"
-              style={{ minHeight: 90, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
+              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px] mt-2"
+              style={{ minHeight: 88, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             />
 
-            <View className="flex-row gap-3 mt-4">
+            <View className="flex-row gap-4 mt-4">
               <View className="flex-1">
                 <Field
                   label="Years' experience"
@@ -191,7 +191,7 @@ export default function VendorSetupScreen() {
               </View>
             </View>
 
-            <Label className="mt-5">Languages</Label>
+            <Label className="mt-6">Languages</Label>
             <View className="flex-row flex-wrap gap-2 mt-2">
               {LANGUAGES.map((l) => {
                 const on = langs.includes(l);
@@ -199,7 +199,7 @@ export default function VendorSetupScreen() {
                   <Pressable
                     key={l}
                     onPress={() => toggleLang(l)}
-                    className="px-3.5 py-2 rounded-full"
+                    className="px-4 py-2 rounded-full"
                     style={{
                       backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                     }}
@@ -215,7 +215,7 @@ export default function VendorSetupScreen() {
 
           <View
             className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-            style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+            style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
           >
             <OnboardingCta
               label={submitting ? "Saving…" : "Continue"}
@@ -243,7 +243,7 @@ function Field({
       </View>
       <TextInput
         placeholderTextColor={INK_3}
-        className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
         {...rest}
       />
     </View>

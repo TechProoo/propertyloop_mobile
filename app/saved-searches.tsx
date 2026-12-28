@@ -101,7 +101,7 @@ export default function SavedSearchesScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       
-      <StageScroll contentContainerStyle={{ padding: 20, paddingBottom: 40 }}>
+      <StageScroll contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
         {status !== "authed" ? (
           <View className="items-center py-14">
             <Ionicons name="bookmark-outline" size={32} color="#1f6f43" />
@@ -110,7 +110,7 @@ export default function SavedSearchesScreen() {
             </Text>
             <Pressable
               onPress={() => requireAuth("save your searches")}
-              className="mt-5 rounded-full bg-primary px-6 py-3"
+              className="mt-6 rounded-full bg-primary px-6 py-4"
             >
               <Text className="text-[13px] font-sans-bold text-white">
                 Sign in
@@ -128,7 +128,7 @@ export default function SavedSearchesScreen() {
             </Text>
             <Pressable
               onPress={() => setRetry((n) => n + 1)}
-              className="mt-4 px-5 py-3"
+              className="mt-4 px-4 py-4"
             >
               <Text className="font-sans-bold text-primary">Try again</Text>
             </Pressable>
@@ -144,7 +144,7 @@ export default function SavedSearchesScreen() {
             </Text>
             <Pressable
               onPress={() => router.push("/search-results" as Href)}
-              className="mt-5 rounded-full bg-primary px-6 py-3"
+              className="mt-6 rounded-full bg-primary px-6 py-4"
             >
               <Text className="text-[13px] font-sans-bold text-white">
                 Find a property
@@ -156,7 +156,7 @@ export default function SavedSearchesScreen() {
             {items.map((item) => (
               <View
                 key={item.id}
-                className="rounded-3xl bg-tile p-5"
+                className="rounded-3xl bg-tile p-4"
               >
                 <Text className="text-[18px] font-sans-bold text-ink">
                   {item.location || item.search || "All locations"}
@@ -164,11 +164,11 @@ export default function SavedSearchesScreen() {
                 <Text className="mt-2 text-[12px] leading-5 text-ink-3">
                   {describeSavedSearch(item)}
                 </Text>
-                <View className="mt-4 flex-row items-center justify-between gap-3">
+                <View className="mt-4 flex-row items-center justify-between gap-4">
                   <Pressable
                     onPress={() => open(item)}
                     accessibilityRole="button"
-                    className="flex-row items-center gap-2 rounded-full bg-primary px-4 py-3"
+                    className="flex-row items-center gap-2 rounded-full bg-primary px-4 py-4"
                   >
                     <Text className="text-[12px] font-sans-semibold text-white">
                       View results
@@ -180,7 +180,7 @@ export default function SavedSearchesScreen() {
                     disabled={removing === item.id}
                     accessibilityRole="button"
                     accessibilityLabel={`Remove saved search: ${item.location || item.search || "All locations"}`}
-                    className="flex-row items-center gap-1.5 px-2 py-3"
+                    className="flex-row items-center gap-2 px-2 py-4"
                   >
                     <Ionicons name="trash-outline" size={15} color="#69736a" />
                     <Text className="text-[12px] font-sans-medium text-ink-3">

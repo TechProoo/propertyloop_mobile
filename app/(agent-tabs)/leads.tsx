@@ -278,14 +278,14 @@ export default function AgentLeadsScreen() {
         />
       }
     >
-      <StageScroll contentContainerStyle={{ paddingBottom: 28, paddingTop: 4 }}>
-        <SwipeArea index={at} count={TABS.length} onChange={(i) => setTab(TABS[i].id)} style={{ minHeight: 460 }}>
+      <StageScroll contentContainerStyle={{ paddingBottom: 32, paddingTop: 4 }}>
+        <SwipeArea index={at} count={TABS.length} onChange={(i) => setTab(TABS[i].id)} style={{ minHeight: 464 }}>
         {loading ? (
           <View className="py-16 items-center">
             <BouncyLoader color={PRIMARY} />
           </View>
         ) : (
-          <View className="px-4 pt-3 gap-3">
+          <View className="px-4 pt-4 gap-4">
             {showRentals && activeRentals.map((r) => (
               <RentalCard key={r.id} agent application={r} busy={busyRentalId === r.id} onAccept={() => answerRental(r, true)} onEnd={() => answerRental(r, false)} />
             ))}
@@ -342,18 +342,18 @@ function LeadCard({ lead, viewerRole, onChanged }: { lead: Lead; viewerRole?: Co
 
   return (
     <View className="bg-tile rounded-2xl overflow-hidden">
-      <View className="flex-row items-center gap-2 px-3.5 py-2" style={{ backgroundColor: TONE_BG.neutral }}>
+      <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: TONE_BG.neutral }}>
         <Ionicons name="chatbubble-outline" size={13} color={TONE_FG.neutral} />
         <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.neutral }} numberOfLines={1}>
           Inquiry · {lead.listing?.title ?? "Listing"}
         </Text>
-        <View className="ml-auto flex-row items-center gap-1.5">
+        <View className="ml-auto flex-row items-center gap-2">
           <View style={{ width: 6, height: 6, borderRadius: 6, backgroundColor: meta.dot }} />
           <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.neutral, opacity: 0.85 }}>{meta.label}</Text>
         </View>
       </View>
 
-      <View className="flex-row gap-3 p-3">
+      <View className="flex-row gap-4 p-4">
         <PLAvatar initials={initialsOf(lead.name)} size={44} tone="primary" />
         <View className="flex-1">
           <View className="flex-row items-baseline justify-between">
@@ -366,7 +366,7 @@ function LeadCard({ lead, viewerRole, onChanged }: { lead: Lead; viewerRole?: Co
       </View>
 
       {busy ? (
-        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}><BouncyLoader color={PRIMARY} /></View>
+        <View className="py-2 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}><BouncyLoader color={PRIMARY} /></View>
       ) : (
         <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           {lead.status === "NEW" && <ActionBtn label="Mark contacted" soft onPress={markContacted} />}
@@ -394,24 +394,24 @@ function OfferCard({ offer, onChanged }: { offer: Offer; onChanged: () => void }
 
   return (
     <View className="bg-tile rounded-2xl overflow-hidden">
-      <View className="flex-row items-center gap-2 px-3.5 py-2" style={{ backgroundColor: TONE_BG.accent }}>
+      <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: TONE_BG.accent }}>
         <Ionicons name="swap-horizontal-outline" size={13} color={TONE_FG.accent} />
         <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.accent }} numberOfLines={1}>
           Offer · {offer.listing?.title ?? "Listing"}
         </Text>
       </View>
 
-      <Pressable onPress={() => router.push(`/property/${offer.listingId}` as Href)} className="flex-row gap-3 p-3 active:opacity-90">
+      <Pressable onPress={() => router.push(`/property/${offer.listingId}` as Href)} className="flex-row gap-4 p-4 active:opacity-90">
         <PLAvatar initials={initialsOf(offer.buyer?.name)} size={44} tone="primary" />
         <View className="flex-1">
           <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>{offer.buyer?.name ?? "Buyer"}</Text>
-          <Text className="text-[12px] text-ink-3 mt-0.5">Asking {offer.listing?.priceLabel ?? "—"}</Text>
+          <Text className="text-[12px] text-ink-3 mt-1">Asking {offer.listing?.priceLabel ?? "—"}</Text>
           <Text className="font-sans-bold mt-1" style={{ fontSize: 17, color: ACCENT_INK, letterSpacing: -0.3 }}>{offer.currentAmountLabel}</Text>
         </View>
       </Pressable>
 
       {busy ? (
-        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}><BouncyLoader color={PRIMARY} /></View>
+        <View className="py-2 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}><BouncyLoader color={PRIMARY} /></View>
       ) : myTurn ? (
         <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <ActionBtn label="Decline" soft onPress={() => act(() => offersService.decline(offer.id), "Decline")} />
@@ -430,18 +430,18 @@ function ViewingCard({ viewing, busy, onConfirm, onDecline, onReschedule }: { vi
 
   return (
     <View className="bg-tile rounded-2xl overflow-hidden">
-      <View className="flex-row items-center gap-2 px-3.5 py-2" style={{ backgroundColor: TONE_BG.primary }}>
+      <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: TONE_BG.primary }}>
         <Ionicons name="calendar-outline" size={13} color={TONE_FG.primary} />
         <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.primary }} numberOfLines={1}>
           Viewing · {viewing.listing?.title ?? "Listing"}
         </Text>
-        <View className="ml-auto flex-row items-center gap-1.5">
+        <View className="ml-auto flex-row items-center gap-2">
           <View style={{ width: 6, height: 6, borderRadius: 6, backgroundColor: meta.dot }} />
           <Text className="text-[11px] font-sans-semibold" style={{ color: TONE_FG.primary, opacity: 0.85 }}>{meta.label}</Text>
         </View>
       </View>
 
-      <View className="flex-row gap-3 p-3">
+      <View className="flex-row gap-4 p-4">
         <PLAvatar initials={initialsOf(viewing.clientName)} size={44} tone="primary" />
         <View className="flex-1">
           <View className="flex-row items-baseline justify-between">
@@ -457,7 +457,7 @@ function ViewingCard({ viewing, busy, onConfirm, onDecline, onReschedule }: { vi
         busy ? (
           <View
             className="flex-row items-center justify-center gap-2"
-            style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df", paddingVertical: 13 }}
+            style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df", paddingVertical: 16 }}
           >
             <BouncyLoader size="small" color={PRIMARY} />
             <Text className="text-[13px] font-sans-medium text-ink-3">Working…</Text>
@@ -480,7 +480,7 @@ function EmptyHint({ icon, text }: { icon: keyof typeof Ionicons.glyphMap; text:
       <View className="w-14 h-14 rounded-full bg-cream-2 items-center justify-center">
         <Ionicons name={icon} size={24} color={INK_2} />
       </View>
-      <Text className="text-[13px] text-ink-3 mt-3 text-center leading-5">{text}</Text>
+      <Text className="text-[13px] text-ink-3 mt-4 text-center leading-5">{text}</Text>
     </View>
   );
 }
@@ -489,7 +489,7 @@ function ActionBtn({ label, soft, filled, color, onPress }: { label: string; sof
   const bg = filled ? PRIMARY : "transparent";
   const fg = filled ? "#ffffff" : soft ? INK_3 : color ?? "#1a2120";
   return (
-    <Pressable onPress={onPress} className="flex-1 items-center justify-center active:opacity-80" style={{ backgroundColor: bg, paddingVertical: 13, borderRightWidth: filled ? 0 : 0.5, borderRightColor: "#e3e7df" }}>
+    <Pressable onPress={onPress} className="flex-1 items-center justify-center active:opacity-80" style={{ backgroundColor: bg, paddingVertical: 16, borderRightWidth: filled ? 0 : 0.5, borderRightColor: "#e3e7df" }}>
       <Text className="text-[13px] font-sans-bold" style={{ color: fg }}>{label}</Text>
     </Pressable>
   );

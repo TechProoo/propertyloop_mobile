@@ -103,10 +103,10 @@ function useAd(placement: AdPlacement, enabled = true) {
 function SponsoredChip({ dark = false }: { dark?: boolean }) {
   return (
     <View
-      className="flex-row items-center self-start rounded-full px-2.5 py-1"
+      className="flex-row items-center self-start rounded-full px-2 py-1"
       style={{ backgroundColor: dark ? "rgba(8,16,11,0.6)" : "rgba(255,255,255,0.18)" }}
     >
-      <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: MINT, marginRight: 5 }} />
+      <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: MINT, marginRight: 4 }} />
       <Text className="text-[11px] font-sans-semibold text-white">
         Sponsored
       </Text>
@@ -141,7 +141,7 @@ export function AdSlot({
         accessibilityRole="button"
         accessibilityLabel={`Sponsored by ${ad.brandName}: ${ad.headline}`}
       >
-        <View className="relative" style={{ height: 124 }}>
+        <View className="relative" style={{ height: 128 }}>
           <Image
             source={ad.imageUrl}
             style={{ width: "100%", height: "100%" }}
@@ -158,14 +158,14 @@ export function AdSlot({
             <SponsoredChip dark />
           </View>
         </View>
-        <View className="px-3 py-2.5">
+        <View className="px-4 py-2">
           <Text className="text-[11px] font-sans-semibold" style={{ color: INK_3 }} numberOfLines={1}>
             {ad.brandName}
           </Text>
-          <Text className="text-[13px] font-sans-semibold mt-0.5" style={{ color: INK }} numberOfLines={2}>
+          <Text className="text-[13px] font-sans-semibold mt-1" style={{ color: INK }} numberOfLines={2}>
             {ad.headline}
           </Text>
-          <View className="flex-row items-center mt-1.5">
+          <View className="flex-row items-center mt-2">
             <Text className="text-[12px] font-sans-semibold text-primary mr-1">{ad.ctaLabel}</Text>
             <Ionicons name="arrow-forward" size={11} color="#1f6f43" />
           </View>
@@ -178,7 +178,7 @@ export function AdSlot({
     <Pressable
       onPress={open}
       className="rounded-3xl overflow-hidden active:opacity-95"
-      style={[{ height: 134 }, style]}
+      style={[{ height: 136 }, style]}
       accessibilityRole="button"
       accessibilityLabel={`Sponsored by ${ad.brandName}: ${ad.headline}`}
     >
@@ -220,11 +220,11 @@ function BannerCreative({ ad }: { ad: PublicAd }) {
         >
           {ad.brandName}
         </Text>
-        <Text className="text-[15px] font-sans-bold text-white mt-0.5" numberOfLines={2}>
+        <Text className="text-[15px] font-sans-bold text-white mt-1" numberOfLines={2}>
           {ad.headline}
         </Text>
         <View className="flex-row mt-2">
-          <View className="bg-white rounded-full px-3.5 py-1.5 flex-row items-center">
+          <View className="bg-white rounded-full px-4 py-2 flex-row items-center">
             <Text className="text-[11px] font-sans-semibold mr-1" style={{ color: INK }}>
               {ad.ctaLabel}
             </Text>
@@ -275,11 +275,11 @@ export function AdRail({
 
   if (ads.length === 0) return null;
 
-  const CARD_W = Math.min(Dimensions.get("window").width - 68, 360);
+  const CARD_W = Math.min(Dimensions.get("window").width - 72, 360);
 
   return (
     <View>
-      <View className="px-5 pt-6">
+      <View className="px-4 pt-6">
         <Text className="text-section font-serif text-ink">
           {title}
         </Text>
@@ -291,9 +291,9 @@ export function AdRail({
           keyExtractor={(a) => a.id}
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, gap: 12 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, gap: 16 }}
           // Snapping makes a two-ad rail feel deliberate rather than loose.
-          snapToInterval={CARD_W + 12}
+          snapToInterval={CARD_W + 16}
           decelerationRate="fast"
           snapToAlignment="start"
           viewabilityConfig={viewabilityConfig}
@@ -302,7 +302,7 @@ export function AdRail({
             <Pressable
               onPress={() => open(item)}
               className="rounded-3xl overflow-hidden active:opacity-95"
-              style={{ width: CARD_W, height: 134 }}
+              style={{ width: CARD_W, height: 136 }}
               accessibilityRole="button"
               accessibilityLabel={`Sponsored by ${item.brandName}: ${item.headline}`}
             >

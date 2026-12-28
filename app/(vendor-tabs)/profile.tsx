@@ -239,8 +239,8 @@ export default function VendorProfileScreen() {
         edges={["top"]}
         style={{
           backgroundColor: STAGE,
-          paddingTop: 10,
-          paddingBottom: tab === "profile" ? 8 : 20,
+          paddingTop: 8,
+          paddingBottom: tab === "profile" ? 8 : 24,
           borderBottomLeftRadius: tab === "profile" ? 0 : 26,
           borderBottomRightRadius: tab === "profile" ? 0 : 26,
         }}
@@ -269,16 +269,16 @@ export default function VendorProfileScreen() {
           <View
             className="bg-tile rounded-2xl px-4 py-4 mt-1"
           >
-            <View className="flex-row items-center gap-3">
+            <View className="flex-row items-center gap-4">
               <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={60} tone="primary" />
               <View className="flex-1">
-                <View className="flex-row items-center gap-1.5">
+                <View className="flex-row items-center gap-2">
                   <Text className="text-[16px] font-sans-semibold text-ink">{user?.name ?? "Vendor"}</Text>
                   {stats?.profile.verified && (
                     <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                   )}
                 </View>
-                <Text className="text-[12px] text-ink-3 mt-0.5">
+                <Text className="text-[12px] text-ink-3 mt-1">
                   {category} · Service Loop vendor
                 </Text>
                 {!!me?.id && (
@@ -306,7 +306,7 @@ export default function VendorProfileScreen() {
               ].map((s, i) => (
                 <View
                   key={s.l}
-                  className="flex-1 items-center py-3"
+                  className="flex-1 items-center py-4"
                   style={{
                     borderLeftWidth: i > 0 ? 0.5 : 0,
                     borderLeftColor: "#e3e7df",
@@ -318,7 +318,7 @@ export default function VendorProfileScreen() {
                       {s.n}
                     </Text>
                   </View>
-                  <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">
+                  <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">
                     {s.l}
                   </Text>
                 </View>
@@ -328,8 +328,8 @@ export default function VendorProfileScreen() {
 
           {/* Groups */}
           {GROUPS.map((g) => (
-            <View key={g.label} className="mt-5">
-              <Text className="text-ask font-sans-bold text-ink mb-2.5 px-1">
+            <View key={g.label} className="mt-6">
+              <Text className="text-ask font-sans-bold text-ink mb-2 px-1">
                 {g.label}
               </Text>
               <View
@@ -339,14 +339,14 @@ export default function VendorProfileScreen() {
                   <Pressable
                     key={r.id}
                     onPress={() => onLink(r)}
-                    className="flex-row items-center gap-3 px-3.5 py-3.5 active:opacity-90"
+                    className="flex-row items-center gap-4 px-4 py-4 active:opacity-90"
                     style={{
                       borderBottomWidth: i === g.rows.length - 1 ? 0 : 0.5,
                       borderBottomColor: "#e3e7df",
                     }}
                   >
                     <View
-                      className="w-9 h-9 rounded-xl items-center justify-center"
+                      className="w-10 h-10 rounded-xl items-center justify-center"
                       style={{ backgroundColor: ROW_TINTS[r.id]?.bg ?? "#eceee9" }}
                     >
                       <Ionicons
@@ -363,14 +363,14 @@ export default function VendorProfileScreen() {
                         {r.title}
                       </Text>
                       {!!r.detail && !r.badge && (
-                        <Text className="text-[12px] text-ink-3 mt-0.5 leading-4">
+                        <Text className="text-[12px] text-ink-3 mt-1 leading-4">
                           {r.detail}
                         </Text>
                       )}
                     </View>
                     {r.badge ? (
                       <View
-                        className="flex-row items-center gap-1 px-2 py-0.5 rounded-full"
+                        className="flex-row items-center gap-1 px-2 py-1 rounded-full"
                         style={{ backgroundColor: "#e3efe7" }}
                       >
                         <Ionicons name="shield-checkmark" size={10} color={PRIMARY_INK} />

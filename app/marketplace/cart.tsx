@@ -129,12 +129,12 @@ export default function CartScreen() {
             <Text className="text-ink text-section font-serif mt-4">
               Your cart is empty
             </Text>
-            <Text className="text-ink-3 text-[14px] text-center mt-1.5 leading-5">
+            <Text className="text-ink-3 text-[14px] text-center mt-2 leading-5">
               Browse the marketplace and add what you need for your home.
             </Text>
             <PressableScale
               onPress={() => router.replace("/marketplace" as Href)}
-              className="mt-5 rounded-full bg-primary px-6 py-3"
+              className="mt-6 rounded-full bg-primary px-6 py-4"
             >
               <Text className="text-white font-sans-bold text-[14px]">
                 Browse marketplace
@@ -148,22 +148,22 @@ export default function CartScreen() {
           >
             <StageScroll
               showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ paddingBottom: 170 }}
+              contentContainerStyle={{ paddingBottom: 176 }}
               keyboardShouldPersistTaps="handled"
             >
               {/* Lines */}
-              <View className="px-5 gap-3">
+              <View className="px-4 gap-4">
                 {lines.map((l) => (
                   <CartRow key={l.productId + JSON.stringify(l.options ?? {})} line={l} />
                 ))}
               </View>
 
               {/* Delivery details */}
-              <View className="px-5 mt-6">
-                <Text className="text-ink text-ask font-sans-bold mb-3">
+              <View className="px-4 mt-6">
+                <Text className="text-ink text-ask font-sans-bold mb-4">
                   Delivery details
                 </Text>
-                <View className="gap-2.5">
+                <View className="gap-2">
                   <Field label="Full name" value={name} onChange={setName} />
                   <Field
                     label="Email"
@@ -178,7 +178,7 @@ export default function CartScreen() {
                     keyboardType="phone-pad"
                   />
                   <Field label="Address" value={address} onChange={setAddress} />
-                  <View className="flex-row gap-2.5">
+                  <View className="flex-row gap-2">
                     <View className="flex-1">
                       <Field label="City" value={city} onChange={setCity} />
                     </View>
@@ -196,14 +196,14 @@ export default function CartScreen() {
               </View>
 
               {/* Summary */}
-              <View className="mx-5 mt-6 rounded-2xl bg-tile p-4">
+              <View className="mx-4 mt-6 rounded-2xl bg-tile p-4">
                 <SummaryRow label="Subtotal" value={naira(subtotal)} />
                 <SummaryRow
                   label="Delivery (est.)"
                   value={delivery === 0 ? "Free" : naira(delivery)}
                 />
                 <SummaryRow label="Service fee (est.)" value={naira(platformFee)} />
-                <View className="h-px bg-line my-2.5" />
+                <View className="h-px bg-line my-2" />
                 <SummaryRow label="Total" value={naira(total)} bold />
                 <Text className="text-ink-3 text-[11px] mt-2 leading-4">
                   Delivery and fees are confirmed at payment. Held safely until
@@ -217,7 +217,7 @@ export default function CartScreen() {
               edges={["bottom"]}
               className="absolute bottom-0 left-0 right-0 bg-cream border-t border-line"
             >
-              <View className="px-5 py-3">
+              <View className="px-4 py-4">
                 <PressableScale
                   onPress={checkout}
                   disabled={submitting}
@@ -240,10 +240,10 @@ export default function CartScreen() {
 
 function CartRow({ line }: { line: CartLine }) {
   return (
-    <View className="flex-row gap-3 rounded-2xl bg-tile p-3">
+    <View className="flex-row gap-4 rounded-2xl bg-tile p-4">
       <Image
         source={{ uri: line.image }}
-        style={{ width: 68, height: 68, borderRadius: 12 }}
+        style={{ width: 72, height: 72, borderRadius: 12 }}
         contentFit="cover"
       />
       <View className="flex-1 min-w-0">
@@ -251,7 +251,7 @@ function CartRow({ line }: { line: CartLine }) {
           {line.name}
         </Text>
         {line.options && Object.keys(line.options).length > 0 && (
-          <Text className="text-ink-3 text-[11px] mt-0.5">
+          <Text className="text-ink-3 text-[11px] mt-1">
             {Object.entries(line.options)
               .map(([k, v]) => `${k}: ${v}`)
               .join(" · ")}
@@ -261,7 +261,7 @@ function CartRow({ line }: { line: CartLine }) {
           <Text className="text-primary-ink text-[14px] font-sans-bold">
             {naira(line.priceNaira * line.quantity)}
           </Text>
-          <View className="flex-row items-center gap-3 rounded-full bg-cream-2 px-2.5 py-1">
+          <View className="flex-row items-center gap-4 rounded-full bg-cream-2 px-2 py-1">
             <Pressable
               onPress={() =>
                 cart.setQuantity(line.productId, line.options, line.quantity - 1)
@@ -343,7 +343,7 @@ function Field({
         keyboardType={keyboardType}
         multiline={multiline}
         autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"}
-        className="rounded-xl bg-tile px-3.5 py-3 text-[14px] text-ink"
+        className="rounded-xl bg-tile px-4 py-4 text-[14px] text-ink"
         style={multiline ? { minHeight: 64, textAlignVertical: "top" } : undefined}
       />
     </View>

@@ -19,12 +19,12 @@ export function StageTabs<T extends string>({
   const at = tabs.findIndex((t) => t.id === value);
   return (
     // Bleeds to the edges so the row scrolls out from under the page margin.
-    <View style={{ marginHorizontal: -20 }}>
+    <View style={{ marginHorizontal: -16 }}>
       <SideScrollView
         at={at / Math.max(tabs.length - 1, 1)}
         showsHorizontalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ paddingHorizontal: 20, gap: 8 }}
+        contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
       >
         {tabs.map((t) => {
           const on = t.id === value;
@@ -38,7 +38,7 @@ export function StageTabs<T extends string>({
               }}
               accessibilityRole="tab"
               aria-selected={on}
-              className="flex-row items-center gap-1.5 rounded-full px-4 active:opacity-80"
+              className="flex-row items-center gap-2 rounded-full px-4 active:opacity-80"
               style={{ height: 40, backgroundColor: on ? (light ? STAGE : LIME) : light ? "#eceee9" : STAGE_SOFT }}
             >
               <Text className="text-[13px] font-sans-bold" style={{ color: light ? (on ? "#ffffff" : "#4d524f") : on ? LIME_INK : "#ffffff" }}>

@@ -175,7 +175,7 @@ export default function RescheduleViewingScreen() {
       {/* Drag handle */}
 
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 170 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 176 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Context */}
@@ -213,7 +213,7 @@ export default function RescheduleViewingScreen() {
                 className="rounded-2xl items-center justify-center"
                 style={{
                   width: 64,
-                  paddingVertical: 12,
+                  paddingVertical: 16,
                   backgroundColor: on ? "#0b1d13" : full ? "#eceee9" : "#f1f4ee",
                   opacity: full ? 0.5 : 1,
                 }}
@@ -225,14 +225,14 @@ export default function RescheduleViewingScreen() {
                   {WEEKDAYS[d.getDay()]}
                 </Text>
                 <Text
-                  className="font-sans-bold mt-0.5"
+                  className="font-sans-bold mt-1"
                   style={{ fontSize: 21, color: on ? "#ffffff" : INK, letterSpacing: -0.3 }}
                 >
                   {d.getDate()}
                 </Text>
                 {tag && !on && (
                   <Text
-                    className="text-[9px] font-sans-semibold mt-0.5"
+                    className="text-[9px] font-sans-semibold mt-1"
                     style={{ color: full ? INK_3 : PRIMARY }}
                   >
                     {tag}
@@ -244,7 +244,7 @@ export default function RescheduleViewingScreen() {
         </ScrollView>
 
         {/* Time slots */}
-        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+        <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
           Time
         </Text>
         {availableCountFor(selectedDay) === 0 ? (
@@ -263,7 +263,7 @@ export default function RescheduleViewingScreen() {
                   className="rounded-full"
                   style={{
                     paddingHorizontal: 16,
-                    paddingVertical: 10,
+                    paddingVertical: 8,
                     backgroundColor: on ? PRIMARY : s.off ? "#eceee9" : "#f1f4ee",
                     opacity: s.off ? 0.5 : 1,
                   }}
@@ -281,7 +281,7 @@ export default function RescheduleViewingScreen() {
         )}
 
         {/* Note */}
-        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+        <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
           Note · optional
         </Text>
         <TextInput
@@ -291,7 +291,7 @@ export default function RescheduleViewingScreen() {
           textAlignVertical="top"
           placeholder='"Apologies for the change — heavier traffic that afternoon than expected."'
           placeholderTextColor={INK_3}
-          className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px]"
+          className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
           style={{ minHeight: 80 }}
         />
       </StageScroll>
@@ -302,8 +302,8 @@ export default function RescheduleViewingScreen() {
         style={{
           borderTopWidth: 0.5,
           paddingHorizontal: 16,
-          paddingTop: 14,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
         <Pressable

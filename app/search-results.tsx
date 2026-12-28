@@ -186,7 +186,7 @@ export default function SearchResultsScreen() {
         }}
       >
       {/* Search header */}
-      <View className="px-4 pb-3">
+      <View className="px-4 pb-4">
         <View className="flex-row items-center gap-2">
           <Pressable
             onPress={() => router.back()}
@@ -252,7 +252,7 @@ export default function SearchResultsScreen() {
                   backgroundColor: PRIMARY,
                   alignItems: "center",
                   justifyContent: "center",
-                  paddingHorizontal: 3,
+                  paddingHorizontal: 4,
                   borderWidth: 1.5,
                   borderColor: STAGE,
                 }}
@@ -284,7 +284,7 @@ export default function SearchResultsScreen() {
         contentContainerStyle={{
           gap: 8,
           paddingHorizontal: 16,
-          paddingTop: 12,
+          paddingTop: 16,
           alignItems: "center",
         }}
       >
@@ -293,7 +293,7 @@ export default function SearchResultsScreen() {
             tapLight();
             setLocationOpen(true);
           }}
-          className="h-9 pl-3 pr-3.5 rounded-full flex-row items-center gap-1.5"
+          className="h-10 pl-4 pr-4 rounded-full flex-row items-center gap-2"
           style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: location ? LIME : STAGE_LINE }}
           accessibilityRole="button"
           accessibilityLabel={`Area: ${labelForLocation(location)}. Change area`}
@@ -316,7 +316,7 @@ export default function SearchResultsScreen() {
               tapLight();
               removeFilter(c.key);
             }}
-            className="h-9 pl-3.5 pr-2.5 rounded-full flex-row items-center gap-1"
+            className="h-10 pl-4 pr-2 rounded-full flex-row items-center gap-1"
             style={{ backgroundColor: PRIMARY_SOFT }}
             accessibilityRole="button"
             accessibilityLabel={`Remove filter: ${c.label}`}
@@ -352,7 +352,7 @@ export default function SearchResultsScreen() {
             {loading ? "Searching…" : `${total.toLocaleString()} ${total === 1 ? "home" : "homes"}`}
           </Text>
           {!!context && (
-            <Text className="text-[12px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
+            <Text className="text-[12px] font-sans-medium text-ink-3 mt-1" numberOfLines={1}>
               {context}
             </Text>
           )}
@@ -367,7 +367,7 @@ export default function SearchResultsScreen() {
               tapLight();
               setSortOpen((open) => !open);
             }}
-            className="h-9 px-3 rounded-full flex-row items-center gap-1.5 bg-cream-2"
+            className="h-10 px-4 rounded-full flex-row items-center gap-2 bg-cream-2"
             accessibilityRole="button"
             accessibilityLabel={`Sort, currently ${sortOption.label}`}
             accessibilityState={{ expanded: sortOpen }}
@@ -381,7 +381,7 @@ export default function SearchResultsScreen() {
               className="absolute right-0 bg-white rounded-2xl overflow-hidden"
               style={{
                 top: 42,
-                width: 210,
+                width: 208,
                 borderWidth: 0.5,
                 borderColor: LINE,
                 shadowColor: "#000000",
@@ -401,7 +401,7 @@ export default function SearchResultsScreen() {
                       setSort(o.value);
                       setSortOpen(false);
                     }}
-                    className="px-3.5 py-3 flex-row items-center gap-2.5 active:bg-cream-2"
+                    className="px-4 py-4 flex-row items-center gap-2 active:bg-cream-2"
                     style={{ borderTopWidth: i ? 0.5 : 0, borderTopColor: LINE }}
                     accessibilityRole="menuitem"
                     accessibilityState={{ selected: active }}
@@ -430,7 +430,7 @@ export default function SearchResultsScreen() {
         style={{ flex: 1 }}
       >
       {loading ? (
-        <View style={{ padding: 16, gap: 14 }}>
+        <View style={{ padding: 16, gap: 16 }}>
           <ListingCardSkeleton />
           <ListingCardSkeleton />
         </View>
@@ -470,7 +470,7 @@ export default function SearchResultsScreen() {
         <RevealFlatList
           data={items}
           keyExtractor={(l) => l.id}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 32, gap: 14 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32, gap: 16 }}
           showsVerticalScrollIndicator={false}
           keyboardDismissMode="on-drag"
           onEndReached={loadMore}
@@ -479,7 +479,7 @@ export default function SearchResultsScreen() {
             <Reveal>
               {/* Sponsored card after the 3rd result — renders nothing when
                   no campaign is live for this slot. */}
-              {index === 3 && <AdSlot placement="SEARCH_INLINE" style={{ marginBottom: 14 }} />}
+              {index === 3 && <AdSlot placement="SEARCH_INLINE" style={{ marginBottom: 16 }} />}
               <ListingCard listing={item} />
             </Reveal>
           )}
@@ -527,13 +527,13 @@ function Empty({
       <Text className="text-section font-serif text-ink mt-4 text-center">
         {title}
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
         {body}
       </Text>
       {actionLabel && onAction && (
         <Pressable
           onPress={onAction}
-          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+          className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">
             {actionLabel}

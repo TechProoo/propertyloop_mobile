@@ -86,7 +86,7 @@ export default function VerifyEmailSentScreen() {
         <Appear from="fade">
           <View
             className="self-center items-center justify-center rounded-full"
-            style={{ width: 132, height: 132, backgroundColor: "#e3efe7" }}
+            style={{ width: 136, height: 136, backgroundColor: "#e3efe7" }}
           >
             <Ionicons name="mail-unread" size={56} color={PRIMARY} />
           </View>
@@ -107,7 +107,7 @@ export default function VerifyEmailSentScreen() {
         <Pressable
           onPress={() => router.replace("/login" as Href)}
           className="bg-primary rounded-full items-center mt-8 active:opacity-80"
-          style={{ paddingVertical: 17 }}
+          style={{ paddingVertical: 16 }}
         >
           <Text className="text-white font-sans-bold text-[15px]">
             Go to login

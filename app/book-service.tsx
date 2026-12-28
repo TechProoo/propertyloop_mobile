@@ -203,12 +203,12 @@ export default function BookServiceScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-        <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 144 }} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           {/* Vendor pin */}
-          <View className="flex-row gap-3 p-3 bg-tile rounded-2xl items-center">
+          <View className="flex-row gap-4 p-4 bg-tile rounded-2xl items-center">
             <PLAvatar initials={initialsOf(vendor?.name)} size={48} tone="primary" />
             <View className="flex-1">
-              <View className="flex-row items-center gap-1.5">
+              <View className="flex-row items-center gap-2">
                 <Text className="text-[15px] font-sans-semibold text-ink">{vendor?.name ?? "Vendor"}</Text>
                 {vendor?.verified && <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />}
               </View>
@@ -221,16 +221,16 @@ export default function BookServiceScreen() {
           {/* Service tier */}
           
           {services.length === 0 ? (
-            <Text className="text-[13px] text-ink-3 mt-3">This vendor hasn't listed any services yet.</Text>
+            <Text className="text-[13px] text-ink-3 mt-4">This vendor hasn't listed any services yet.</Text>
           ) : (
-            <View className="mt-2.5 gap-2">
+            <View className="mt-2 gap-2">
               {services.map((t) => {
                 const isOn = serviceId === t.id;
                 return (
                   <Pressable
                     key={t.id}
                     onPress={() => setServiceId(t.id)}
-                    className={`flex-row items-center gap-2.5 rounded-2xl px-3.5 py-3.5 ${isOn ? "bg-primary-soft" : "bg-tile"}`}
+                    className={`flex-row items-center gap-2 rounded-2xl px-4 py-4 ${isOn ? "bg-primary-soft" : "bg-tile"}`}
                     style={{ borderWidth: 1.5, borderColor: isOn ? PRIMARY : "transparent" }}
                   >
                     <View className="w-5 h-5 rounded-full items-center justify-center" style={{ backgroundColor: isOn ? PRIMARY : "transparent", borderWidth: isOn ? 0 : 1.5, borderColor: "#cfd5ca" }}>
@@ -238,7 +238,7 @@ export default function BookServiceScreen() {
                     </View>
                     <View className="flex-1">
                       <Text className="text-[15px] font-sans-semibold text-ink">{t.name}</Text>
-                      {!!t.duration && <Text className="text-[11px] text-ink-3 mt-0.5">{t.duration}</Text>}
+                      {!!t.duration && <Text className="text-[11px] text-ink-3 mt-1">{t.duration}</Text>}
                     </View>
                     <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{t.priceLabel}</Text>
                   </Pressable>
@@ -254,7 +254,7 @@ export default function BookServiceScreen() {
             onChangeText={setAddress}
             placeholder="Flat / street / area"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-3.5 py-3.5 text-ink text-[15px] mt-2"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
           />
 
           {/* When */}
@@ -267,7 +267,7 @@ export default function BookServiceScreen() {
                   key={d.toISOString()}
                   onPress={() => setDateIdx(i)}
                   className={`rounded-2xl items-center ${isOn ? "bg-stage" : "bg-white"}`}
-                  style={{ width: 58, paddingVertical: 10 }}
+                  style={{ width: 56, paddingVertical: 8 }}
                 >
                   <Text className={`text-[11px] font-sans-bold ${isOn ?"text-white/70" : "text-ink/60"}`}>
                     {WEEKDAYS[d.getDay()]}
@@ -287,8 +287,8 @@ export default function BookServiceScreen() {
             multiline
             placeholder="What needs doing? Any access details?"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-3.5 py-3 text-ink text-[14px] mt-2"
-            style={{ minHeight: 70 }}
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px] mt-2"
+            style={{ minHeight: 72 }}
             textAlignVertical="top"
           />
 
@@ -312,7 +312,7 @@ export default function BookServiceScreen() {
                 <Pressable
                   onPress={() => removePhoto(i)}
                   hitSlop={6}
-                  className="absolute top-0.5 right-0.5 w-5 h-5 rounded-full items-center justify-center"
+                  className="absolute top-1 right-1 w-5 h-5 rounded-full items-center justify-center"
                   style={{ backgroundColor: "rgba(0,0,0,0.55)" }}
                 >
                   <Ionicons name="close" size={12} color="#ffffff" />
@@ -332,7 +332,7 @@ export default function BookServiceScreen() {
                 }}
               >
                 <Ionicons name="camera-outline" size={20} color={INK_2} />
-                <Text className="text-[10px] font-sans-medium text-ink-3 mt-0.5">Add</Text>
+                <Text className="text-[10px] font-sans-medium text-ink-3 mt-1">Add</Text>
               </Pressable>
             )}
           </View>
@@ -347,7 +347,7 @@ export default function BookServiceScreen() {
                 placeholder="Full name"
                 placeholderTextColor={INK_3}
                 autoCapitalize="words"
-                className="bg-tile rounded-2xl px-3.5 py-3.5 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
               />
             </>
           )}
@@ -362,18 +362,18 @@ export default function BookServiceScreen() {
                 placeholder="+234 80 1234 5678"
                 placeholderTextColor={INK_3}
                 keyboardType="phone-pad"
-                className="bg-tile rounded-2xl px-3.5 py-3.5 text-ink text-[15px] mt-2"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
               />
             </>
           )}
 
           {/* Escrow summary */}
-          <View className="mt-4 bg-stage rounded-2xl px-3.5 py-3.5">
+          <View className="mt-4 bg-stage rounded-2xl px-4 py-4">
             <View className="flex-row items-baseline justify-between">
               <Text className="text-[11px] font-sans-semibold" style={{ color: "rgba(255,255,255,0.7)" }}>You'll pay</Text>
               <Text className="font-sans-bold text-white" style={{ fontSize: 26, letterSpacing: -0.5 }}>{naira(total)}</Text>
             </View>
-            <View className="flex-row gap-1.5 mt-2.5 items-start">
+            <View className="flex-row gap-2 mt-2 items-start">
               <Ionicons name="shield-checkmark" size={13} color="#7ad296" style={{ marginTop: 2 }} />
               <Text className="flex-1 text-[12px] leading-4" style={{ color: "rgba(255,255,255,0.75)" }}>
                 Held in escrow and released to the vendor after you confirm the job is done.
@@ -383,11 +383,11 @@ export default function BookServiceScreen() {
         </StageScroll>
 
         {/* Sticky CTA */}
-        <View className="absolute left-0 right-0 bottom-0 border-line" style={{ backgroundColor: "rgba(255,255,255,0.97)", borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}>
+        <View className="absolute left-0 right-0 bottom-0 border-line" style={{ backgroundColor: "rgba(255,255,255,0.97)", borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
           <Pressable
             disabled={submitting || !service || isOwn}
             className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 17, opacity: submitting || !service || isOwn ? 0.6 : 1 }}
+            style={{ paddingVertical: 16, opacity: submitting || !service || isOwn ? 0.6 : 1 }}
             onPress={book}
           >
             <Text className="text-white font-sans-bold text-[15px]">

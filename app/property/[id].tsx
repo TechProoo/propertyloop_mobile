@@ -120,12 +120,12 @@ export default function ListingDetailScreen() {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           This listing isn’t available
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
           It may have been removed or is no longer active.
         </Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+          className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -259,7 +259,7 @@ function ListingDetail({
 
         {/* ── Body ─────────────────────────────────────────────────── */}
         <View
-          className="bg-cream px-5 pt-6"
+          className="bg-cream px-4 pt-6"
           style={{
             marginTop: -24,
             borderTopLeftRadius: 24,
@@ -267,11 +267,11 @@ function ListingDetail({
           }}
         >
           {/* Tag row */}
-          <View className="flex-row items-center gap-2 mb-3">
+          <View className="flex-row items-center gap-2 mb-4">
             {/* Rating badge hidden until the listing actually has a rating —
                 a bare "★ 0" reads as a bad score, not "not yet rated". */}
             {(listing.rating ?? 0) > 0 && (
-              <View className="bg-accent-soft px-2.5 py-1.5 rounded-full flex-row items-center gap-1">
+              <View className="bg-accent-soft px-2 py-2 rounded-full flex-row items-center gap-1">
                 <Ionicons name="star" size={12} color={ACCENT} />
                 <Text
                   className="text-[13px] font-sans-semibold"
@@ -281,7 +281,7 @@ function ListingDetail({
                 </Text>
               </View>
             )}
-            <View className="bg-cream-2 px-3 py-1.5 rounded-full">
+            <View className="bg-cream-2 px-4 py-2 rounded-full">
               <Text className="text-[12px] font-sans-semibold text-ink-2">
                 {listing.propertyType}
               </Text>
@@ -292,7 +292,7 @@ function ListingDetail({
           </View>
 
           {listing.type === "SALE" && (
-            <View className="flex-row items-center justify-between rounded-2xl bg-primary-soft px-4 py-3.5">
+            <View className="flex-row items-center justify-between rounded-2xl bg-primary-soft px-4 py-4">
               <Text className="text-[13px]" style={{ color: PRIMARY_INK }}>
                 Open to <Text className="font-sans-bold">offers</Text>
               </Text>
@@ -315,7 +315,7 @@ function ListingDetail({
           )}
 
           {listing.type === "RENT" && (
-            <View className="bg-tile rounded-2xl p-4 mt-3.5">
+            <View className="bg-tile rounded-2xl p-4 mt-4">
               <Text className="text-ask font-sans-bold text-ink">Estimated move-in costs</Text>
               <CostRow label="Rent" value={`${formatNaira(listing.priceNaira)} per year`} />
               <CostRow label="Agency fee · 10%" value={formatNaira(fees)} />
@@ -328,7 +328,7 @@ function ListingDetail({
           {!!listing.description && (
             <Reveal>
               <>
-                <Text className="text-section font-serif text-ink mt-9 mb-3">
+                <Text className="text-section font-serif text-ink mt-8 mb-4">
                   About this home
                 </Text>
                 <RichText
@@ -349,9 +349,9 @@ function ListingDetail({
             <View className="flex-row items-center justify-between">
               <View>
                 <Text className="text-[15px] font-sans-semibold text-ink">Listing details</Text>
-                <Text className="text-[12px] text-ink-2 mt-0.5">ID {listing.id.slice(-8).toUpperCase()}</Text>
+                <Text className="text-[12px] text-ink-2 mt-1">ID {listing.id.slice(-8).toUpperCase()}</Text>
               </View>
-              <Pressable onPress={openMap} className="rounded-full px-3 py-2 flex-row items-center gap-1.5" style={{ backgroundColor: "#e3efe7" }}>
+              <Pressable onPress={openMap} className="rounded-full px-4 py-2 flex-row items-center gap-2" style={{ backgroundColor: "#e3efe7" }}>
                 <Ionicons name="map-outline" size={14} color={PRIMARY} />
                 <Text className="text-[12px] font-sans-semibold text-primary">View on map</Text>
               </Pressable>
@@ -361,14 +361,14 @@ function ListingDetail({
           {/* Features */}
           {listing.features?.length > 0 && (
             <Reveal>
-              <Text className="text-section font-serif text-ink mt-9 mb-3">
+              <Text className="text-section font-serif text-ink mt-8 mb-4">
                 Features
               </Text>
               <View className="flex-row flex-wrap gap-2">
                 {listing.features.map((f) => (
                   <View
                     key={f}
-                    className="bg-cream-2 px-3 py-2 rounded-full flex-row items-center gap-1.5"
+                    className="bg-cream-2 px-4 py-2 rounded-full flex-row items-center gap-2"
                   >
                     <Ionicons name="checkmark-circle" size={13} color={PRIMARY} />
                     <Text className="text-[13px] font-sans-medium text-ink-2">
@@ -383,10 +383,10 @@ function ListingDetail({
           {/* Video tour */}
           {videos.length > 0 && (
             <Reveal>
-              <Text className="text-section font-serif text-ink mt-9 mb-3">
+              <Text className="text-section font-serif text-ink mt-8 mb-4">
                 {videos.length > 1 ? "Video tours" : "Video tour"}
               </Text>
-              <View className="gap-3">
+              <View className="gap-4">
                 {videos.map((uri) => (
                   <ListingVideo key={uri} uri={uri} />
                 ))}
@@ -398,18 +398,18 @@ function ListingDetail({
           {listing.agent && (
             <Reveal>
               <>
-                <Text className="text-section font-serif text-ink mt-9 mb-3">
+                <Text className="text-section font-serif text-ink mt-8 mb-4">
                   Listed by
                 </Text>
                 <Pressable
                   onPress={() =>
                     router.push(`/agent-profile/${listing.agent!.id}` as Href)
                   }
-                  className="bg-tile rounded-2xl p-3 flex-row items-center gap-3 active:opacity-90"
+                  className="bg-tile rounded-2xl p-4 flex-row items-center gap-4 active:opacity-90"
                 >
                   <PLAvatar initials={initialsOf(listing.agent.name)} size={46} tone="primary" />
                   <View className="flex-1">
-                    <View className="flex-row items-center gap-1.5">
+                    <View className="flex-row items-center gap-2">
                       <Text className="text-[15px] font-sans-semibold text-ink">
                         {listing.agent.name}
                       </Text>
@@ -417,7 +417,7 @@ function ListingDetail({
                         <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                       )}
                     </View>
-                    <Text className="text-xs font-sans-medium text-ink-3 mt-0.5">
+                    <Text className="text-xs font-sans-medium text-ink-3 mt-1">
                       {[
                         listing.agent.agency,
                         listing.agent.soldRentedCount > 0
@@ -460,8 +460,8 @@ function ListingDetail({
         className="absolute left-0 right-0 bottom-0 bg-white/95 border-line"
         style={{
           borderTopWidth: 0.5,
-          paddingTop: 14,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
           paddingHorizontal: 16,
         }}
       >
@@ -471,8 +471,8 @@ function ListingDetail({
               tapLight();
               router.push(`/agent-listing/${listing.id}` as Href);
             }}
-            style={{ paddingVertical: 15 }}
-            className="bg-stage rounded-full flex-row items-center justify-center gap-1.5"
+            style={{ paddingVertical: 16 }}
+            className="bg-stage rounded-full flex-row items-center justify-center gap-2"
             accessibilityRole="button"
             accessibilityLabel="Manage your listing"
           >
@@ -492,7 +492,7 @@ function ListingDetail({
                   params: { listingId: listing.id },
                 } as Href);
               }}
-              style={{ flex: 1, paddingVertical: 15 }}
+              style={{ flex: 1, paddingVertical: 16 }}
               className="bg-cream-2 rounded-full items-center"
               accessibilityRole="button"
               accessibilityLabel="Book a viewing"
@@ -510,8 +510,8 @@ function ListingDetail({
                   params: { listingId: listing.id },
                 } as Href);
               }}
-              style={{ flex: 1, paddingVertical: 15 }}
-              className="bg-primary rounded-full flex-row items-center justify-center gap-1.5"
+              style={{ flex: 1, paddingVertical: 16 }}
+              className="bg-primary rounded-full flex-row items-center justify-center gap-2"
               accessibilityRole="button"
               accessibilityLabel={primaryCta.label}
             >
@@ -546,7 +546,7 @@ function CostRow({
 }) {
   return (
     <View
-      className="flex-row items-center justify-between py-2.5"
+      className="flex-row items-center justify-between py-2"
       style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
     >
       <Text className="text-[13px] text-ink-2">{label}</Text>

@@ -120,7 +120,7 @@ export default function OffersScreen() {
             }
           />
         ) : (
-          <View className="px-5 pt-3.5 gap-3">
+          <View className="px-4 pt-4 gap-4">
             {filtered.map((o) => (
               <OfferCard key={o.id} offer={o} onChanged={load} />
             ))}
@@ -169,7 +169,7 @@ function OfferCard({ offer, onChanged }: { offer: Offer; onChanged: () => void }
     >
       {/* Status bar */}
       <View
-        className="flex-row items-center gap-2 px-3.5 py-2"
+        className="flex-row items-center gap-2 px-4 py-2"
         style={{ backgroundColor: T.bg }}
       >
         <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: T.dot }} />
@@ -188,7 +188,7 @@ function OfferCard({ offer, onChanged }: { offer: Offer; onChanged: () => void }
             ? router.push("/purchase-progress" as Href)
             : router.push(`/property/${offer.listingId}` as Href)
         }
-        className="flex-row gap-3 p-3 active:opacity-90"
+        className="flex-row gap-4 p-4 active:opacity-90"
       >
         <Image
           source={offer.listing?.coverImage}
@@ -199,7 +199,7 @@ function OfferCard({ offer, onChanged }: { offer: Offer; onChanged: () => void }
           <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
             {offer.listing?.title ?? "Property"}
           </Text>
-          <Text className="text-xs text-ink-3 mt-0.5" numberOfLines={1}>
+          <Text className="text-xs text-ink-3 mt-1" numberOfLines={1}>
             {offer.listing?.location}
           </Text>
           <OfferPrice
@@ -220,7 +220,7 @@ function OfferCard({ offer, onChanged }: { offer: Offer; onChanged: () => void }
       {/* Actions */}
       {busy ? (
         <View
-          className="py-3 items-center"
+          className="py-4 items-center"
           style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
         >
           <BouncyLoader color={PRIMARY} />
@@ -295,7 +295,7 @@ function ActionBtn({
       className="flex-1 items-center justify-center active:opacity-80"
       style={{
         backgroundColor: bg,
-        paddingVertical: 13,
+        paddingVertical: 16,
         borderRightWidth: filled ? 0 : 0.5,
         borderRightColor: "#e3e7df",
       }}
@@ -319,18 +319,18 @@ function Empty({
   onAction?: () => void;
 }) {
   return (
-    <View className="px-5 pt-10 items-center">
+    <View className="px-4 pt-10 items-center">
       <View
         className="bg-tile rounded-2xl px-4 py-10 items-center w-full"
       >
         <Text className="text-section font-serif text-ink">{title}</Text>
-        <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
           {body}
         </Text>
         {actionLabel && onAction && (
           <Pressable
             onPress={onAction}
-            className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+            className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
           >
             <Text className="text-white text-[13px] font-sans-bold">
               {actionLabel}

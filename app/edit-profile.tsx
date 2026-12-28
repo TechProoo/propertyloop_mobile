@@ -168,12 +168,12 @@ export default function EditProfileScreen() {
         style={{ flex: 1 }}
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 144 }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >
           {/* Avatar */}
-          <View className="items-center mt-3">
+          <View className="items-center mt-4">
             <Pressable onPress={pickAvatar} className="relative active:opacity-90">
               {avatarUri ? (
                 <Image
@@ -185,13 +185,13 @@ export default function EditProfileScreen() {
                 <PLAvatar initials={initialsOf(name)} size={88} tone="primary" />
               )}
               <View
-                className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-primary items-center justify-center"
+                className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full bg-primary items-center justify-center"
                 style={{ borderWidth: 3, borderColor: "#ffffff" }}
               >
                 <Ionicons name="camera" size={15} color="#ffffff" />
               </View>
             </Pressable>
-            <Text className="text-[15px] font-sans-semibold text-ink mt-3">
+            <Text className="text-[15px] font-sans-semibold text-ink mt-4">
               Profile photo
             </Text>
           </View>
@@ -200,10 +200,10 @@ export default function EditProfileScreen() {
           <View className="mt-6 gap-4">
             <Field label="Full name" value={name} onChangeValue={setName} autoCapitalize="words" />
             <View>
-              <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
+              <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">
                 Email
               </Text>
-              <View className="bg-cream-2 border border-line rounded-2xl px-4 py-3.5">
+              <View className="bg-cream-2 border border-line rounded-2xl px-4 py-4">
                 <Text className="text-ink text-[15px]">{email || "—"}</Text>
               </View>
             </View>
@@ -214,11 +214,11 @@ export default function EditProfileScreen() {
               <Pressable
                 onPress={() => router.push("/buyer-preferences" as Href)}
                 accessibilityRole="button"
-                className="flex-row items-center rounded-2xl bg-tile px-4 py-3.5 active:opacity-80"
+                className="flex-row items-center rounded-2xl bg-tile px-4 py-4 active:opacity-80"
               >
                 <View className="flex-1">
                   <Text className="text-[15px] font-sans-semibold text-ink">What you’re looking for</Text>
-                  <Text className="mt-0.5 text-[12px] text-ink-3" numberOfLines={1}>
+                  <Text className="mt-1 text-[12px] text-ink-3" numberOfLines={1}>
                     {[
                       user.buyerProfile?.lookingFor,
                       user.buyerProfile?.preferredLocations,
@@ -238,7 +238,7 @@ export default function EditProfileScreen() {
                 <Field label="Business address" value={address} onChangeValue={setAddress} placeholder="e.g. 36 Lekki-Epe Expressway, Lekki" autoCapitalize="words" />
                 <View>
                   <Field label="Registration number · optional" value={regNumber} onChangeValue={setRegNumber} placeholder="NIESV or CAC number" autoCapitalize="characters" autoCorrect={false} />
-                  <Text className="text-[11px] text-ink-3 mt-1.5">
+                  <Text className="text-[11px] text-ink-3 mt-2">
                     Add this when you want to be verified. Buyers don’t see it.
                   </Text>
                 </View>
@@ -246,7 +246,7 @@ export default function EditProfileScreen() {
             )}
 
             <View>
-              <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
+              <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">
                 About you · optional
               </Text>
               <TextInput
@@ -260,10 +260,10 @@ export default function EditProfileScreen() {
                     : "A short intro: what you’re looking for and when you’d like to move."
                 }
                 placeholderTextColor={INK_3}
-                className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px]"
-                style={{ minHeight: 100 }}
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
+                style={{ minHeight: 104 }}
               />
-              <Text className="text-[11px] text-ink-3 mt-1.5">
+              <Text className="text-[11px] text-ink-3 mt-2">
                 {isAgent
                   ? "Shown on your public profile."
                   : "Shared with agents and landlords you reach out to."}
@@ -275,7 +275,7 @@ export default function EditProfileScreen() {
         {/* Sticky CTA */}
         <View
           className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
         >
           <Pressable
             onPress={onSave}
@@ -302,14 +302,14 @@ type FieldProps = {
 function Field({ label, value, onChangeValue, ...rest }: FieldProps) {
   return (
     <View>
-      <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
+      <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">
         {label}
       </Text>
       <TextInput
         value={value}
         onChangeText={onChangeValue}
         placeholderTextColor={INK_3}
-        className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px]"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px]"
         {...rest}
       />
     </View>

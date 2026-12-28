@@ -2,7 +2,7 @@
 // folds into a slim bar as the page scrolls.
 //
 //   <Stage title="Help centre" big="How can we *help*?" body="…">
-//     <StageScroll contentContainerStyle={{ padding: 20 }}>…</StageScroll>
+//     <StageScroll contentContainerStyle={{ padding: 16 }}>…</StageScroll>
 //   </Stage>
 //
 // Words between *stars* are set in lime italics. A screen whose tabs slide
@@ -34,7 +34,7 @@ import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import { LIME, STAGE, STAGE_LINE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { tapLight } from "@/lib/haptics";
 
-const CURVE = 26;
+const CURVE = 24;
 
 type StageProps = {
   /** Shown in the slim bar; also the big title unless `big` is given. */
@@ -113,9 +113,9 @@ export function StageButton({
       activeScale={0.9}
       hitSlop={6}
       style={{
-        width: 42,
-        height: 42,
-        borderRadius: 21,
+        width: 40,
+        height: 40,
+        borderRadius: 20,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: STAGE_SOFT,
@@ -160,8 +160,8 @@ export function Stage({
       }}
       style={{
         backgroundColor: STAGE,
-        paddingHorizontal: 20,
-        paddingTop: bare ? 14 : 8,
+        paddingHorizontal: 16,
+        paddingTop: bare ? 16 : 8,
         paddingBottom: 24,
         borderBottomLeftRadius: CURVE,
         borderBottomRightRadius: CURVE,
@@ -172,7 +172,7 @@ export function Stage({
       {step ? <StepBars now={step[0]} total={step[1]} /> : null}
       <Animated.View
         entering={FadeInDown.duration(380).delay(40)}
-        style={{ flexDirection: "row", alignItems: "center", gap: 14 }}
+        style={{ flexDirection: "row", alignItems: "center", gap: 16 }}
       >
         <View style={{ flex: 1 }}>
         <Animated.View key={big ?? title} entering={FadeIn.duration(320)}>
@@ -230,7 +230,7 @@ export function Stage({
       <SafeAreaView edges={["top"]} style={{ backgroundColor: STAGE, zIndex: 5 }}>
         <View
           style={{
-            height: bare ? 6 : 56,
+            height: bare ? 8 : 56,
             paddingHorizontal: 16,
             flexDirection: "row",
             alignItems: "center",
@@ -289,7 +289,7 @@ export function StageScroll({
       contentContainerStyle={{ flexGrow: 1 }}
     >
       {stage?.top}
-      <Animated.View entering={FadeIn.duration(320)} style={[{ paddingTop: stage?.slim ? 10 : 18 }, contentContainerStyle]}>
+      <Animated.View entering={FadeIn.duration(320)} style={[{ paddingTop: stage?.slim ? 8 : 16 }, contentContainerStyle]}>
         {children}
       </Animated.View>
     </RevealScrollView>
@@ -299,7 +299,7 @@ export function StageScroll({
 function StepBars({ now, total }: { now: number; total: number }) {
   return (
     <View
-      style={{ flexDirection: "row", gap: 6, marginBottom: 18 }}
+      style={{ flexDirection: "row", gap: 8, marginBottom: 16 }}
       accessible
       accessibilityLabel={`Step ${now} of ${total}`}
     >
@@ -317,9 +317,9 @@ function StepBar({ on }: { on: boolean }) {
     [on],
   );
   return (
-    <View style={{ flex: 1, height: 5, borderRadius: 3, overflow: "hidden", backgroundColor: STAGE_LINE }}>
+    <View style={{ flex: 1, height: 4, borderRadius: 2, overflow: "hidden", backgroundColor: STAGE_LINE }}>
       <Animated.View
-        style={[{ flex: 1, borderRadius: 3, backgroundColor: LIME, transformOrigin: "left center" }, fill]}
+        style={[{ flex: 1, borderRadius: 2, backgroundColor: LIME, transformOrigin: "left center" }, fill]}
       />
     </View>
   );

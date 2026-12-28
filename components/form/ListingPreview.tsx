@@ -35,7 +35,7 @@ export function ListingPreview({ draft, compact = false }: { draft: Draft; compa
       style={{
         backgroundColor: "#ffffff",
         borderRadius: compact ? 26 : 32,
-        padding: compact ? 9 : 11,
+        padding: 8,
         flexDirection: compact ? "row" : "column",
         shadowColor: "#0b1d13",
         shadowOpacity: 0.13,
@@ -67,11 +67,11 @@ export function ListingPreview({ draft, compact = false }: { draft: Draft; compa
         ) : null}
         {!compact && (
           <>
-            <View style={{ position: "absolute", left: 12, top: 12 }}>
+            <View style={{ position: "absolute", left: 16, top: 16 }}>
               <Tag text={draft.status} />
             </View>
             {draft.photoCount > 1 && (
-              <View style={{ position: "absolute", right: 12, bottom: 12 }}>
+              <View style={{ position: "absolute", right: 16, bottom: 16 }}>
                 <Tag dark text={`${draft.photoCount} photos`} />
               </View>
             )}
@@ -82,8 +82,8 @@ export function ListingPreview({ draft, compact = false }: { draft: Draft; compa
       <View
         style={
           compact
-            ? { flex: 1, marginLeft: 13, justifyContent: "center" }
-            : { paddingHorizontal: 9, paddingTop: 15, paddingBottom: 8 }
+            ? { flex: 1, marginLeft: 16, justifyContent: "center" }
+            : { paddingHorizontal: 8, paddingTop: 16, paddingBottom: 8 }
         }
       >
         <Text>
@@ -101,7 +101,7 @@ export function ListingPreview({ draft, compact = false }: { draft: Draft; compa
         <Line text={draft.title} blank="80%" lines={compact ? 1 : 2} />
         <Line text={draft.area} blank="50%" lines={1} area />
         {!compact && facts.length > 0 && (
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 13 }}>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 16 }}>
             {facts.map((f, i) => (
               <Animated.View
                 key={f.key}
@@ -111,10 +111,10 @@ export function ListingPreview({ draft, compact = false }: { draft: Draft; compa
                 style={{
                   height: 32,
                   borderRadius: 16,
-                  paddingHorizontal: 12,
+                  paddingHorizontal: 16,
                   flexDirection: "row",
                   alignItems: "center",
-                  gap: 6,
+                  gap: 8,
                   backgroundColor: "#f1f4ee",
                 }}
               >
@@ -142,12 +142,12 @@ function Line({
 }) {
   if (!text.trim())
     return (
-      <View style={{ height: 11, width: blank, borderRadius: 6, backgroundColor: "#eef1eb", marginTop: 9 }} />
+      <View style={{ height: 11, width: blank, borderRadius: 6, backgroundColor: "#eef1eb", marginTop: 8 }} />
     );
   return (
     <Animated.View
       entering={FadeInLeft.springify().damping(18)}
-      style={{ marginTop: 5, flexDirection: "row", alignItems: "center", gap: 5 }}
+      style={{ marginTop: 4, flexDirection: "row", alignItems: "center", gap: 4 }}
     >
       {area && <Ionicons name="location-outline" size={14} color="#1f6f43" />}
       <Text

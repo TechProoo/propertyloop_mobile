@@ -38,9 +38,9 @@ import { patchSearchFilters } from "@/lib/searchFilters";
 const PRIMARY = "#1f6f43";
 const PAGE = 12;
 const BAR = 56;
-const STRIP = 52;
+const STRIP = 56;
 const HEAD = 96;
-const CURVE = 26;
+const CURVE = 24;
 
 const SORTS: { label: string; value: NonNullable<ListListingsParams["sort"]> }[] = [
   { label: "Newest", value: "newest" },
@@ -151,7 +151,7 @@ export default function HomesScreen() {
                   tapSelection();
                   show(i);
                 }}
-                className={`h-10 items-center justify-center rounded-full px-[18px] `}
+                className={`h-10 items-center justify-center rounded-full px-4 `}
                 style={{ backgroundColor: on ? LIME : STAGE_SOFT }}
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
@@ -262,7 +262,7 @@ function KindList({
       }
       ListHeaderComponent={
         <View style={{ height: HEAD }}>
-          <Animated.View style={[{ paddingHorizontal: 20, transformOrigin: "left" }, bigTitle]}>
+          <Animated.View style={[{ paddingHorizontal: 16, transformOrigin: "left" }, bigTitle]}>
             <Text
               className="font-serif text-ink"
               style={{ fontSize: 32, lineHeight: 40, letterSpacing: -0.8 }}
@@ -271,7 +271,7 @@ function KindList({
               {kind.title}
             </Text>
           </Animated.View>
-          <View className="flex-row items-center px-5" style={{ height: 44 }}>
+          <View className="flex-row items-center px-4" style={{ height: 48 }}>
             <Text className="flex-1 text-[13px] font-sans-medium text-ink-3" numberOfLines={1}>
               {stale
                 ? error
@@ -285,7 +285,7 @@ function KindList({
                 setSortAt((n) => (n + 1) % SORTS.length);
               }}
               hitSlop={8}
-              className="flex-row items-center gap-1.5 active:opacity-70"
+              className="flex-row items-center gap-2 active:opacity-70"
               accessibilityRole="button"
               accessibilityLabel={`Sorted by ${SORTS[sortAt].label.toLowerCase()}. Tap to change`}
             >
@@ -319,11 +319,11 @@ function KindList({
       }
       ListFooterComponent={
         !ready ? null : loadingMore ? (
-          <BouncyLoader color={PRIMARY} style={{ alignSelf: "center", marginVertical: 14 }} />
+          <BouncyLoader color={PRIMARY} style={{ alignSelf: "center", marginVertical: 16 }} />
         ) : error ? (
           <Pressable
             onPress={loadMore}
-            className="my-3 self-center rounded-full bg-cream-2 px-5 py-3"
+            className="my-4 self-center rounded-full bg-cream-2 px-4 py-4"
             accessibilityRole="button"
           >
             <Text className="text-[14px] font-sans-semibold text-ink">
@@ -352,7 +352,7 @@ function BarButton({
   return (
     <Pressable
       onPress={onPress}
-      className="h-[42px] w-[42px] items-center justify-center rounded-full active:opacity-70"
+      className="h-10 w-10 items-center justify-center rounded-full active:opacity-70"
       style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -378,12 +378,12 @@ function Message({
   return (
     <View className="items-center px-8 py-16">
       <Ionicons name={icon} size={32} color="#6b726b" />
-      <Text className="mt-3 text-center text-section font-serif text-ink">{title}</Text>
-      <Text className="mt-1.5 text-center text-[13px] leading-5 text-ink-3">{body}</Text>
+      <Text className="mt-4 text-center text-section font-serif text-ink">{title}</Text>
+      <Text className="mt-2 text-center text-[13px] leading-5 text-ink-3">{body}</Text>
       {action ? (
         <Pressable
           onPress={onAction}
-          className="mt-4 rounded-full bg-stage px-5 py-3 active:opacity-80"
+          className="mt-4 rounded-full bg-stage px-4 py-4 active:opacity-80"
           accessibilityRole="button"
         >
           <Text className="text-[13px] font-sans-bold text-white">{action}</Text>

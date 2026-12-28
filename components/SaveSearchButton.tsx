@@ -39,7 +39,7 @@ export function SaveSearchButton({ filters }: { filters: SavedSearchFilters }) {
       onPress={browse ? () => router.push("/saved-searches" as Href) : save}
       disabled={saving}
       accessibilityRole="button"
-      className="h-9 flex-row items-center gap-1.5 rounded-full px-3 active:opacity-70"
+      className="h-10 flex-row items-center gap-2 rounded-full px-4 active:opacity-70"
       style={{ backgroundColor: "#e3efe7", opacity: saving ? 0.5 : 1 }}
     >
       <Ionicons

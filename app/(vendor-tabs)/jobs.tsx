@@ -113,7 +113,7 @@ export default function VendorJobsScreen() {
               <Text className="text-[12px] text-ink-3 mt-1">No {tab} jobs right now.</Text>
             </View>
           ) : (
-            <View className="gap-2.5">
+            <View className="gap-2">
               {filtered.map((j) => (
                 <JobCard key={j.id} job={j} onChanged={load} />
               ))}
@@ -153,7 +153,7 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
         borderColor: disputed ? "#e4a87e" : highlight ? PRIMARY : "transparent",
       }}
     >
-      <Pressable onPress={open} className="flex-row gap-3 p-3 active:opacity-90">
+      <Pressable onPress={open} className="flex-row gap-4 p-4 active:opacity-90">
         <View className="flex-1">
           <View className="flex-row items-center gap-2">
             <PLAvatar initials={initialsOf(job.clientName)} size={22} tone="primary" />
@@ -163,20 +163,20 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
             <Text className="font-sans-bold text-ink" style={{ fontSize: 17 }}>{naira(job.vendorFee)}</Text>
           </View>
           {disputed && (
-            <View className="flex-row items-center gap-1 mt-1.5 self-start px-2 py-0.5 rounded-full" style={{ backgroundColor: "#f6dcc6" }}>
+            <View className="flex-row items-center gap-1 mt-2 self-start px-2 py-1 rounded-full" style={{ backgroundColor: "#f6dcc6" }}>
               <Ionicons name="alert-circle" size={11} color="#c05a1f" />
               <Text className="text-[11px] font-sans-semibold" style={{ color: "#7a3a13" }}>
                 Under dispute · payment held
               </Text>
             </View>
           )}
-          <Text className="text-[12px] font-sans-semibold text-ink-2 mt-1.5" numberOfLines={1}>{job.title}</Text>
-          <View className="flex-row items-center gap-1 mt-0.5">
+          <Text className="text-[12px] font-sans-semibold text-ink-2 mt-2" numberOfLines={1}>{job.title}</Text>
+          <View className="flex-row items-center gap-1 mt-1">
             <Ionicons name="time-outline" size={11} color={INK_3} />
             <Text className="text-[12px] text-ink-3">{whenOf(job.scheduledFor)}</Text>
           </View>
           {!!job.address && (
-            <View className="flex-row items-center gap-1 mt-0.5">
+            <View className="flex-row items-center gap-1 mt-1">
               <Ionicons name="location-outline" size={11} color={INK_3} />
               <Text className="text-[12px] text-ink-3" numberOfLines={1}>{job.address}</Text>
             </View>
@@ -185,7 +185,7 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
       </Pressable>
 
       {busy ? (
-        <View className="py-2.5 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
+        <View className="py-2 items-center" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <BouncyLoader color={PRIMARY} />
         </View>
       ) : job.status === "PENDING" ? (
@@ -206,7 +206,7 @@ function JobCard({ job, onChanged }: { job: VendorJob; onChanged: () => void }) 
         <Pressable
           onPress={open}
           className="items-center justify-center active:opacity-80"
-          style={{ backgroundColor: "#c05a1f", paddingVertical: 11, borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
+          style={{ backgroundColor: "#c05a1f", paddingVertical: 8, borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}
         >
           <Text className="text-[13px] font-sans-semibold text-white">Respond to dispute</Text>
         </Pressable>
@@ -222,7 +222,7 @@ function ActionBtn({ label, tone, onPress }: { label: string; tone: "ghost" | "p
     <Pressable
       onPress={onPress}
       className="flex-1 items-center justify-center active:opacity-80"
-      style={{ backgroundColor: bg, paddingVertical: 11, borderRightWidth: tone === "primary" ? 0 : 0.5, borderRightColor: "#e3e7df" }}
+      style={{ backgroundColor: bg, paddingVertical: 8, borderRightWidth: tone === "primary" ? 0 : 0.5, borderRightColor: "#e3e7df" }}
     >
       <Text className="text-[13px] font-sans-semibold" style={{ color: fg }}>{label}</Text>
     </Pressable>

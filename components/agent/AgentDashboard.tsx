@@ -225,7 +225,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
       <RevealScrollView
         onScroll={handleScroll}
         scrollEventThrottle={16}
-        contentContainerStyle={{ paddingBottom: 28 }}
+        contentContainerStyle={{ paddingBottom: 32 }}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -241,14 +241,14 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
           <LinearGradient
           colors={[STAGE, "#14361f"]}
           style={{
-            paddingTop: embedded ? 14 : insets.top + 10,
-            paddingHorizontal: 20,
-            paddingBottom: 46,
+            paddingTop: embedded ? 16 : insets.top + 8,
+            paddingHorizontal: 16,
+            paddingBottom: 48,
             borderBottomLeftRadius: 30,
             borderBottomRightRadius: 30,
           }}
         >
-          <View className="flex-row items-center gap-3.5">
+          <View className="flex-row items-center gap-4">
             <Pressable
               onPress={() => router.push("/(agent-tabs)/profile" as Href)}
               hitSlop={6}
@@ -276,7 +276,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                 {greeting}
               </Text>
               <Text
-                className="font-serif mt-0.5"
+                className="font-serif mt-1"
                 style={{
                   fontSize: 26,
                   color: "#ffffff",
@@ -318,7 +318,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
         <View
           className="mx-4 bg-white rounded-3xl flex-row"
           style={{
-            marginTop: -28,
+            marginTop: -32,
             paddingVertical: 16,
             shadowColor: INK,
             shadowOpacity: 0.1,
@@ -362,9 +362,9 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             {upNext.length > 0 && (
               <>
                 <Appear delay={stagger(1, 200)}>
-                  <SectionLabel className="px-5 pt-9">Up next</SectionLabel>
+                  <SectionLabel className="px-4 pt-8">Up next</SectionLabel>
                 </Appear>
-                <View className="px-4 pt-2.5 gap-2.5">
+                <View className="px-4 pt-2 gap-2">
                   {upNext.map((u, idx) => {
                     const ui = UPNEXT_UI[u.tag];
                     return (
@@ -372,7 +372,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                         <PressableScale
                           onPress={() => router.push(u.href)}
                           activeScale={0.98}
-                          className="bg-white rounded-2xl px-3 py-3 flex-row items-center gap-3"
+                          className="bg-white rounded-2xl px-4 py-4 flex-row items-center gap-4"
                           style={{
                             shadowColor: INK,
                             shadowOpacity: 0.05,
@@ -383,8 +383,8 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                         >
                           <View
                             style={{
-                              width: 42,
-                              height: 42,
+                              width: 40,
+                              height: 40,
                               borderRadius: 14,
                               backgroundColor: ui.bg,
                               alignItems: "center",
@@ -400,7 +400,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                             >
                               {u.tag}
                             </Text>
-                            <Text className="text-[15px] font-sans-semibold text-ink mt-0.5">
+                            <Text className="text-[15px] font-sans-semibold text-ink mt-1">
                               {u.title}
                             </Text>
                           </View>
@@ -421,7 +421,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                 booked, so they no longer vanish into notifications. */}
             {sortedJobs.length > 0 && (
               <>
-                <View className="px-5 pt-9 flex-row items-baseline justify-between">
+                <View className="px-4 pt-8 flex-row items-baseline justify-between">
                   <SectionLabel>Hired vendors</SectionLabel>
                   <Pressable
                     onPress={() => router.push("/services" as Href)}
@@ -432,7 +432,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                     </Text>
                   </Pressable>
                 </View>
-                <View className="px-4 pt-2.5 gap-2.5">
+                <View className="px-4 pt-2 gap-2">
                   {sortedJobs.slice(0, 4).map((j, idx) => (
                     <Appear key={j.id} delay={stagger(idx, 120)}>
                       <JobRow job={j} />
@@ -443,8 +443,8 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             )}
 
             {/* Quick actions */}
-            <SectionLabel className="px-5 pt-9">Quick actions</SectionLabel>
-            <View className="px-4 pt-2.5 flex-row gap-2.5">
+            <SectionLabel className="px-4 pt-8">Quick actions</SectionLabel>
+            <View className="px-4 pt-2 flex-row gap-2">
               <QuickAction
                 icon="add"
                 label="New listing"
@@ -469,7 +469,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             </View>
 
             {/* Listings */}
-            <View className="px-5 pt-9 flex-row items-baseline justify-between">
+            <View className="px-4 pt-8 flex-row items-baseline justify-between">
               <SectionLabel>Your listings</SectionLabel>
               <Pressable
                 onPress={() => router.push("/(agent-tabs)/listings" as Href)}
@@ -481,7 +481,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
               </Pressable>
             </View>
             {listings.length === 0 ? (
-              <View className="px-4 pt-2.5">
+              <View className="px-4 pt-2">
                 <View
                   className="bg-white rounded-2xl px-4 py-8 items-center"
                   style={{
@@ -493,7 +493,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                   }}
                 >
                   <View
-                    className="w-14 h-14 rounded-full items-center justify-center mb-3"
+                    className="w-14 h-14 rounded-full items-center justify-center mb-4"
                     style={{ backgroundColor: "#e3efe7" }}
                   >
                     <Ionicons name="home-outline" size={24} color={PRIMARY} />
@@ -508,9 +508,9 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                     onPress={() => router.push("/create-listing" as Href)}
                     activeScale={0.95}
                     style={{
-                      marginTop: 14,
-                      paddingHorizontal: 18,
-                      paddingVertical: 10,
+                      marginTop: 16,
+                      paddingHorizontal: 16,
+                      paddingVertical: 8,
                       borderRadius: 999,
                       backgroundColor: PRIMARY,
                     }}
@@ -522,7 +522,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                 </View>
               </View>
             ) : (
-              <View className="px-4 pt-2.5 gap-2.5">
+              <View className="px-4 pt-2 gap-2">
                 {listings.slice(0, 3).map((l) => (
                   <Reveal key={l.id}>
                     <ListingRow listing={l} />
@@ -546,11 +546,11 @@ function HeroChip({
 }) {
   return (
     <View
-      className="flex-row items-center gap-1.5"
+      className="flex-row items-center gap-2"
       style={{
         backgroundColor: "rgba(255,255,255,0.16)",
-        paddingHorizontal: 10,
-        paddingVertical: 5,
+        paddingHorizontal: 8,
+        paddingVertical: 4,
         borderRadius: 999,
       }}
     >
@@ -595,7 +595,7 @@ function StatColumn({
         className="font-sans-bold text-ink mt-1"
         style={{ fontSize: 24, letterSpacing: -0.5 }}
       />
-      <Text className="mt-0.5 text-[12px] font-sans-medium text-ink-3">
+      <Text className="mt-1 text-[12px] font-sans-medium text-ink-3">
         {label}
       </Text>
     </PressableScale>
@@ -647,8 +647,8 @@ function QuickAction({
     >
       <View
         style={{
-          width: 44,
-          height: 44,
+          width: 48,
+          height: 48,
           borderRadius: 16,
           backgroundColor: bg,
           alignItems: "center",
@@ -668,7 +668,7 @@ function JobRow({ job }: { job: VendorJob }) {
     <PressableScale
       onPress={() => router.push(`/service-job/${job.id}` as Href)}
       activeScale={0.98}
-      className="bg-white rounded-2xl p-2.5 flex-row items-center gap-3"
+      className="bg-white rounded-2xl p-2 flex-row items-center gap-4"
       style={{
         shadowColor: INK,
         shadowOpacity: 0.05,
@@ -681,8 +681,8 @@ function JobRow({ job }: { job: VendorJob }) {
     >
       <View
         style={{
-          width: 46,
-          height: 46,
+          width: 48,
+          height: 48,
           borderRadius: 14,
           backgroundColor: "#e3efe7",
           alignItems: "center",
@@ -695,12 +695,12 @@ function JobRow({ job }: { job: VendorJob }) {
         <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
           {job.vendor?.name ?? job.title ?? "Vendor"}
         </Text>
-        <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+        <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
           {job.category ?? job.vendor?.category ?? job.title ?? "Service"}
         </Text>
-        <View className="flex-row items-center gap-2 mt-1.5">
+        <View className="flex-row items-center gap-2 mt-2">
           <View
-            className="px-2 py-0.5 rounded-full"
+            className="px-2 py-1 rounded-full"
             style={{ backgroundColor: meta.bg }}
           >
             <Text
@@ -731,7 +731,7 @@ function ListingRow({ listing }: { listing: Listing }) {
     <PressableScale
       onPress={() => router.push(`/agent-listing/${listing.id}` as Href)}
       activeScale={0.98}
-      className="bg-white rounded-2xl p-2.5 flex-row items-center gap-3"
+      className="bg-white rounded-2xl p-2 flex-row items-center gap-4"
       style={{
         shadowColor: INK,
         shadowOpacity: 0.05,
@@ -753,12 +753,12 @@ function ListingRow({ listing }: { listing: Listing }) {
         >
           {listing.priceLabel}
         </Text>
-        <Text className="mt-0.5 text-[14px] font-sans-medium text-ink-2" numberOfLines={1}>
+        <Text className="mt-1 text-[14px] font-sans-medium text-ink-2" numberOfLines={1}>
           {listing.title}
         </Text>
-        <View className="flex-row items-center gap-2 mt-1.5">
+        <View className="flex-row items-center gap-2 mt-2">
           <View
-            className="px-2 py-0.5 rounded-full"
+            className="px-2 py-1 rounded-full"
             style={{ backgroundColor: meta.bg }}
           >
             <Text

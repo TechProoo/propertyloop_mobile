@@ -86,7 +86,7 @@ export default function OfferActionScreen() {
         <Text className="text-section font-serif text-ink">Offer not found</Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+          className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -128,10 +128,10 @@ export default function OfferActionScreen() {
       bottom
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 28 }}>
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}>
         {/* Counter input */}
         <View
-          className="bg-cream-2 rounded-2xl px-4 py-4 flex-row items-baseline gap-1.5"
+          className="bg-cream-2 rounded-2xl px-4 py-4 flex-row items-baseline gap-2"
           style={{ borderWidth: 1.5, borderColor: INK }}
         >
           <Text className="font-sans-bold text-ink" style={{ fontSize: 26, lineHeight: 32 }}>
@@ -150,10 +150,10 @@ export default function OfferActionScreen() {
         </View>
 
         {/* Quick chips */}
-        <View className="flex-row gap-2 mt-3">
+        <View className="flex-row gap-2 mt-4">
           <Pressable
             onPress={() => setCounter(fmt(String(offer.currentAmountNaira)))}
-            className="px-3.5 py-2 rounded-full bg-tile active:opacity-80"
+            className="px-4 py-2 rounded-full bg-tile active:opacity-80"
           >
             <Text className="text-[12px] font-sans-semibold text-ink-2">
               Match {theirCounter}
@@ -161,14 +161,14 @@ export default function OfferActionScreen() {
           </Pressable>
           <Pressable
             onPress={() => setCounter(fmt(String(counterAmount + 1_000_000)))}
-            className="px-3.5 py-2 rounded-full bg-tile active:opacity-80"
+            className="px-4 py-2 rounded-full bg-tile active:opacity-80"
           >
             <Text className="text-[12px] font-sans-semibold text-ink-2">+₦1M</Text>
           </Pressable>
         </View>
 
         {/* Ladder */}
-        <View className="mt-4 bg-tile rounded-2xl px-4 py-3">
+        <View className="mt-4 bg-tile rounded-2xl px-4 py-4">
           <LadderRow label="Asking" value={offer.listing?.priceLabel ?? "—"} />
           <LadderRow label="On the table" value={theirCounter} />
           <LadderRow label="Your counter" value={`₦${counter || "0"}`} highlight />
@@ -181,11 +181,11 @@ export default function OfferActionScreen() {
             <BouncyLoader color={PRIMARY} />
           </View>
         ) : (
-          <View className="mt-5 gap-2.5">
+          <View className="mt-6 gap-2">
             <Pressable
               onPress={onSendCounter}
               className="bg-primary rounded-full items-center active:opacity-80"
-              style={{ paddingVertical: 15 }}
+              style={{ paddingVertical: 16 }}
             >
               <Text className="text-white font-sans-bold text-[15px]">
                 Send counter · ₦{counter || "0"}
@@ -206,7 +206,7 @@ export default function OfferActionScreen() {
                 )
               }
               className="bg-primary-soft rounded-full items-center active:opacity-80"
-              style={{ paddingVertical: 15 }}
+              style={{ paddingVertical: 16 }}
             >
               <Text className="font-sans-bold text-[15px]" style={{ color: PRIMARY_INK }}>
                 Accept {theirCounter}
@@ -228,7 +228,7 @@ export default function OfferActionScreen() {
                 )
               }
               className="rounded-full items-center active:opacity-70"
-              style={{ paddingVertical: 14 }}
+              style={{ paddingVertical: 16 }}
             >
               <Text className="font-sans-semibold text-[15px]" style={{ color: DECLINE }}>
                 Decline
@@ -237,7 +237,7 @@ export default function OfferActionScreen() {
           </View>
         )}
 
-        <View className="flex-row items-center justify-center gap-1.5 mt-3">
+        <View className="flex-row items-center justify-center gap-2 mt-4">
           <Ionicons name="information-circle-outline" size={12} color={INK_3} />
           <Text className="text-[11px] text-ink-3 font-sans-medium">
             Non-binding · you and the seller settle directly

@@ -25,7 +25,7 @@ export function PasswordRules({ password }: { password: string }) {
     <Animated.View
       entering={FadeInDown.springify().damping(18).stiffness(180)}
       exiting={FadeOut.duration(140)}
-      style={{ marginTop: 10, flexDirection: "row", flexWrap: "wrap", gap: 8 }}
+      style={{ marginTop: 8, flexDirection: "row", flexWrap: "wrap", gap: 8 }}
     >
       {RULES.map((r) => (
         <Rule key={r.label} label={r.label} met={r.test(password)} />
@@ -53,11 +53,11 @@ function Rule({ label, met }: { label: string; met: boolean }) {
         {
           height: 32,
           borderRadius: 16,
-          paddingLeft: 7,
-          paddingRight: 12,
+          paddingLeft: 8,
+          paddingRight: 16,
           flexDirection: "row",
           alignItems: "center",
-          gap: 6,
+          gap: 8,
         },
         pill,
       ]}

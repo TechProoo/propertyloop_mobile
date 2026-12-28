@@ -28,9 +28,9 @@ export function GlassButton({
       activeScale={0.9}
       hitSlop={6}
       style={{
-        width: 42,
-        height: 42,
-        borderRadius: 21,
+        width: 40,
+        height: 40,
+        borderRadius: 20,
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: glass ? GLASS : STAGE_SOFT,

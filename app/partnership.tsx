@@ -140,7 +140,7 @@ export default function Partnership() {
 
             <Appear delay={140} from="fade">
               <Text
-                className="mb-3 mt-9 px-1 text-section font-serif text-ink"
+                className="mb-4 mt-8 px-1 text-section font-serif text-ink"
               >
                 Commission
               </Text>
@@ -153,7 +153,7 @@ export default function Partnership() {
                 >
                   <Ionicons name="cash-outline" size={26} color={INK_3} />
                   <Text
-                    className="text-[15px] font-sans-semibold mt-2.5"
+                    className="text-[15px] font-sans-semibold mt-2"
                     style={{ color: INK }}
                   >
                     Nothing yet
@@ -168,7 +168,7 @@ export default function Partnership() {
                 </View>
               </Appear>
             ) : (
-              <View className="gap-2.5">
+              <View className="gap-2">
                 {partner.commissions.map((c, i) => (
                   <Appear key={c.id} delay={stagger(Math.min(i, 8))}>
                     <CommissionRow commission={c} />
@@ -199,7 +199,7 @@ function StatusCard({ partner }: { partner: PartnerMe }) {
       className="rounded-3xl overflow-hidden"
       style={{ backgroundColor: PRIMARY_INK }}
     >
-      <View className="p-5">
+      <View className="p-4">
         <View className="flex-row items-start justify-between">
           <View>
             <Text
@@ -216,7 +216,7 @@ function StatusCard({ partner }: { partner: PartnerMe }) {
             </Text>
           </View>
           <View
-            className="px-2.5 py-1 rounded-full"
+            className="px-2 py-1 rounded-full"
             style={{ backgroundColor: meta.bg }}
           >
             <Text
@@ -229,7 +229,7 @@ function StatusCard({ partner }: { partner: PartnerMe }) {
         </View>
 
         <View
-          className="flex-row mt-5 pt-4"
+          className="flex-row mt-6 pt-4"
           style={{ borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.12)" }}
         >
           <Stat label="Introduced" value={String(partner.introductions)} />
@@ -260,7 +260,7 @@ function Stat({
         {value}
       </Text>
       <Text
-        className="text-[11px] mt-0.5"
+        className="text-[11px] mt-1"
         style={{ color: "rgba(255,255,255,0.55)" }}
       >
         {label}
@@ -280,7 +280,7 @@ function ReferralCard({
 }) {
   return (
     <View
-      className="bg-tile rounded-2xl p-4 mt-3"
+      className="bg-tile rounded-2xl p-4 mt-4"
     >
       <Text className="text-[15px] font-sans-semibold" style={{ color: INK }}>
         Your referral link
@@ -290,7 +290,7 @@ function ReferralCard({
       </Text>
 
       <View
-        className="rounded-xl px-3 py-2.5 mt-3"
+        className="rounded-xl px-4 py-2 mt-4"
         style={{ backgroundColor: "#f5f7f5" }}
       >
         <Text
@@ -304,7 +304,7 @@ function ReferralCard({
 
       <PressableScale
         onPress={onShare}
-        className="rounded-xl mt-3 py-3 items-center flex-row justify-center gap-2"
+        className="rounded-xl mt-4 py-4 items-center flex-row justify-center gap-2"
         style={{ backgroundColor: shared ? "#e3efe7" : PRIMARY }}
       >
         <Ionicons
@@ -326,7 +326,7 @@ function ReferralCard({
 function PayoutGapCard({ gaps }: { gaps: string[] }) {
   return (
     <View
-      className="rounded-2xl p-4 mt-3 flex-row gap-3"
+      className="rounded-2xl p-4 mt-4 flex-row gap-4"
       style={{ backgroundColor: "#f5ead4" }}
     >
       <Ionicons name="alert-circle" size={19} color={GOLD} />
@@ -347,7 +347,7 @@ function PayoutGapCard({ gaps }: { gaps: string[] }) {
               presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
             })
           }
-          className="mt-2.5"
+          className="mt-2"
         >
           <Text
             className="text-[13px] font-sans-semibold"
@@ -365,9 +365,9 @@ function CommissionRow({ commission }: { commission: PartnerCommission }) {
   const meta = COMMISSION_UI[commission.status];
   return (
     <View
-      className="bg-tile rounded-2xl p-3.5"
+      className="bg-tile rounded-2xl p-4"
     >
-      <View className="flex-row items-start justify-between gap-3">
+      <View className="flex-row items-start justify-between gap-4">
         <View className="flex-1">
           <Text
             className="text-[15px] font-sans-semibold"
@@ -395,7 +395,7 @@ function CommissionRow({ commission }: { commission: PartnerCommission }) {
         </Text>
       </View>
       <View
-        className="self-start px-2 py-0.5 rounded-full mt-2.5"
+        className="self-start px-2 py-1 rounded-full mt-2"
         style={{ backgroundColor: meta.bg }}
       >
         <Text
@@ -429,7 +429,7 @@ function NotAPartner() {
           You have not joined yet
         </Text>
         <Text
-          className="text-[14px] mt-2.5"
+          className="text-[14px] mt-2"
           style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
         >
           Register free and you can sell property PropertyLoop holds a mandate
@@ -442,7 +442,7 @@ function NotAPartner() {
               presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
             })
           }
-          className="rounded-2xl mt-6 py-3.5 items-center"
+          className="rounded-2xl mt-6 py-4 items-center"
           style={{ backgroundColor: "#fcd34d" }}
         >
           <Text className="font-sans-bold text-[15px]" style={{ color: "#3f2d06" }}>
@@ -451,7 +451,7 @@ function NotAPartner() {
         </PressableScale>
         <Pressable
           onPress={() => router.push("/(agent-tabs)/listings" as Href)}
-          className="mt-3 items-center"
+          className="mt-4 items-center"
         >
           <Text className="text-[13px]" style={{ color: "rgba(255,255,255,0.6)" }}>
             See what is on offer first

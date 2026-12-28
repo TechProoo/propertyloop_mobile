@@ -104,7 +104,7 @@ export function PhotoViewer({ visible, images, initialIndex = 0, onClose }: Prop
             top: 0,
             left: 0,
             right: 0,
-            paddingTop: Math.max(insets.top, 12) + 8,
+            paddingTop: Math.max(insets.top, 16) + 8,
           }}
         >
           <View className="flex-row items-center justify-between px-4">
@@ -118,7 +118,7 @@ export function PhotoViewer({ visible, images, initialIndex = 0, onClose }: Prop
             </Pressable>
             {images.length > 1 && (
               <View
-                className="px-3 py-1.5 rounded-full"
+                className="px-4 py-2 rounded-full"
                 style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
               >
                 <Text className="text-white text-[13px] font-sans-bold">

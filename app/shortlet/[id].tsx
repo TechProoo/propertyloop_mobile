@@ -91,12 +91,12 @@ export default function ShortletDetailScreen() {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           This shortlet isn’t available
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
           It may have been removed or is no longer active.
         </Text>
         <Pressable
           onPress={() => router.back()}
-          className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+          className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
         >
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -202,7 +202,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               top: 0,
               left: 0,
               right: 0,
-              height: 140,
+              height: 144,
               backgroundColor: "rgba(0,0,0,0.25)",
             }}
           />
@@ -242,7 +242,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           {/* Photo counter */}
           {photoCount > 1 && (
             <View
-              className="absolute right-4 flex-row items-center gap-1 px-2.5 py-1 rounded-full"
+              className="absolute right-4 flex-row items-center gap-1 px-2 py-1 rounded-full"
               style={{ bottom: 56, backgroundColor: "rgba(0,0,0,0.55)" }}
             >
               <Ionicons name="image" size={11} color="#ffffff" />
@@ -255,7 +255,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           {/* Page indicator dots */}
           {photoCount > 1 && photoCount <= 10 && (
             <View
-              className="absolute left-0 right-0 flex-row items-center justify-center gap-1.5"
+              className="absolute left-0 right-0 flex-row items-center justify-center gap-2"
               style={{ bottom: 58 }}
               pointerEvents="none"
             >
@@ -277,11 +277,11 @@ function ShortletDetail({ listing }: { listing: Listing }) {
 
         {/* Body */}
         <View
-          className="bg-cream px-5 pt-6"
+          className="bg-cream px-4 pt-6"
           style={{ marginTop: -24, borderTopLeftRadius: 24, borderTopRightRadius: 24 }}
         >
           {/* Tag row */}
-          <View className="flex-row items-center gap-1.5 mb-2.5">
+          <View className="flex-row items-center gap-2 mb-2">
             <View
               className="px-2 py-1 rounded-full"
               style={{ backgroundColor: SHORTLET_PURPLE }}
@@ -317,7 +317,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           >
             {listing.title}
           </Text>
-          <View className="flex-row items-center gap-1 mt-1.5">
+          <View className="flex-row items-center gap-1 mt-2">
             <Ionicons name="location-outline" size={14} color={INK_2} />
             <Text className="text-[14px] font-sans-medium text-ink-2">
               {listing.address}
@@ -326,9 +326,9 @@ function ShortletDetail({ listing }: { listing: Listing }) {
 
           {/* Booking widget */}
           <View
-            className="mt-4 bg-tile rounded-[18px] p-3.5"
+            className="mt-4 bg-tile rounded-[18px] p-4"
           >
-            <View className="flex-row items-baseline gap-1.5">
+            <View className="flex-row items-baseline gap-2">
               <Text
                 className="font-sans-bold text-ink"
                 style={{ fontSize: 26, letterSpacing: -0.6 }}
@@ -342,16 +342,16 @@ function ShortletDetail({ listing }: { listing: Listing }) {
 
           </View>
 
-          <View className="mt-9">
+          <View className="mt-8">
             <StayPicker stay={stay} taken={taken} onChange={setStay} />
           </View>
 
           {/* Host */}
-          <Text className="text-section font-serif text-ink mt-9 mb-3">
+          <Text className="text-section font-serif text-ink mt-8 mb-4">
             Hosted by
           </Text>
           <View
-            className="bg-tile rounded-2xl p-3 flex-row items-center gap-3"
+            className="bg-tile rounded-2xl p-4 flex-row items-center gap-4"
           >
             <PLAvatar
               initials={initialsOf(agent?.name)}
@@ -360,7 +360,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               tone="primary"
             />
             <View className="flex-1">
-              <View className="flex-row items-center gap-1.5">
+              <View className="flex-row items-center gap-2">
                 <Text className="text-[15px] font-sans-semibold text-ink">
                   {agent?.name ?? "PropertyLoop host"}
                 </Text>
@@ -368,7 +368,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
                   <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                 )}
               </View>
-              <Text className="text-xs font-sans-medium text-ink-3 mt-0.5">
+              <Text className="text-xs font-sans-medium text-ink-3 mt-1">
                 {hostBadge}
               </Text>
             </View>
@@ -377,18 +377,18 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           {/* What's included */}
           {features.length > 0 && (
             <>
-              <Text className="text-section font-serif text-ink mt-9 mb-3">
+              <Text className="text-section font-serif text-ink mt-8 mb-4">
                 What&apos;s included
               </Text>
-              <View className="flex-row flex-wrap" style={{ gap: 10 }}>
+              <View className="flex-row flex-wrap" style={{ gap: 8 }}>
                 {features.map((f) => (
                   <View
                     key={f}
-                    className="bg-tile rounded-xl flex-row items-center gap-2.5"
+                    className="bg-tile rounded-xl flex-row items-center gap-2"
                     style={{
                       width: "48%",
-                      paddingHorizontal: 12,
-                      paddingVertical: 11,
+                      paddingHorizontal: 16,
+                      paddingVertical: 8,
                     }}
                   >
                     <Ionicons name="checkmark-circle-outline" size={18} color={PRIMARY} />
@@ -412,12 +412,12 @@ function ShortletDetail({ listing }: { listing: Listing }) {
         style={{
           backgroundColor: "rgba(255,255,255,0.96)",
           borderTopWidth: 0.5,
-          paddingHorizontal: 20,
-          paddingTop: 14,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingHorizontal: 16,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
-        <View className="flex-row items-center gap-3">
+        <View className="flex-row items-center gap-4">
           <View className="flex-1">
             <Text className="text-[12px] font-sans-medium text-ink-3">
               For {nightsLabel(stay.nights)}
@@ -443,7 +443,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               } as Href);
             }}
             className="bg-primary rounded-full active:opacity-80"
-            style={{ paddingHorizontal: 22, paddingVertical: 15 }}
+            style={{ paddingHorizontal: 24, paddingVertical: 16 }}
           >
             <Text className="text-[14px] font-sans-bold text-white">
               Reserve

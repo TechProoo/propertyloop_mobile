@@ -28,7 +28,7 @@ export default function VendorJobDoneScreen() {
         {/* Hero */}
         <View
           className="rounded-3xl items-center justify-center"
-          style={{ height: 220, backgroundColor: STAGE, overflow: "hidden" }}
+          style={{ height: 224, backgroundColor: STAGE, overflow: "hidden" }}
         >
           {[96, 68, 40].map((s, i) => (
             <View
@@ -71,9 +71,9 @@ export default function VendorJobDoneScreen() {
         </Text>
 
         {/* Escrow status */}
-        <View className="mt-5 rounded-2xl px-5 pt-4 pb-5" style={{ backgroundColor: "#0b1d13" }}>
+        <View className="mt-6 rounded-2xl px-4 pt-4 pb-6" style={{ backgroundColor: "#0b1d13" }}>
           <View className="flex-row items-center justify-between">
-            <View className="flex-row items-center gap-1.5">
+            <View className="flex-row items-center gap-2">
               <Ionicons name="shield-checkmark" size={15} color={MINT} />
               <Text className="text-[12px] font-sans-semibold text-white">
                 Held in escrow
@@ -121,7 +121,7 @@ export default function VendorJobDoneScreen() {
                         style={{
                           flex: 1,
                           height: 2,
-                          marginHorizontal: 6,
+                          marginHorizontal: 8,
                           borderRadius: 1,
                           backgroundColor: i < ACTIVE_STEP ? MINT : "rgba(255,255,255,0.14)",
                         }}
@@ -154,7 +154,7 @@ export default function VendorJobDoneScreen() {
           </View>
 
           <View
-            className="flex-row items-center gap-1.5 mt-4 pt-3"
+            className="flex-row items-center gap-2 mt-4 pt-4"
             style={{ borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.08)" }}
           >
             <Ionicons name="time-outline" size={13} color="rgba(255,255,255,0.6)" />
@@ -165,11 +165,11 @@ export default function VendorJobDoneScreen() {
         </View>
       </ScrollView>
 
-      <View className="px-5 pb-8 gap-2.5">
+      <View className="px-4 pb-8 gap-2">
         <Pressable
           onPress={() => router.replace("/(vendor-tabs)/jobs" as Href)}
           className="bg-primary rounded-full items-center active:opacity-80"
-          style={{ paddingVertical: 17 }}
+          style={{ paddingVertical: 16 }}
         >
           <Text className="text-white font-sans-bold text-[15px]">Back to jobs</Text>
         </Pressable>

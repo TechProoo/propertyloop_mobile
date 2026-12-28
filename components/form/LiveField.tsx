@@ -102,13 +102,13 @@ export const LiveField = forwardRef<TextInput, Props>(function LiveField(
     <Animated.View
       style={[
         {
-          height: 66,
+          height: 72,
           borderRadius: 24,
           borderWidth: 1.5,
           flexDirection: "row",
           alignItems: "center",
-          paddingLeft: 12,
-          paddingRight: 14,
+          paddingLeft: 16,
+          paddingRight: 16,
           shadowColor: PRIMARY,
           shadowRadius: 16,
           shadowOffset: { width: 0, height: 8 },
@@ -133,7 +133,7 @@ export const LiveField = forwardRef<TextInput, Props>(function LiveField(
         </Animated.View>
       </Animated.View>
 
-      <View style={{ flex: 1, height: "100%", marginLeft: 12, justifyContent: "center" }}>
+      <View style={{ flex: 1, height: "100%", marginLeft: 16, justifyContent: "center" }}>
         <Animated.Text
           pointerEvents="none"
           numberOfLines={1}
@@ -167,7 +167,7 @@ export const LiveField = forwardRef<TextInput, Props>(function LiveField(
             onBlur?.(e);
           }}
           className="font-sans-medium text-ink"
-          style={{ flex: 1, paddingTop: 20, paddingBottom: 0, fontSize: 16, outline: "none" } as object}
+          style={{ flex: 1, paddingTop: 24, paddingBottom: 0, fontSize: 16, outline: "none" } as object}
         />
       </View>
 

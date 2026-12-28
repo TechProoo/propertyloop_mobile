@@ -585,7 +585,7 @@ export default function ConversationScreen() {
       <KeyboardAvoidingView behavior="padding" style={{ flex: 1, backgroundColor: "#ffffff" }}>
         {/* Header */}
         <View
-          className="flex-row items-center gap-2.5 px-4 pt-2 pb-4"
+          className="flex-row items-center gap-2 px-4 pt-2 pb-4"
           style={{
             backgroundColor: STAGE,
             borderBottomLeftRadius: 26,
@@ -597,9 +597,9 @@ export default function ConversationScreen() {
             activeScale={0.85}
             hitSlop={6}
             style={{
-              width: 42,
-              height: 42,
-              borderRadius: 21,
+              width: 40,
+              height: 40,
+              borderRadius: 20,
               backgroundColor: STAGE_SOFT,
               alignItems: "center",
               justifyContent: "center",
@@ -648,7 +648,7 @@ export default function ConversationScreen() {
             </View>
             {subtitle ? (
               <Text
-                className="text-[12px] font-sans-semibold mt-0.5"
+                className="text-[12px] font-sans-semibold mt-1"
                 style={{
                   color: otherTyping
                     ? LIME
@@ -667,9 +667,9 @@ export default function ConversationScreen() {
               activeScale={0.85}
               hitSlop={8}
               style={{
-                width: 42,
-                height: 42,
-                borderRadius: 21,
+                width: 40,
+                height: 40,
+                borderRadius: 20,
                 backgroundColor: STAGE_SOFT,
                 alignItems: "center",
                 justifyContent: "center",
@@ -684,12 +684,12 @@ export default function ConversationScreen() {
 
         {/* Pinned listing */}
         {conv?.listingId ? (
-          <View className="px-4 pt-2.5">
+          <View className="px-4 pt-2">
             <Pressable
               onPress={() => router.push(`/property/${conv.listingId}` as Href)}
-              className="flex-row items-center gap-2.5 p-2.5 bg-primary-soft rounded-2xl active:opacity-90"
+              className="flex-row items-center gap-2 p-2 bg-primary-soft rounded-2xl active:opacity-90"
             >
-              <View className="w-9 h-9 rounded-xl bg-white items-center justify-center">
+              <View className="w-10 h-10 rounded-xl bg-white items-center justify-center">
                 <Ionicons name="home" size={16} color={PRIMARY} />
               </View>
               <Text
@@ -711,7 +711,7 @@ export default function ConversationScreen() {
         ) : (
           <ScrollView
             ref={scrollRef}
-            contentContainerStyle={{ padding: 16, paddingBottom: 10 }}
+            contentContainerStyle={{ padding: 16, paddingBottom: 8 }}
             showsVerticalScrollIndicator={false}
             onContentSizeChange={() =>
               scrollRef.current?.scrollToEnd({ animated: false })
@@ -730,7 +730,7 @@ export default function ConversationScreen() {
                   <Text className="text-center text-section font-serif text-ink">
                     Say hello
                   </Text>
-                  <Text className="text-center text-[13px] text-ink-3 mt-1.5 leading-5">
+                  <Text className="text-center text-[13px] text-ink-3 mt-2 leading-5">
                     This is the start of your conversation
                     {conv?.name ? ` with ${conv.name}` : ""}.
                   </Text>
@@ -772,8 +772,8 @@ export default function ConversationScreen() {
                   style={{
                     flexDirection: "row",
                     alignItems: "flex-end",
-                    gap: 6,
-                    marginTop: 10,
+                    gap: 8,
+                    marginTop: 8,
                   }}
                 >
                   {conv?.avatar ? (
@@ -796,8 +796,8 @@ export default function ConversationScreen() {
                       borderColor: LINE,
                       borderRadius: 18,
                       borderBottomLeftRadius: 6,
-                      paddingHorizontal: 14,
-                      paddingVertical: 10,
+                      paddingHorizontal: 16,
+                      paddingVertical: 8,
                     }}
                   >
                     <Text
@@ -824,7 +824,7 @@ export default function ConversationScreen() {
             showsHorizontalScrollIndicator={false}
             className="bg-cream"
             contentContainerStyle={{
-              paddingHorizontal: 14,
+              paddingHorizontal: 16,
               paddingTop: 8,
               gap: 8,
             }}
@@ -835,14 +835,14 @@ export default function ConversationScreen() {
                 {a.kind === "image" ? (
                   <Image
                     source={{ uri: a.localUri }}
-                    style={{ width: 58, height: 58, borderRadius: 12 }}
+                    style={{ width: 56, height: 56, borderRadius: 12 }}
                     contentFit="cover"
                   />
                 ) : (
                   <View
                     style={{
-                      width: 58,
-                      height: 58,
+                      width: 56,
+                      height: 56,
                       borderRadius: 12,
                       backgroundColor: CREAM_2,
                       alignItems: "center",
@@ -885,8 +885,8 @@ export default function ConversationScreen() {
               <Pressable
                 onPress={onAttach}
                 style={{
-                  width: 58,
-                  height: 58,
+                  width: 56,
+                  height: 56,
                   borderRadius: 12,
                   borderWidth: 1.5,
                   borderStyle: "dashed",
@@ -906,7 +906,7 @@ export default function ConversationScreen() {
 
         {/* Composer */}
         <View
-          className="px-3 pt-2.5 flex-row items-end gap-2 bg-cream"
+          className="px-4 pt-2 flex-row items-end gap-2 bg-cream"
           style={{
             borderTopWidth: 0.5,
             borderTopColor: LINE,
@@ -918,9 +918,9 @@ export default function ConversationScreen() {
             activeScale={0.88}
             hitSlop={6}
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: 19,
+              width: 40,
+              height: 40,
+              borderRadius: 20,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: CREAM_2,
@@ -929,7 +929,7 @@ export default function ConversationScreen() {
             <Ionicons name="add" size={20} color={INK_2} />
           </PressableScale>
           <View
-            className="flex-1 rounded-3xl px-4 py-2.5"
+            className="flex-1 rounded-3xl px-4 py-2"
             style={{
               maxHeight: 120,
               backgroundColor: "#f1f4ee",
@@ -954,9 +954,9 @@ export default function ConversationScreen() {
             disabled={!canSend}
             activeScale={0.86}
             style={{
-              width: 38,
-              height: 38,
-              borderRadius: 19,
+              width: 40,
+              height: 40,
+              borderRadius: 20,
               alignItems: "center",
               justifyContent: "center",
               backgroundColor: canSend ? PRIMARY : CREAM_2,
@@ -989,10 +989,10 @@ export default function ConversationScreen() {
 
 function DaySeparator({ iso }: { iso: string }) {
   return (
-    <View style={{ alignItems: "center", marginVertical: 10 }}>
+    <View style={{ alignItems: "center", marginVertical: 8 }}>
       <View
         style={{
-          paddingHorizontal: 12,
+          paddingHorizontal: 16,
           paddingVertical: 4,
           borderRadius: 999,
           backgroundColor: CREAM_2,
@@ -1080,8 +1080,8 @@ function Bubble({
         flexDirection: "row",
         justifyContent: isMe ? "flex-end" : "flex-start",
         alignItems: "flex-end",
-        gap: 6,
-        marginTop: groupedWithPrev ? 2 : 10,
+        gap: 8,
+        marginTop: groupedWithPrev ? 2 : 8,
       }}
     >
       {/* Other party's avatar — once per group, aligned to the last bubble */}
@@ -1102,15 +1102,15 @@ function Bubble({
       <View
         style={{
           maxWidth: "78%",
-          paddingHorizontal: atts.length && !message.text ? 6 : 12,
-          paddingVertical: atts.length && !message.text ? 6 : 9,
+          paddingHorizontal: atts.length && !message.text ? 8 : 16,
+          paddingVertical: atts.length && !message.text ? 8 : 8,
           borderRadius: 18,
           borderBottomRightRadius: isMe && isLastInGroup ? 5 : 18,
           borderBottomLeftRadius: !isMe && isLastInGroup ? 5 : 18,
           backgroundColor: bubbleBg,
           borderWidth: isMe ? 0 : 0.5,
           borderColor: LINE,
-          gap: atts.length ? 6 : 0,
+          gap: atts.length ? 8 : 0,
           shadowColor: isMe ? PRIMARY : "#1a2120",
           shadowOpacity: isMe ? 0.16 : 0.04,
           shadowRadius: 5,
@@ -1124,7 +1124,7 @@ function Bubble({
             <Pressable key={i} onPress={() => openAttachment(a)}>
               <Image
                 source={{ uri: a.uri }}
-                style={{ width: 210, height: 158, borderRadius: 12 }}
+                style={{ width: 208, height: 160, borderRadius: 12 }}
                 contentFit="cover"
               />
             </Pressable>
@@ -1137,7 +1137,7 @@ function Bubble({
                 alignItems: "center",
                 gap: 8,
                 paddingVertical: 8,
-                paddingHorizontal: 10,
+                paddingHorizontal: 8,
                 borderRadius: 12,
                 backgroundColor: isMe ? "rgba(255,255,255,0.15)" : CREAM_2,
                 minWidth: 160,
@@ -1171,7 +1171,7 @@ function Bubble({
               fontSize: 14.5,
               lineHeight: 21,
               color: textColor,
-              paddingHorizontal: atts.length && !message.text ? 6 : 0,
+              paddingHorizontal: atts.length && !message.text ? 8 : 0,
             }}
           >
             {message.text}
@@ -1182,9 +1182,9 @@ function Bubble({
         {message.failed ? (
           <Pressable
             onPress={onRetry}
-            style={{ alignItems: "flex-end", gap: 1, marginTop: 3 }}
+            style={{ alignItems: "flex-end", gap: 1, marginTop: 4 }}
           >
-            <View style={{ flexDirection: "row", alignItems: "center", gap: 3 }}>
+            <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
               <Ionicons name="alert-circle" size={12} color="#ffd3d0" />
               <Text
                 style={{
@@ -1218,7 +1218,7 @@ function Bubble({
               alignItems: "center",
               alignSelf: "flex-end",
               gap: 4,
-              marginTop: 3,
+              marginTop: 4,
             }}
           >
             <Ionicons name="time-outline" size={11} color={subColor} />
@@ -1230,7 +1230,7 @@ function Bubble({
               alignItems: "center",
               alignSelf: "flex-end",
               gap: 4,
-              marginTop: 3,
+              marginTop: 4,
             }}
           >
             <Text

@@ -247,7 +247,7 @@ export default function FeedComposeScreen() {
         <Pressable
           onPress={submit}
           disabled={posting || uploading}
-          className="items-center justify-center rounded-full px-5"
+          className="items-center justify-center rounded-full px-4"
           style={{ height: 40, backgroundColor: LIME, opacity: posting || uploading ? 0.5 : 1 }}
           accessibilityRole="button"
         >
@@ -267,7 +267,7 @@ export default function FeedComposeScreen() {
           style={{ flex: 1 }}
         >
           <ScrollView
-            contentContainerStyle={{ padding: 20, paddingBottom: 40 }}
+            contentContainerStyle={{ padding: 16, paddingBottom: 40 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
@@ -305,7 +305,7 @@ export default function FeedComposeScreen() {
             </ScrollView>
 
             {/* Author strip */}
-            <View className="flex-row items-center gap-3 mb-3">
+            <View className="flex-row items-center gap-4 mb-4">
               <Avatar
                 author={{
                   name: user?.name ?? "You",
@@ -318,7 +318,7 @@ export default function FeedComposeScreen() {
                   {user?.name ?? "You"}
                 </Text>
                 {!!user?.role && (
-                  <View className="flex-row mt-0.5">
+                  <View className="flex-row mt-1">
                     <RolePill role={user.role} />
                   </View>
                 )}
@@ -388,7 +388,7 @@ export default function FeedComposeScreen() {
                 {video ? (
                   <View
                     className="rounded-2xl overflow-hidden items-center justify-center"
-                    style={{ height: 180, backgroundColor: "#16321f" }}
+                    style={{ height: 184, backgroundColor: "#16321f" }}
                   >
                     <Ionicons name="videocam" size={32} color="#ffffff" />
                     <Text className="text-white text-[13px] mt-2">
@@ -408,7 +408,7 @@ export default function FeedComposeScreen() {
                     onPress={pickVideo}
                     className="rounded-2xl items-center justify-center"
                     style={{
-                      height: 180,
+                      height: 184,
                       borderWidth: 1,
                       borderStyle: "dashed",
                       borderColor: LINE,
@@ -427,14 +427,14 @@ export default function FeedComposeScreen() {
             )}
 
             {type === "Insight" && (
-              <View className="mt-4 gap-3">
+              <View className="mt-4 gap-4">
                 <Field
                   label="Metric"
                   value={insightMetric}
                   onChangeText={setInsightMetric}
                   placeholder="e.g. Lekki 3-bed rents"
                 />
-                <View className="flex-row gap-3">
+                <View className="flex-row gap-4">
                   <View className="flex-1">
                     <Field
                       label="Period"
@@ -456,14 +456,14 @@ export default function FeedComposeScreen() {
             )}
 
             {type === "Project" && (
-              <View className="mt-4 gap-3">
+              <View className="mt-4 gap-4">
                 <Field
                   label="Project name"
                   value={projectName}
                   onChangeText={setProjectName}
                   placeholder="e.g. Ikoyi Heights"
                 />
-                <View className="flex-row gap-3">
+                <View className="flex-row gap-4">
                   <View className="flex-1">
                     <Field
                       label="Location"
@@ -500,7 +500,7 @@ export default function FeedComposeScreen() {
                       }
                       placeholder={`Option ${i + 1}`}
                       placeholderTextColor="#6b726b"
-                      className="flex-1 rounded-xl px-3.5 py-2.5 text-ink text-sm"
+                      className="flex-1 rounded-xl px-4 py-2 text-ink text-sm"
                       style={{ borderWidth: 1, borderColor: LINE }}
                     />
                     {pollOptions.length > 2 && (
@@ -520,7 +520,7 @@ export default function FeedComposeScreen() {
                 {pollOptions.length < 6 && (
                   <Pressable
                     onPress={() => setPollOptions((prev) => [...prev, ""])}
-                    className="self-start flex-row items-center gap-1.5 mt-1"
+                    className="self-start flex-row items-center gap-2 mt-1"
                   >
                     <Ionicons name="add" size={16} color={PRIMARY} />
                     <Text
@@ -554,7 +554,7 @@ export default function FeedComposeScreen() {
                         <Pressable
                           key={l.id}
                           onPress={() => setListingId(l.id)}
-                          className="flex-row items-center gap-3 rounded-2xl p-2.5"
+                          className="flex-row items-center gap-4 rounded-2xl p-2"
                           style={{
                             borderWidth: 1,
                             borderColor: active ? PRIMARY : "transparent",
@@ -574,7 +574,7 @@ export default function FeedComposeScreen() {
                             </Text>
                             <Text
                               numberOfLines={1}
-                              className="text-ink-3 text-[12px] mt-0.5"
+                              className="text-ink-3 text-[12px] mt-1"
                             >
                               {l.priceLabel}
                             </Text>
@@ -605,13 +605,13 @@ function Field({
 }: React.ComponentProps<typeof TextInput> & { label: string }) {
   return (
     <View>
-      <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">
+      <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
         {label}
       </Text>
       <TextInput
         {...inputProps}
         placeholderTextColor="#6b726b"
-        className="rounded-xl px-3.5 py-2.5 text-ink text-sm"
+        className="rounded-xl px-4 py-2 text-ink text-sm"
         style={{ borderWidth: 1, borderColor: LINE }}
       />
     </View>

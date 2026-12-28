@@ -164,26 +164,26 @@ export default function VendorEditProfileScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
-        <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 144 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           {/* Avatar */}
-          <View className="items-center mt-3">
+          <View className="items-center mt-4">
             <Pressable onPress={pickPhoto} className="relative active:opacity-90">
               {photoUri || avatarUrl ? (
                 <Image source={{ uri: photoUri ?? avatarUrl ?? undefined }} style={{ width: 88, height: 88, borderRadius: 44 }} contentFit="cover" />
               ) : (
                 <PLAvatar initials={initialsOf(name)} size={88} tone="primary" />
               )}
-              <View className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full items-center justify-center" style={{ backgroundColor: PRIMARY, borderWidth: 3, borderColor: "#ffffff" }}>
+              <View className="absolute -bottom-1 -right-1 w-10 h-10 rounded-full items-center justify-center" style={{ backgroundColor: PRIMARY, borderWidth: 3, borderColor: "#ffffff" }}>
                 <Ionicons name="camera" size={15} color="#ffffff" />
               </View>
             </Pressable>
-            <Text className="text-[15px] font-sans-semibold text-ink mt-3">Business photo</Text>
+            <Text className="text-[15px] font-sans-semibold text-ink mt-4">Business photo</Text>
           </View>
 
           {/* Cover / banner */}
           <View className="mt-6">
-            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">Cover banner</Text>
-            <Pressable onPress={pickBanner} className="relative rounded-2xl overflow-hidden active:opacity-90" style={{ height: 130 }}>
+            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">Cover banner</Text>
+            <Pressable onPress={pickBanner} className="relative rounded-2xl overflow-hidden active:opacity-90" style={{ height: 128 }}>
               {bannerUri || bannerUrl ? (
                 <Image source={{ uri: bannerUri ?? bannerUrl ?? undefined }} style={{ width: "100%", height: "100%" }} contentFit="cover" />
               ) : (
@@ -216,7 +216,7 @@ export default function VendorEditProfileScreen() {
           <Field label="Service area / location" value={location} onChangeValue={setLocation} placeholder="e.g. Lekki, Lagos" autoCapitalize="words" />
 
           <View className="mt-4">
-            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">About</Text>
+            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">About</Text>
             <TextInput
               value={about}
               onChangeText={setAbout}
@@ -224,8 +224,8 @@ export default function VendorEditProfileScreen() {
               textAlignVertical="top"
               placeholder="What your business does and what makes it stand out."
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
-              style={{ minHeight: 100 }}
+              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
+              style={{ minHeight: 104 }}
             />
           </View>
 
@@ -238,16 +238,16 @@ export default function VendorEditProfileScreen() {
 
           {/* Portfolio / recent work */}
           <View className="mt-6">
-            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
+            <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">
               Recent work
             </Text>
-            <Text className="text-[12px] text-ink-3 mb-2.5">
+            <Text className="text-[12px] text-ink-3 mb-2">
               Show off completed jobs — up to {MAX_PORTFOLIO} photos. These appear on your public profile.
             </Text>
             <View className="flex-row flex-wrap gap-2">
               {portfolio.map((uri) => (
                 <View key={uri} className="relative" style={{ width: "31.5%" }}>
-                  <Image source={{ uri }} style={{ width: "100%", height: 100, borderRadius: 12 }} contentFit="cover" />
+                  <Image source={{ uri }} style={{ width: "100%", height: 104, borderRadius: 12 }} contentFit="cover" />
                   <Pressable
                     onPress={() => setPortfolio((p) => p.filter((u) => u !== uri))}
                     className="absolute -top-1 -right-1 w-6 h-6 rounded-full bg-white items-center justify-center"
@@ -262,7 +262,7 @@ export default function VendorEditProfileScreen() {
                 <Pressable
                   onPress={pickPortfolio}
                   className="items-center justify-center bg-white"
-                  style={{ width: "31.5%", height: 100, borderRadius: 12, borderWidth: 1.5, borderStyle: "dashed", borderColor: "#cfd5ca" }}
+                  style={{ width: "31.5%", height: 104, borderRadius: 12, borderWidth: 1.5, borderStyle: "dashed", borderColor: "#cfd5ca" }}
                 >
                   <Ionicons name="add" size={22} color={INK_2} />
                   <Text className="text-[11px] font-sans-semibold text-ink-2 mt-1">Add</Text>
@@ -273,7 +273,7 @@ export default function VendorEditProfileScreen() {
           </View>
         </StageScroll>
 
-        <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}>
+        <View className="absolute left-0 right-0 bottom-0 bg-cream border-line" style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}>
           <Pressable onPress={onSave} disabled={saving} className="bg-primary rounded-full items-center active:opacity-80" style={{ paddingVertical: 16, opacity: saving ? 0.6 : 1 }}>
             <Text className="text-white font-sans-bold text-[15px]">{saving ? "Saving…" : "Save changes"}</Text>
           </Pressable>
@@ -293,7 +293,7 @@ type FieldProps = {
 function Field({ label, value, onChangeValue, trail, ...rest }: FieldProps) {
   return (
     <View className="mt-4">
-      <View className="flex-row items-center justify-between mb-1.5">
+      <View className="flex-row items-center justify-between mb-2">
         <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
         {trail}
       </View>
@@ -301,7 +301,7 @@ function Field({ label, value, onChangeValue, trail, ...rest }: FieldProps) {
         value={value}
         onChangeText={onChangeValue}
         placeholderTextColor={INK_3}
-        className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px]"
+        className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px]"
         {...rest}
       />
     </View>

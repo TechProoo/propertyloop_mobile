@@ -109,12 +109,12 @@ export default function FeedCommentsScreen() {
           <FlatList
             data={rows}
             keyExtractor={(r) => r.comment.id}
-            contentContainerStyle={{ padding: 20, paddingBottom: 12 }}
+            contentContainerStyle={{ padding: 16, paddingBottom: 16 }}
             keyboardShouldPersistTaps="handled"
             renderItem={({ item }) => (
               <View
-                className="flex-row gap-2.5 mb-4"
-                style={item.reply ? { marginLeft: 46 } : undefined}
+                className="flex-row gap-2 mb-4"
+                style={item.reply ? { marginLeft: 48 } : undefined}
               >
                 <Avatar
                   author={item.comment.author}
@@ -123,7 +123,7 @@ export default function FeedCommentsScreen() {
                 />
                 <View className="flex-1">
                   <View
-                    className="px-3.5 py-2.5"
+                    className="px-4 py-2"
                     style={{
                       backgroundColor: SURFACE_2,
                       borderTopLeftRadius: 6,
@@ -132,7 +132,7 @@ export default function FeedCommentsScreen() {
                       borderBottomRightRadius: 16,
                     }}
                   >
-                    <View className="flex-row items-center gap-1.5">
+                    <View className="flex-row items-center gap-2">
                       <Text className="text-ink text-[15px] font-sans-semibold">
                         {item.comment.author.name}
                       </Text>
@@ -141,11 +141,11 @@ export default function FeedCommentsScreen() {
                       )}
                       <RolePill role={item.comment.author.role} />
                     </View>
-                    <Text className="text-ink text-sm mt-0.5 leading-5">
+                    <Text className="text-ink text-sm mt-1 leading-5">
                       {item.comment.body}
                     </Text>
                   </View>
-                  <View className="flex-row gap-4 mt-1.5 pl-1">
+                  <View className="flex-row gap-4 mt-2 pl-1">
                     {!item.reply && (
                       <Pressable
                         onPress={() => {
@@ -174,7 +174,7 @@ export default function FeedCommentsScreen() {
               ) : (
                 <View className="py-16 items-center">
                   <Ionicons name="chatbubble-outline" size={32} color={INK_3} />
-                  <Text className="text-ink-3 text-[13px] mt-3">
+                  <Text className="text-ink-3 text-[13px] mt-4">
                     No comments yet. Say something.
                   </Text>
                 </View>
@@ -208,12 +208,12 @@ export default function FeedCommentsScreen() {
                 placeholderTextColor="#6b726b"
                 multiline
                 maxLength={2000}
-                className="flex-1 bg-cream-2 rounded-2xl px-4 py-3 text-ink text-[15px] max-h-28"
+                className="flex-1 bg-cream-2 rounded-2xl px-4 py-4 text-ink text-[15px] max-h-28"
               />
               <Pressable
                 onPress={send}
                 disabled={!draft.trim() || sending}
-                className="w-11 h-11 rounded-full items-center justify-center"
+                className="w-12 h-12 rounded-full items-center justify-center"
                 style={{
                   backgroundColor: PRIMARY,
                   opacity: !draft.trim() || sending ? 0.4 : 1,

@@ -178,14 +178,14 @@ export default function SettingsScreen() {
       >
         {/* Profile card */}
         <View
-          className="bg-primary-soft rounded-2xl px-4 py-4 flex-row items-center gap-3 mt-1"
+          className="bg-primary-soft rounded-2xl px-4 py-4 flex-row items-center gap-4 mt-1"
         >
           <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={56} tone="primary" />
           <View className="flex-1">
             <Text className="text-[15px] font-sans-semibold text-ink">
               {user?.name ?? "Your account"}
             </Text>
-            <Text className="text-[12px] text-ink-2 mt-0.5">
+            <Text className="text-[12px] text-ink-2 mt-1">
               {user?.email ?? ""}
             </Text>
             {!!user?.phone && (
@@ -195,7 +195,7 @@ export default function SettingsScreen() {
           <Pressable
             onPress={() => router.push("/edit-profile" as Href)}
             hitSlop={8}
-            className="bg-primary rounded-full px-3.5 py-1.5 active:opacity-80"
+            className="bg-primary rounded-full px-4 py-2 active:opacity-80"
           >
             <Text className="text-[12px] font-sans-semibold text-white">Edit</Text>
           </Pressable>
@@ -203,8 +203,8 @@ export default function SettingsScreen() {
 
         {/* Groups */}
         {GROUPS.map((g) => (
-          <View key={g.label} className="mt-5">
-            <Text className="text-ask font-sans-bold text-ink mb-2.5 px-1">
+          <View key={g.label} className="mt-6">
+            <Text className="text-ask font-sans-bold text-ink mb-2 px-1">
               {g.label}
             </Text>
             <View
@@ -216,14 +216,14 @@ export default function SettingsScreen() {
                 <Pressable
                   key={l.id}
                   onPress={() => onLink(l)}
-                  className="flex-row items-center gap-3 px-3.5 py-3.5 active:opacity-90"
+                  className="flex-row items-center gap-4 px-4 py-4 active:opacity-90"
                   style={{
                     borderBottomWidth: i === g.links.length - 1 ? 0 : 0.5,
                     borderBottomColor: "#e3e7df",
                   }}
                 >
                   <View
-                    className="w-9 h-9 rounded-xl items-center justify-center"
+                    className="w-10 h-10 rounded-xl items-center justify-center"
                     style={{ backgroundColor: tint.bg }}
                   >
                     <Ionicons name={l.icon} size={17} color={tint.fg} />
@@ -236,7 +236,7 @@ export default function SettingsScreen() {
                       {l.title}
                     </Text>
                     {l.detail && (
-                      <Text className="text-[12px] text-ink-3 mt-0.5">
+                      <Text className="text-[12px] text-ink-3 mt-1">
                         {l.detail}
                       </Text>
                     )}

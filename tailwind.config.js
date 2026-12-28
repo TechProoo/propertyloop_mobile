@@ -6,7 +6,7 @@
 //   reaching for raw Tailwind palette tokens — keeps every screen one
 //   refactor away from a brand-wide colour change.
 module.exports = {
-  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}"],
+  content: ["./app/**/*.{js,jsx,ts,tsx}", "./components/**/*.{js,jsx,ts,tsx}", "./lib/**/*.{ts,tsx}"],
   presets: [require("nativewind/preset")],
   theme: {
     extend: {
@@ -43,6 +43,16 @@ module.exports = {
           2: "#e3e7df",
         },
       },
+      // Space sits on an 8-point grid. Use the steps below for padding, margin,
+      // gap and control sizes; in style objects write the same numbers.
+      //   1 = 4    only inside a tight pair: a title and its note, icon and word
+      //   2 = 8    between things that belong together
+      //   4 = 16   page edges, inside cards, between rows
+      //   6 = 24   between groups
+      //   8 = 32   between sections of a page
+      //   10, 12, 14, 16 = 40, 48, 56, 64   controls and large gaps
+      // `npm run grid` lists anything that has slipped off it.
+      //
       // Who leads on a screen, loudest first. Bold is kept for the first two
       // rows and for main buttons; everything else steps back.
       //   numbers     font-sans-bold, 17 in a row, 21 on a card, 26+ on its own

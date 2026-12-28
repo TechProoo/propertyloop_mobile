@@ -93,7 +93,7 @@ export function GuestLeadPrompt() {
       >
         <View className="w-full bg-white rounded-3xl p-6">
           <View className="flex-row items-start justify-between">
-            <View className="w-11 h-11 rounded-2xl bg-primary/10 items-center justify-center">
+            <View className="w-12 h-12 rounded-2xl bg-primary/10 items-center justify-center">
               <Ionicons name="mail-outline" size={22} color={PRIMARY} />
             </View>
             <Pressable onPress={close} hitSlop={12} accessibilityLabel="Dismiss">
@@ -109,9 +109,9 @@ export function GuestLeadPrompt() {
             you&apos;re browsing. No account needed.
           </Text>
 
-          <View className="mt-5 gap-3">
+          <View className="mt-6 gap-4">
             <View>
-              <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">
+              <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
                 Name
               </Text>
               <TextInput
@@ -122,11 +122,11 @@ export function GuestLeadPrompt() {
                 autoCapitalize="words"
                 autoComplete="name"
                 textContentType="name"
-                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
               />
             </View>
             <View>
-              <Text className="text-ink-2 text-xs font-sans-semibold mb-1.5">
+              <Text className="text-ink-2 text-xs font-sans-semibold mb-2">
                 Email
               </Text>
               <TextInput
@@ -141,7 +141,7 @@ export function GuestLeadPrompt() {
                 autoComplete="email"
                 keyboardType="email-address"
                 textContentType="emailAddress"
-                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
+                className="bg-tile rounded-2xl px-4 py-4 text-ink text-base"
               />
             </View>
             {error && <Text className="text-red-600 text-xs">{error}</Text>}
@@ -150,7 +150,7 @@ export function GuestLeadPrompt() {
           <Pressable
             onPress={submit}
             disabled={saving}
-            className="mt-5 bg-primary rounded-full py-4 items-center"
+            className="mt-6 bg-primary rounded-full py-4 items-center"
           >
             {saving ? (
               <ActivityIndicator color="#ffffff" />
@@ -160,7 +160,7 @@ export function GuestLeadPrompt() {
               </Text>
             )}
           </Pressable>
-          <Pressable onPress={close} className="mt-2 py-3 items-center">
+          <Pressable onPress={close} className="mt-2 py-4 items-center">
             <Text className="text-ink-2 font-sans-semibold text-sm">
               Not now
             </Text>

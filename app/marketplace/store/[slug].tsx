@@ -64,7 +64,7 @@ export default function StorefrontScreen() {
       <View className="flex-1 bg-cream items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="storefront-outline" size={32} color="#c7ccc8" />
-        <Text className="text-ink-2 text-center mt-3">
+        <Text className="text-ink-2 text-center mt-4">
           We couldn’t open this store.
         </Text>
         <Pressable onPress={() => router.back()} className="mt-4">
@@ -87,7 +87,7 @@ export default function StorefrontScreen() {
 
       {/* Floating header controls over the banner */}
       <SafeAreaView edges={["top"]} className="absolute left-0 right-0 z-10">
-        <View className="flex-row items-center justify-between px-5 pt-2">
+        <View className="flex-row items-center justify-between px-4 pt-2">
           <GlassButton icon="chevron-back" label="Back" onPress={() => router.back()} />
           <CartButton count={cartCount} glass />
         </View>
@@ -98,7 +98,7 @@ export default function StorefrontScreen() {
         contentContainerStyle={{ paddingBottom: 40 }}
       >
         {/* Banner */}
-        <View style={{ height: 180, backgroundColor: store.accent }}>
+        <View style={{ height: 184, backgroundColor: store.accent }}>
           {store.banner ? (
             <Image
               source={{ uri: store.banner }}
@@ -109,11 +109,11 @@ export default function StorefrontScreen() {
         </View>
 
         {/* Store identity */}
-        <View className="px-5 -mt-10">
+        <View className="px-4 -mt-10">
           <View className="h-20 w-20 rounded-2xl overflow-hidden border-4 border-cream bg-white">
             <StoreLogo logo={store.logo} name={store.name} size={24} />
           </View>
-          <View className="flex-row items-center gap-1.5 mt-3">
+          <View className="flex-row items-center gap-2 mt-4">
             <Text className="font-serif text-ink text-[26px]">{store.name}</Text>
             {store.verified && (
               <Ionicons name="checkmark-circle" size={18} color={PRIMARY} />
@@ -123,7 +123,7 @@ export default function StorefrontScreen() {
             {store.tagline}
           </Text>
 
-          <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1 mt-2.5">
+          <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1 mt-2">
             <View className="flex-row items-center gap-1">
               <Ionicons name="star" size={13} color={ACCENT} />
               <Text className="text-ink-2 text-[13px] font-sans-medium">
@@ -143,7 +143,7 @@ export default function StorefrontScreen() {
           </View>
 
           {store.bio ? (
-            <Text className="text-ink-2 text-[14px] mt-3 leading-5">
+            <Text className="text-ink-2 text-[14px] mt-4 leading-5">
               {store.bio}
             </Text>
           ) : null}
@@ -151,13 +151,13 @@ export default function StorefrontScreen() {
 
         {/* Promo */}
         {store.promo && (
-          <View className="mx-5 mt-4 rounded-2xl bg-accent-soft p-4 flex-row items-center gap-3">
+          <View className="mx-4 mt-4 rounded-2xl bg-accent-soft p-4 flex-row items-center gap-4">
             <Ionicons name="pricetag" size={20} color={ACCENT} />
             <View className="flex-1">
               <Text className="text-ink text-[15px] font-sans-semibold">
                 {store.promo.title}
               </Text>
-              <Text className="text-ink-2 text-[12px] mt-0.5">
+              <Text className="text-ink-2 text-[12px] mt-1">
                 {store.promo.subtitle} · Code {store.promo.code}
               </Text>
             </View>
@@ -166,11 +166,11 @@ export default function StorefrontScreen() {
 
         {/* Policies */}
         {store.policies?.length > 0 && (
-          <View className="flex-row flex-wrap gap-2 px-5 mt-4">
+          <View className="flex-row flex-wrap gap-2 px-4 mt-4">
             {store.policies.map((p) => (
               <View
                 key={p.label}
-                className="flex-row items-center gap-1.5 rounded-full bg-tile px-3 py-1.5"
+                className="flex-row items-center gap-2 rounded-full bg-tile px-4 py-2"
               >
                 <Ionicons
                   name={POLICY_ICON[p.icon] ?? "ellipse-outline"}
@@ -186,8 +186,8 @@ export default function StorefrontScreen() {
         )}
 
         {/* Products */}
-        <View className="px-5 mt-6">
-          <Text className="text-section font-serif text-ink mb-3">
+        <View className="px-4 mt-6">
+          <Text className="text-section font-serif text-ink mb-4">
             {store.products.length} product
             {store.products.length === 1 ? "" : "s"}
           </Text>
@@ -201,7 +201,7 @@ export default function StorefrontScreen() {
                 <Appear
                   key={p.id}
                   delay={stagger(i, 40)}
-                  style={{ width: "48.5%", marginBottom: 14 }}
+                  style={{ width: "48.5%", marginBottom: 16 }}
                 >
                   <ProductCard product={asProduct(p)} />
                 </Appear>

@@ -155,7 +155,7 @@ export default function VendorCategoriesScreen() {
         body="Pick your main trade. You can change it later."
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 136 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Categories */}
@@ -166,7 +166,7 @@ export default function VendorCategoriesScreen() {
                 <Pressable
                   key={c.id}
                   onPress={() => select(c.id)}
-                  className="flex-row items-center gap-1.5 rounded-full px-3.5 py-2"
+                  className="flex-row items-center gap-2 rounded-full px-4 py-2"
                   style={{
                     backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                   }}
@@ -186,7 +186,7 @@ export default function VendorCategoriesScreen() {
                 <Pressable
                   key="other"
                   onPress={() => select("other")}
-                  className="flex-row items-center gap-1.5 rounded-full px-3.5 py-2"
+                  className="flex-row items-center gap-2 rounded-full px-4 py-2"
                   style={{
                     backgroundColor: on ? "#0b1d13" : "#f1f4ee",
                   }}
@@ -209,14 +209,14 @@ export default function VendorCategoriesScreen() {
               placeholderTextColor={INK_3}
               autoCapitalize="words"
               maxLength={60}
-              className="mt-3 bg-tile rounded-2xl px-3.5 py-3 text-[14px] font-sans-bold text-ink"
+              className="mt-4 bg-tile rounded-2xl px-4 py-4 text-[14px] font-sans-bold text-ink"
             />
           )}
 
           {/* Service area */}
           <Label className="mt-8">Service area</Label>
           <View
-            className="mt-2 bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5"
+            className="mt-2 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-2"
           >
             <Ionicons name="location-outline" size={16} color={PRIMARY} />
             <Text className="flex-1 text-[15px] font-sans-semibold text-ink">{area}</Text>
@@ -230,7 +230,7 @@ export default function VendorCategoriesScreen() {
             <Label className="">Work samples</Label>
             <Text className="text-[11px] font-sans-medium text-ink-3">{samples.length} of 8</Text>
           </View>
-          <View className="flex-row flex-wrap gap-1.5">
+          <View className="flex-row flex-wrap gap-2">
             {samples.map((uri) => (
               <View key={uri} className="relative" style={{ width: "23.5%" }}>
                 <Image
@@ -271,7 +271,7 @@ export default function VendorCategoriesScreen() {
 
         <View
           className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
         >
           <OnboardingCta
             label={submitting ? "Saving…" : isManage ? "Save category" : "Continue"}

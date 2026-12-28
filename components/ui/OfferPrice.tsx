@@ -25,9 +25,9 @@ export function OfferPrice({
         {amount}
       </Text>
       {asking ? (
-        <Text className="mt-0.5 text-[12px] text-ink-3">Asking {asking}</Text>
+        <Text className="mt-1 text-[12px] text-ink-3">Asking {asking}</Text>
       ) : null}
-      {earlier ? <Text className="mt-0.5 text-[12px] text-ink-3">{earlier}</Text> : null}
+      {earlier ? <Text className="mt-1 text-[12px] text-ink-3">{earlier}</Text> : null}
     </View>
   );
 }

@@ -64,8 +64,8 @@ export function SubmitButton({
       <Animated.View
         style={[
           {
-            height: 60,
-            borderRadius: 30,
+            height: 56,
+            borderRadius: 28,
             alignItems: "center",
             justifyContent: "center",
             shadowColor: "#1f6f43",
@@ -97,9 +97,9 @@ export function SubmitButton({
               <Animated.View
                 style={[
                   {
-                    width: 44,
-                    height: 44,
-                    borderRadius: 22,
+                    width: 48,
+                    height: 48,
+                    borderRadius: 24,
                     backgroundColor: LIME,
                     alignItems: "center",
                     justifyContent: "center",

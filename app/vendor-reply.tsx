@@ -55,12 +55,12 @@ export default function VendorReplyScreen() {
         {/* Drag handle */}
 
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 24 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24 }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
           {/* Quick suggestions */}
-          <Text className="text-ask font-sans-bold text-ink mt-2 mb-2.5">
+          <Text className="text-ask font-sans-bold text-ink mt-2 mb-2">
             Suggestions
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -68,7 +68,7 @@ export default function VendorReplyScreen() {
               <Pressable
                 key={s}
                 onPress={() => setReply(s)}
-                className="px-3.5 py-2 rounded-full bg-cream-2 active:opacity-80"
+                className="px-4 py-2 rounded-full bg-cream-2 active:opacity-80"
               >
                 <Text className="text-[12px] font-sans-semibold text-ink-2">{s}</Text>
               </Pressable>
@@ -76,7 +76,7 @@ export default function VendorReplyScreen() {
           </View>
 
           {/* Composer */}
-          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+          <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
             Your reply
           </Text>
           <TextInput
@@ -86,13 +86,13 @@ export default function VendorReplyScreen() {
             textAlignVertical="top"
             placeholder="Keep it warm and professional. Visible to anyone viewing this review."
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px]"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px]"
             style={{ minHeight: 120, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
           />
-          <Text className="text-[11px] text-ink-3 mt-1.5">{reply.length} / 280</Text>
+          <Text className="text-[11px] text-ink-3 mt-2">{reply.length} / 280</Text>
 
           <View
-            className="mt-4 rounded-2xl px-3.5 py-3 flex-row gap-2.5 items-start"
+            className="mt-4 rounded-2xl px-4 py-4 flex-row gap-2 items-start"
             style={{ backgroundColor: "#e3efe7" }}
           >
             <Ionicons name="information-circle-outline" size={15} color="#134a2d" style={{ marginTop: 1 }} />

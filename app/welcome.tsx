@@ -25,12 +25,12 @@ export default function WelcomeScreen() {
           <Appear from="fade" duration={700}>
             <Image
               source={require("@/assets/images/logo.png")}
-              style={{ width: 420, height: roomy ? 78 : 96 }}
+              style={{ width: 424, height: roomy ? 78 : 96 }}
               contentFit="contain"
             />
           </Appear>
           {roomy ? (
-            <View style={{ alignSelf: "stretch", marginTop: 18 }}>
+            <View style={{ alignSelf: "stretch", marginTop: 16 }}>
               <PhotoFan />
             </View>
           ) : null}
@@ -63,7 +63,7 @@ export default function WelcomeScreen() {
                 router.push("/intro" as Href);
               }}
               style={{
-                marginTop: 26,
+                marginTop: 24,
                 height: 56,
                 borderRadius: 28,
                 alignItems: "center",
@@ -85,7 +85,7 @@ export default function WelcomeScreen() {
                 router.push("/login" as Href);
               }}
               style={{
-                marginTop: 10,
+                marginTop: 8,
                 height: 56,
                 borderRadius: 28,
                 alignItems: "center",
@@ -109,7 +109,7 @@ export default function WelcomeScreen() {
                 tapLight();
                 router.push("/(tabs)" as Href);
               }}
-              className="mt-3 items-center py-2"
+              className="mt-4 items-center py-2"
               accessibilityRole="button"
               accessibilityLabel="Browse listings without an account"
             >

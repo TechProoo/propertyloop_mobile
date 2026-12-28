@@ -157,19 +157,19 @@ export function DialogHost() {
           onPress={onBackdrop}
         />
         <Animated.View
-          style={{ width: "100%", maxWidth: 400, paddingHorizontal: 20, opacity: anim, transform: [{ scale }] }}
+          style={{ width: "100%", maxWidth: 400, paddingHorizontal: 16, opacity: anim, transform: [{ scale }] }}
         >
           <View className="bg-white rounded-[30px] overflow-hidden" style={styles.card}>
             <View style={{ height: 5, backgroundColor: tone.color }} />
-            <View className="px-6 pt-6 pb-5">
-            <View className="flex-row items-start gap-3">
+            <View className="px-6 pt-6 pb-6">
+            <View className="flex-row items-start gap-4">
               <View
                 className="w-12 h-12 rounded-2xl items-center justify-center"
                 style={{ backgroundColor: tone.bg }}
               >
                 <Ionicons name={tone.icon} size={24} color={tone.color} />
               </View>
-              <View className="flex-1 pt-0.5">
+              <View className="flex-1 pt-1">
                 <Text className="text-[10px] font-sans-bold tracking-widest uppercase" style={{ color: tone.color }}>
                   {tone === TONES.error ? "Please confirm" : tone === TONES.success ? "All set" : "PropertyLoop"}
                 </Text>
@@ -182,12 +182,12 @@ export function DialogHost() {
             </View>
 
             {!!current.message && (
-              <Text className="text-ink-2 text-[14px] leading-[20px] mt-3">
+              <Text className="text-ink-2 text-[14px] leading-[20px] mt-4">
                 {current.message}
               </Text>
             )}
 
-            <View className={`mt-5 gap-2.5 ${stacked ? "" : "flex-row"}`}>
+            <View className={`mt-6 gap-2 ${stacked ? "" : "flex-row"}`}>
               {buttons.map((b, i) => (
                 <DialogButton
                   key={`${b.text ?? "btn"}-${i}`}
@@ -221,7 +221,7 @@ function DialogButton({
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      className={`rounded-full items-center justify-center py-3.5 active:opacity-80 ${stacked ? "" : "flex-1"}`}
+      className={`rounded-full items-center justify-center py-4 active:opacity-80 ${stacked ? "" : "flex-1"}`}
       style={{ backgroundColor: bg }}
     >
       <Text className="font-sans-bold text-[14.5px]" style={{ color }}>

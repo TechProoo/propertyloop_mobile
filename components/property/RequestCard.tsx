@@ -45,7 +45,7 @@ export function RequestCard({
 }: RequestCardProps) {
   return (
     <View className="overflow-hidden rounded-2xl bg-tile">
-      <View className="flex-row items-center gap-2 px-3.5 py-2" style={{ backgroundColor: "#e3efe7" }}>
+      <View className="flex-row items-center gap-2 px-4 py-2" style={{ backgroundColor: "#e3efe7" }}>
         <Ionicons name={icon} size={13} color={PRIMARY_INK} />
         <Text className="flex-1 text-[11px] font-sans-semibold" style={{ color: PRIMARY_INK }} numberOfLines={1}>
           {tag}
@@ -56,7 +56,7 @@ export function RequestCard({
         </Text>
       </View>
 
-      <Pressable disabled={!onOpen} onPress={onOpen} className="px-3.5 py-3 active:opacity-80">
+      <Pressable disabled={!onOpen} onPress={onOpen} className="px-4 py-4 active:opacity-80">
         <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>
           {headline}
         </Text>
@@ -70,7 +70,7 @@ export function RequestCard({
       </Pressable>
 
       {busy ? (
-        <View className="items-center" style={{ borderTopWidth: 0.5, borderTopColor: LINE, paddingVertical: 13 }}>
+        <View className="items-center" style={{ borderTopWidth: 0.5, borderTopColor: LINE, paddingVertical: 16 }}>
           <BouncyLoader size="small" color={PRIMARY} />
         </View>
       ) : phone || onEnd || onAccept ? (
@@ -102,7 +102,7 @@ function Action({
       className="flex-1 items-center justify-center active:opacity-80"
       style={{
         backgroundColor: filled ? PRIMARY : "transparent",
-        paddingVertical: 14,
+        paddingVertical: 16,
         borderRightWidth: filled ? 0 : 0.5,
         borderRightColor: LINE,
       }}

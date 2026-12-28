@@ -82,7 +82,7 @@ export default function BringBuyer() {
         <PressableScale
           onPress={() => router.back()}
           style={{
-            marginTop: 28,
+            marginTop: 32,
             height: 56,
             borderRadius: 28,
             alignItems: "center",
@@ -123,7 +123,7 @@ export default function BringBuyer() {
                 PropertyLoop stock
               </Text>
               <Text
-                className="font-serif text-white mt-1.5"
+                className="font-serif text-white mt-2"
                 style={{ fontSize: 18, lineHeight: 24 }}
                 numberOfLines={2}
               >
@@ -161,7 +161,7 @@ export default function BringBuyer() {
             invalid={phone.length > 0 && !isValidNgPhone(phone)}
           />
           {phone.length > 0 && !isValidNgPhone(phone) && (
-            <Text className="text-[12px] mt-1.5" style={{ color: "#b4442f" }}>
+            <Text className="text-[12px] mt-2" style={{ color: "#b4442f" }}>
               That does not look like a Nigerian number.
             </Text>
           )}
@@ -190,7 +190,7 @@ export default function BringBuyer() {
         </Field>
 
         <View
-          className="rounded-2xl p-3.5 mt-1 flex-row gap-2.5"
+          className="rounded-2xl p-4 mt-1 flex-row gap-2"
           style={{ backgroundColor: "#f5ead4" }}
         >
           <Ionicons name="information-circle" size={17} color={GOLD} />
@@ -206,7 +206,7 @@ export default function BringBuyer() {
         <PressableScale
           onPress={submit}
           disabled={!valid || submitting}
-          className="rounded-2xl mt-5 py-4 items-center"
+          className="rounded-2xl mt-6 py-4 items-center"
           style={{
             backgroundColor: valid && !submitting ? PRIMARY : "#c9d3cc",
           }}
@@ -235,7 +235,7 @@ function Field({
 }) {
   return (
     <View className="mb-4">
-      <View className="flex-row items-center gap-1.5 mb-1.5">
+      <View className="flex-row items-center gap-2 mb-2">
         <Text
           className="text-[11px] font-sans-semibold"
           style={{ color: INK_3 }}
@@ -250,7 +250,7 @@ function Field({
       </View>
       {children}
       {!!hint && (
-        <Text className="text-[12px] mt-1.5" style={{ color: INK_3 }}>
+        <Text className="text-[12px] mt-2" style={{ color: INK_3 }}>
           {hint}
         </Text>
       )}
@@ -287,7 +287,7 @@ function Input({
         borderWidth: 1,
         borderColor: invalid ? "#d99a8e" : "transparent",
         color: INK,
-        paddingVertical: multiline ? 12 : 13,
+        paddingVertical: multiline ? 16 : 16,
         minHeight: multiline ? 88 : undefined,
         textAlignVertical: multiline ? "top" : "center",
       }}

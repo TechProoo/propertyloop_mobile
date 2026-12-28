@@ -113,12 +113,12 @@ export default function VendorBlackoutScreen() {
         {/* Drag handle */}
 
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 160 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 160 }}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
           {/* Weekday header */}
-          <View className="flex-row mt-5">
+          <View className="flex-row mt-6">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((wd) => (
               <View key={wd} style={{ flex: 1 }} className="items-center">
                 <Text className="text-[11px] font-sans-medium text-ink-3">
@@ -129,9 +129,9 @@ export default function VendorBlackoutScreen() {
           </View>
 
           {/* Calendar grid */}
-          <View className="mt-2 gap-1.5">
+          <View className="mt-2 gap-2">
             {weeks.map((week, wi) => (
-              <View key={wi} className="flex-row gap-1.5">
+              <View key={wi} className="flex-row gap-2">
                 {week.map((d) => {
                   const on = selected.includes(d.key);
                   return (
@@ -157,7 +157,7 @@ export default function VendorBlackoutScreen() {
                       </Text>
                       {d.d === 1 && (
                         <Text
-                          className="text-[9px] font-sans-semibold mt-0.5"
+                          className="text-[9px] font-sans-semibold mt-1"
                           style={{ color: on ? "rgba(255,255,255,0.7)" : INK_3 }}
                         >
                           {MONTHS[d.m]}
@@ -171,7 +171,7 @@ export default function VendorBlackoutScreen() {
           </View>
 
           {/* Summary */}
-          <View className="mt-5 rounded-2xl px-4 py-3" style={{ backgroundColor: "#eceee9" }}>
+          <View className="mt-6 rounded-2xl px-4 py-4" style={{ backgroundColor: "#eceee9" }}>
             <Text className="text-[15px] font-sans-semibold text-ink">
               Blocking
             </Text>
@@ -183,7 +183,7 @@ export default function VendorBlackoutScreen() {
           </View>
 
           {/* Optional reason */}
-          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
+          <Text className="text-ask font-sans-bold text-ink mt-8 mb-2">
             Reason · optional
           </Text>
           <TextInput
@@ -191,13 +191,13 @@ export default function VendorBlackoutScreen() {
             onChangeText={setReason}
             placeholder="e.g. Out of state for a wedding"
             placeholderTextColor={INK_3}
-            className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[14px]"
+            className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
           />
         </StageScroll>
 
         <View
           className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+          style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
         >
           <Pressable
             onPress={onSave}

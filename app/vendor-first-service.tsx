@@ -111,11 +111,11 @@ export default function VendorFirstServiceScreen() {
           style={{ flex: 1 }}
         >
           <StageScroll
-            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 136 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
-            <Text className="text-[13px] text-ink-2 mt-1.5 leading-5">
+            <Text className="text-[13px] text-ink-2 mt-2 leading-5">
               {mode === "onboarding"
                 ? "List one thing you offer. You can build out the full menu after you're live."
                 : "Customers see this on your menu and can book it directly."}
@@ -128,7 +128,7 @@ export default function VendorFirstServiceScreen() {
               placeholder="e.g. Standard home clean"
               placeholderTextColor={INK_3}
               autoCapitalize="words"
-              className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
+              className="bg-tile rounded-2xl px-4 py-4 text-ink text-[15px] mt-2"
             />
 
             <Label className="mt-4">What's included</Label>
@@ -139,8 +139,8 @@ export default function VendorFirstServiceScreen() {
               textAlignVertical="top"
               placeholder="What does the customer get for this price?"
               placeholderTextColor={INK_3}
-              className="bg-tile rounded-2xl px-4 py-3 text-ink-2 text-[14px] mt-1.5"
-              style={{ minHeight: 90, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
+              className="bg-tile rounded-2xl px-4 py-4 text-ink-2 text-[14px] mt-2"
+              style={{ minHeight: 88, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             />
 
             {/* Pricing */}
@@ -152,7 +152,7 @@ export default function VendorFirstServiceScreen() {
                   <Pressable
                     key={m}
                     onPress={() => setPriceMode(m)}
-                    className="flex-1 rounded-xl items-center py-2.5"
+                    className="flex-1 rounded-xl items-center py-2"
                     style={{
                       backgroundColor: on ? "#0b1d13" : "#eceee9",
                       borderWidth: 0,
@@ -166,7 +166,7 @@ export default function VendorFirstServiceScreen() {
               })}
             </View>
             <View
-              className="mt-2.5 bg-tile rounded-2xl px-4 py-3.5 flex-row items-center gap-1.5"
+              className="mt-2 bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-2"
             >
               <Text className="text-[18px] font-sans-medium text-ink-3">₦</Text>
               <TextInput
@@ -194,7 +194,7 @@ export default function VendorFirstServiceScreen() {
                     onPress={() => setDuration(d)}
                     className="flex-1 rounded-full items-center"
                     style={{
-                      paddingVertical: 11,
+                      paddingVertical: 8,
                       backgroundColor: on ? PRIMARY : "#f1f4ee",
                     }}
                   >
@@ -208,7 +208,7 @@ export default function VendorFirstServiceScreen() {
 
             {/* Fee explainer */}
             <View
-              className="mt-5 rounded-2xl px-3.5 py-3 flex-row gap-2.5 items-start"
+              className="mt-6 rounded-2xl px-4 py-4 flex-row gap-2 items-start"
               style={{ backgroundColor: "#e3efe7" }}
             >
               <Ionicons name="shield-checkmark" size={16} color={PRIMARY_INK} style={{ marginTop: 1 }} />
@@ -226,7 +226,7 @@ export default function VendorFirstServiceScreen() {
 
           <View
             className="absolute left-0 right-0 bottom-0 bg-cream border-line"
-            style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 14, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+            style={{ borderTopWidth: 0.5, paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
           >
             <OnboardingCta
               label={submitting ? "Saving…" : ctaLabel}

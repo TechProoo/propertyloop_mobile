@@ -120,25 +120,25 @@ export default function LogbookScreen() {
           <Text className="text-section font-serif text-ink mt-4 text-center">
             Logbook unavailable
           </Text>
-          <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+          <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
             This property may have been removed or is no longer active.
           </Text>
           <Pressable
             onPress={() => router.back()}
-            className="mt-5 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+            className="mt-6 px-4 py-2 rounded-full bg-stage active:opacity-80"
           >
             <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
           </Pressable>
         </View>
       ) : (
         <StageScroll
-          contentContainerStyle={{ paddingBottom: isOwner ? 110 : 40 }}
+          contentContainerStyle={{ paddingBottom: isOwner ? 112 : 40 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Property hero */}
-          <View className="px-5 pt-1">
+          <View className="px-4 pt-1">
             <View
-              className="bg-tile rounded-2xl overflow-hidden flex-row gap-3 p-3"
+              className="bg-tile rounded-2xl overflow-hidden flex-row gap-4 p-4"
             >
               <Image
                 source={listing.coverImage}
@@ -152,7 +152,7 @@ export default function LogbookScreen() {
                 >
                   Property Logbook
                 </Text>
-                <Text className="text-[15px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
+                <Text className="text-[15px] font-sans-semibold text-ink mt-1" numberOfLines={1}>
                   {listing.title}
                 </Text>
                 <Text className="text-[12px] text-ink-3" numberOfLines={1}>
@@ -162,7 +162,7 @@ export default function LogbookScreen() {
             </View>
 
             {/* Summary stat strip */}
-            <View className="flex-row gap-2 mt-3">
+            <View className="flex-row gap-2 mt-4">
               <Stat n={String(summary.entries)} l="Entries" />
               <Stat n={String(summary.verified)} l="Verified" tone="primary" />
               <Stat n={String(summary.selfReported)} l="Owner" />
@@ -170,7 +170,7 @@ export default function LogbookScreen() {
             </View>
           </View>
 
-          <View className="px-5 mt-5">
+          <View className="px-4 mt-6">
             <StageTabs light tabs={TABS.map((t) => ({ id: t, label: t }))} value={tab} onChange={setTab} />
           </View>
 
@@ -178,16 +178,16 @@ export default function LogbookScreen() {
             index={TABS.indexOf(tab)}
             count={TABS.length}
             onChange={(i) => setTab(TABS[i])}
-            style={{ minHeight: 420 }}
+            style={{ minHeight: 424 }}
           >
           {/* Timeline */}
-          <View className="px-5 pt-4">
+          <View className="px-4 pt-4">
             {visible.length === 0 ? (
               <View className="items-center py-12">
                 <View className="w-14 h-14 rounded-full bg-cream-2 items-center justify-center">
                   <Ionicons name="construct-outline" size={24} color={INK_2} />
                 </View>
-                <Text className="text-[15px] font-sans-semibold text-ink mt-3 text-center">
+                <Text className="text-[15px] font-sans-semibold text-ink mt-4 text-center">
                   {entries.length === 0 ? "No entries yet" : "Nothing in this view"}
                 </Text>
                 <Text className="text-[13px] text-ink-3 mt-1 text-center leading-5">
@@ -213,14 +213,14 @@ export default function LogbookScreen() {
           style={{
             borderTopWidth: 0.5,
             paddingHorizontal: 16,
-            paddingTop: 12,
+            paddingTop: 16,
             paddingBottom: Math.max(insets.bottom, 16) + 8,
           }}
         >
           <Pressable
             onPress={() => setAdding(true)}
             className="bg-primary rounded-full items-center justify-center flex-row gap-2 active:opacity-80"
-            style={{ paddingVertical: 15 }}
+            style={{ paddingVertical: 16 }}
           >
             <Ionicons name="add" size={18} color="#ffffff" />
             <Text className="text-white font-sans-bold text-[14px]">
@@ -311,10 +311,10 @@ function AddEntryModal({
           style={{ paddingBottom: Math.max(insets.bottom, 16) + 8, maxHeight: "90%" }}
         >
           {/* Handle + header */}
-          <View className="items-center pt-2.5 pb-1">
+          <View className="items-center pt-2 pb-1">
             <View style={{ width: 38, height: 4, borderRadius: 2, backgroundColor: "#cfd5ca" }} />
           </View>
-          <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
+          <View className="flex-row items-center justify-between px-4 pt-1 pb-2">
             <Text className="text-ask font-sans-bold text-ink">Log work</Text>
             <Pressable onPress={onClose} hitSlop={8}>
               <Ionicons name="close" size={20} color={INK_2} />
@@ -322,7 +322,7 @@ function AddEntryModal({
           </View>
 
           <ScrollView
-            contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20 }}
+            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 24 }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}
           >
@@ -348,12 +348,12 @@ function AddEntryModal({
             </Field>
           </ScrollView>
 
-          <View className="px-5 pt-1">
+          <View className="px-4 pt-1">
             <Pressable
               onPress={submit}
               disabled={saving}
               className="bg-primary rounded-full items-center active:opacity-80"
-              style={{ paddingVertical: 15, opacity: saving ? 0.6 : 1 }}
+              style={{ paddingVertical: 16, opacity: saving ? 0.6 : 1 }}
             >
               <Text className="text-white font-sans-bold text-[15px]">
                 {saving ? "Saving…" : "Add to logbook"}
@@ -368,8 +368,8 @@ function AddEntryModal({
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <View className="mt-3.5">
-      <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
+    <View className="mt-4">
+      <Text className="text-[13px] font-sans-semibold text-ink-2 mb-2">
         {label}
       </Text>
       {children}
@@ -381,8 +381,8 @@ function Input(props: React.ComponentProps<typeof TextInput>) {
   return (
     <TextInput
       placeholderTextColor={INK_3}
-      className="bg-tile rounded-2xl px-4 py-3 text-ink text-[14px]"
-      style={props.multiline ? { minHeight: 70, textAlignVertical: "top" } : undefined}
+      className="bg-tile rounded-2xl px-4 py-4 text-ink text-[14px]"
+      style={props.multiline ? { minHeight: 72, textAlignVertical: "top" } : undefined}
       {...props}
     />
   );
@@ -391,7 +391,7 @@ function Input(props: React.ComponentProps<typeof TextInput>) {
 function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   return (
     <View
-      className="flex-1 rounded-2xl px-2.5 py-2.5"
+      className="flex-1 rounded-2xl px-2 py-2"
       style={{
         backgroundColor: tone === "primary" ? "#e3efe7" : "#f1f4ee",
       }}
@@ -408,7 +408,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
       >
         {n}
       </Text>
-      <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">
+      <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">
         {l}
       </Text>
     </View>
@@ -417,7 +417,7 @@ function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
 
 function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
   return (
-    <View className="flex-row gap-3" style={{ alignItems: "stretch" }}>
+    <View className="flex-row gap-4" style={{ alignItems: "stretch" }}>
       {/* Rail */}
       <View style={{ width: 32, alignItems: "center" }}>
         <View
@@ -449,8 +449,8 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
 
       {/* Card */}
       <View
-        className="flex-1 bg-tile rounded-2xl px-3.5 py-3"
-        style={{ marginBottom: last ? 0 : 12 }}
+        className="flex-1 bg-tile rounded-2xl px-4 py-4"
+        style={{ marginBottom: last ? 0 : 16 }}
       >
         <View className="flex-row items-baseline justify-between gap-2">
           <Text
@@ -465,11 +465,11 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
         </View>
         <Text className="text-[15px] font-sans-semibold text-ink mt-1">{event.title}</Text>
         {!!event.description && (
-          <Text className="text-[12px] text-ink-3 mt-0.5 leading-5">
+          <Text className="text-[12px] text-ink-3 mt-1 leading-5">
             {event.description}
           </Text>
         )}
-        <View className="flex-row items-center gap-3 mt-2 flex-wrap">
+        <View className="flex-row items-center gap-4 mt-2 flex-wrap">
           {!!event.vendorName && (
             <View className="flex-row items-center gap-1">
               <Ionicons name="person-outline" size={12} color={INK_2} />

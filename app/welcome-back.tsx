@@ -106,8 +106,8 @@ export default function WelcomeBackScreen() {
             end={{ x: 0, y: 1 }}
             style={{
               borderRadius: 22,
-              paddingVertical: 20,
-              paddingHorizontal: 18,
+              paddingVertical: 24,
+              paddingHorizontal: 16,
               overflow: "hidden",
             }}
           >
@@ -118,7 +118,7 @@ export default function WelcomeBackScreen() {
               Signed in
             </Text>
             <Text
-              className="font-serif text-ink mt-1.5"
+              className="font-serif text-ink mt-2"
               style={{ fontSize: 30, lineHeight: 32, letterSpacing: -0.6 }}
             >
               Welcome back, <Text className="font-serif-italic">Adebayo</Text>.
@@ -130,23 +130,23 @@ export default function WelcomeBackScreen() {
         </View>
 
         {/* Updates */}
-        <Text className="px-5 pt-5 text-section font-serif text-ink">
+        <Text className="px-4 pt-6 text-section font-serif text-ink">
           Since 2 days ago
         </Text>
-        <View className="px-4 pt-2.5 gap-2">
+        <View className="px-4 pt-2 gap-2">
           {UPDATES.map((u, i) => (
             <UpdateRowView key={i} update={u} />
           ))}
         </View>
 
         {/* Pick up where you left off */}
-        <Text className="px-5 pt-4 text-section font-serif text-ink">
+        <Text className="px-4 pt-4 text-section font-serif text-ink">
           Pick up where you left off
         </Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 12, gap: 12 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, gap: 16 }}
         >
           {PICKUP_CARDS.map((c) => (
             <Pressable
@@ -154,14 +154,14 @@ export default function WelcomeBackScreen() {
               onPress={() => router.push(`/property/${c.id}` as Href)}
               className="bg-white rounded-2xl overflow-hidden active:opacity-90"
               style={{
-                width: 220,
+                width: 224,
                 shadowColor: "#000",
                 shadowOpacity: 0.05,
                 shadowRadius: 2,
                 shadowOffset: { width: 0, height: 1 },
               }}
             >
-              <View style={{ height: 110 }} className="relative">
+              <View style={{ height: 112 }} className="relative">
                 <Image
                   source={picsum(c.imageSeed)}
                   style={{ width: "100%", height: "100%" }}
@@ -175,7 +175,7 @@ export default function WelcomeBackScreen() {
                   </Text>
                 </View>
               </View>
-              <View className="px-3 py-3">
+              <View className="px-4 py-4">
                 <View className="flex-row items-baseline gap-1">
                   <Text
                     className="font-sans-bold text-ink"
@@ -188,12 +188,12 @@ export default function WelcomeBackScreen() {
                   </Text>
                 </View>
                 <Text
-                  className="text-[13px] font-sans-semibold text-ink mt-0.5"
+                  className="text-[13px] font-sans-semibold text-ink mt-1"
                   numberOfLines={1}
                 >
                   {c.title}
                 </Text>
-                <Text className="text-[11px] text-ink-3 mt-0.5">{c.area}</Text>
+                <Text className="text-[11px] text-ink-3 mt-1">{c.area}</Text>
               </View>
             </Pressable>
           ))}
@@ -207,14 +207,14 @@ export default function WelcomeBackScreen() {
           backgroundColor: "rgba(255,255,255,0.97)",
           borderTopWidth: 0.5,
           paddingHorizontal: 16,
-          paddingTop: 14,
-          paddingBottom: Math.max(insets.bottom, 20) + 10,
+          paddingTop: 16,
+          paddingBottom: Math.max(insets.bottom, 24) + 8,
         }}
       >
         <Pressable
           onPress={() => router.replace("/(tabs)" as Href)}
           className="bg-primary rounded-full items-center active:opacity-80"
-          style={{ paddingVertical: 17 }}
+          style={{ paddingVertical: 16 }}
         >
           <Text className="text-white font-sans-bold text-[15px]">
             Continue to home
@@ -229,10 +229,10 @@ function UpdateRowView({ update }: { update: UpdateRow }) {
   return (
     <Pressable
       onPress={() => router.push(update.href as Href)}
-      className="flex-row items-center gap-3 px-3.5 py-3 bg-tile rounded-2xl active:opacity-90"
+      className="flex-row items-center gap-4 px-4 py-4 bg-tile rounded-2xl active:opacity-90"
     >
       <View
-        className="w-9 h-9 rounded-[10px] items-center justify-center"
+        className="w-10 h-10 rounded-[10px] items-center justify-center"
         style={{ backgroundColor: TONE_BG[update.tone] }}
       >
         <Ionicons name={update.icon} size={18} color={TONE_FG[update.tone]} />
@@ -244,7 +244,7 @@ function UpdateRowView({ update }: { update: UpdateRow }) {
         >
           {update.title}
         </Text>
-        <Text className="text-xs text-ink-3 mt-0.5" numberOfLines={1}>
+        <Text className="text-xs text-ink-3 mt-1" numberOfLines={1}>
           {update.detail}
         </Text>
       </View>

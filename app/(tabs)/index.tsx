@@ -260,16 +260,16 @@ export default function HomeScreen() {
             used to sit at the top of the screen, above the sponsored rail and
             "Jump back in", so a tap changed a grid the viewer couldn't see and
             read as if nothing had happened. */}
-        <Text className="px-5 pt-9 text-section font-serif text-ink">
+        <Text className="px-4 pt-8 text-section font-serif text-ink">
           {kind.title}
         </Text>
         <ModeChips active={mode} onSelect={showMode} />
         {mode === "PL stock" && <PLStockNote />}
 
         <View
-          style={{ paddingTop: 14 }}
+          style={{ paddingTop: 16 }}
           onLayout={(e) => {
-            listTop.value = e.nativeEvent.layout.y + 14;
+            listTop.value = e.nativeEvent.layout.y + 16;
           }}
         >
           <SwipeArea
@@ -311,8 +311,8 @@ export default function HomeScreen() {
               }}
               style={{
                 marginHorizontal: 16,
-                height: 54,
-                borderRadius: 27,
+                height: 56,
+                borderRadius: 28,
                 backgroundColor: "#0b1d13",
                 flexDirection: "row",
                 alignItems: "center",
@@ -372,7 +372,7 @@ function SearchPreferencesCard() {
       }}
       activeScale={0.98}
       accessibilityRole="button"
-      className="mx-4 mt-6 flex-row items-center gap-3 rounded-3xl bg-stage px-4 py-4"
+      className="mx-4 mt-6 flex-row items-center gap-4 rounded-3xl bg-stage px-4 py-4"
     >
       <View className="flex-1">
         <Text className="font-sans-bold text-[16px] text-white">What are you looking for?</Text>
@@ -381,7 +381,7 @@ function SearchPreferencesCard() {
         </Text>
       </View>
       <View
-        className="h-11 w-11 items-center justify-center rounded-full"
+        className="h-12 w-12 items-center justify-center rounded-full"
         style={{ backgroundColor: "#a3e635" }}
       >
         <Ionicons name="arrow-forward" size={18} color="#0b1d13" />
@@ -400,7 +400,7 @@ function ModeChips({
   return (
     <SideScrollView
       showsHorizontalScrollIndicator={false}
-      contentContainerClassName="px-5 pt-4 gap-2.5"
+      contentContainerClassName="px-4 pt-4 gap-2"
     >
       {MODES.map((c) => {
         const isOn = active === c;
@@ -411,7 +411,7 @@ function ModeChips({
               tapSelection();
               onSelect(c);
             }}
-            className={`px-[18px] rounded-full items-center justify-center ${
+            className={`px-4 rounded-full items-center justify-center ${
               isOn ? "bg-stage" : "bg-cream-2"
             }`}
             style={{ height: 40 }}
@@ -530,10 +530,10 @@ function QuickActions() {
   );
 
   return (
-    <Appear delay={60} style={{ paddingTop: 18 }}>
+    <Appear delay={60} style={{ paddingTop: 16 }}>
       <SideScrollView
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: 20, gap: 10 }}
+        contentContainerStyle={{ paddingHorizontal: 16, gap: 8 }}
       >
         {actions.map((a) => (
           <QuickTile key={a.id} action={a} />
@@ -551,9 +551,9 @@ function QuickTile({ action }: { action: QuickAction }) {
         action.onPress();
       }}
       activeScale={0.96}
-      className="rounded-2xl px-3 py-3"
+      className="rounded-2xl px-4 py-4"
       style={{
-        width: 118,
+        width: 120,
         backgroundColor: "#ffffff",
         borderWidth: 1,
         borderColor: "#e3e7df",
@@ -562,7 +562,7 @@ function QuickTile({ action }: { action: QuickAction }) {
       accessibilityLabel={action.a11y}
     >
       <View
-        className="w-9 h-9 rounded-xl items-center justify-center"
+        className="w-10 h-10 rounded-xl items-center justify-center"
         // 14% tint of the action's colour — enough to read as a chip without
         // five saturated blocks competing down the rail.
         style={{ backgroundColor: `${action.tint}24` }}
@@ -570,12 +570,12 @@ function QuickTile({ action }: { action: QuickAction }) {
         <Ionicons name={action.icon} size={18} color={action.tint} />
       </View>
       <Text
-        className="text-[14px] font-sans-semibold text-ink tracking-tight mt-2.5"
+        className="text-[14px] font-sans-semibold text-ink tracking-tight mt-2"
         numberOfLines={1}
       >
         {action.title}
       </Text>
-      <Text className="text-[11px] text-ink-3 mt-0.5" numberOfLines={1}>
+      <Text className="text-[11px] text-ink-3 mt-1" numberOfLines={1}>
         {action.caption}
       </Text>
     </PressableScale>
@@ -595,7 +595,7 @@ function SectionHeader({
   onAction?: () => void;
 }) {
   return (
-    <View className="px-5 pt-9 flex-row items-baseline justify-between">
+    <View className="px-4 pt-8 flex-row items-baseline justify-between">
       <Text className="text-section font-serif text-ink">
         {title}
       </Text>
@@ -614,7 +614,7 @@ function ListingRail({ items }: { items: RailListing[] }) {
   return (
     <SideScrollView
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, gap: 12 }}
+      contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, gap: 16 }}
     >
       {items.map((l) => (
         <ListingRailCard key={l.id} listing={l} />
@@ -631,7 +631,7 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
         router.push(`/property/${listing.id}` as Href);
       }}
       activeScale={0.96}
-      style={{ width: 178 }}
+      style={{ width: 176 }}
     >
       <View
         style={{ height: 120 }}
@@ -644,7 +644,7 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
           transition={200}
         />
         <View
-          className="absolute top-2 right-2 px-2 py-0.5 rounded-full"
+          className="absolute top-2 right-2 px-2 py-1 rounded-full"
           style={{ backgroundColor: "rgba(26,33,32,0.8)", maxWidth: 122 }}
         >
           <Text
@@ -656,7 +656,7 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
           </Text>
         </View>
         <View
-          className="absolute top-2 left-2 w-7 h-7 rounded-full items-center justify-center"
+          className="absolute top-2 left-2 w-8 h-8 rounded-full items-center justify-center"
           style={{
             backgroundColor: "rgba(26,33,32,0.72)",
             shadowColor: "#000",
@@ -670,12 +670,12 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
         </View>
       </View>
       <Text
-        className="text-[14px] font-sans-semibold text-ink mt-1.5"
+        className="text-[14px] font-sans-semibold text-ink mt-2"
         numberOfLines={1}
       >
         {listing.title}
       </Text>
-      <View className="flex-row items-center gap-1 mt-0.5">
+      <View className="flex-row items-center gap-1 mt-1">
         <Ionicons name="location" size={10} color={INK_3} />
         <Text className="text-[11px] text-ink-3 flex-1" numberOfLines={1}>
           {listing.location}
@@ -689,7 +689,7 @@ function AgentRail({ items }: { items: PublicAgent[] }) {
   return (
     <SideScrollView
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, gap: 12 }}
+      contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, gap: 16 }}
     >
       {items.map((a) => (
         <AgentRailCard key={a.id} agent={a} />
@@ -707,8 +707,8 @@ function AgentRailCard({ agent }: { agent: PublicAgent }) {
         router.push(`/agent-profile/${agent.id}` as Href);
       }}
       activeScale={0.96}
-      className="rounded-2xl bg-cream-2 items-center px-3 py-4"
-      style={{ width: 150 }}
+      className="rounded-2xl bg-cream-2 items-center px-4 py-4"
+      style={{ width: 152 }}
     >
       <PLAvatar
         initials={initialsOf(agent.name)}
@@ -768,7 +768,7 @@ function PLStockNote() {
         tapLight();
         shareWithAgent();
       }}
-      className="mx-5 mt-3 rounded-2xl px-4 py-3 flex-row items-center gap-3"
+      className="mx-4 mt-4 rounded-2xl px-4 py-4 flex-row items-center gap-4"
       style={{ backgroundColor: "#e3efe7" }}
     >
       <Ionicons name="business-outline" size={18} color={PRIMARY} />
@@ -776,7 +776,7 @@ function PLStockNote() {
         <Text className="text-[13px] font-sans-semibold" style={{ color: "#134a2d" }}>
           Listed by PropertyLoop
         </Text>
-        <Text className="text-[12px] mt-0.5" style={{ color: INK_2, lineHeight: 16 }}>
+        <Text className="text-[12px] mt-1" style={{ color: INK_2, lineHeight: 16 }}>
           Know an agent? They can sell these and earn commission. Tap to share.
         </Text>
       </View>
@@ -798,7 +798,7 @@ function EmptyState({ mode }: { mode: Mode }) {
         <Text className="text-section font-serif text-ink mt-4 text-center">
           No PropertyLoop stock yet
         </Text>
-        <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+        <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
           PropertyLoop&apos;s own properties land here first. Know an agent? They
           can sell them and earn commission.
         </Text>
@@ -807,7 +807,7 @@ function EmptyState({ mode }: { mode: Mode }) {
             tapLight();
             shareWithAgent();
           }}
-          className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80 flex-row items-center gap-2"
+          className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80 flex-row items-center gap-2"
         >
           <Ionicons name="share-social-outline" size={15} color="#ffffff" />
           <Text className="text-white text-[13px] font-sans-bold">Share with an agent</Text>
@@ -828,7 +828,7 @@ function EmptyState({ mode }: { mode: Mode }) {
             ? "No shortlets yet"
             : "No rentals here yet"}
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
         {"New verified homes land here every week — check back soon."}
       </Text>
     </View>
@@ -844,12 +844,12 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
       <Text className="text-section font-serif text-ink mt-4 text-center">
         Couldn’t load homes
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
         Check your connection and try again.
       </Text>
       <Pressable
         onPress={onRetry}
-        className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+        className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
       >
         <Text className="text-white text-[13px] font-sans-bold">Try again</Text>
       </Pressable>
@@ -899,17 +899,17 @@ function MarketplaceSection() {
   const featured = products[0];
 
   return (
-    <View className="mt-7 bg-[#f6f4ee] pb-5 pt-6">
-      <View className="px-5">
+    <View className="mt-8 bg-[#f6f4ee] pb-6 pt-6">
+      <View className="px-4">
         <View className="flex-row items-center gap-2">
-          <View className="h-7 w-7 items-center justify-center rounded-full bg-[#e2eddc]">
+          <View className="h-8 w-8 items-center justify-center rounded-full bg-[#e2eddc]">
             <Ionicons name="storefront-outline" size={15} color="#1f6f43" />
           </View>
           <Text className="text-[11px] font-sans-semibold text-[#57705c]">
             PropertyLoop Marketplace
           </Text>
         </View>
-        <View className="mt-2.5 flex-row items-end justify-between gap-3">
+        <View className="mt-2 flex-row items-end justify-between gap-4">
           <Text className="flex-1 font-serif text-[27px] leading-[31px] text-[#17251b]">
             Make yourself{"\n"}
             <Text className="font-serif-italic text-[#38764b]">at home.</Text>
@@ -921,13 +921,13 @@ function MarketplaceSection() {
             }}
             accessibilityRole="button"
             accessibilityLabel="Shop the marketplace"
-            className="mb-1 flex-row items-center gap-1.5 rounded-full bg-[#1f6f43] px-3.5 py-2.5"
+            className="mb-1 flex-row items-center gap-2 rounded-full bg-[#1f6f43] px-4 py-2"
           >
             <Text className="text-[11px] font-sans-semibold text-white">Shop all</Text>
             <Ionicons name="arrow-forward" size={14} color="#ffffff" />
           </Pressable>
         </View>
-        <Text className="mt-1.5 text-[12px] leading-[18px] text-[#69736a]">
+        <Text className="mt-2 text-[12px] leading-[18px] text-[#69736a]">
           Furniture, finishes and little details for every room.
         </Text>
       </View>
@@ -941,7 +941,7 @@ function MarketplaceSection() {
         accessibilityLabel={
           featured ? `Shop ${featured.name}` : "Explore home and living products"
         }
-        className="mx-5 mt-4 h-[184px] overflow-hidden rounded-[26px] bg-[#163a24]"
+        className="mx-4 mt-4 h-[184px] overflow-hidden rounded-[26px] bg-[#163a24]"
       >
         {featured ? (
           <Image
@@ -951,14 +951,14 @@ function MarketplaceSection() {
             transition={250}
           />
         ) : (
-          <View className="absolute -right-3 -top-4 h-[208px] w-[208px] items-center justify-center rounded-full border border-white/10 bg-[#244c32]">
-            <View className="absolute right-7 top-9 h-[108px] w-[108px] items-center justify-center rounded-[28px] bg-[#e3e8d6] shadow-lg">
+          <View className="absolute -right-4 -top-4 h-[208px] w-[208px] items-center justify-center rounded-full border border-white/10 bg-[#244c32]">
+            <View className="absolute right-8 top-8 h-28 w-28 items-center justify-center rounded-[28px] bg-[#e3e8d6] shadow-lg">
               <Ionicons name="bed-outline" size={47} color="#315c3e" />
             </View>
-            <View className="absolute bottom-7 left-1 h-[68px] w-[68px] items-center justify-center rounded-[21px] border border-white/15 bg-[#c3e890]">
+            <View className="absolute bottom-8 left-1 h-[72px] w-[72px] items-center justify-center rounded-[21px] border border-white/15 bg-[#c3e890]">
               <Ionicons name="bulb-outline" size={30} color="#315c3e" />
             </View>
-            <View className="absolute bottom-9 right-3 h-11 w-11 items-center justify-center rounded-2xl bg-[#e8c980]">
+            <View className="absolute bottom-8 right-4 h-12 w-12 items-center justify-center rounded-2xl bg-[#e8c980]">
               <Ionicons name="leaf-outline" size={21} color="#315c3e" />
             </View>
           </View>
@@ -971,15 +971,15 @@ function MarketplaceSection() {
           style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}
         />
         <View className="h-full w-[60%] justify-center px-4 py-4">
-          <View className="self-start rounded-full bg-white/15 px-2.5 py-1">
+          <View className="self-start rounded-full bg-white/15 px-2 py-1">
             <Text className="text-[11px] font-sans-semibold text-[#d6e9bd]">
               The home edit
             </Text>
           </View>
-          <Text className="mt-2.5 font-serif text-[21px] leading-[25px] text-white">
+          <Text className="mt-2 font-serif text-[21px] leading-[25px] text-white">
             Good spaces{"\n"}start with details.
           </Text>
-          <View className="mt-3 flex-row items-center gap-1.5">
+          <View className="mt-4 flex-row items-center gap-2">
             <Text className="text-[11px] font-sans-semibold text-[#c3e890]">
               {featured ? "Shop featured find" : "Explore the collection"}
             </Text>
@@ -988,7 +988,7 @@ function MarketplaceSection() {
         </View>
       </Pressable>
 
-      <View className="mt-5 flex-row items-center justify-between px-5">
+      <View className="mt-6 flex-row items-center justify-between px-4">
         <Text className="font-sans-bold text-[14px] text-[#202b23]">Shop by category</Text>
         <Pressable
           onPress={() => router.push("/marketplace" as Href)}
@@ -1002,7 +1002,7 @@ function MarketplaceSection() {
 
       <SideScrollView
         showsHorizontalScrollIndicator={false}
-        contentContainerClassName="gap-2.5 px-5 pt-3"
+        contentContainerClassName="gap-2 px-4 pt-4"
       >
         {SHOP_CATEGORIES.map((c) => (
           <Pressable
@@ -1011,19 +1011,19 @@ function MarketplaceSection() {
               tapLight();
               router.push({ pathname: "/marketplace", params: { category: c.label } } as Href);
             }}
-            className="w-[86px] items-center rounded-[20px] border border-[#e9e6dc] bg-white px-2 pb-2.5 pt-2"
+            className="w-[88px] items-center rounded-[20px] border border-[#e9e6dc] bg-white px-2 pb-2 pt-2"
             accessibilityRole="button"
             accessibilityLabel={`Shop ${c.label}`}
           >
             <View
-              className="h-[48px] w-[48px] items-center justify-center rounded-[16px]"
+              className="h-12 w-12 items-center justify-center rounded-[16px]"
               style={{ backgroundColor: c.tint }}
             >
               <Ionicons name={c.icon} size={22} color="#315c3e" />
             </View>
             <Text
               numberOfLines={2}
-              className="mt-2 h-[28px] text-center text-[10px] font-sans-semibold leading-[13px] text-[#475249]"
+              className="mt-2 h-8 text-center text-[10px] font-sans-semibold leading-[13px] text-[#475249]"
             >
               {c.label}
             </Text>
@@ -1033,7 +1033,7 @@ function MarketplaceSection() {
 
       {products.length > 0 && (
         <>
-          <View className="mt-5 flex-row items-center justify-between px-5">
+          <View className="mt-6 flex-row items-center justify-between px-4">
             <Text className="font-sans-bold text-[14px] text-[#202b23]">Fresh finds</Text>
             <Pressable
               onPress={() => router.push("/marketplace" as Href)}
@@ -1046,7 +1046,7 @@ function MarketplaceSection() {
           </View>
           <SideScrollView
             showsHorizontalScrollIndicator={false}
-            contentContainerClassName="gap-3 px-5 pt-3"
+            contentContainerClassName="gap-4 px-4 pt-4"
           >
             {products.slice(0, 6).map((p) => (
               <ProductCard key={p.id} product={p} width={164} />
@@ -1057,7 +1057,7 @@ function MarketplaceSection() {
       {loaded && products.length === 0 && (
         <Pressable
           onPress={() => router.push("/marketplace" as Href)}
-          className="mx-5 mt-4 flex-row items-center justify-between rounded-2xl border border-[#e6e2d7] bg-white px-4 py-3"
+          className="mx-4 mt-4 flex-row items-center justify-between rounded-2xl border border-[#e6e2d7] bg-white px-4 py-4"
           accessibilityRole="button"
           accessibilityLabel="Browse all marketplace categories"
         >

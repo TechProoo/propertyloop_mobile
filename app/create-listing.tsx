@@ -605,10 +605,10 @@ export default function CreateListingScreen() {
           keyboardOffset={28}
           style={{ flex: 1 }}
           keyboardDismissMode="interactive"
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 28 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 32 }}
         >
           {step !== "Publish" && (
-            <View style={{ marginBottom: 26 }}>
+            <View style={{ marginBottom: 24 }}>
               <ListingPreview draft={draft} compact />
             </View>
           )}
@@ -741,7 +741,7 @@ export default function CreateListingScreen() {
                         hitSlop={8}
                         accessibilityRole="button"
                         accessibilityLabel={`${DOC_TYPE_LABELS[d.type]}. Tap to change`}
-                        style={{ alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 4, marginTop: 3 }}
+                        style={{ alignSelf: "flex-start", flexDirection: "row", alignItems: "center", gap: 4, marginTop: 4 }}
                       >
                         <Text className="font-sans-semibold text-[13px] text-primary">{DOC_TYPE_LABELS[d.type]}</Text>
                         {!d.existingId && <Ionicons name="swap-vertical" size={13} color={PRIMARY} />}
@@ -846,7 +846,7 @@ export default function CreateListingScreen() {
               <>
                 <Animated.View
                   entering={ZoomIn.springify().damping(14).stiffness(140)}
-                  style={{ marginBottom: 28 }}
+                  style={{ marginBottom: 32 }}
                 >
                   <ListingPreview draft={draft} />
                 </Animated.View>
@@ -873,7 +873,7 @@ export default function CreateListingScreen() {
                       </View>
                     )}
                     {asks.agency && (
-                      <View style={{ gap: 10 }}>
+                      <View style={{ gap: 8 }}>
                         {agency !== INDEPENDENT_AGENT && (
                           <LiveField
                             label="Agency name"
@@ -923,7 +923,7 @@ export default function CreateListingScreen() {
                         accessibilityRole="button"
                         accessibilityLabel={`${label}: ${value}. Change`}
                         className="flex-row items-center active:opacity-60"
-                        style={{ minHeight: 48, gap: 12 }}
+                        style={{ minHeight: 48, gap: 16 }}
                       >
                         <Text className="text-[14px] text-ink-2" style={{ width: 88 }}>
                           {label}
@@ -943,9 +943,9 @@ export default function CreateListingScreen() {
 
         <View
           style={{
-            paddingHorizontal: 20,
-            paddingTop: 12,
-            paddingBottom: Math.max(insets.bottom, 14),
+            paddingHorizontal: 16,
+            paddingTop: 16,
+            paddingBottom: Math.max(insets.bottom, 16),
             backgroundColor: "#ffffff",
           }}
         >
@@ -959,7 +959,7 @@ export default function CreateListingScreen() {
           {submitting && sending ? (
             <Text
               accessibilityLiveRegion="polite"
-              className="mt-2.5 text-center font-sans-medium text-[14px] text-ink-2"
+              className="mt-2 text-center font-sans-medium text-[14px] text-ink-2"
             >
               {sending}
             </Text>
@@ -1019,7 +1019,7 @@ function Published({
         contentContainerStyle={{
           flexGrow: 1,
           justifyContent: "center",
-          paddingHorizontal: 28,
+          paddingHorizontal: 24,
           paddingTop: insets.top + 24,
           paddingBottom: insets.bottom + 24,
         }}
@@ -1032,9 +1032,9 @@ function Published({
               position: "absolute",
               right: -12,
               top: -18,
-              width: 60,
-              height: 60,
-              borderRadius: 30,
+              width: 56,
+              height: 56,
+              borderRadius: 28,
               backgroundColor: LIME,
               alignItems: "center",
               justifyContent: "center",
@@ -1045,7 +1045,7 @@ function Published({
         </Animated.View>
         <Animated.View
           entering={FadeInDown.springify().damping(18).delay(420)}
-          style={{ marginTop: 34, alignItems: "center" }}
+          style={{ marginTop: 32, alignItems: "center" }}
         >
           <Text
             accessibilityRole="header"
@@ -1059,17 +1059,17 @@ function Published({
           </Text>
           {note ? (
             <Text
-              className="mt-4 rounded-2xl px-4 py-3 text-[14px] leading-5 text-white"
+              className="mt-4 rounded-2xl px-4 py-4 text-[14px] leading-5 text-white"
               style={{ backgroundColor: STAGE_SOFT }}
             >
               {note}
             </Text>
           ) : null}
         </Animated.View>
-        <Animated.View entering={FadeInDown.springify().damping(18).delay(560)} style={{ marginTop: 28 }}>
+        <Animated.View entering={FadeInDown.springify().damping(18).delay(560)} style={{ marginTop: 32 }}>
           <PressableScale onPress={onClose} accessibilityRole="button">
             <View
-              style={{ height: 58, borderRadius: 29, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
+              style={{ height: 56, borderRadius: 28, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
             >
               <Text className="font-sans-bold text-[16px]" style={{ color: LIME_INK }}>
                 {edited ? "Done" : "See my listings"}

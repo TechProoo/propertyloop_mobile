@@ -86,12 +86,12 @@ export default function TopAgentsScreen() {
       ) : error ? (
         <View className="flex-1 items-center justify-center px-8">
           <Ionicons name="cloud-offline-outline" size={28} color={INK_3} />
-          <Text className="text-section font-serif text-ink mt-3 text-center">
+          <Text className="text-section font-serif text-ink mt-4 text-center">
             Couldn’t load agents
           </Text>
           <Pressable
             onPress={() => fetchPage(1, true)}
-            className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
+            className="mt-4 px-4 py-2 rounded-full bg-stage active:opacity-80"
           >
             <Text className="text-white text-[13px] font-sans-bold">Try again</Text>
           </Pressable>
@@ -100,7 +100,7 @@ export default function TopAgentsScreen() {
         <RevealFlatList
           data={items}
           keyExtractor={(a) => a.id}
-          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32, gap: 10 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: 32, gap: 8 }}
           showsVerticalScrollIndicator={false}
           onEndReached={loadMore}
           onEndReachedThreshold={0.4}
@@ -112,7 +112,7 @@ export default function TopAgentsScreen() {
           ListEmptyComponent={
             <View className="items-center px-6 py-16">
               <Ionicons name="people-outline" size={28} color={INK_3} />
-              <Text className="text-[13px] text-ink-3 mt-3 text-center">
+              <Text className="text-[13px] text-ink-3 mt-4 text-center">
                 No agents to show yet.
               </Text>
             </View>
@@ -145,7 +145,7 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
         router.push(`/agent-profile/${agent.id}` as Href);
       }}
       activeScale={0.98}
-      className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3"
+      className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4"
     >
       <View>
         <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl ?? undefined} size={50} tone="primary" />
@@ -156,7 +156,7 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
         )}
       </View>
       <View className="flex-1">
-        <View className="flex-row items-center gap-1.5">
+        <View className="flex-row items-center gap-2">
           <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
             {agent.name}
           </Text>
@@ -164,7 +164,7 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
             <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />
           )}
         </View>
-        <View className="flex-row items-center gap-1 mt-0.5">
+        <View className="flex-row items-center gap-1 mt-1">
           {hasRating && (
             <>
               <Ionicons name="star" size={11} color={ACCENT} />

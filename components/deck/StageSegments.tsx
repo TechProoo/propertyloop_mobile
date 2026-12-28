@@ -27,7 +27,7 @@ export function StageSegments({
   return (
     <View
       className="mx-4 flex-row rounded-full"
-      style={{ height: 44, padding: PAD, backgroundColor: STAGE_SOFT }}
+      style={{ height: 48, padding: PAD, backgroundColor: STAGE_SOFT }}
       accessibilityRole="tablist"
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
     >

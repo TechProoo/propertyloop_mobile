@@ -65,13 +65,13 @@ export default function LogbookInfoScreen() {
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll
-        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 140 }}
+        contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 144 }}
         showsVerticalScrollIndicator={false}
       >
         {/* Hero with concentric rings */}
         <View
           className="rounded-3xl items-center justify-center"
-          style={{ height: 180, overflow: "hidden", backgroundColor: STAGE }}
+          style={{ height: 184, overflow: "hidden", backgroundColor: STAGE }}
         >
           {[88, 64, 40].map((s, i) => (
             <View
@@ -104,8 +104,8 @@ export default function LogbookInfoScreen() {
         {/* Steps */}
         <View className="mt-6 gap-4">
           {STEPS.map((s) => (
-            <View key={s.n} className="flex-row gap-3.5">
-              <View className="w-11 h-11 rounded-xl bg-primary-soft items-center justify-center">
+            <View key={s.n} className="flex-row gap-4">
+              <View className="w-12 h-12 rounded-xl bg-primary-soft items-center justify-center">
                 <Ionicons name={s.icon} size={20} color={PRIMARY_INK} />
               </View>
               <View className="flex-1">
@@ -130,12 +130,12 @@ export default function LogbookInfoScreen() {
 
         {/* Verified vs self-reported */}
         <View
-          className="mt-6 bg-tile rounded-2xl px-4 py-3.5"
+          className="mt-6 bg-tile rounded-2xl px-4 py-4"
         >
-          <Text className="text-ask font-sans-bold text-ink mb-3">
+          <Text className="text-ask font-sans-bold text-ink mb-4">
             Two kinds of entry
           </Text>
-          <View className="flex-row items-center gap-2.5 mb-2.5">
+          <View className="flex-row items-center gap-2 mb-2">
             <View
               style={{
                 width: 10,
@@ -149,7 +149,7 @@ export default function LogbookInfoScreen() {
               from a job paid through PropertyLoop, receipt attached
             </Text>
           </View>
-          <View className="flex-row items-center gap-2.5">
+          <View className="flex-row items-center gap-2">
             <View
               style={{
                 width: 10,
@@ -171,13 +171,13 @@ export default function LogbookInfoScreen() {
       {/* Sticky CTA */}
       <View
         className="absolute left-0 right-0 bottom-0 bg-cream"
-        style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+        style={{ paddingHorizontal: 16, paddingTop: 16, paddingBottom: Math.max(insets.bottom, 24) + 8 }}
       >
         <Pressable
           onPress={openSample}
           disabled={opening}
           className="bg-primary rounded-full items-center justify-center active:opacity-80"
-          style={{ paddingVertical: 16, opacity: opening ? 0.7 : 1, minHeight: 52 }}
+          style={{ paddingVertical: 16, opacity: opening ? 0.7 : 1, minHeight: 56 }}
         >
           {opening ? (
             <BouncyLoader color="#ffffff" />

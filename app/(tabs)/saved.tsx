@@ -91,7 +91,7 @@ export default function SavedScreen() {
             stage.value = e.nativeEvent.layout.height;
           }}
           style={{
-            paddingTop: insets.top + 14,
+            paddingTop: insets.top + 16,
             paddingBottom: 24,
             backgroundColor: STAGE,
             borderBottomLeftRadius: 30,
@@ -99,7 +99,7 @@ export default function SavedScreen() {
           }}
         >
           <Appear>
-            <View className="px-5">
+            <View className="px-4">
               <Text
                 className="font-serif text-white"
                 style={{ fontSize: 32, lineHeight: 38, letterSpacing: -0.7 }}
@@ -109,7 +109,7 @@ export default function SavedScreen() {
                   love
                 </Text>
               </Text>
-              <View className="mt-1 flex-row items-center gap-3">
+              <View className="mt-1 flex-row items-center gap-4">
               <Text className="flex-1 text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
                 {count > 0
                   ? `${count} saved home${count === 1 ? "" : "s"}`
@@ -117,8 +117,8 @@ export default function SavedScreen() {
               </Text>
               <Pressable
                 onPress={() => router.push("/saved-searches" as Href)}
-                className="flex-row items-center gap-1.5 rounded-full px-4 active:opacity-70"
-                style={{ height: 42, backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
+                className="flex-row items-center gap-2 rounded-full px-4 active:opacity-70"
+                style={{ height: 40, backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
                 accessibilityRole="button"
                 accessibilityLabel="Saved searches"
               >
@@ -192,15 +192,15 @@ export default function SavedScreen() {
 function GuestShortlist({ homes }: { homes: SavedHome[] }) {
   return (
     <View>
-      <View className="mx-4 mt-4 rounded-[26px] p-[18px]" style={{ backgroundColor: "#e3efe7" }}>
+      <View className="mx-4 mt-4 rounded-[26px] p-4" style={{ backgroundColor: "#e3efe7" }}>
         <Text className="text-section font-serif text-ink">Keep these homes</Text>
         <Text className="mt-1 text-[13px] leading-[18px] text-ink-2">
           They’re saved on this phone only. Sign in and we’ll move them to your account.
         </Text>
-        <View className="mt-3.5 flex-row gap-2.5">
+        <View className="mt-4 flex-row gap-2">
           <PressableScale
             onPress={() => router.push("/login" as Href)}
-            className="flex-1 items-center rounded-full py-3"
+            className="flex-1 items-center rounded-full py-4"
             style={{ backgroundColor: "#0b1d13" }}
             accessibilityRole="button"
           >
@@ -210,7 +210,7 @@ function GuestShortlist({ homes }: { homes: SavedHome[] }) {
           </PressableScale>
           <PressableScale
             onPress={() => router.push("/intro" as Href)}
-            className="flex-1 items-center rounded-full bg-white py-3"
+            className="flex-1 items-center rounded-full bg-white py-4"
             accessibilityRole="button"
           >
             <Text className="text-[14px] font-sans-semibold text-ink">Create account</Text>
@@ -237,7 +237,7 @@ const GRID = {
   flexDirection: "row",
   flexWrap: "wrap",
   justifyContent: "space-between",
-  rowGap: 12,
+  rowGap: 16,
   paddingHorizontal: 16,
   paddingTop: 16,
 } as const;
@@ -271,12 +271,12 @@ function EmptyBlock({
       <Text className="text-section font-serif text-ink mt-4 text-center">
         {title}
       </Text>
-      <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
+      <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">
         {body}
       </Text>
       <PressableScale
         onPress={onAction}
-        className="mt-5 px-6 py-3.5 rounded-full bg-stage"
+        className="mt-6 px-6 py-4 rounded-full bg-stage"
       >
         <Text className="text-white text-[14px] font-sans-bold">{actionLabel}</Text>
       </PressableScale>

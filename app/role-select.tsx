@@ -99,7 +99,7 @@ export default function RoleSelectScreen() {
         step={[1, 2]}
       >
         <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 128 }}
+          contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 128 }}
           showsVerticalScrollIndicator={false}
         >
           {/* Heading */}
@@ -124,8 +124,8 @@ export default function RoleSelectScreen() {
         {/* Sticky CTA — bottom padding tracks the safe-area inset so the button
             clears the Android nav bar / gesture area (the app is edge-to-edge). */}
         <View
-          className="absolute bottom-0 left-0 right-0 px-5 pt-3 bg-cream"
-          style={{ paddingBottom: Math.max(insets.bottom, 20) + 10 }}
+          className="absolute bottom-0 left-0 right-0 px-4 pt-4 bg-cream"
+          style={{ paddingBottom: Math.max(insets.bottom, 24) + 8 }}
         >
           <PressableScale
             onPress={() => {
@@ -170,7 +170,7 @@ function RoleCardView({
     <Animated.View style={cardStyle}>
     <Pressable
       onPress={onPress}
-      className={`rounded-3xl p-5 border-2 ${
+      className={`rounded-3xl p-4 border-2 ${
         selected
           ? "bg-primary-soft border-primary"
           : "bg-tile border-transparent"
@@ -178,7 +178,7 @@ function RoleCardView({
     >
       {/* Top row: badge pill (left) + check circle (right) */}
       <View className="flex-row items-start justify-between">
-        <View className={`${badgeClasses[card.badgeTone]} px-3 py-1 rounded-full`}>
+        <View className={`${badgeClasses[card.badgeTone]} px-4 py-1 rounded-full`}>
           <Text className="text-white text-[11px] font-sans-semibold">
             {card.badge}
           </Text>
@@ -197,7 +197,7 @@ function RoleCardView({
       </View>
 
       {/* Icon + title row */}
-      <View className="flex-row items-center gap-3 mt-4">
+      <View className="flex-row items-center gap-4 mt-4">
         <View
           className={`w-12 h-12 rounded-2xl ${card.iconBg} items-center justify-center`}
         >
@@ -209,14 +209,14 @@ function RoleCardView({
       </View>
 
       {/* Description */}
-      <Text className="text-ink-2 text-sm leading-5 mt-3">{card.desc}</Text>
+      <Text className="text-ink-2 text-sm leading-5 mt-4">{card.desc}</Text>
 
       {/* Feature chips */}
-      <View className="flex-row flex-wrap gap-2 mt-3">
+      <View className="flex-row flex-wrap gap-2 mt-4">
         {card.chips.map((chip) => (
           <View
             key={chip}
-            className="px-3 py-1.5 bg-cream-2 rounded-full"
+            className="px-4 py-2 bg-cream-2 rounded-full"
           >
             <Text className="text-ink-2 text-xs font-sans-medium">{chip}</Text>
           </View>
@@ -225,7 +225,7 @@ function RoleCardView({
 
       {/* Footnote — verification requirement */}
       {card.footnote && (
-        <View className="flex-row items-center gap-1.5 mt-3">
+        <View className="flex-row items-center gap-2 mt-4">
           <Text className="text-ink-3 text-base">○</Text>
           <Text className="text-ink-3 text-xs">{card.footnote}</Text>
         </View>

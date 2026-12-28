@@ -13,7 +13,7 @@ export function AgencyField({
   const alone = value.trim() === INDEPENDENT_AGENT;
   return (
     <View>
-      <Text className="mb-1.5 font-sans-semibold text-[13px] text-ink-2">Agency name</Text>
+      <Text className="mb-2 font-sans-semibold text-[13px] text-ink-2">Agency name</Text>
       {!alone && (
         <TextInput
           value={value}
@@ -22,15 +22,15 @@ export function AgencyField({
           placeholderTextColor="#6b726b"
           autoCapitalize="words"
           accessibilityLabel="Agency name"
-          className="rounded-2xl bg-tile px-4 py-3.5 text-[15px] text-ink"
+          className="rounded-2xl bg-tile px-4 py-4 text-[15px] text-ink"
         />
       )}
       <Pressable
         onPress={() => onChange(alone ? "" : INDEPENDENT_AGENT)}
         accessibilityRole="checkbox"
         accessibilityState={{ checked: alone }}
-        className={`flex-row items-center gap-2.5 rounded-2xl active:opacity-80 ${
-          alone ? "bg-primary-soft px-4 py-3.5" : "mt-1 px-1 py-2.5"
+        className={`flex-row items-center gap-2 rounded-2xl active:opacity-80 ${
+          alone ? "bg-primary-soft px-4 py-4" : "mt-1 px-1 py-2"
         }`}
       >
         <View

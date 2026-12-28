@@ -315,19 +315,19 @@ export default function AccountScreen() {
         >
           {/* Hero */}
           <View
-            className="px-5"
+            className="px-4"
             onLayout={(e) => {
               stage.value = e.nativeEvent.layout.height;
             }}
             style={{
               backgroundColor: STAGE,
               paddingTop: insets.top + 16,
-              paddingBottom: 22,
+              paddingBottom: 24,
               borderBottomLeftRadius: 34,
               borderBottomRightRadius: 34,
             }}
           >
-            <View className="flex-row items-center gap-3.5">
+            <View className="flex-row items-center gap-4">
               <PLAvatar
                 initials={initialsOf(user?.name)}
                 uri={user?.avatarUrl}
@@ -342,7 +342,7 @@ export default function AccountScreen() {
                   Hi, {firstName}
                 </Text>
                 <Text
-                  className="font-serif mt-0.5"
+                  className="font-serif mt-1"
                   style={{
                     fontSize: 28,
                     color: "#ffffff",
@@ -358,7 +358,7 @@ export default function AccountScreen() {
               </View>
               <Pressable
                 onPress={() => router.push("/settings" as Href)}
-                className="h-11 w-11 items-center justify-center rounded-full active:opacity-70"
+                className="h-12 w-12 items-center justify-center rounded-full active:opacity-70"
                 style={{ backgroundColor: STAGE_SOFT, borderWidth: 1, borderColor: STAGE_LINE }}
                 hitSlop={6}
                 accessibilityRole="button"
@@ -388,9 +388,9 @@ export default function AccountScreen() {
                made the page read as broken rather than new — so it collapses
                to one card offering the two ways in. */
             <>
-              <SectionLabel className="px-5 pt-9">Get started</SectionLabel>
+              <SectionLabel className="px-4 pt-8">Get started</SectionLabel>
               <View
-                className="mx-4 mt-2.5 rounded-2xl bg-tile overflow-hidden"
+                className="mx-4 mt-2 rounded-2xl bg-tile overflow-hidden"
               >
                 <StartRow
                   icon="compass-outline"
@@ -415,9 +415,9 @@ export default function AccountScreen() {
             </>
           ) : (
             <>
-              <SectionLabel className="px-5 pt-9">Up next</SectionLabel>
+              <SectionLabel className="px-4 pt-8">Up next</SectionLabel>
               {upNext.length > 0 ? (
-                <View className="px-4 pt-2.5 gap-2">
+                <View className="px-4 pt-2 gap-2">
                   {upNext.map((u) => (
                     <UpNextRow key={u.id} item={u} />
                   ))}
@@ -433,11 +433,11 @@ export default function AccountScreen() {
 
               {ARTISAN_CORNER && (
               <>
-              <SectionLabel className="px-5 pt-9">
+              <SectionLabel className="px-4 pt-8">
                 Service Loop · open jobs
               </SectionLabel>
               {openJobs.length > 0 ? (
-                <View className="px-4 pt-2.5 gap-2">
+                <View className="px-4 pt-2 gap-2">
                   {openJobs.map((j) => (
                     <ServiceJobRow key={j.id} job={j} />
                   ))}
@@ -501,7 +501,7 @@ function StatBox({
   const boxStyle = {
     backgroundColor: STAGE_SOFT,
     paddingHorizontal: 4,
-    paddingVertical: 12,
+    paddingVertical: 16,
   } as const;
 
   if (!href) {
@@ -556,7 +556,7 @@ function EmptyActionCard({
   return (
     <Pressable
       onPress={onPress}
-      className="mx-4 mt-2.5 rounded-2xl bg-tile p-3.5 flex-row items-center gap-3 active:opacity-80"
+      className="mx-4 mt-2 rounded-2xl bg-tile p-4 flex-row items-center gap-4 active:opacity-80"
     >
       <View
         className="w-10 h-10 rounded-xl items-center justify-center"
@@ -566,7 +566,7 @@ function EmptyActionCard({
       </View>
       <View className="flex-1">
         <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-[12px] text-ink-3 leading-4 mt-0.5">{detail}</Text>
+        <Text className="text-[12px] text-ink-3 leading-4 mt-1">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={16} color="#6b726b" />
     </Pressable>
@@ -595,7 +595,7 @@ function StartRow({
   return (
     <Pressable
       onPress={onPress}
-      className="flex-row items-center gap-3 px-3.5 py-3.5 active:opacity-70"
+      className="flex-row items-center gap-4 px-4 py-4 active:opacity-70"
       style={divider ? { borderBottomWidth: 0.5, borderColor: "#e3e7df" } : undefined}
     >
       <View
@@ -606,7 +606,7 @@ function StartRow({
       </View>
       <View className="flex-1">
         <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
-        <Text className="text-[12px] text-ink-3 leading-4 mt-0.5">{detail}</Text>
+        <Text className="text-[12px] text-ink-3 leading-4 mt-1">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={16} color="#6b726b" />
     </Pressable>
@@ -617,10 +617,10 @@ function UpNextRow({ item }: { item: UpNextItem }) {
   return (
     <Pressable
       onPress={() => router.push(item.href as Href)}
-      className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-3 active:opacity-90"
+      className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
     >
       <View
-        className="w-[38px] h-[38px] rounded-[10px] items-center justify-center"
+        className="w-10 h-10 rounded-[10px] items-center justify-center"
         style={{ backgroundColor: TONE_BG[item.tone] }}
       >
         <Ionicons name={item.icon} size={18} color={TONE_FG[item.tone]} />
@@ -633,12 +633,12 @@ function UpNextRow({ item }: { item: UpNextItem }) {
           {item.tag}
         </Text>
         <Text
-          className="text-[15px] font-sans-semibold text-ink mt-0.5"
+          className="text-[15px] font-sans-semibold text-ink mt-1"
           numberOfLines={1}
         >
           {item.title}
         </Text>
-        <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
+        <Text className="text-[12px] text-ink-3 mt-1" numberOfLines={1}>
           {item.detail}
         </Text>
       </View>
@@ -671,7 +671,7 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
   return (
     <Pressable
       onPress={() => router.push(`/service-job/${job.id}` as Href)}
-      className="bg-tile rounded-2xl px-3 py-3 flex-row items-center gap-3 active:opacity-90"
+      className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
     >
       <PLAvatar initials={initials || "SV"} size={36} tone="primary" />
       <View className="flex-1">
@@ -684,7 +684,7 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
         <Text className="text-[12px] text-ink-3" numberOfLines={1}>
           {job.title}
         </Text>
-        <View className="flex-row items-center gap-1.5 mt-1">
+        <View className="flex-row items-center gap-2 mt-1">
           <View
             style={{
               width: 6,
@@ -706,7 +706,7 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
           ₦{Math.round(job.vendorFee).toLocaleString("en-NG")}
         </Text>
         {job.status === "COMPLETED" && (
-          <View className="mt-1 bg-primary rounded-full px-2.5 py-1">
+          <View className="mt-1 bg-primary rounded-full px-2 py-1">
             <Text className="text-[11px] font-sans-semibold text-white">
               Release
             </Text>

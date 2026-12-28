@@ -17,11 +17,11 @@ export default function VendorSubmittedScreen() {
     <View className="flex-1 bg-cream">
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView className="flex-1" edges={["top", "bottom"]}>
-        <View className="flex-1 px-6 pt-5">
+        <View className="flex-1 px-6 pt-6">
           {/* Hero */}
           <View
             className="rounded-3xl items-center justify-center"
-            style={{ height: 220, backgroundColor: STAGE, overflow: "hidden" }}
+            style={{ height: 224, backgroundColor: STAGE, overflow: "hidden" }}
           >
             {[100, 72, 44].map((s, i) => (
               <View
@@ -68,27 +68,27 @@ export default function VendorSubmittedScreen() {
           </Text>
 
           <View
-            className="mt-5 rounded-2xl p-4 bg-tile"
+            className="mt-6 rounded-2xl p-4 bg-tile"
           >
-            <Text className="text-ask font-sans-bold text-ink mb-3">
+            <Text className="text-ask font-sans-bold text-ink mb-4">
               Next steps
             </Text>
-            <View className="gap-3">
+            <View className="gap-4">
               {NEXT_STEPS.map((w) => (
                 <Pressable
                   key={w.id}
                   onPress={() => router.push(w.href as Href)}
-                  className="flex-row items-center gap-3 active:opacity-80"
+                  className="flex-row items-center gap-4 active:opacity-80"
                 >
                   <View
-                    className="w-9 h-9 rounded-xl items-center justify-center"
+                    className="w-10 h-10 rounded-xl items-center justify-center"
                     style={{ backgroundColor: "#eceee9" }}
                   >
                     <Ionicons name={w.icon} size={18} color={INK_2} />
                   </View>
                   <View className="flex-1">
                     <Text className="text-[15px] font-sans-semibold text-ink">{w.title}</Text>
-                    <Text className="text-[12px] text-ink-3 mt-0.5">{w.detail}</Text>
+                    <Text className="text-[12px] text-ink-3 mt-1">{w.detail}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={14} color={INK_3} />
                 </Pressable>
@@ -97,11 +97,11 @@ export default function VendorSubmittedScreen() {
           </View>
         </View>
 
-        <View className="px-5 pb-8 pt-3">
+        <View className="px-4 pb-8 pt-4">
           <Pressable
             onPress={() => router.replace("/(vendor-tabs)" as Href)}
             className="bg-primary rounded-full items-center active:opacity-80"
-            style={{ paddingVertical: 17 }}
+            style={{ paddingVertical: 16 }}
           >
             <Text className="text-white font-sans-bold text-[15px]">Go to dashboard</Text>
           </Pressable>
