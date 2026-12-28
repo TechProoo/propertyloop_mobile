@@ -95,7 +95,7 @@ export default function MarketplaceHubScreen() {
             onSubmitEditing={submitSearch}
             returnKeyType="search"
             placeholder="Stores, categories or products"
-            placeholderTextColor="#7f857f"
+            placeholderTextColor="#6b726b"
             className="flex-1 text-[14px] font-sans-medium text-ink"
             style={{ paddingVertical: 0 }}
           />
@@ -110,7 +110,7 @@ export default function MarketplaceHubScreen() {
               accessibilityRole="button"
               accessibilityLabel="Clear search"
             >
-              <Ionicons name="close-circle" size={18} color="#7f857f" />
+              <Ionicons name="close-circle" size={18} color="#6b726b" />
             </Pressable>
           )}
         </View>
@@ -159,7 +159,7 @@ export default function MarketplaceHubScreen() {
                     color={active ? "#ffffff" : "#4d524f"}
                   />
                   <Text
-                    className={`text-[12.5px] font-sans-medium ${
+                    className={`text-[13px] font-sans-medium ${
                       active ? "text-white" : "text-ink-2"
                     }`}
                   >
@@ -173,7 +173,7 @@ export default function MarketplaceHubScreen() {
           {/* Featured stores */}
           {stores.length > 0 && (
             <View className="mb-2">
-              <Text className="px-5 text-[15px] font-sans-bold text-ink">
+              <Text className="px-5 text-section font-serif text-ink">
                 Featured stores
               </Text>
               <SideScrollView
@@ -200,7 +200,7 @@ export default function MarketplaceHubScreen() {
           >
           {/* Products */}
           <View className="px-5 pt-2">
-            <Text className="text-[15px] font-sans-bold text-ink mb-3">
+            <Text className="text-section font-serif text-ink mb-3">
               {category === "All" ? "All products" : category}
             </Text>
 
@@ -257,7 +257,7 @@ function StoreChip({ store }: { store: StoreTeaser }) {
           <StoreLogo logo={store.logo} name={store.name} size={13} />
         </View>
         <View className="flex-row items-center gap-1 mt-2">
-          <Text numberOfLines={1} className="flex-1 text-ink text-[13px] font-sans-bold">
+          <Text numberOfLines={1} className="flex-1 text-ink text-[14px] font-sans-semibold">
             {store.name}
           </Text>
           {store.verified && (

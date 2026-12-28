@@ -6,7 +6,7 @@ import usersService, { type UserSettings } from "@/api/services/users";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 type Key = keyof Pick<
   UserSettings,
@@ -60,7 +60,7 @@ export default function NotificationSettingsScreen() {
         </View>
       ) : !settings ? (
         <View className="flex-1 items-center justify-center px-8">
-          <Text className="text-[14px] font-sans-bold text-ink">Couldn’t load settings</Text>
+          <Text className="text-[15px] font-sans-semibold text-ink">Couldn’t load settings</Text>
         </View>
       ) : (
         <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 8, paddingBottom: 32 }} showsVerticalScrollIndicator={false}>
@@ -72,8 +72,8 @@ export default function NotificationSettingsScreen() {
                 style={{ borderBottomWidth: i === ROWS.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
               >
                 <View className="flex-1">
-                  <Text className="text-[13.5px] font-sans-bold text-ink">{r.title}</Text>
-                  <Text className="text-[11.5px] text-ink-3 mt-0.5">{r.detail}</Text>
+                  <Text className="text-[15px] font-sans-semibold text-ink">{r.title}</Text>
+                  <Text className="text-[12px] text-ink-3 mt-0.5">{r.detail}</Text>
                 </View>
                 <Switch
                   value={!!settings[r.key]}

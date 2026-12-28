@@ -11,7 +11,7 @@ import { confirmAccountDeletion } from "@/lib/accountSecurity";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const DESTRUCTIVE = "#b3261e";
 
 // Icons are green, apart from the ones that sign you out or end the account.
@@ -182,7 +182,7 @@ export default function SettingsScreen() {
         >
           <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={56} tone="primary" />
           <View className="flex-1">
-            <Text className="text-[15px] font-sans-bold text-ink">
+            <Text className="text-[15px] font-sans-semibold text-ink">
               {user?.name ?? "Your account"}
             </Text>
             <Text className="text-[12px] text-ink-2 mt-0.5">
@@ -197,14 +197,14 @@ export default function SettingsScreen() {
             hitSlop={8}
             className="bg-primary rounded-full px-3.5 py-1.5 active:opacity-80"
           >
-            <Text className="text-[12px] font-sans-bold text-white">Edit</Text>
+            <Text className="text-[12px] font-sans-semibold text-white">Edit</Text>
           </Pressable>
         </View>
 
         {/* Groups */}
         {GROUPS.map((g) => (
           <View key={g.label} className="mt-5">
-            <Text className="text-[15px] font-sans-bold text-ink mb-2 px-1">
+            <Text className="text-ask font-sans-bold text-ink mb-2.5 px-1">
               {g.label}
             </Text>
             <View
@@ -230,13 +230,13 @@ export default function SettingsScreen() {
                   </View>
                   <View className="flex-1">
                     <Text
-                      className="text-[13.5px] font-sans-bold"
+                      className="text-[15px] font-sans-semibold"
                       style={{ color: l.destructive ? tint.fg : "#1a2120" }}
                     >
                       {l.title}
                     </Text>
                     {l.detail && (
-                      <Text className="text-[11.5px] text-ink-3 mt-0.5">
+                      <Text className="text-[12px] text-ink-3 mt-0.5">
                         {l.detail}
                       </Text>
                     )}

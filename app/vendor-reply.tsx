@@ -7,7 +7,7 @@ import vendorsService from "@/api/services/vendors";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const SUGGESTIONS = [
   "Thanks for the kind words — see you next time!",
@@ -60,7 +60,7 @@ export default function VendorReplyScreen() {
           keyboardShouldPersistTaps="handled"
         >
           {/* Quick suggestions */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-2 mb-2">
+          <Text className="text-ask font-sans-bold text-ink mt-2 mb-2.5">
             Suggestions
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -70,13 +70,13 @@ export default function VendorReplyScreen() {
                 onPress={() => setReply(s)}
                 className="px-3.5 py-2 rounded-full bg-cream-2 active:opacity-80"
               >
-                <Text className="text-[12px] font-sans-bold text-ink-2">{s}</Text>
+                <Text className="text-[12px] font-sans-semibold text-ink-2">{s}</Text>
               </Pressable>
             ))}
           </View>
 
           {/* Composer */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
             Your reply
           </Text>
           <TextInput
@@ -96,7 +96,7 @@ export default function VendorReplyScreen() {
             style={{ backgroundColor: "#e3efe7" }}
           >
             <Ionicons name="information-circle-outline" size={15} color="#134a2d" style={{ marginTop: 1 }} />
-            <Text className="flex-1 text-[11.5px] leading-4" style={{ color: "#134a2d" }}>
+            <Text className="flex-1 text-[12px] leading-4" style={{ color: "#134a2d" }}>
               Replies are public. You can edit your reply once after posting.
             </Text>
           </View>

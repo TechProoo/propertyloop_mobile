@@ -6,7 +6,7 @@ import authService from "@/api/services/auth";
 import { Stage } from "@/components/stage/Stage";
 import { Appear } from "@/components/anim";
 
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const PRIMARY = "#2f9e61";
 
 // Server throttles public resends to 3/60s; keep the button quiet in between.

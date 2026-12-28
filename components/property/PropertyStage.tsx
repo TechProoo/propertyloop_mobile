@@ -164,7 +164,7 @@ export function PropertyStage({
                 style={{ backgroundColor: "rgba(11,29,19,0.75)" }}
               >
                 <Ionicons name="images-outline" size={12} color="#ffffff" />
-                <Text className="text-[11px] font-sans-bold text-white">
+                <Text className="text-[11px] font-sans-semibold text-white">
                   {photo + 1} / {gallery.length}
                 </Text>
               </View>
@@ -173,12 +173,23 @@ export function PropertyStage({
         </View>
       </Appear>
 
-      {/* Name, place, price */}
+      {/* Price, name, place */}
       <Appear delay={60}>
         <View className="items-center px-6" style={{ marginTop: 20 }}>
           <Text
-            className="text-center font-sans-bold text-white"
-            style={{ fontSize: 22, lineHeight: 28, letterSpacing: -0.4 }}
+            className="font-sans-bold text-white"
+            style={{ fontSize: 36, lineHeight: 44, letterSpacing: -1.4 }}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
+            {listing.priceLabel}
+            <Text className="font-sans-medium" style={{ fontSize: 15, letterSpacing: 0, color: STAGE_TEXT_2 }}>
+              {listing.period ?? ""}
+            </Text>
+          </Text>
+          <Text
+            className="mt-1.5 text-center font-sans-semibold text-white"
+            style={{ fontSize: 17, lineHeight: 23, letterSpacing: -0.3 }}
           >
             {listing.title.trim()}
             {listing.verified ? (
@@ -197,17 +208,6 @@ export function PropertyStage({
               {listing.address || listing.location}
             </Text>
           </View>
-          <Text
-            className="mt-3 font-serif text-white"
-            style={{ fontSize: 34, letterSpacing: -1 }}
-            numberOfLines={1}
-            adjustsFontSizeToFit
-          >
-            {listing.priceLabel}
-            <Text className="font-sans-medium" style={{ fontSize: 14, letterSpacing: 0, color: STAGE_TEXT_2 }}>
-              {listing.period ?? ""}
-            </Text>
-          </Text>
         </View>
       </Appear>
 
@@ -220,7 +220,7 @@ export function PropertyStage({
             >
               <Text
                 className="text-[17px] font-sans-bold"
-                style={{ color: i === 0 ? LIME : "#ffffff", letterSpacing: -0.3 }}
+                style={{ color: "#ffffff", letterSpacing: -0.3 }}
                 numberOfLines={1}
               >
                 {s.n}

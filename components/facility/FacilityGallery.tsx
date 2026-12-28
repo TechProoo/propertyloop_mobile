@@ -164,11 +164,11 @@ export function FacilityGallery() {
   return (
     <View>
       <Text
-        className="text-[16px] font-sans-bold text-ink mt-8"
+        className="text-section font-serif text-ink mt-8"
       >
         From the field
       </Text>
-      <Text className="text-[12.5px] text-ink-2 mt-1 mb-3 leading-5">
+      <Text className="text-[13px] text-ink-2 mt-1 mb-3 leading-5">
         Plant rooms, chiller yards and risers photographed on live sites.
       </Text>
 
@@ -213,7 +213,7 @@ export function FacilityGallery() {
             className="absolute top-3.5 right-3.5 rounded-full px-3 py-1.5"
             style={{ backgroundColor: "rgba(255,255,255,0.16)" }}
           >
-            <Text className="text-white font-sans-bold text-[11px]">
+            <Text className="text-white font-sans-semibold text-[11px]">
               {String(index + 1).padStart(2, "0")} / {FRAMES.length}
             </Text>
           </View>
@@ -221,7 +221,7 @@ export function FacilityGallery() {
           {/* Caption */}
           <View className="absolute left-4 right-4 bottom-4">
             <Text
-              className="text-[11px] font-sans-bold"
+              className="text-[11px] font-sans-semibold"
               style={{ color: "rgba(255,255,255,0.72)" }}
             >
               {active.place}

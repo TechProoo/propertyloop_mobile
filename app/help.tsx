@@ -11,7 +11,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const TOPICS: {
   id: string;
@@ -94,13 +94,13 @@ export default function HelpScreen() {
           className="mt-4 bg-tile rounded-full px-4 py-3 flex-row items-center gap-2.5"
         >
           <Ionicons name="search" size={16} color={INK_2} />
-          <Text className="flex-1 text-[13.5px] text-ink-3 font-sans-medium">
+          <Text className="flex-1 text-[14px] text-ink-3 font-sans-medium">
             Search help articles…
           </Text>
         </View>
 
         {/* Topic tiles */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+        <Text className="text-section font-serif text-ink mt-9 mb-3">
           Browse by topic
         </Text>
         <View className="flex-row flex-wrap justify-between" style={{ rowGap: 10 }}>
@@ -115,7 +115,7 @@ export default function HelpScreen() {
               }}
             >
               <Ionicons name={t.icon} size={20} color={PRIMARY} />
-              <Text className="text-[13px] font-sans-bold text-ink">
+              <Text className="text-[14px] font-sans-semibold text-ink">
                 {t.label}
               </Text>
             </Pressable>
@@ -123,7 +123,7 @@ export default function HelpScreen() {
         </View>
 
         {/* FAQ */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+        <Text className="text-section font-serif text-ink mt-9 mb-3">
           Frequently asked
         </Text>
         <View
@@ -143,7 +143,7 @@ export default function HelpScreen() {
                   onPress={() => setOpenId(open ? null : f.q)}
                   className="flex-row items-center gap-2 px-4 py-3.5 active:opacity-90"
                 >
-                  <Text className="flex-1 text-[13.5px] font-sans-bold text-ink">
+                  <Text className="flex-1 text-[15px] font-sans-semibold text-ink">
                     {f.q}
                   </Text>
                   <Ionicons
@@ -153,7 +153,7 @@ export default function HelpScreen() {
                   />
                 </Pressable>
                 {open && (
-                  <Text className="text-[12.5px] text-ink-2 px-4 pb-4 leading-5">
+                  <Text className="text-[13px] text-ink-2 px-4 pb-4 leading-5">
                     {f.a}
                   </Text>
                 )}
@@ -163,7 +163,7 @@ export default function HelpScreen() {
         </View>
 
         {/* Contact strip */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+        <Text className="text-section font-serif text-ink mt-9 mb-3">
           Still need help?
         </Text>
         <View className="gap-2">
@@ -220,8 +220,8 @@ function ContactRow({
         <Ionicons name={icon} size={18} color={PRIMARY_INK} />
       </View>
       <View className="flex-1">
-        <Text className="text-[13.5px] font-sans-bold text-ink">{title}</Text>
-        <Text className="text-[11.5px] text-ink-3 mt-0.5">{detail}</Text>
+        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
+        <Text className="text-[12px] text-ink-3 mt-0.5">{detail}</Text>
       </View>
       <Ionicons name="chevron-forward" size={14} color={INK_3} />
     </Pressable>

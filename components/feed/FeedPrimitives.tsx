@@ -9,7 +9,7 @@ export const PRIMARY_INK = "#134a2d";
 export const ACCENT = "#b9842c";
 export const INK = "#1a2120";
 export const INK_2 = "#4d524f";
-export const INK_3 = "#7f857f";
+export const INK_3 = "#6b726b";
 export const LINE = "#e3e7df";
 export const SURFACE_2 = "#eceee9";
 
@@ -67,7 +67,7 @@ export function HashBody({
   onHashtag?: (tag: string) => void;
 }) {
   return (
-    <Text className="text-ink text-[15.5px] leading-6">
+    <Text className="text-ink text-[15px] leading-6">
       {text.split(/(#[A-Za-z]\w*)/g).map((part, i) =>
         part.startsWith("#") ? (
           <Text
@@ -141,8 +141,8 @@ export function RolePill({ role }: { role: string }) {
       style={{ backgroundColor: tone.bg }}
     >
       <Text
-        className="text-[11px] font-sans-bold"
-        style={{ color: tone.fg, letterSpacing: 0.4 }}
+        className="text-[11px] font-sans-semibold"
+        style={{ color: tone.fg }}
       >
         {ROLE_LABEL[role] ?? role}
       </Text>

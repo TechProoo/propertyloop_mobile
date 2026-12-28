@@ -1,35 +1,58 @@
-import { useState } from "react";
-import { ARTISAN_CORNER } from '@/config/features';
-import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
-import { Stack, router, type Href } from "expo-router";
+import { useRef, useState } from "react";
+import { Pressable, Text, type TextInput, View } from "react-native";
+import Animated, { LinearTransition } from "react-native-reanimated";
+import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
+import { ARTISAN_CORNER } from "@/config/features";
 import { useAuth, roleHome } from "@/context/auth";
 import vendorsService from "@/api/services/vendors";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { Appear, PressableScale, stagger } from "@/components/anim";
+import { Problem } from "@/components/form/Controls";
+import { Doorway } from "@/components/form/Doorway";
+import { LiveField } from "@/components/form/LiveField";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { tapLight, tapMedium, tapSuccess } from "@/lib/haptics";
 
-const INK = "#1a2120";
-const INK_3 = "#7f857f";
+const EMAIL_RULE = /^\S+@\S+\.\S+$/;
+// How long the door takes to swing open.
+const DOOR_MS = 620;
 
 export default function LoginScreen() {
   const { signIn, signOut } = useAuth();
-  const [email, setEmail] = useState("");
+  const params = useLocalSearchParams<{ email?: string }>();
+  const [email, setEmail] = useState(params.email ?? "");
   const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [inside, setInside] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Go up each time a try fails, so the field and the door shake again.
+  const [emailNudge, setEmailNudge] = useState(0);
+  const [passwordNudge, setPasswordNudge] = useState(0);
+  const passwordRef = useRef<TextInput>(null);
+
+  const emailOk = EMAIL_RULE.test(email.trim());
+  const ready = emailOk && password.length > 0;
 
   const handleSignIn = async () => {
-    if (!email.trim() || password.length < 1) {
-      setError("Enter your email and password to sign in.");
+    if (submitting) return;
+    if (!ready) {
+      tapMedium();
+      if (!emailOk) setEmailNudge((n) => n + 1);
+      if (!password) setPasswordNudge((n) => n + 1);
+      setError(
+        emailOk
+          ? "Enter your password."
+          : password
+            ? "Enter the email you signed up with."
+            : "Enter your email and password.",
+      );
       return;
     }
     setError(null);
     setSubmitting(true);
     try {
-      const user = await signIn({
-        email: email.trim().toLowerCase(),
-        password,
-      });
+      const user = await signIn({ email: email.trim().toLowerCase(), password });
       // Gate: an unverified email can't enter. Drop the session we just
       // established and route to the verification screen with a resend option.
       if (!user.emailVerifiedAt) {
@@ -40,147 +63,150 @@ export default function LoginScreen() {
         });
         return;
       }
+      tapSuccess();
+      setInside(true);
       // A verified vendor who hasn't finished the setup wizard yet (no bio on
       // their trade profile) resumes onboarding; everyone else goes straight to
       // their role's home.
-      if (ARTISAN_CORNER && user.role === "VENDOR" && (await vendorsService.needsOnboarding())) {
-        router.replace("/vendor-setup" as Href);
-        return;
-      }
-      router.replace(roleHome(user.role) as Href);
+      const [setup] = await Promise.all([
+        ARTISAN_CORNER && user.role === "VENDOR" ? vendorsService.needsOnboarding() : false,
+        new Promise((done) => setTimeout(done, DOOR_MS)),
+      ]);
+      router.replace((setup ? "/vendor-setup" : roleHome(user.role)) as Href);
     } catch (e: any) {
-      const msg =
-        e?.response?.data?.message ??
-        "Couldn't sign you in. Check your details and try again.";
-      setError(Array.isArray(msg) ? msg.join(", ") : msg);
-    } finally {
+      const msg = e?.response
+        ? (e.response.data?.message ?? "Couldn't sign you in. Check your details and try again.")
+        : "We couldn't reach PropertyLoop. Check your internet and try again.";
+      setInside(false);
       setSubmitting(false);
+      setError(Array.isArray(msg) ? msg.join(", ") : msg);
+      if (e?.response) setPasswordNudge((n) => n + 1);
     }
   };
 
   return (
     <Stage
       title="Sign in"
-      big="Welcome *back*"
-      body="Sign in to pick up where you left off."
-      right={<Pressable onPress={() => router.push("/help" as Href)} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-white/70">Help</Text>
-          </Pressable>}
+      big={inside ? "Come *in*" : "Welcome *back*"}
+      body={inside ? "Good to see you again." : "Sign in to pick up where you left off."}
+      aside={
+        <Doorway
+          lamp={emailOk}
+          door={inside ? "open" : ready ? "ajar" : "shut"}
+          rattle={passwordNudge}
+        />
+      }
+      right={
+        <Pressable onPress={() => router.push("/help" as Href)} hitSlop={12} accessibilityRole="button">
+          <Text className="text-[13px] font-sans-bold text-white/70">Help</Text>
+        </Pressable>
+      }
+      bottom
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      {/* The gap above the keyboard leaves room for the button. */}
+      <StageScroll
+        keyboardOffset={136}
         style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 26, paddingBottom: 20 }}
       >
-        <StageScroll
-          contentContainerStyle={{
-            paddingHorizontal: 24,
-            paddingTop: 36,
-            paddingBottom: 24,
-          }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
-        >
-          {/* Email */}
-          <Text className="text-xs font-sans-bold text-ink-2 mt-7">Email</Text>
-          <View
-            className="mt-2 bg-tile rounded-2xl px-3.5 flex-row items-center"
-            style={{ height: 52 }}
-          >
-            <Ionicons name="mail-outline" size={18} color={INK_3} />
-            <TextInput
+        <View style={{ gap: 12 }}>
+          <Appear delay={stagger(0, 140)}>
+            <LiveField
+              label="Email"
+              icon="mail"
               value={email}
-              onChangeText={setEmail}
+              valid={emailOk}
+              nudge={emailNudge}
+              onChangeText={(t) => {
+                setEmail(t);
+                setError(null);
+              }}
               placeholder="you@example.com"
-              placeholderTextColor={INK_3}
               autoCapitalize="none"
               autoCorrect={false}
               autoComplete="email"
               keyboardType="email-address"
               textContentType="emailAddress"
-              className="flex-1 text-ink ml-2.5"
-              style={{ fontFamily: "Inter_600SemiBold", fontSize: 15 }}
+              returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => passwordRef.current?.focus()}
             />
-          </View>
-
-          {/* Password */}
-          <View
-            className="flex-row items-center justify-between"
-            style={{ marginTop: 18 }}
-          >
-            <Text className="text-xs font-sans-bold text-ink-2">Password</Text>
-            <Pressable
-              onPress={() => router.push("/forgot-password" as Href)}
-              hitSlop={6}
-            >
-              <Text className="text-xs font-sans-bold text-primary">Forgot?</Text>
-            </Pressable>
-          </View>
-          <View
-            className="mt-2 bg-white rounded-2xl px-3.5 flex-row items-center gap-2.5"
-            style={{ borderWidth: 1.5, borderColor: INK, height: 54 }}
-          >
-            <TextInput
+          </Appear>
+          <Appear delay={stagger(1, 140)}>
+            <LiveField
+              ref={passwordRef}
+              label="Password"
+              icon="lock-closed"
               value={password}
-              onChangeText={setPassword}
-              placeholder="Enter password"
-              placeholderTextColor={INK_3}
-              secureTextEntry={!showPassword}
+              valid={inside}
+              nudge={passwordNudge}
+              onChangeText={(t) => {
+                setPassword(t);
+                setError(null);
+              }}
+              secure
               autoCapitalize="none"
               autoComplete="password"
               textContentType="password"
-              onSubmitEditing={handleSignIn}
               returnKeyType="go"
-              className="flex-1 text-ink"
-              style={{
-                fontFamily: "Inter_600SemiBold",
-                fontSize: 16,
-                paddingVertical: 0,
-              }}
+              onSubmitEditing={handleSignIn}
             />
-            <Pressable
-              onPress={() => setShowPassword((v) => !v)}
-              className="w-7 h-7 items-center justify-center"
-              hitSlop={6}
-            >
-              <Ionicons
-                name={showPassword ? "eye-off-outline" : "eye-outline"}
-                size={18}
-                color={INK_3}
-              />
-            </Pressable>
-          </View>
-
-          {error && (
-            <Text className="text-red-600 text-xs mt-3">{error}</Text>
-          )}
-
-          {/* Sign in CTA */}
-          <Pressable
-            onPress={handleSignIn}
-            disabled={submitting}
-            className="bg-primary rounded-full items-center mt-5 active:opacity-80 disabled:opacity-60"
-            style={{ paddingVertical: 17 }}
-          >
-            <Text className="text-white font-sans-bold text-[15px]">
-              {submitting ? "Signing in…" : "Sign in"}
-            </Text>
-          </Pressable>
-        </StageScroll>
-
-        {/* Footer */}
-        <View className="px-6 pb-8 flex-row items-center justify-center">
-          <Text className="text-[13px] text-ink-3">New here? </Text>
-          <Pressable
-            onPress={() => router.push("/role-select" as Href)}
-            hitSlop={8}
-          >
-            <Text className="text-[13px] font-sans-bold text-primary">
-              Create an account
-            </Text>
-          </Pressable>
+          </Appear>
+          <Problem text={error} />
         </View>
-      </KeyboardAvoidingView>
+
+        <Animated.View layout={LinearTransition.springify().damping(20).stiffness(180)} style={{ flexGrow: 1 }}>
+          <Appear delay={stagger(2, 140)} style={{ marginTop: 18 }}>
+            <SubmitButton
+              label="Sign in"
+              busyLabel="Signing you in"
+              ready={ready}
+              busy={submitting}
+              onPress={handleSignIn}
+            />
+          </Appear>
+          <Appear delay={stagger(3, 140)}>
+            <Pressable
+              onPress={() => {
+                tapLight();
+                router.push({ pathname: "/forgot-password", params: { email: email.trim() } });
+              }}
+              accessibilityRole="button"
+              className="items-center justify-center self-center px-5 active:opacity-60"
+              style={{ height: 52 }}
+            >
+              <Text className="font-sans-bold text-[15px] text-primary">Forgot your password?</Text>
+            </Pressable>
+          </Appear>
+
+          <View style={{ flex: 1, minHeight: 24 }} />
+
+          <Appear delay={stagger(5, 140)}>
+            <PressableScale
+              onPress={() => {
+                tapLight();
+                router.push("/role-select" as Href);
+              }}
+              accessibilityRole="button"
+              accessibilityLabel="New here? Create an account"
+            >
+              <View
+                className="flex-row items-center rounded-[26px] bg-tile"
+                style={{ paddingLeft: 20, paddingRight: 14, paddingVertical: 15 }}
+              >
+                <View className="flex-1">
+                  <Text className="font-serif text-section text-ink">New here?</Text>
+                  <Text className="mt-0.5 text-[14px] text-ink-2">Create an account in a minute.</Text>
+                </View>
+                <View className="h-11 w-11 items-center justify-center rounded-full bg-white">
+                  <Ionicons name="arrow-forward" size={19} color="#1f6f43" />
+                </View>
+              </View>
+            </PressableScale>
+          </Appear>
+        </Animated.View>
+      </StageScroll>
     </Stage>
   );
 }

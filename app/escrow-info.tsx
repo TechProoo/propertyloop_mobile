@@ -6,7 +6,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const AMBER_BG = "#f5ead4";
 const AMBER_FG = "#6b4a16";
 
@@ -91,7 +91,7 @@ export default function EscrowInfoScreen() {
                 <View
                   style={{ flex: 1, paddingBottom: last ? 0 : 18 }}
                 >
-                  <Text className="text-[14.5px] font-sans-bold text-ink">
+                  <Text className="text-[15px] font-sans-semibold text-ink">
                     {s.title}
                   </Text>
                   <Text className="text-[13px] text-ink-2 mt-1 leading-5">
@@ -115,13 +115,13 @@ export default function EscrowInfoScreen() {
           </View>
           <View className="flex-1">
             <Text
-              className="text-[13.5px] font-sans-bold"
+              className="text-[14px] font-sans-bold"
               style={{ color: AMBER_FG }}
             >
               If something goes wrong
             </Text>
             <Text
-              className="text-[12.5px] mt-1 leading-5"
+              className="text-[13px] mt-1 leading-5"
               style={{ color: AMBER_FG, opacity: 0.85 }}
             >
               Raise a dispute before releasing. Our team reviews evidence from

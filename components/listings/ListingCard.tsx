@@ -15,7 +15,7 @@ import { HomePhoto } from "@/components/deck/HomePhoto";
 import { tapLight } from "@/lib/haptics";
 
 export const CARD_GAP = 14;
-const PANEL = 132;
+const PANEL = 158;
 const OVERSCAN = 14;
 const INK = "#1a2120";
 const TYPE_LABEL: Record<Listing["type"], string> = {
@@ -31,7 +31,7 @@ export function useListingCardSize() {
   return { width: w, height: Math.round(w * 1.02) };
 }
 
-/** "/year" → "/yr", so the price stays short enough to sit beside the title. */
+/** "/year" → "/yr", so the price stays short enough for small cards. */
 export function shortPeriod(period?: string | null) {
   if (!period) return "";
   return period
@@ -131,26 +131,21 @@ export const ListingCard = memo(function ListingCard({ listing }: { listing: Lis
           ) : null}
         </View>
 
-        <View style={{ flexDirection: "row", alignItems: "baseline", gap: 10, marginTop: 9 }}>
-          <Text
-            className="flex-1 font-sans-medium text-ink"
-            style={{ fontSize: 17.5, letterSpacing: -0.4 }}
-            numberOfLines={1}
-          >
-            {listing.title.trim()}
+        {/* Price, then what it is, then where. */}
+        <Text
+          className="font-sans-bold text-ink"
+          style={{ fontSize: 26, lineHeight: 32, letterSpacing: -0.9, marginTop: 8 }}
+          numberOfLines={1}
+        >
+          {listing.priceLabel}
+          <Text className="font-sans-medium text-ink-2" style={{ fontSize: 14, letterSpacing: 0 }}>
+            {shortPeriod(listing.period)}
           </Text>
-          <Text
-            className="font-sans-semibold text-ink"
-            style={{ fontSize: 18, letterSpacing: -0.5 }}
-            numberOfLines={1}
-          >
-            {listing.priceLabel}
-            <Text className="font-sans-medium text-ink-2" style={{ fontSize: 12 }}>
-              {shortPeriod(listing.period)}
-            </Text>
-          </Text>
-        </View>
-        <Text className="mt-0.5 text-[12.5px] font-sans-medium text-ink-2" numberOfLines={1}>
+        </Text>
+        <Text className="mt-0.5 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
+          {listing.title.trim()}
+        </Text>
+        <Text className="mt-0.5 text-[13px] font-sans-medium text-ink-2" numberOfLines={1}>
           {listing.address || listing.location}
         </Text>
 

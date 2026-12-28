@@ -34,7 +34,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const ACCENT = "#b9842c";
 
 function initialsOf(name?: string | null) {
@@ -54,7 +54,7 @@ const STATUS_UI: Record<string, { label: string; bg: string; fg: string }> = {
   PAUSED: { label: "Paused", bg: "#eceee9", fg: "#4d524f" },
   SOLD: { label: "Sold", bg: "#1a2120", fg: "#ffffff" },
   RENTED: { label: "Rented", bg: "#1a2120", fg: "#ffffff" },
-  ARCHIVED: { label: "Archived", bg: "#eceee9", fg: "#7f857f" },
+  ARCHIVED: { label: "Archived", bg: "#eceee9", fg: "#6b726b" },
 };
 
 type UpNextTag = "Offers" | "Leads" | "Viewings" | "Listings" | "Vendors";
@@ -270,7 +270,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             </Pressable>
             <View className="flex-1">
               <Text
-                className="text-[11px] font-sans-bold"
+                className="text-[11px] font-sans-semibold"
                 style={{ color: "rgba(255,255,255,0.78)" }}
               >
                 {greeting}
@@ -362,7 +362,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             {upNext.length > 0 && (
               <>
                 <Appear delay={stagger(1, 200)}>
-                  <SectionLabel className="px-5 pt-6">Up next</SectionLabel>
+                  <SectionLabel className="px-5 pt-9">Up next</SectionLabel>
                 </Appear>
                 <View className="px-4 pt-2.5 gap-2.5">
                   {upNext.map((u, idx) => {
@@ -395,12 +395,12 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                           </View>
                           <View className="flex-1">
                             <Text
-                              className="text-[11px] font-sans-bold"
-                              style={{ color: ui.fg, letterSpacing: 1 }}
+                              className="text-[11px] font-sans-semibold"
+                              style={{ color: ui.fg }}
                             >
                               {u.tag}
                             </Text>
-                            <Text className="text-[13.5px] font-sans-bold text-ink mt-0.5">
+                            <Text className="text-[15px] font-sans-semibold text-ink mt-0.5">
                               {u.title}
                             </Text>
                           </View>
@@ -421,13 +421,13 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                 booked, so they no longer vanish into notifications. */}
             {sortedJobs.length > 0 && (
               <>
-                <View className="px-5 pt-6 flex-row items-baseline justify-between">
+                <View className="px-5 pt-9 flex-row items-baseline justify-between">
                   <SectionLabel>Hired vendors</SectionLabel>
                   <Pressable
                     onPress={() => router.push("/services" as Href)}
                     hitSlop={6}
                   >
-                    <Text className="text-xs font-sans-bold text-primary">
+                    <Text className="text-[14px] font-sans-semibold text-primary">
                       Find vendors
                     </Text>
                   </Pressable>
@@ -443,7 +443,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             )}
 
             {/* Quick actions */}
-            <SectionLabel className="px-5 pt-6">Quick actions</SectionLabel>
+            <SectionLabel className="px-5 pt-9">Quick actions</SectionLabel>
             <View className="px-4 pt-2.5 flex-row gap-2.5">
               <QuickAction
                 icon="add"
@@ -469,13 +469,13 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
             </View>
 
             {/* Listings */}
-            <View className="px-5 pt-6 flex-row items-baseline justify-between">
+            <View className="px-5 pt-9 flex-row items-baseline justify-between">
               <SectionLabel>Your listings</SectionLabel>
               <Pressable
                 onPress={() => router.push("/(agent-tabs)/listings" as Href)}
                 hitSlop={6}
               >
-                <Text className="text-xs font-sans-bold text-primary">
+                <Text className="text-[14px] font-sans-semibold text-primary">
                   See all
                 </Text>
               </Pressable>
@@ -498,7 +498,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                   >
                     <Ionicons name="home-outline" size={24} color={PRIMARY} />
                   </View>
-                  <Text className="text-[14px] font-sans-bold text-ink">
+                  <Text className="text-[15px] font-sans-semibold text-ink">
                     No listings yet
                   </Text>
                   <Text className="text-[12px] text-ink-3 mt-1 text-center leading-5">
@@ -515,7 +515,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
                       backgroundColor: PRIMARY,
                     }}
                   >
-                    <Text className="text-white text-[12.5px] font-sans-bold">
+                    <Text className="text-white text-[13px] font-sans-semibold">
                       New listing
                     </Text>
                   </PressableScale>
@@ -555,7 +555,7 @@ function HeroChip({
       }}
     >
       <Ionicons name={icon} size={12} color="#ffe9b3" />
-      <Text className="text-[11.5px] font-sans-bold text-white">{label}</Text>
+      <Text className="text-[12px] font-sans-semibold text-white">{label}</Text>
     </View>
   );
 }
@@ -592,10 +592,10 @@ function StatColumn({
       <Ionicons name={icon} size={15} color={PRIMARY} />
       <CountUp
         value={n}
-        className="font-serif text-ink mt-1"
+        className="font-sans-bold text-ink mt-1"
         style={{ fontSize: 24, letterSpacing: -0.5 }}
       />
-      <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5" style={{ letterSpacing: 0.8 }}>
+      <Text className="mt-0.5 text-[12px] font-sans-medium text-ink-3">
         {label}
       </Text>
     </PressableScale>
@@ -611,8 +611,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
-      style={{ letterSpacing: 0.8 }}
+      className={`text-section font-serif text-ink ${className ??""}`}
     >
       {children}
     </Text>
@@ -658,7 +657,7 @@ function QuickAction({
       >
         <Ionicons name={icon} size={22} color={tint} />
       </View>
-      <Text className="text-[12px] font-sans-bold text-ink">{label}</Text>
+      <Text className="text-[12px] font-sans-semibold text-ink">{label}</Text>
     </PressableScale>
   );
 }
@@ -693,10 +692,10 @@ function JobRow({ job }: { job: VendorJob }) {
         <Ionicons name="construct" size={20} color={PRIMARY} />
       </View>
       <View className="flex-1">
-        <Text className="text-[14px] font-sans-bold text-ink" numberOfLines={1}>
+        <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
           {job.vendor?.name ?? job.title ?? "Vendor"}
         </Text>
-        <Text className="text-[11.5px] text-ink-3 mt-0.5" numberOfLines={1}>
+        <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
           {job.category ?? job.vendor?.category ?? job.title ?? "Service"}
         </Text>
         <View className="flex-row items-center gap-2 mt-1.5">
@@ -705,8 +704,8 @@ function JobRow({ job }: { job: VendorJob }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[11px] font-sans-bold"
-              style={{ color: meta.fg, letterSpacing: 0.6 }}
+              className="text-[11px] font-sans-semibold"
+              style={{ color: meta.fg }}
             >
               {meta.label}
             </Text>
@@ -715,8 +714,8 @@ function JobRow({ job }: { job: VendorJob }) {
       </View>
       <View className="items-end">
         <Text
-          className="font-serif text-ink"
-          style={{ fontSize: 15, letterSpacing: -0.3 }}
+          className="font-sans-bold text-ink"
+          style={{ fontSize: 17, letterSpacing: -0.3 }}
         >
           {naira(job.vendorFee)}
         </Text>
@@ -748,13 +747,14 @@ function ListingRow({ listing }: { listing: Listing }) {
       />
       <View className="flex-1">
         <Text
-          className="text-[14px] font-sans-bold text-ink"
+          className="font-sans-bold text-ink"
+          style={{ fontSize: 17, letterSpacing: -0.4 }}
           numberOfLines={1}
         >
-          {listing.title}
+          {listing.priceLabel}
         </Text>
-        <Text className="text-[11.5px] text-ink-3 mt-0.5" numberOfLines={1}>
-          {listing.location}
+        <Text className="mt-0.5 text-[14px] font-sans-medium text-ink-2" numberOfLines={1}>
+          {listing.title}
         </Text>
         <View className="flex-row items-center gap-2 mt-1.5">
           <View
@@ -762,26 +762,21 @@ function ListingRow({ listing }: { listing: Listing }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[11px] font-sans-bold"
-              style={{ color: meta.fg, letterSpacing: 0.6 }}
+              className="text-[11px] font-sans-semibold"
+              style={{ color: meta.fg }}
             >
               {meta.label}
             </Text>
           </View>
           <View className="flex-row items-center gap-1">
             <Ionicons name="eye-outline" size={12} color={INK_3} />
-            <Text className="text-[11px] font-sans-semibold text-ink-3">
+            <Text className="text-[11px] font-sans-medium text-ink-3">
               {listing.viewsCount}
             </Text>
           </View>
         </View>
       </View>
-      <Text
-        className="font-serif text-ink"
-        style={{ fontSize: 15, letterSpacing: -0.3 }}
-      >
-        {listing.priceLabel}
-      </Text>
+      <Ionicons name="chevron-forward" size={16} color={INK_3} />
     </PressableScale>
   );
 }

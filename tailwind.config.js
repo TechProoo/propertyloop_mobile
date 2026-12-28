@@ -36,12 +36,26 @@ module.exports = {
         ink: {
           DEFAULT: "#1a2120",
           2: "#4d524f",
-          3: "#7f857f",
+          3: "#6b726b",
         },
         line: {
           DEFAULT: "#e3e7df",
           2: "#e3e7df",
         },
+      },
+      // Who leads on a screen, loudest first. Bold is kept for the first two
+      // rows and for main buttons; everything else steps back.
+      //   numbers     font-sans-bold, 17 in a row, 21 on a card, 26+ on its own
+      //   headings    text-section font-serif   or   text-ask font-sans-bold
+      //   row titles  text-[15px] font-sans-semibold text-ink
+      //   reading     text-[14px] text-ink-2
+      //   side notes  text-[12px]/text-[13px] font-sans-medium text-ink-3
+      // The serif is for words only: its old-style digits read badly in prices.
+      fontSize: {
+        /** Opens a part of a page you browse. */
+        section: ["22px", { lineHeight: "28px", letterSpacing: "-0.4px" }],
+        /** A question on a form, or the name of a group of settings. */
+        ask: ["17px", { lineHeight: "23px", letterSpacing: "-0.3px" }],
       },
       borderRadius: {
         xl: "14px",

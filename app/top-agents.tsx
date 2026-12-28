@@ -13,7 +13,7 @@ import agentsService, { type PublicAgent } from "@/api/services/agents";
 import { Stage } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const ACCENT = "#b9842c";
 
 const PAGE_SIZE = 20;
@@ -86,7 +86,7 @@ export default function TopAgentsScreen() {
       ) : error ? (
         <View className="flex-1 items-center justify-center px-8">
           <Ionicons name="cloud-offline-outline" size={28} color={INK_3} />
-          <Text className="text-[15px] font-sans-bold text-ink mt-3 text-center">
+          <Text className="text-section font-serif text-ink mt-3 text-center">
             Couldn’t load agents
           </Text>
           <Pressable
@@ -151,13 +151,13 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
         <PLAvatar initials={initialsOf(agent.name)} uri={agent.avatarUrl ?? undefined} size={50} tone="primary" />
         {rank <= 3 && (
           <View className="absolute -right-1 -bottom-1 w-5 h-5 rounded-full items-center justify-center" style={{ backgroundColor: ACCENT }}>
-            <Text className="text-[9px] font-sans-bold text-white">{rank}</Text>
+            <Text className="text-[9px] font-sans-semibold text-white">{rank}</Text>
           </View>
         )}
       </View>
       <View className="flex-1">
         <View className="flex-row items-center gap-1.5">
-          <Text className="text-[14px] font-sans-bold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
+          <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
             {agent.name}
           </Text>
           {agent.verified && (
@@ -168,13 +168,13 @@ function AgentRow({ agent, rank }: { agent: PublicAgent; rank: number }) {
           {hasRating && (
             <>
               <Ionicons name="star" size={11} color={ACCENT} />
-              <Text className="text-[11.5px] font-sans-bold text-ink">
+              <Text className="text-[11px] font-sans-semibold text-ink">
                 {agent.rating}
               </Text>
-              <Text className="text-[11.5px] text-ink-3">·</Text>
+              <Text className="text-[12px] text-ink-3">·</Text>
             </>
           )}
-          <Text className="text-[11.5px] font-sans-semibold text-ink-3" numberOfLines={1}>
+          <Text className="text-[12px] font-sans-medium text-ink-3" numberOfLines={1}>
             {meta}
           </Text>
         </View>

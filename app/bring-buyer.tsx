@@ -12,7 +12,7 @@ import { LIME, LIME_INK } from "@/components/deck/theme";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const GOLD = "#b9842c";
 
 /** 11 local digits (08031234567) or +234 followed by 10. */
@@ -91,7 +91,7 @@ export default function BringBuyer() {
           }}
           accessibilityRole="button"
         >
-          <Text className="text-[15.5px] font-sans-bold" style={{ color: LIME_INK }}>
+          <Text className="text-[15px] font-sans-bold" style={{ color: LIME_INK }}>
             Back to stock
           </Text>
         </PressableScale>
@@ -117,7 +117,7 @@ export default function BringBuyer() {
               style={{ backgroundColor: PRIMARY_INK }}
             >
               <Text
-                className="text-[11px] font-sans-bold"
+                className="text-[11px] font-sans-semibold"
                 style={{ color: "#fcd34d" }}
               >
                 PropertyLoop stock
@@ -135,7 +135,7 @@ export default function BringBuyer() {
                 )}
                 <Text className="text-white/40">·</Text>
                 <Text
-                  className="text-[12.5px] font-sans-bold"
+                  className="text-[13px] font-sans-semibold"
                   style={{ color: "#fcd34d" }}
                 >
                   Commission agreed per property
@@ -161,7 +161,7 @@ export default function BringBuyer() {
             invalid={phone.length > 0 && !isValidNgPhone(phone)}
           />
           {phone.length > 0 && !isValidNgPhone(phone) && (
-            <Text className="text-[11.5px] mt-1.5" style={{ color: "#b4442f" }}>
+            <Text className="text-[12px] mt-1.5" style={{ color: "#b4442f" }}>
               That does not look like a Nigerian number.
             </Text>
           )}
@@ -237,7 +237,7 @@ function Field({
     <View className="mb-4">
       <View className="flex-row items-center gap-1.5 mb-1.5">
         <Text
-          className="text-[11px] font-sans-bold"
+          className="text-[11px] font-sans-semibold"
           style={{ color: INK_3 }}
         >
           {label}
@@ -250,7 +250,7 @@ function Field({
       </View>
       {children}
       {!!hint && (
-        <Text className="text-[11.5px] mt-1.5" style={{ color: INK_3 }}>
+        <Text className="text-[12px] mt-1.5" style={{ color: INK_3 }}>
           {hint}
         </Text>
       )}

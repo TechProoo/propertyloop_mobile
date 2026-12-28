@@ -83,7 +83,7 @@ export default function PublicAgentProfileScreen() {
       <Stage title="Agent profile" slim>
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
-        <Text className="text-[15px] font-sans-bold text-ink">Agent not found</Text>
+        <Text className="text-section font-serif text-ink">Agent not found</Text>
         <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -171,14 +171,14 @@ export default function PublicAgentProfileScreen() {
         <View className="px-5">
           {hasUsefulBio && (
             <>
-              <Text className="text-[15px] font-sans-bold text-ink mb-2">About</Text>
-              <Text className="text-[13.5px] text-ink-2 leading-5">{agent.bio}</Text>
+              <Text className="text-section font-serif text-ink mb-3">About</Text>
+              <Text className="text-[14px] text-ink-2 leading-5">{agent.bio}</Text>
             </>
           )}
 
           {!hasUsefulBio && (
             <View className="bg-tile rounded-2xl p-4">
-              <Text className="text-[13px] font-sans-bold text-ink">A local property specialist</Text>
+              <Text className="text-[14px] font-sans-semibold text-ink">A local property specialist</Text>
               <Text className="text-[12px] text-ink-3 leading-5 mt-1">
                 Browse active listings or message {agent.name?.split(" ")[0] ?? "this agent"} to discuss your property search.
               </Text>
@@ -189,14 +189,14 @@ export default function PublicAgentProfileScreen() {
             <View className="flex-row gap-2 flex-wrap mt-4">
               {specialties.map((s) => (
                 <View key={s} className="px-3 py-1.5 rounded-full" style={{ backgroundColor: "#e3efe7" }}>
-                  <Text className="text-[11.5px] font-sans-bold" style={{ color: PRIMARY_INK }}>{s}</Text>
+                  <Text className="text-[12px] font-sans-semibold" style={{ color: PRIMARY_INK }}>{s}</Text>
                 </View>
               ))}
             </View>
           )}
 
           {listings.length > 0 && (
-            <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+            <Text className="text-section font-serif text-ink mt-9 mb-3">
               {listings.length} active listings
             </Text>
           )}
@@ -213,10 +213,10 @@ export default function PublicAgentProfileScreen() {
               >
                 <Image source={l.coverImage} style={{ width: "100%", height: 136 }} contentFit="cover" />
                 <View className="px-3.5 py-3">
-                  <Text className="font-serif text-ink" style={{ fontSize: 16, letterSpacing: -0.3 }}>
+                  <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>
                     {l.priceLabel ?? naira(Number(l.priceNaira))}
                   </Text>
-                  <Text className="text-[12px] font-sans-bold text-ink mt-0.5" numberOfLines={2} style={{ lineHeight: 16 }}>{l.title}</Text>
+                  <Text className="text-[12px] font-sans-semibold text-ink mt-0.5" numberOfLines={2} style={{ lineHeight: 16 }}>{l.title}</Text>
                   <Text className="text-[11px] text-ink-3 mt-0.5" numberOfLines={1}>{l.location}</Text>
                 </View>
               </Pressable>
@@ -227,14 +227,14 @@ export default function PublicAgentProfileScreen() {
         {/* Reviews */}
         {reviews.length > 0 && (
           <View className="px-5 mt-6">
-            <Text className="text-[15px] font-sans-bold text-ink mb-2">Recent reviews</Text>
+            <Text className="text-section font-serif text-ink mb-3">Recent reviews</Text>
             <View className="gap-2.5">
               {reviews.map((r, idx) => (
                 <View key={r.id ?? idx} className="bg-tile rounded-2xl p-3.5">
                   <View className="flex-row items-center gap-2.5">
                     <PLAvatar initials={initialsOf(r.reviewerName ?? r.clientName)} size={32} tone="primary" />
                     <View className="flex-1">
-                      <Text className="text-[13px] font-sans-bold text-ink">{r.reviewerName ?? r.clientName ?? "Buyer"}</Text>
+                      <Text className="text-[14px] font-sans-semibold text-ink">{r.reviewerName ?? r.clientName ?? "Buyer"}</Text>
                       <View className="flex-row items-center gap-1 mt-0.5">
                         {Array.from({ length: 5 }).map((_, i) => (
                           <Ionicons key={i} name={i < Math.round(r.rating) ? "star" : "star-outline"} size={11} color={ACCENT} />
@@ -243,7 +243,7 @@ export default function PublicAgentProfileScreen() {
                     </View>
                   </View>
                   {!!(r.comment ?? r.body) && (
-                    <Text className="text-[12.5px] text-ink-2 mt-2 leading-5">{r.comment ?? r.body}</Text>
+                    <Text className="text-[13px] text-ink-2 mt-2 leading-5">{r.comment ?? r.body}</Text>
                   )}
                 </View>
               ))}
@@ -282,10 +282,10 @@ export default function PublicAgentProfileScreen() {
 function Stat({ n, l }: { n: string; l: string }) {
   return (
     <View className="flex-1 rounded-2xl items-center py-3" style={{ backgroundColor: STAGE_SOFT }}>
-      <Text className="font-serif" style={{ fontSize: 21, letterSpacing: -0.3, color: LIME }}>
+      <Text className="font-sans-bold" style={{ fontSize: 21, letterSpacing: -0.3, color: LIME }}>
         {n}
       </Text>
-      <Text className="text-[11.5px] font-sans-semibold mt-0.5" style={{ color: STAGE_TEXT_2 }}>
+      <Text className="text-[12px] font-sans-semibold mt-0.5" style={{ color: STAGE_TEXT_2 }}>
         {l}
       </Text>
     </View>
@@ -299,7 +299,7 @@ function TopPill({ icon, label }: { icon: keyof typeof Ionicons.glyphMap; label:
       style={{ backgroundColor: STAGE_SOFT }}
     >
       <Ionicons name={icon} size={12} color={LIME} />
-      <Text className="text-[12px] font-sans-bold text-white">{label}</Text>
+      <Text className="text-[12px] font-sans-semibold text-white">{label}</Text>
     </View>
   );
 }

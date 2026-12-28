@@ -19,7 +19,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 export default function PayoutBankScreen() {
   const [banks, setBanks] = useState<Bank[]>([]);
@@ -149,13 +149,13 @@ export default function PayoutBankScreen() {
           <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 160 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
             {/* Hero — payout destination, shown in full so it can be verified */}
             <View className="rounded-2xl p-5 mt-2" style={{ backgroundColor: "#0b1d13" }}>
-              <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.6)" }}>
+              <Text className="text-[11px] font-sans-semibold" style={{ color: "rgba(255,255,255,0.6)" }}>
                 Payout destination
               </Text>
               <Text className="font-serif text-white mt-1.5" style={{ fontSize: 22, letterSpacing: -0.4 }}>
                 {bankName || "Choose a bank"}
               </Text>
-              <Text className="font-serif text-white mt-1" style={{ fontSize: 18, letterSpacing: 2 }}>
+              <Text className="font-sans-bold text-white mt-1" style={{ fontSize: 18, letterSpacing: 2 }}>
                 {acct.length === 0 ? "0000000000" : acct}
               </Text>
               {/* Verified account holder */}
@@ -178,7 +178,7 @@ export default function PayoutBankScreen() {
             </View>
 
             {/* Bank picker */}
-            <Label className="mt-6">Bank</Label>
+            <Label className="mt-8">Bank</Label>
             <View className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5 mt-1.5">
               <Ionicons name="search" size={16} color={INK_3} />
               <TextInput
@@ -200,14 +200,14 @@ export default function PayoutBankScreen() {
                     className="rounded-full"
                     style={{ paddingHorizontal: 14, paddingVertical: 10, backgroundColor: on ? "#0b1d13" : "#f1f4ee" }}
                   >
-                    <Text className="text-[12.5px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
+                    <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
                   </Pressable>
                 );
               })}
             </ScrollView>
 
             {/* Account number */}
-            <Label className="mt-5">Account number</Label>
+            <Label className="mt-8">Account number</Label>
             <TextInput
               value={acct}
               onChangeText={(t) => setAcct(t.replace(/[^0-9]/g, "").slice(0, 10))}
@@ -219,7 +219,7 @@ export default function PayoutBankScreen() {
             />
 
             {/* Account name — verified automatically, not typed */}
-            <Label className="mt-5">Account name</Label>
+            <Label className="mt-8">Account name</Label>
             {resolving ? (
               <View className="bg-tile rounded-2xl px-4 py-3.5 flex-row items-center gap-2.5 mt-1.5">
                 <BouncyLoader color={PRIMARY} />
@@ -232,7 +232,7 @@ export default function PayoutBankScreen() {
               >
                 <Ionicons name="checkmark-circle" size={18} color={PRIMARY} />
                 <View className="flex-1">
-                  <Text className="text-[15px] font-sans-bold text-ink" numberOfLines={1}>
+                  <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
                     {resolvedName}
                   </Text>
                   <Text className="text-[11px] font-sans-semibold mt-0.5" style={{ color: PRIMARY_INK }}>
@@ -261,12 +261,12 @@ export default function PayoutBankScreen() {
               >
                 <View className="flex-row items-start gap-2.5">
                   <Ionicons name="alert-circle" size={17} color="#b3261e" style={{ marginTop: 1 }} />
-                  <Text className="flex-1 text-[12.5px] font-sans-semibold" style={{ color: "#7a1d12" }}>
+                  <Text className="flex-1 text-[13px] font-sans-semibold" style={{ color: "#7a1d12" }}>
                     {resolveError}
                   </Text>
                 </View>
                 <Pressable onPress={() => setManualMode(true)} hitSlop={6} className="mt-2 self-start">
-                  <Text className="text-[12.5px] font-sans-bold" style={{ color: "#b3261e" }}>
+                  <Text className="text-[13px] font-sans-semibold" style={{ color: "#b3261e" }}>
                     Enter name manually instead
                   </Text>
                 </Pressable>
@@ -282,7 +282,7 @@ export default function PayoutBankScreen() {
             {/* Trust */}
             <View className="mt-5 rounded-2xl px-3.5 py-3 flex-row gap-2.5 items-start" style={{ backgroundColor: "#e3efe7" }}>
               <Ionicons name="lock-closed-outline" size={15} color={PRIMARY_INK} style={{ marginTop: 1 }} />
-              <Text className="flex-1 text-[11.5px] leading-4" style={{ color: PRIMARY_INK }}>
+              <Text className="flex-1 text-[12px] leading-4" style={{ color: PRIMARY_INK }}>
                 Bank details are encrypted and only used to send Paystack payouts. You can change them any time.
               </Text>
             </View>

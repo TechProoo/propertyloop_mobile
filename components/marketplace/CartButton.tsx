@@ -60,7 +60,7 @@ export function CartButton({ count, glass = false }: { count: number; glass?: bo
           className="absolute items-center justify-center rounded-full px-1"
           style={{ right: -4, top: -4, minWidth: 19, height: 19, backgroundColor: LIME }}
         >
-          <Text className="text-[10.5px] font-sans-bold" style={{ color: LIME_INK }}>
+          <Text className="text-[11px] font-sans-semibold" style={{ color: LIME_INK }}>
             {count}
           </Text>
         </View>

@@ -121,7 +121,7 @@ export default function IntroScreen() {
             <Text className="font-serif-italic" style={{ color: LIME }}>{slide.titleItalic}</Text>
             {slide.titlePost}
           </Text>
-          <Text className="text-white/70 text-[14.5px] leading-6 mt-4">
+          <Text className="text-white/70 text-[15px] leading-6 mt-4">
             {slide.subtitle}
           </Text>
         </View>

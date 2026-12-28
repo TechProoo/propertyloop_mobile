@@ -11,13 +11,13 @@ import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import offersService, { type Offer } from "@/api/services/offers";
 import { useAuth } from "@/context/auth";
-import { Stage } from "@/components/stage/Stage";
+import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const DECLINE = "#b3261e";
 
 function fmt(value: string) {
@@ -83,7 +83,7 @@ export default function OfferActionScreen() {
       <Stage title="Offer" slim close>
         <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
-        <Text className="text-[15px] font-sans-bold text-ink">Offer not found</Text>
+        <Text className="text-section font-serif text-ink">Offer not found</Text>
         <Pressable
           onPress={() => router.back()}
           className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
@@ -128,13 +128,13 @@ export default function OfferActionScreen() {
       bottom
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <View className="px-5 pt-1">
+      <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 28 }}>
         {/* Counter input */}
         <View
-          className="mt-5 bg-cream-2 rounded-2xl px-4 py-4 flex-row items-baseline gap-1.5"
+          className="bg-cream-2 rounded-2xl px-4 py-4 flex-row items-baseline gap-1.5"
           style={{ borderWidth: 1.5, borderColor: INK }}
         >
-          <Text className="font-serif text-ink" style={{ fontSize: 28, lineHeight: 32 }}>
+          <Text className="font-sans-bold text-ink" style={{ fontSize: 26, lineHeight: 32 }}>
             ₦
           </Text>
           <TextInput
@@ -143,8 +143,9 @@ export default function OfferActionScreen() {
             keyboardType="number-pad"
             placeholder="0"
             placeholderTextColor={INK_3}
-            className="flex-1 font-serif text-ink"
-            style={{ fontSize: 30, padding: 0, letterSpacing: -0.5 }}
+            className="flex-1 font-sans-bold text-ink"
+            style={{ fontSize: 32, padding: 0, letterSpacing: -1, minWidth: 0 }}
+            accessibilityLabel="Your counter-offer in naira"
           />
         </View>
 
@@ -154,7 +155,7 @@ export default function OfferActionScreen() {
             onPress={() => setCounter(fmt(String(offer.currentAmountNaira)))}
             className="px-3.5 py-2 rounded-full bg-tile active:opacity-80"
           >
-            <Text className="text-[12px] font-sans-bold text-ink-2">
+            <Text className="text-[12px] font-sans-semibold text-ink-2">
               Match {theirCounter}
             </Text>
           </Pressable>
@@ -162,7 +163,7 @@ export default function OfferActionScreen() {
             onPress={() => setCounter(fmt(String(counterAmount + 1_000_000)))}
             className="px-3.5 py-2 rounded-full bg-tile active:opacity-80"
           >
-            <Text className="text-[12px] font-sans-bold text-ink-2">+₦1M</Text>
+            <Text className="text-[12px] font-sans-semibold text-ink-2">+₦1M</Text>
           </Pressable>
         </View>
 
@@ -186,7 +187,7 @@ export default function OfferActionScreen() {
               className="bg-primary rounded-full items-center active:opacity-80"
               style={{ paddingVertical: 15 }}
             >
-              <Text className="text-white font-sans-bold text-[14.5px]">
+              <Text className="text-white font-sans-bold text-[15px]">
                 Send counter · ₦{counter || "0"}
               </Text>
             </Pressable>
@@ -207,7 +208,7 @@ export default function OfferActionScreen() {
               className="bg-primary-soft rounded-full items-center active:opacity-80"
               style={{ paddingVertical: 15 }}
             >
-              <Text className="font-sans-bold text-[14.5px]" style={{ color: PRIMARY_INK }}>
+              <Text className="font-sans-bold text-[15px]" style={{ color: PRIMARY_INK }}>
                 Accept {theirCounter}
               </Text>
             </Pressable>
@@ -226,10 +227,10 @@ export default function OfferActionScreen() {
                   ],
                 )
               }
-              className="rounded-full items-center active:opacity-70 bg-white"
-              style={{ paddingVertical: 14, borderWidth: 1.5, borderColor: DECLINE }}
+              className="rounded-full items-center active:opacity-70"
+              style={{ paddingVertical: 14 }}
             >
-              <Text className="font-sans-bold text-[14.5px]" style={{ color: DECLINE }}>
+              <Text className="font-sans-semibold text-[15px]" style={{ color: DECLINE }}>
                 Decline
               </Text>
             </Pressable>
@@ -242,7 +243,7 @@ export default function OfferActionScreen() {
             Non-binding · you and the seller settle directly
           </Text>
         </View>
-      </View>
+      </StageScroll>
     </Stage>
   );
 }
@@ -265,7 +266,7 @@ function LadderRow({
       className="flex-row items-center justify-between py-2"
       style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
     >
-      <Text className="text-[11.5px] font-sans-semibold text-ink-3">{label}</Text>
+      <Text className="text-[12px] font-sans-medium text-ink-3">{label}</Text>
       <Text
         className="font-sans-bold"
         style={{

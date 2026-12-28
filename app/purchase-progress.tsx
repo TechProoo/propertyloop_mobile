@@ -14,7 +14,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 function initialsOf(name?: string | null) {
   if (!name) return "PL";
@@ -66,7 +66,7 @@ export default function PurchaseProgressScreen() {
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="home-outline" size={36} color={INK_3} />
-        <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+        <Text className="text-section font-serif text-ink mt-4 text-center">
           No active purchase
         </Text>
         <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -113,13 +113,13 @@ export default function PurchaseProgressScreen() {
             contentFit="cover"
           />
           <View className="flex-1">
-            <Text className="text-[12.5px] font-sans-bold text-primary">
+            <Text className="text-[13px] font-sans-semibold text-primary">
               {purchase.status === "COMPLETED" ? "Completed" : "In progress"}
             </Text>
-            <Text className="text-[14px] font-sans-bold text-ink mt-0.5" numberOfLines={1}>
+            <Text className="text-[15px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
               {purchase.listing?.title ?? "Your purchase"}
             </Text>
-            <Text className="text-[11.5px] font-sans-semibold text-ink-3" numberOfLines={1}>
+            <Text className="text-[12px] font-sans-medium text-ink-3" numberOfLines={1}>
               {purchase.listing?.location} · {purchase.agreedAmountLabel}
             </Text>
           </View>
@@ -128,7 +128,7 @@ export default function PurchaseProgressScreen() {
         {/* Step headline */}
         
         {activeStep && (
-          <Text className="text-[13.5px] text-ink-2 mt-1 leading-5">
+          <Text className="text-[14px] text-ink-2 mt-1 leading-5">
             {activeStep.detail}
           </Text>
         )}
@@ -141,10 +141,10 @@ export default function PurchaseProgressScreen() {
           />
         </View>
         <View className="mt-1.5 flex-row justify-between">
-          <Text className="text-[11px] font-sans-semibold text-ink-3">
+          <Text className="text-[11px] font-sans-medium text-ink-3">
             Offer accepted
           </Text>
-          <Text className="text-[11px] font-sans-semibold text-ink-3">
+          <Text className="text-[11px] font-sans-medium text-ink-3">
             Keys handed over
           </Text>
         </View>
@@ -159,7 +159,7 @@ export default function PurchaseProgressScreen() {
         {/* Team */}
         {purchase.agent && (
           <>
-            <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2.5">
+            <Text className="text-section font-serif text-ink mt-9 mb-3">
               Your agent
             </Text>
             <View
@@ -167,10 +167,10 @@ export default function PurchaseProgressScreen() {
             >
               <PLAvatar initials={initialsOf(purchase.agent.name)} size={38} tone="primary" />
               <View className="flex-1">
-                <Text className="text-[13.5px] font-sans-bold text-ink">
+                <Text className="text-[15px] font-sans-semibold text-ink">
                   {purchase.agent.name}
                 </Text>
-                <Text className="text-[11.5px] font-sans-semibold text-ink-3">
+                <Text className="text-[12px] font-sans-medium text-ink-3">
                   Listing agent
                 </Text>
               </View>
@@ -240,7 +240,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
       <View style={{ flex: 1, paddingLeft: 14, paddingBottom: 18 }}>
         <View className="flex-row items-center gap-2">
           <Text
-            className="text-[14px] font-sans-bold"
+            className="text-[15px] font-sans-semibold"
             style={{ color: done ? INK_2 : "#1a2120" }}
           >
             {step.title}
@@ -248,7 +248,7 @@ function StepRow({ step, isLast }: { step: PurchaseStep; isLast: boolean }) {
           {step.eta ? (
             <View className="bg-primary-soft px-1.5 py-0.5 rounded-full">
               <Text
-                className="text-[11px] font-sans-bold"
+                className="text-[11px] font-sans-semibold"
                 style={{ color: PRIMARY_INK }}
               >
                 ETA {step.eta}

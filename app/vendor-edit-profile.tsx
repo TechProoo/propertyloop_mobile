@@ -14,7 +14,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const MAX_PORTFOLIO = 8;
 
@@ -177,7 +177,7 @@ export default function VendorEditProfileScreen() {
                 <Ionicons name="camera" size={15} color="#ffffff" />
               </View>
             </Pressable>
-            <Text className="text-[15px] font-sans-bold text-ink mt-3">Business photo</Text>
+            <Text className="text-[15px] font-sans-semibold text-ink mt-3">Business photo</Text>
           </View>
 
           {/* Cover / banner */}
@@ -189,7 +189,7 @@ export default function VendorEditProfileScreen() {
               ) : (
                 <View className="flex-1 items-center justify-center bg-white border-line" style={{ borderWidth: 1.5, borderStyle: "dashed", borderColor: "#cfd5ca", borderRadius: 16 }}>
                   <Ionicons name="image-outline" size={22} color={INK_3} />
-                  <Text className="text-[12px] font-sans-bold text-ink-2 mt-1">Add a cover banner</Text>
+                  <Text className="text-[12px] font-sans-semibold text-ink-2 mt-1">Add a cover banner</Text>
                 </View>
               )}
               {(bannerUri || bannerUrl) && (
@@ -241,7 +241,7 @@ export default function VendorEditProfileScreen() {
             <Text className="text-[13px] font-sans-semibold text-ink-2 mb-1.5">
               Recent work
             </Text>
-            <Text className="text-[11.5px] text-ink-3 mb-2.5">
+            <Text className="text-[12px] text-ink-3 mb-2.5">
               Show off completed jobs — up to {MAX_PORTFOLIO} photos. These appear on your public profile.
             </Text>
             <View className="flex-row flex-wrap gap-2">
@@ -265,11 +265,11 @@ export default function VendorEditProfileScreen() {
                   style={{ width: "31.5%", height: 100, borderRadius: 12, borderWidth: 1.5, borderStyle: "dashed", borderColor: "#cfd5ca" }}
                 >
                   <Ionicons name="add" size={22} color={INK_2} />
-                  <Text className="text-[11px] font-sans-bold text-ink-2 mt-1">Add</Text>
+                  <Text className="text-[11px] font-sans-semibold text-ink-2 mt-1">Add</Text>
                 </Pressable>
               )}
             </View>
-            <Text className="text-[11.5px] text-ink-3 mt-2">{portfolio.length}/{MAX_PORTFOLIO} added</Text>
+            <Text className="text-[12px] text-ink-3 mt-2">{portfolio.length}/{MAX_PORTFOLIO} added</Text>
           </View>
         </StageScroll>
 
@@ -294,7 +294,7 @@ function Field({ label, value, onChangeValue, trail, ...rest }: FieldProps) {
   return (
     <View className="mt-4">
       <View className="flex-row items-center justify-between mb-1.5">
-        <Text className="text-[15px] font-sans-bold text-ink">{label}</Text>
+        <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
         {trail}
       </View>
       <TextInput

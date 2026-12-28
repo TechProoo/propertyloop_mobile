@@ -254,7 +254,7 @@ export default function FeedComposeScreen() {
           {posting ? (
             <ActivityIndicator color={LIME_INK} size="small" />
           ) : (
-            <Text className="text-[13.5px] font-sans-bold" style={{ color: LIME_INK }}>
+            <Text className="text-[14px] font-sans-bold" style={{ color: LIME_INK }}>
               Post
             </Text>
           )}
@@ -294,7 +294,7 @@ export default function FeedComposeScreen() {
                     }}
                   >
                     <Text
-                      className="text-[13.5px] font-sans-bold"
+                      className="text-[14px] font-sans-bold"
                       style={{ color: active ? "#ffffff" : "#4d524f" }}
                     >
                       {t}
@@ -314,7 +314,7 @@ export default function FeedComposeScreen() {
                 size={44}
               />
               <View>
-                <Text className="text-ink text-[15px] font-sans-bold">
+                <Text className="text-ink text-[15px] font-sans-semibold">
                   {user?.name ?? "You"}
                 </Text>
                 {!!user?.role && (
@@ -329,7 +329,7 @@ export default function FeedComposeScreen() {
               value={body}
               onChangeText={setBody}
               placeholder="Share an update, insight, or project…"
-              placeholderTextColor="#7f857f"
+              placeholderTextColor="#6b726b"
               multiline
               maxLength={4000}
               textAlignVertical="top"
@@ -415,7 +415,7 @@ export default function FeedComposeScreen() {
                     }}
                   >
                     <Ionicons name="videocam-outline" size={28} color={INK_3} />
-                    <Text className="text-ink-2 text-[13.5px] font-sans-bold mt-2">
+                    <Text className="text-ink-2 text-[14px] font-sans-semibold mt-2">
                       Choose a video
                     </Text>
                   </Pressable>
@@ -499,7 +499,7 @@ export default function FeedComposeScreen() {
                         )
                       }
                       placeholder={`Option ${i + 1}`}
-                      placeholderTextColor="#7f857f"
+                      placeholderTextColor="#6b726b"
                       className="flex-1 rounded-xl px-3.5 py-2.5 text-ink text-sm"
                       style={{ borderWidth: 1, borderColor: LINE }}
                     />
@@ -568,7 +568,7 @@ export default function FeedComposeScreen() {
                           <View className="flex-1">
                             <Text
                               numberOfLines={1}
-                              className="text-ink text-[14px] font-sans-bold"
+                              className="text-ink text-[15px] font-sans-semibold"
                             >
                               {l.title}
                             </Text>
@@ -610,7 +610,7 @@ function Field({
       </Text>
       <TextInput
         {...inputProps}
-        placeholderTextColor="#7f857f"
+        placeholderTextColor="#6b726b"
         className="rounded-xl px-3.5 py-2.5 text-ink text-sm"
         style={{ borderWidth: 1, borderColor: LINE }}
       />

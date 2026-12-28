@@ -130,7 +130,7 @@ const STATS = [
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <Text
-      className="text-[16px] font-sans-bold text-ink mt-8"
+      className="text-section font-serif text-ink mt-8"
     >
       {children}
     </Text>
@@ -187,7 +187,7 @@ export default function FacilityManagementScreen() {
                 className="self-start rounded-full px-3 py-1.5 mb-2"
                 style={{ backgroundColor: "rgba(255,255,255,0.18)" }}
               >
-                <Text className="text-white font-sans-bold text-[11px]">
+                <Text className="text-white font-sans-semibold text-[11px]">
                   Facility Management
                 </Text>
               </View>
@@ -202,7 +202,7 @@ export default function FacilityManagementScreen() {
           </View>
         </Appear>
 
-        <Text className="text-[13.5px] text-ink-2 mt-4 leading-5">
+        <Text className="text-[14px] text-ink-2 mt-4 leading-5">
           Cooling, water, fire and power are what actually take a building out of
           service. PropertyLoop&apos;s facility management keeps all four under one
           contract, delivered by{" "}
@@ -221,13 +221,13 @@ export default function FacilityManagementScreen() {
               style={{ backgroundColor: "#e3efe7" }}
             >
               <Text
-                className="font-serif text-primary-ink"
+                className="font-sans-bold text-primary-ink"
                 style={{ fontSize: 21, letterSpacing: -0.4 }}
               >
                 {s.value}
               </Text>
               <Text
-                className="text-[10.5px] text-ink-2 mt-0.5 text-center leading-3.5"
+                className="text-[11px] text-ink-2 mt-0.5 text-center leading-3.5"
                 numberOfLines={2}
               >
                 {s.label}
@@ -260,7 +260,7 @@ export default function FacilityManagementScreen() {
                 className="rounded-full px-2.5 py-1"
                 style={{ backgroundColor: "#eceee9" }}
               >
-                <Text className="text-[10.5px] text-ink-2">{s}</Text>
+                <Text className="text-[11px] text-ink-2">{s}</Text>
               </View>
             ))}
           </View>
@@ -272,7 +272,7 @@ export default function FacilityManagementScreen() {
             className="flex-row items-center gap-1.5 mt-3.5 active:opacity-70"
             accessibilityRole="link"
           >
-            <Text className="text-[12.5px] font-sans-bold text-primary">
+            <Text className="text-[13px] font-sans-semibold text-primary">
               ultramoderneng.com
             </Text>
             <Ionicons name="open-outline" size={13} color={PRIMARY} />
@@ -315,7 +315,7 @@ export default function FacilityManagementScreen() {
                   </View>
                 </View>
                 <View className="px-4 py-3.5">
-                  <Text className="text-[12.5px] text-ink-2 leading-5">
+                  <Text className="text-[13px] text-ink-2 leading-5">
                     {d.blurb}
                   </Text>
                   <View className="flex-row flex-wrap gap-1.5 mt-2.5">
@@ -325,7 +325,7 @@ export default function FacilityManagementScreen() {
                         className="rounded-full px-2.5 py-1"
                         style={{ backgroundColor: "#e3efe7" }}
                       >
-                        <Text className="text-[10.5px] text-primary-ink">
+                        <Text className="text-[11px] text-primary-ink">
                           {s}
                         </Text>
                       </View>
@@ -346,10 +346,10 @@ export default function FacilityManagementScreen() {
                 <Ionicons name={c.icon} size={20} color={PRIMARY_INK} />
               </View>
               <View className="flex-1">
-                <Text className="text-[14px] font-sans-bold text-ink">
+                <Text className="text-[15px] font-sans-semibold text-ink">
                   {c.title}
                 </Text>
-                <Text className="text-[12.5px] text-ink-2 mt-0.5 leading-5">
+                <Text className="text-[13px] text-ink-2 mt-0.5 leading-5">
                   {c.detail}
                 </Text>
               </View>
@@ -369,11 +369,11 @@ export default function FacilityManagementScreen() {
             style={{ marginTop: 1 }}
           />
           <View className="flex-1">
-            <Text className="text-[12.5px] font-sans-bold text-primary-ink">
+            <Text className="text-[13px] font-sans-semibold text-primary-ink">
               Already running a live maintenance contract
             </Text>
             <Text
-              className="text-[11.5px] mt-1 leading-4"
+              className="text-[12px] mt-1 leading-4"
               style={{ color: PRIMARY_INK, opacity: 0.78 }}
             >
               Ultramodern holds an ongoing annual maintenance contract covering
@@ -420,13 +420,13 @@ export default function FacilityManagementScreen() {
               />
               <View className="absolute left-3 right-3 bottom-2.5">
                 <Text
-                  className="text-white font-sans-bold text-[12px]"
+                  className="text-white font-sans-semibold text-[12px]"
                   numberOfLines={1}
                 >
                   {p.name}
                 </Text>
                 <Text
-                  className="text-[10.5px]"
+                  className="text-[11px]"
                   style={{ color: "rgba(255,255,255,0.7)" }}
                   numberOfLines={1}
                 >
@@ -442,10 +442,10 @@ export default function FacilityManagementScreen() {
         <View
           className="mt-2 bg-tile rounded-2xl px-4 py-4"
         >
-          <Text className="text-[14px] font-sans-bold text-ink">
+          <Text className="text-[15px] font-sans-semibold text-ink">
             Engr Oyewo Yinusa
           </Text>
-          <Text className="text-[11.5px] text-ink-3 mt-0.5">
+          <Text className="text-[12px] text-ink-3 mt-0.5">
             Chairman, Ultramodern Engineering Limited
           </Text>
 
@@ -455,7 +455,7 @@ export default function FacilityManagementScreen() {
             accessibilityRole="button"
           >
             <Ionicons name="mail-outline" size={15} color={PRIMARY} />
-            <Text className="text-[12.5px] text-ink-2">{CONTACT.email}</Text>
+            <Text className="text-[13px] text-ink-2">{CONTACT.email}</Text>
           </Pressable>
           <Pressable
             onPress={() => email(CONTACT.emailAlt)}
@@ -463,7 +463,7 @@ export default function FacilityManagementScreen() {
             accessibilityRole="button"
           >
             <Ionicons name="mail-outline" size={15} color={PRIMARY} />
-            <Text className="text-[12.5px] text-ink-2">{CONTACT.emailAlt}</Text>
+            <Text className="text-[13px] text-ink-2">{CONTACT.emailAlt}</Text>
           </Pressable>
 
           <View className="h-px bg-line my-3.5" />

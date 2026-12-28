@@ -47,7 +47,7 @@ export function SaveSearchButton({ filters }: { filters: SavedSearchFilters }) {
         size={14}
         color="#1f6f43"
       />
-      <Text className="text-[12px] font-sans-bold text-primary">
+      <Text className="text-[12px] font-sans-semibold text-primary">
         {saving ? "Saving…" : saved ? "Search saved" : browse ? "My searches" : "Save search"}
       </Text>
     </Pressable>

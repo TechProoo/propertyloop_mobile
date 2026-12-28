@@ -71,7 +71,7 @@ export default function WelcomeScreen() {
                 backgroundColor: LIME,
               }}
             >
-              <Text className="text-[#12301c] font-sans-bold text-[15.5px]">
+              <Text className="text-[#12301c] font-sans-bold text-[15px]">
                 Get started
               </Text>
             </PressableScale>

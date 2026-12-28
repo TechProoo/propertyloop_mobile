@@ -22,7 +22,7 @@ import adsService, { type AdPlacement, type PublicAd } from "@/api/services/ads"
 import { KeepSwipe } from "@/components/tabs/chrome";
 
 const INK = "#1a2120";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const MINT = "#6ee7b7"; // the "live campaign" dot on the Sponsored chip
 
 /**
@@ -107,7 +107,7 @@ function SponsoredChip({ dark = false }: { dark?: boolean }) {
       style={{ backgroundColor: dark ? "rgba(8,16,11,0.6)" : "rgba(255,255,255,0.18)" }}
     >
       <View style={{ width: 5, height: 5, borderRadius: 3, backgroundColor: MINT, marginRight: 5 }} />
-      <Text className="text-[11px] font-sans-bold text-white">
+      <Text className="text-[11px] font-sans-semibold text-white">
         Sponsored
       </Text>
     </View>
@@ -159,14 +159,14 @@ export function AdSlot({
           </View>
         </View>
         <View className="px-3 py-2.5">
-          <Text className="text-[10.5px] font-sans-semibold" style={{ color: INK_3 }} numberOfLines={1}>
+          <Text className="text-[11px] font-sans-semibold" style={{ color: INK_3 }} numberOfLines={1}>
             {ad.brandName}
           </Text>
-          <Text className="text-[12.5px] font-sans-bold mt-0.5" style={{ color: INK }} numberOfLines={2}>
+          <Text className="text-[13px] font-sans-semibold mt-0.5" style={{ color: INK }} numberOfLines={2}>
             {ad.headline}
           </Text>
           <View className="flex-row items-center mt-1.5">
-            <Text className="text-[11.5px] font-sans-bold text-primary mr-1">{ad.ctaLabel}</Text>
+            <Text className="text-[12px] font-sans-semibold text-primary mr-1">{ad.ctaLabel}</Text>
             <Ionicons name="arrow-forward" size={11} color="#1f6f43" />
           </View>
         </View>
@@ -214,18 +214,18 @@ function BannerCreative({ ad }: { ad: PublicAd }) {
       <View className="absolute left-4 right-4 top-0 bottom-0 justify-center">
         <SponsoredChip />
         <Text
-          className="text-[10.5px] font-sans-semibold mt-2"
+          className="text-[11px] font-sans-semibold mt-2"
           style={{ color: "rgba(255,255,255,0.75)" }}
           numberOfLines={1}
         >
           {ad.brandName}
         </Text>
-        <Text className="text-[15.5px] font-sans-bold text-white mt-0.5" numberOfLines={2}>
+        <Text className="text-[15px] font-sans-bold text-white mt-0.5" numberOfLines={2}>
           {ad.headline}
         </Text>
         <View className="flex-row mt-2">
           <View className="bg-white rounded-full px-3.5 py-1.5 flex-row items-center">
-            <Text className="text-[11.5px] font-sans-bold mr-1" style={{ color: INK }}>
+            <Text className="text-[11px] font-sans-semibold mr-1" style={{ color: INK }}>
               {ad.ctaLabel}
             </Text>
             <Ionicons name="arrow-forward" size={12} color={INK} />
@@ -280,7 +280,7 @@ export function AdRail({
   return (
     <View>
       <View className="px-5 pt-6">
-        <Text className="text-[16px] font-sans-bold text-ink tracking-tight">
+        <Text className="text-section font-serif text-ink">
           {title}
         </Text>
       </View>

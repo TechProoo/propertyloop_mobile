@@ -78,6 +78,14 @@ const authService = {
     });
   },
 
+  // Check the emailed code before asking for a new password. Doesn't use it up.
+  async verifyResetCode(payload: { email: string; code: string }): Promise<void> {
+    await api.post("/auth/verify-reset-code", {
+      email: payload.email.trim().toLowerCase(),
+      code: payload.code,
+    });
+  },
+
   // Complete the reset with the emailed code + a new password.
   async resetPassword(payload: {
     email: string;

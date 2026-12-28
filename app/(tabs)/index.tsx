@@ -81,7 +81,7 @@ type IonName = keyof typeof Ionicons.glyphMap;
 const PRIMARY = "#1f6f43"; // brand green — accent (was blue in the reference)
 const ACCENT = "#b9842c"; // gold — rating stars only
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 // Rentals at/under this yearly price power the "Affordable rentals" rail.
 const AFFORDABLE_MAX = 5_000_000;
@@ -260,7 +260,7 @@ export default function HomeScreen() {
             used to sit at the top of the screen, above the sponsored rail and
             "Jump back in", so a tap changed a grid the viewer couldn't see and
             read as if nothing had happened. */}
-        <Text className="px-5 pt-6 text-[16px] font-sans-bold text-ink tracking-tight">
+        <Text className="px-5 pt-9 text-section font-serif text-ink">
           {kind.title}
         </Text>
         <ModeChips active={mode} onSelect={showMode} />
@@ -322,7 +322,7 @@ export default function HomeScreen() {
               accessibilityRole="button"
               accessibilityLabel={`View more, ${kind.count(page.total)}`}
             >
-              <Text className="text-[14.5px] font-sans-bold text-white">View more</Text>
+              <Text className="text-[15px] font-sans-bold text-white">View more</Text>
               <Text className="text-[13px] font-sans-medium text-white/65">
                 {kind.count(page.total)}
               </Text>
@@ -420,7 +420,7 @@ function ModeChips({
             accessibilityLabel={c}
           >
             <Text
-              className={`text-[13.5px] font-sans-bold ${
+              className={`text-[14px] font-sans-bold ${
                 isOn ? "text-white" : "text-ink-3"
               }`}
             >
@@ -570,7 +570,7 @@ function QuickTile({ action }: { action: QuickAction }) {
         <Ionicons name={action.icon} size={18} color={action.tint} />
       </View>
       <Text
-        className="text-[13px] font-sans-bold text-ink tracking-tight mt-2.5"
+        className="text-[14px] font-sans-semibold text-ink tracking-tight mt-2.5"
         numberOfLines={1}
       >
         {action.title}
@@ -595,13 +595,13 @@ function SectionHeader({
   onAction?: () => void;
 }) {
   return (
-    <View className="px-5 pt-6 flex-row items-baseline justify-between">
-      <Text className="text-[16px] font-sans-bold text-ink tracking-tight">
+    <View className="px-5 pt-9 flex-row items-baseline justify-between">
+      <Text className="text-section font-serif text-ink">
         {title}
       </Text>
       {actionLabel && onAction ? (
         <Pressable onPress={onAction} hitSlop={8}>
-          <Text className="text-xs font-sans-bold text-primary">
+          <Text className="text-[14px] font-sans-semibold text-primary">
             {actionLabel}
           </Text>
         </Pressable>
@@ -649,7 +649,7 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
         >
           <Text
             numberOfLines={1}
-            className="text-[11.5px] font-sans-bold text-white"
+            className="text-[12px] font-sans-semibold text-white"
           >
             {listing.priceLabel}
             {shortPeriod(listing.period)}
@@ -670,7 +670,7 @@ function ListingRailCard({ listing }: { listing: RailListing }) {
         </View>
       </View>
       <Text
-        className="text-[13px] font-sans-bold text-ink mt-1.5"
+        className="text-[14px] font-sans-semibold text-ink mt-1.5"
         numberOfLines={1}
       >
         {listing.title}
@@ -717,7 +717,7 @@ function AgentRailCard({ agent }: { agent: PublicAgent }) {
         tone="primary"
       />
       <Text
-        className="text-[13px] font-sans-bold text-ink mt-2 text-center"
+        className="text-[14px] font-sans-semibold text-ink mt-2 text-center"
         numberOfLines={1}
       >
         {agent.name}
@@ -726,13 +726,13 @@ function AgentRailCard({ agent }: { agent: PublicAgent }) {
         {hasRating && (
           <Reveal>
             <Ionicons name="star" size={11} color={ACCENT} />
-            <Text className="text-[11px] font-sans-bold text-ink">
+            <Text className="text-[11px] font-sans-semibold text-ink">
               {agent.rating}
             </Text>
             <Text className="text-[11px] text-ink-3">·</Text>
           </Reveal>
         )}
-        <Text className="text-[11px] font-sans-semibold text-ink-3">
+        <Text className="text-[11px] font-sans-medium text-ink-3">
           {agent.listingsCount} listings
         </Text>
       </View>
@@ -773,10 +773,10 @@ function PLStockNote() {
     >
       <Ionicons name="business-outline" size={18} color={PRIMARY} />
       <View className="flex-1">
-        <Text className="text-[12.5px] font-sans-bold" style={{ color: "#134a2d" }}>
+        <Text className="text-[13px] font-sans-semibold" style={{ color: "#134a2d" }}>
           Listed by PropertyLoop
         </Text>
-        <Text className="text-[11.5px] mt-0.5" style={{ color: INK_2, lineHeight: 16 }}>
+        <Text className="text-[12px] mt-0.5" style={{ color: INK_2, lineHeight: 16 }}>
           Know an agent? They can sell these and earn commission. Tap to share.
         </Text>
       </View>
@@ -795,7 +795,7 @@ function EmptyState({ mode }: { mode: Mode }) {
         >
           <Ionicons name="business-outline" size={28} color={PRIMARY} />
         </View>
-        <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+        <Text className="text-section font-serif text-ink mt-4 text-center">
           No PropertyLoop stock yet
         </Text>
         <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -821,7 +821,7 @@ function EmptyState({ mode }: { mode: Mode }) {
       <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
         <Ionicons name="home-outline" size={28} color={INK_2} />
       </View>
-      <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+      <Text className="text-section font-serif text-ink mt-4 text-center">
         {mode === "Buy"
           ? "No homes for sale yet"
           : mode === "Shortlet"
@@ -841,7 +841,7 @@ function ErrorState({ onRetry }: { onRetry: () => void }) {
       <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
         <Ionicons name="cloud-offline-outline" size={28} color={INK_2} />
       </View>
-      <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+      <Text className="text-section font-serif text-ink mt-4 text-center">
         Couldn’t load homes
       </Text>
       <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -905,7 +905,7 @@ function MarketplaceSection() {
           <View className="h-7 w-7 items-center justify-center rounded-full bg-[#e2eddc]">
             <Ionicons name="storefront-outline" size={15} color="#1f6f43" />
           </View>
-          <Text className="text-[11px] font-sans-bold text-[#57705c]">
+          <Text className="text-[11px] font-sans-semibold text-[#57705c]">
             PropertyLoop Marketplace
           </Text>
         </View>
@@ -923,7 +923,7 @@ function MarketplaceSection() {
             accessibilityLabel="Shop the marketplace"
             className="mb-1 flex-row items-center gap-1.5 rounded-full bg-[#1f6f43] px-3.5 py-2.5"
           >
-            <Text className="text-[11px] font-sans-bold text-white">Shop all</Text>
+            <Text className="text-[11px] font-sans-semibold text-white">Shop all</Text>
             <Ionicons name="arrow-forward" size={14} color="#ffffff" />
           </Pressable>
         </View>
@@ -972,7 +972,7 @@ function MarketplaceSection() {
         />
         <View className="h-full w-[60%] justify-center px-4 py-4">
           <View className="self-start rounded-full bg-white/15 px-2.5 py-1">
-            <Text className="text-[11px] font-sans-bold text-[#d6e9bd]">
+            <Text className="text-[11px] font-sans-semibold text-[#d6e9bd]">
               The home edit
             </Text>
           </View>

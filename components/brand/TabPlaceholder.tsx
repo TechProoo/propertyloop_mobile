@@ -27,7 +27,7 @@ export function TabPlaceholder({
         <View className="w-16 h-16 rounded-full bg-primary-soft items-center justify-center mb-5">
           <Ionicons name={icon} size={28} color="#1f6f43" />
         </View>
-        <Text className="text-[12.5px] font-sans-bold text-primary">
+        <Text className="text-[13px] font-sans-semibold text-primary">
           {eyebrow}
         </Text>
         <Text

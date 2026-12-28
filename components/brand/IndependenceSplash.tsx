@@ -130,7 +130,7 @@ export function IndependenceSplash() {
             className="rounded-full mt-4 px-7 py-3"
             style={{ backgroundColor: "#ffffff" }}
           >
-            <Text className="font-sans-bold text-[13.5px]" style={{ color: INK }}>
+            <Text className="font-sans-semibold text-[15px]" style={{ color: INK }}>
               Continue
             </Text>
           </Pressable>

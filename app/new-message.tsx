@@ -13,7 +13,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 type Tone = "primary" | "accent" | "neutral";
 
@@ -204,7 +204,7 @@ export default function NewMessageScreen() {
           >
             <Ionicons name="chatbubbles-outline" size={30} color={PRIMARY} />
           </View>
-          <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+          <Text className="text-section font-serif text-ink mt-4 text-center">
             No one to message yet
           </Text>
           <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -310,7 +310,7 @@ function ContactRow({
         />
         <View className="flex-1">
           <View className="flex-row items-center gap-1.5">
-            <Text className="text-[14.5px] font-sans-bold text-ink">
+            <Text className="text-[15px] font-sans-semibold text-ink">
               {recipient.name}
             </Text>
             {recipient.role === "AGENT" && (

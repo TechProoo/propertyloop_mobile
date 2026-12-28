@@ -193,8 +193,8 @@ function GuestShortlist({ homes }: { homes: SavedHome[] }) {
   return (
     <View>
       <View className="mx-4 mt-4 rounded-[26px] p-[18px]" style={{ backgroundColor: "#e3efe7" }}>
-        <Text className="text-[16px] font-sans-bold text-ink">Keep these homes</Text>
-        <Text className="mt-1 text-[12.5px] leading-[18px] text-ink-2">
+        <Text className="text-section font-serif text-ink">Keep these homes</Text>
+        <Text className="mt-1 text-[13px] leading-[18px] text-ink-2">
           They’re saved on this phone only. Sign in and we’ll move them to your account.
         </Text>
         <View className="mt-3.5 flex-row gap-2.5">
@@ -213,7 +213,7 @@ function GuestShortlist({ homes }: { homes: SavedHome[] }) {
             className="flex-1 items-center rounded-full bg-white py-3"
             accessibilityRole="button"
           >
-            <Text className="text-[13px] font-sans-bold text-ink">Create account</Text>
+            <Text className="text-[14px] font-sans-semibold text-ink">Create account</Text>
           </PressableScale>
         </View>
       </View>
@@ -268,7 +268,7 @@ function EmptyBlock({
           <Ionicons name={icon} size={28} color={INK_2} />
         </View>
       )}
-      <Text className="text-[19px] font-sans-bold text-ink mt-4 text-center">
+      <Text className="text-section font-serif text-ink mt-4 text-center">
         {title}
       </Text>
       <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">

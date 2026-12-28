@@ -5,7 +5,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { LIME, LIME_INK, STAGE } from "@/components/deck/theme";
 
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const NEXT_STEPS = [
   { id: "menu", icon: "list-outline"      as const, title: "Add more services",     detail: "A fuller menu wins more jobs", href: "/vendor-menu" },
@@ -51,7 +51,7 @@ export default function VendorSubmittedScreen() {
               claim an ID/skill-proof review and a 24h approval — neither is
               real, and it left vendors waiting instead of working. */}
           <Text
-            className="text-[12.5px] font-sans-bold text-primary mt-6"
+            className="text-[13px] font-sans-semibold text-primary mt-6"
           >
             Setup complete
           </Text>
@@ -61,7 +61,7 @@ export default function VendorSubmittedScreen() {
           >
             You're <Text className="font-serif-italic">live</Text>
           </Text>
-          <Text className="text-[13.5px] text-ink-2 mt-2 leading-5">
+          <Text className="text-[14px] text-ink-2 mt-2 leading-5">
             You're in the vendor directory now and buyers can message you
             straight away. Add a service menu and your availability to start
             taking bookings.
@@ -70,7 +70,7 @@ export default function VendorSubmittedScreen() {
           <View
             className="mt-5 rounded-2xl p-4 bg-tile"
           >
-            <Text className="text-[15px] font-sans-bold text-ink mb-3">
+            <Text className="text-ask font-sans-bold text-ink mb-3">
               Next steps
             </Text>
             <View className="gap-3">
@@ -87,8 +87,8 @@ export default function VendorSubmittedScreen() {
                     <Ionicons name={w.icon} size={18} color={INK_2} />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-[13.5px] font-sans-bold text-ink">{w.title}</Text>
-                    <Text className="text-[11.5px] text-ink-3 mt-0.5">{w.detail}</Text>
+                    <Text className="text-[15px] font-sans-semibold text-ink">{w.title}</Text>
+                    <Text className="text-[12px] text-ink-3 mt-0.5">{w.detail}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={14} color={INK_3} />
                 </Pressable>

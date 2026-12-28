@@ -10,7 +10,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 type Day = { day: string; on: boolean; hours: string };
 type Blackout = { id: string; date: string; reason?: string | null };
@@ -108,7 +108,7 @@ export default function VendorAvailabilityScreen() {
               {accepting ? "Accepting bookings" : "Not accepting"}
             </Text>
             <Text
-              className="text-[11.5px]"
+              className="text-[12px]"
               style={{ color: PRIMARY_INK, opacity: 0.7 }}
             >
               {accepting
@@ -125,7 +125,7 @@ export default function VendorAvailabilityScreen() {
         </View>
 
         {/* Working hours */}
-        <Label className="mt-6">Working hours</Label>
+        <Label className="mt-8">Working hours</Label>
         <View
           className="bg-tile rounded-2xl overflow-hidden mt-2"
         >
@@ -145,13 +145,13 @@ export default function VendorAvailabilityScreen() {
                 thumbColor="#ffffff"
               />
               <Text
-                className="flex-1 text-[13.5px] font-sans-bold"
+                className="flex-1 text-[15px] font-sans-semibold"
                 style={{ color: row.on ? "#1a2120" : INK_3 }}
               >
                 {row.day}
               </Text>
               <Text
-                className="text-[12.5px] font-sans-semibold"
+                className="text-[13px] font-sans-semibold"
                 style={{ color: row.on ? INK_2 : INK_3 }}
               >
                 {row.hours}
@@ -161,12 +161,12 @@ export default function VendorAvailabilityScreen() {
         </View>
 
         {/* Limits */}
-        <Label className="mt-6">Limits</Label>
+        <Label className="mt-8">Limits</Label>
         <View
           className="bg-tile rounded-2xl overflow-hidden mt-2"
         >
           <View className="flex-row items-center justify-between px-3.5 py-3">
-            <Text className="text-[13.5px] font-sans-semibold text-ink">Max jobs per day</Text>
+            <Text className="text-[14px] font-sans-semibold text-ink">Max jobs per day</Text>
             <View className="flex-row items-center gap-3">
               <Pressable
                 onPress={() => setMaxJobs((n) => Math.max(1, n - 1))}
@@ -175,7 +175,7 @@ export default function VendorAvailabilityScreen() {
               >
                 <Ionicons name="remove" size={14} color={INK_2} />
               </Pressable>
-              <Text className="font-serif text-ink" style={{ fontSize: 17, minWidth: 16, textAlign: "center" }}>
+              <Text className="font-sans-bold text-ink" style={{ fontSize: 17, minWidth: 16, textAlign: "center" }}>
                 {maxJobs}
               </Text>
               <Pressable
@@ -190,7 +190,7 @@ export default function VendorAvailabilityScreen() {
         </View>
 
         {/* Blackouts */}
-        <Label className="mt-6">Time off</Label>
+        <Label className="mt-8">Time off</Label>
         <View className="flex-row flex-wrap gap-2 mt-2">
           {blackouts.map((b) => (
             <View
@@ -198,7 +198,7 @@ export default function VendorAvailabilityScreen() {
               className="flex-row items-center gap-1.5 rounded-full px-3 py-1.5"
               style={{ backgroundColor: "#0b1d13" }}
             >
-              <Text className="text-[12px] font-sans-bold text-white">{b.date}</Text>
+              <Text className="text-[12px] font-sans-semibold text-white">{b.date}</Text>
             </View>
           ))}
           <Pressable
@@ -210,7 +210,7 @@ export default function VendorAvailabilityScreen() {
             }}
           >
             <Ionicons name="add" size={13} color={INK_2} />
-            <Text className="text-[12.5px] font-sans-bold text-ink-2">Block dates</Text>
+            <Text className="text-[13px] font-sans-semibold text-ink-2">Block dates</Text>
           </Pressable>
         </View>
       </StageScroll>
@@ -220,7 +220,7 @@ export default function VendorAvailabilityScreen() {
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
+    <Text className={`text-ask font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

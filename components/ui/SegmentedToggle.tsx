@@ -47,8 +47,8 @@ export function SegmentedToggle<T extends string>({
             }
           >
             <Text
-              className="text-[13px] font-sans-bold"
-              style={{ color: on ? "#1a2120" : "#7f857f" }}
+              className="text-[14px] font-sans-semibold"
+              style={{ color: on ? "#1a2120" : "#6b726b" }}
             >
               {o.label}
             </Text>

@@ -134,10 +134,10 @@ export default function PrivacyScreen() {
                 <Ionicons name={p.icon} size={18} color={PRIMARY} />
               </View>
               <View className="flex-1">
-                <Text className="text-[13.5px] font-sans-bold text-ink">
+                <Text className="text-[15px] font-sans-semibold text-ink">
                   {p.title}
                 </Text>
-                <Text className="text-[11.5px] text-ink-3 mt-0.5 leading-4">
+                <Text className="text-[12px] text-ink-3 mt-0.5 leading-4">
                   {p.detail}
                 </Text>
               </View>
@@ -147,9 +147,9 @@ export default function PrivacyScreen() {
 
         {SECTIONS.map((s) => (
           <View key={s.h} className="mt-6">
-            <Text className="text-[14px] font-sans-bold text-ink">{s.h}</Text>
+            <Text className="text-[15px] font-sans-semibold text-ink">{s.h}</Text>
             {s.b.map((p, i) => (
-              <Text key={i} className="text-[12.5px] text-ink-2 mt-2 leading-5">
+              <Text key={i} className="text-[13px] text-ink-2 mt-2 leading-5">
                 {p}
               </Text>
             ))}

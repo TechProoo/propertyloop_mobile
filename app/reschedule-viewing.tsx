@@ -15,7 +15,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -182,11 +182,11 @@ export default function RescheduleViewingScreen() {
 
         {/* Day strip */}
         <View className="flex-row items-center justify-between mt-6 mb-2">
-          <Text className="text-[15px] font-sans-bold text-ink">
+          <Text className="text-ask font-sans-bold text-ink">
             Day
           </Text>
           {loading && (
-            <Text className="text-[10.5px] font-sans-semibold text-ink-3">
+            <Text className="text-[11px] font-sans-medium text-ink-3">
               Checking your calendar…
             </Text>
           )}
@@ -219,20 +219,20 @@ export default function RescheduleViewingScreen() {
                 }}
               >
                 <Text
-                  className="text-[11px] font-sans-bold"
+                  className="text-[11px] font-sans-semibold"
                   style={{ color: on ? "rgba(255,255,255,0.7)" : INK_3 }}
                 >
                   {WEEKDAYS[d.getDay()]}
                 </Text>
                 <Text
-                  className="font-serif mt-0.5"
-                  style={{ fontSize: 20, color: on ? "#ffffff" : INK, letterSpacing: -0.3 }}
+                  className="font-sans-bold mt-0.5"
+                  style={{ fontSize: 21, color: on ? "#ffffff" : INK, letterSpacing: -0.3 }}
                 >
                   {d.getDate()}
                 </Text>
                 {tag && !on && (
                   <Text
-                    className="text-[9px] font-sans-bold mt-0.5"
+                    className="text-[9px] font-sans-semibold mt-0.5"
                     style={{ color: full ? INK_3 : PRIMARY }}
                   >
                     {tag}
@@ -244,7 +244,7 @@ export default function RescheduleViewingScreen() {
         </ScrollView>
 
         {/* Time slots */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
           Time
         </Text>
         {availableCountFor(selectedDay) === 0 ? (
@@ -281,7 +281,7 @@ export default function RescheduleViewingScreen() {
         )}
 
         {/* Note */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
           Note · optional
         </Text>
         <TextInput

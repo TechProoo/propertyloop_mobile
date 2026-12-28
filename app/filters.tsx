@@ -13,7 +13,7 @@ import { useSelectedLocation } from "@/lib/location";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const LISTING_TYPES = ["Any", "Sale", "Rent", "Shortlet"];
 const PROPERTY_TYPES = [
@@ -186,19 +186,19 @@ export default function FiltersScreen() {
         </View>
         {priceInverted ? (
           <Text
-            className="text-[11.5px] font-sans-semibold mt-2"
+            className="text-[12px] font-sans-semibold mt-2"
             style={{ color: "#b42318" }}
           >
             Min is higher than max, so no home can match.
           </Text>
         ) : (
-          <Text className="text-[11.5px] text-ink-3 mt-2">
+          <Text className="text-[12px] text-ink-3 mt-2">
             {minN ? formatNaira(minN) : "₦0"} — {maxN ? formatNaira(maxN) : "any"}
           </Text>
         )}
 
         {/* Listing type */}
-        <SectionLabel className="mt-6">Listing type</SectionLabel>
+        <SectionLabel className="mt-8">Listing type</SectionLabel>
         <ChipRow
           values={LISTING_TYPES}
           selected={listingType}
@@ -206,7 +206,7 @@ export default function FiltersScreen() {
         />
 
         {/* Property type */}
-        <SectionLabel className="mt-6">Property type</SectionLabel>
+        <SectionLabel className="mt-8">Property type</SectionLabel>
         <ChipRow
           values={PROPERTY_TYPES}
           selected={propertyType}
@@ -214,11 +214,11 @@ export default function FiltersScreen() {
         />
 
         {/* Beds */}
-        <SectionLabel className="mt-6">Bedrooms</SectionLabel>
+        <SectionLabel className="mt-8">Bedrooms</SectionLabel>
         <ChipRow values={BEDS} selected={beds} onSelect={setBeds} />
 
         {/* Baths */}
-        <SectionLabel className="mt-6">Bathrooms</SectionLabel>
+        <SectionLabel className="mt-8">Bathrooms</SectionLabel>
         <ChipRow values={BATHS} selected={baths} onSelect={setBaths} />
       </StageScroll>
 
@@ -261,7 +261,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
+      className={`text-ask font-sans-bold text-ink ${className ??""}`}
     >
       {children}
     </Text>
@@ -281,7 +281,7 @@ function PriceField({
 }) {
   return (
     <View className="flex-1">
-      <Text className="text-[11px] font-sans-bold text-ink-3 mb-1.5">
+      <Text className="text-[11px] font-sans-medium text-ink-3 mb-1.5">
         {label}
       </Text>
       <TextInput

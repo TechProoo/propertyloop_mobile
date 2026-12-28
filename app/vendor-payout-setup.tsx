@@ -18,7 +18,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 export default function VendorPayoutSetupScreen() {
   const insets = useSafeAreaInsets();
@@ -79,7 +79,7 @@ export default function VendorPayoutSetupScreen() {
       >
         <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
           <StageScroll contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 130 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-            <Label className="mt-6">Bank</Label>
+            <Label className="mt-8">Bank</Label>
             <View className="bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5 mt-1.5">
               <Ionicons name="search" size={16} color={INK_3} />
               <TextInput value={query} onChangeText={setQuery} placeholder="Search banks" placeholderTextColor={INK_3} className="flex-1 text-[14px] text-ink" style={{ paddingVertical: 0 }} />
@@ -94,13 +94,13 @@ export default function VendorPayoutSetupScreen() {
                     className="rounded-full"
                     style={{ paddingHorizontal: 14, paddingVertical: 10, backgroundColor: on ? "#0b1d13" : "#f1f4ee" }}
                   >
-                    <Text className="text-[12.5px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
+                    <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>{b.name}</Text>
                   </Pressable>
                 );
               })}
             </ScrollView>
 
-            <Label className="mt-5">Account number</Label>
+            <Label className="mt-8">Account number</Label>
             <TextInput
               value={acct}
               onChangeText={(t) => setAcct(t.replace(/[^0-9]/g, "").slice(0, 10))}
@@ -111,7 +111,7 @@ export default function VendorPayoutSetupScreen() {
               style={{ letterSpacing: 2 }}
             />
 
-            <Label className="mt-5">Account name</Label>
+            <Label className="mt-8">Account name</Label>
             <TextInput
               value={holder}
               onChangeText={setHolder}
@@ -151,7 +151,7 @@ export default function VendorPayoutSetupScreen() {
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
+    <Text className={`text-ask font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

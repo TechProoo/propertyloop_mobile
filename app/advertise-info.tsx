@@ -89,14 +89,14 @@ export default function AdvertiseInfoScreen() {
             Put your brand in front of{" "}
             <Text className="font-serif-italic">home movers</Text>
           </Text>
-          <Text className="text-[13.5px] text-ink-2 text-center mt-2 leading-5">
+          <Text className="text-[14px] text-ink-2 text-center mt-2 leading-5">
             Buyers, renters, agents and homeowners use PropertyLoop every day.
             Reach them with a sponsored placement across the app and website.
           </Text>
         </View>
 
         {/* Placements */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-7 mb-2">
+        <Text className="text-section font-serif text-ink mt-9 mb-3">
           Where your brand shows
         </Text>
         <View className="gap-2">
@@ -112,8 +112,8 @@ export default function AdvertiseInfoScreen() {
                 <Ionicons name={p.icon} size={17} color={PRIMARY} />
               </View>
               <View className="flex-1">
-                <Text className="text-[13.5px] font-sans-bold text-ink">{p.title}</Text>
-                <Text className="text-[11.5px] text-ink-3 mt-0.5 leading-4">{p.detail}</Text>
+                <Text className="text-[15px] font-sans-semibold text-ink">{p.title}</Text>
+                <Text className="text-[12px] text-ink-3 mt-0.5 leading-4">{p.detail}</Text>
               </View>
             </View>
           ))}
@@ -121,7 +121,7 @@ export default function AdvertiseInfoScreen() {
 
         {showBooking && (
           <>
-            <Text className="text-[15px] font-sans-bold text-ink mt-7 mb-2">
+            <Text className="text-section font-serif text-ink mt-9 mb-3">
               Simple campaign pricing
             </Text>
             <View className="bg-tile rounded-2xl overflow-hidden">
@@ -130,7 +130,7 @@ export default function AdvertiseInfoScreen() {
                 return (
                   <View key={p.title} className="flex-row items-center justify-between px-4 py-3" style={{ borderBottomWidth: index === PRICED.length - 1 ? 0 : 0.5, borderBottomColor: "#e3e7df" }}>
                     <View>
-                      <Text className="text-[13px] font-sans-bold text-ink">{p.title}</Text>
+                      <Text className="text-[14px] font-sans-semibold text-ink">{p.title}</Text>
                       <Text className="text-[11px] text-ink-3 mt-0.5">One-week placement</Text>
                     </View>
                     <Text className="text-[13px] font-sans-bold text-primary">
@@ -151,7 +151,7 @@ export default function AdvertiseInfoScreen() {
         </View>
 
         {/* How it works — on iOS the steps stay generic (no pricing/payment talk) */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-7 mb-2">
+        <Text className="text-section font-serif text-ink mt-9 mb-3">
           How it works
         </Text>
         <View className="bg-tile rounded-2xl px-4 py-3.5 gap-3">
@@ -172,9 +172,9 @@ export default function AdvertiseInfoScreen() {
                 className="w-5 h-5 rounded-full items-center justify-center mt-0.5"
                 style={{ backgroundColor: PRIMARY }}
               >
-                <Text className="text-[10px] font-sans-bold text-white">{i + 1}</Text>
+                <Text className="text-[10px] font-sans-semibold text-white">{i + 1}</Text>
               </View>
-              <Text className="flex-1 text-[12.5px] text-ink-2 leading-5">{t}</Text>
+              <Text className="flex-1 text-[13px] text-ink-2 leading-5">{t}</Text>
             </View>
           ))}
         </View>

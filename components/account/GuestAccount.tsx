@@ -111,7 +111,7 @@ export function GuestAccount() {
                 accessibilityRole="button"
                 accessibilityLabel="Create a free account"
               >
-                <Text className="text-[15.5px] font-sans-bold" style={{ color: LIME_INK }}>
+                <Text className="text-[15px] font-sans-bold" style={{ color: LIME_INK }}>
                   Create a free account
                 </Text>
                 <Ionicons name="arrow-forward" size={17} color={LIME_INK} />
@@ -132,7 +132,7 @@ export function GuestAccount() {
                 }}
                 accessibilityRole="button"
               >
-                <Text className="text-[14.5px] font-sans-bold text-white">
+                <Text className="text-[15px] font-sans-bold text-white">
                   I already have an account
                 </Text>
               </PressableScale>
@@ -164,7 +164,7 @@ export function GuestAccount() {
               <Text className="text-[16px] font-sans-bold" style={{ color: PRIMARY_INK, letterSpacing: -0.3 }}>
                 {count ? `${count} home${count === 1 ? "" : "s"} saved` : "Save as you swipe"}
               </Text>
-              <Text className="mt-0.5 text-[12.5px] font-sans-medium text-ink-2" style={{ lineHeight: 18 }}>
+              <Text className="mt-0.5 text-[13px] font-sans-medium text-ink-2" style={{ lineHeight: 18 }}>
                 {count
                   ? "On this phone only. Sign up to keep them."
                   : "Swipe right on any home you like."}
@@ -188,10 +188,10 @@ export function GuestAccount() {
               style={{ flex: 1, borderRadius: 24, backgroundColor: "#f4f4f1", padding: 14 }}
             >
               <Ionicons name={p.icon} size={21} color={PRIMARY} />
-              <Text className="mt-5 text-[14.5px] font-sans-bold text-ink" numberOfLines={1}>
+              <Text className="mt-5 text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
                 {p.title}
               </Text>
-              <Text className="mt-0.5 text-[11.5px] font-sans-medium text-ink-3" numberOfLines={2}>
+              <Text className="mt-0.5 text-[12px] font-sans-medium text-ink-3" numberOfLines={2}>
                 {p.detail}
               </Text>
             </View>

@@ -10,7 +10,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",
@@ -121,7 +121,7 @@ export default function VendorBlackoutScreen() {
           <View className="flex-row mt-5">
             {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((wd) => (
               <View key={wd} style={{ flex: 1 }} className="items-center">
-                <Text className="text-[11px] font-sans-bold text-ink-3">
+                <Text className="text-[11px] font-sans-medium text-ink-3">
                   {wd}
                 </Text>
               </View>
@@ -147,9 +147,9 @@ export default function VendorBlackoutScreen() {
                       }}
                     >
                       <Text
-                        className="font-serif"
+                        className="font-sans-bold"
                         style={{
-                          fontSize: 16, letterSpacing: -0.3,
+                          fontSize: 17, letterSpacing: -0.3,
                           color: on ? "#ffffff" : INK,
                         }}
                       >
@@ -157,7 +157,7 @@ export default function VendorBlackoutScreen() {
                       </Text>
                       {d.d === 1 && (
                         <Text
-                          className="text-[9px] font-sans-bold mt-0.5"
+                          className="text-[9px] font-sans-semibold mt-0.5"
                           style={{ color: on ? "rgba(255,255,255,0.7)" : INK_3 }}
                         >
                           {MONTHS[d.m]}
@@ -172,7 +172,7 @@ export default function VendorBlackoutScreen() {
 
           {/* Summary */}
           <View className="mt-5 rounded-2xl px-4 py-3" style={{ backgroundColor: "#eceee9" }}>
-            <Text className="text-[15px] font-sans-bold text-ink">
+            <Text className="text-[15px] font-sans-semibold text-ink">
               Blocking
             </Text>
             <Text className="font-serif text-ink mt-1" style={{ fontSize: 18, letterSpacing: -0.3 }}>
@@ -183,7 +183,7 @@ export default function VendorBlackoutScreen() {
           </View>
 
           {/* Optional reason */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
             Reason · optional
           </Text>
           <TextInput

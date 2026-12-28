@@ -118,7 +118,7 @@ export default function HomesScreen() {
             pointerEvents="none"
             style={[{ flex: 1, alignItems: "center", paddingHorizontal: 8 }, smallTitle]}
           >
-            <Text className="text-[15.5px] font-sans-bold text-white" numberOfLines={1}>
+            <Text className="text-[15px] font-sans-bold text-white" numberOfLines={1}>
               {kind.title}
             </Text>
           </Animated.View>
@@ -157,7 +157,7 @@ export default function HomesScreen() {
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={k.title}
               >
-                <Text className="text-[13.5px] font-sans-bold" style={{ color: on ? LIME_INK : "#ffffff" }}>
+                <Text className="text-[14px] font-sans-bold" style={{ color: on ? LIME_INK : "#ffffff" }}>
                   {k.mode}
                 </Text>
               </Pressable>
@@ -290,7 +290,7 @@ function KindList({
               accessibilityLabel={`Sorted by ${SORTS[sortAt].label.toLowerCase()}. Tap to change`}
             >
               <Ionicons name="swap-vertical" size={14} color="#1a2120" />
-              <Text className="text-[13px] font-sans-bold text-ink">{SORTS[sortAt].label}</Text>
+              <Text className="text-[14px] font-sans-semibold text-ink">{SORTS[sortAt].label}</Text>
             </Pressable>
           </View>
         </View>
@@ -326,12 +326,12 @@ function KindList({
             className="my-3 self-center rounded-full bg-cream-2 px-5 py-3"
             accessibilityRole="button"
           >
-            <Text className="text-[13px] font-sans-bold text-ink">
+            <Text className="text-[14px] font-sans-semibold text-ink">
               Couldn’t load more. Try again
             </Text>
           </Pressable>
         ) : !hasMore ? (
-          <Text className="py-4 text-center text-[12.5px] font-sans-semibold text-ink-3">
+          <Text className="py-4 text-center text-[13px] font-sans-medium text-ink-3">
             You’ve seen all {kind.count(total)}
           </Text>
         ) : null
@@ -377,8 +377,8 @@ function Message({
 }) {
   return (
     <View className="items-center px-8 py-16">
-      <Ionicons name={icon} size={32} color="#7f857f" />
-      <Text className="mt-3 text-center text-[16px] font-sans-bold text-ink">{title}</Text>
+      <Ionicons name={icon} size={32} color="#6b726b" />
+      <Text className="mt-3 text-center text-section font-serif text-ink">{title}</Text>
       <Text className="mt-1.5 text-center text-[13px] leading-5 text-ink-3">{body}</Text>
       {action ? (
         <Pressable

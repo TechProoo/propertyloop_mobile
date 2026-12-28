@@ -179,7 +179,7 @@ function RoleCardView({
       {/* Top row: badge pill (left) + check circle (right) */}
       <View className="flex-row items-start justify-between">
         <View className={`${badgeClasses[card.badgeTone]} px-3 py-1 rounded-full`}>
-          <Text className="text-white text-[11px] font-sans-bold">
+          <Text className="text-white text-[11px] font-sans-semibold">
             {card.badge}
           </Text>
         </View>
@@ -190,7 +190,7 @@ function RoleCardView({
               : "bg-white border-cream-3"
           }`}
         >
-          <Animated.Text style={checkStyle} className="text-white text-xs font-sans-bold">
+          <Animated.Text style={checkStyle} className="text-white text-xs font-sans-semibold">
             ✓
           </Animated.Text>
         </View>

@@ -24,7 +24,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const ACCENT = "#b9842c";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const SHORTLET_PURPLE = "#3c2d5c";
 
 // Example stay window shown in the booking widget — the guest picks real
@@ -87,7 +87,7 @@ export default function ShortletDetailScreen() {
       <View className="flex-1 bg-cream items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="bed-outline" size={36} color={INK_3} />
-        <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+        <Text className="text-section font-serif text-ink mt-4 text-center">
           This shortlet isn’t available
         </Text>
         <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -227,7 +227,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               style={{ bottom: 56, backgroundColor: "rgba(0,0,0,0.55)" }}
             >
               <Ionicons name="image" size={11} color="#ffffff" />
-              <Text className="text-[11px] font-sans-bold text-white">
+              <Text className="text-[11px] font-sans-semibold text-white">
                 {activePhoto + 1} / {photoCount}
               </Text>
             </View>
@@ -267,7 +267,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               className="px-2 py-1 rounded-full"
               style={{ backgroundColor: SHORTLET_PURPLE }}
             >
-              <Text className="text-[11px] font-sans-bold text-white">
+              <Text className="text-[11px] font-sans-semibold text-white">
                 Shortlet
               </Text>
             </View>
@@ -275,7 +275,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
               <View className="bg-primary-soft px-2 py-1 rounded-full flex-row items-center gap-1">
                 <Ionicons name="shield-checkmark" size={10} color={PRIMARY} />
                 <Text
-                  className="text-[11px] font-sans-bold"
+                  className="text-[11px] font-sans-semibold"
                   style={{ color: PRIMARY_INK }}
                 >
                   Verified
@@ -285,7 +285,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             {listing.rating > 0 && (
               <View className="ml-auto flex-row items-center gap-1">
                 <Ionicons name="star" size={12} color={ACCENT} />
-                <Text className="text-[11px] font-sans-bold text-ink">
+                <Text className="text-[11px] font-sans-semibold text-ink">
                   {listing.rating}
                 </Text>
               </View>
@@ -300,7 +300,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           </Text>
           <View className="flex-row items-center gap-1 mt-1.5">
             <Ionicons name="location-outline" size={14} color={INK_2} />
-            <Text className="text-[13.5px] font-sans-medium text-ink-2">
+            <Text className="text-[14px] font-sans-medium text-ink-2">
               {listing.address}
             </Text>
           </View>
@@ -311,12 +311,12 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           >
             <View className="flex-row items-baseline gap-1.5">
               <Text
-                className="font-serif text-ink"
-                style={{ fontSize: 28, letterSpacing: -0.6 }}
+                className="font-sans-bold text-ink"
+                style={{ fontSize: 26, letterSpacing: -0.6 }}
               >
                 {listing.priceLabel}
               </Text>
-              <Text className="text-xs text-ink-3 font-sans-semibold">
+              <Text className="text-xs text-ink-3 font-sans-medium">
                 {listing.period ?? "/ night"}
               </Text>
             </View>
@@ -327,10 +327,10 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             </View>
 
             <View className="mt-2 bg-cream-2 rounded-xl px-3 py-2.5 flex-row items-center gap-2">
-              <Text className="text-[15px] font-sans-bold text-ink">
+              <Text className="text-ask font-sans-bold text-ink">
                 Guests
               </Text>
-              <Text className="text-[13px] font-sans-bold text-ink">
+              <Text className="text-[14px] font-sans-semibold text-ink">
                 {guests} {guests === 1 ? "adult" : "adults"}
               </Text>
               <View className="ml-auto flex-row items-center gap-1.5">
@@ -353,7 +353,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           </View>
 
           {/* Host */}
-          <Text className="text-[14px] font-sans-bold text-ink mt-6 mb-2.5">
+          <Text className="text-section font-serif text-ink mt-9 mb-3">
             Hosted by
           </Text>
           <View
@@ -367,14 +367,14 @@ function ShortletDetail({ listing }: { listing: Listing }) {
             />
             <View className="flex-1">
               <View className="flex-row items-center gap-1.5">
-                <Text className="text-[14px] font-sans-bold text-ink">
+                <Text className="text-[15px] font-sans-semibold text-ink">
                   {agent?.name ?? "PropertyLoop host"}
                 </Text>
                 {agent?.verified && (
                   <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                 )}
               </View>
-              <Text className="text-xs font-sans-semibold text-ink-3 mt-0.5">
+              <Text className="text-xs font-sans-medium text-ink-3 mt-0.5">
                 {hostBadge}
               </Text>
             </View>
@@ -383,7 +383,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
           {/* What's included */}
           {features.length > 0 && (
             <>
-              <Text className="text-[14px] font-sans-bold text-ink mt-6 mb-2.5">
+              <Text className="text-section font-serif text-ink mt-9 mb-3">
                 What&apos;s included
               </Text>
               <View className="flex-row flex-wrap" style={{ gap: 10 }}>
@@ -399,7 +399,7 @@ function ShortletDetail({ listing }: { listing: Listing }) {
                   >
                     <Ionicons name="checkmark-circle-outline" size={18} color={PRIMARY} />
                     <Text
-                      className="text-[12.5px] font-sans-semibold text-ink flex-1"
+                      className="text-[13px] font-sans-semibold text-ink flex-1"
                       numberOfLines={1}
                     >
                       {f}
@@ -425,12 +425,12 @@ function ShortletDetail({ listing }: { listing: Listing }) {
       >
         <View className="flex-row items-center gap-3">
           <View className="flex-1">
-            <Text className="text-[15px] font-sans-bold text-ink">
+            <Text className="text-[15px] font-sans-semibold text-ink">
               {NIGHTS} nights total
             </Text>
             <Text
-              className="font-serif text-ink"
-              style={{ fontSize: 22, letterSpacing: -0.4, lineHeight: 24 }}
+              className="font-sans-bold text-ink"
+              style={{ fontSize: 21, letterSpacing: -0.4, lineHeight: 24 }}
             >
               {totalLabel}
             </Text>
@@ -459,10 +459,10 @@ function ShortletDetail({ listing }: { listing: Listing }) {
 function DatePick({ label, value }: { label: string; value: string }) {
   return (
     <View className="flex-1 bg-cream-2 rounded-xl px-3 py-2.5">
-      <Text className="text-[11px] font-sans-bold text-ink-3">
+      <Text className="text-[11px] font-sans-medium text-ink-3">
         {label}
       </Text>
-      <Text className="text-[13px] font-sans-bold text-ink mt-0.5">
+      <Text className="text-[14px] font-sans-semibold text-ink mt-0.5">
         {value}
       </Text>
     </View>

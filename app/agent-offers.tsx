@@ -10,11 +10,12 @@ import offersService, {
   type OfferStatus,
 } from "@/api/services/offers";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { OfferPrice } from "@/components/ui/OfferPrice";
 import { StageTabs } from "@/components/stage/StageTabs";
 
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const TABS = [
   { id: "review", label: "To review" },
@@ -34,8 +35,8 @@ const STATUS_UI: Record<
   COUNTERED: { bg: "#fbe6d8", fg: "#7a3a13", dot: "#c05a1f", label: "In negotiation" },
   ACCEPTED: { bg: "#e3efe7", fg: PRIMARY_INK, dot: PRIMARY, label: "Accepted" },
   DECLINED: { bg: "#f3e0de", fg: "#7a1f17", dot: "#b3261e", label: "Declined" },
-  WITHDRAWN: { bg: "#e3e7df", fg: "#4d524f", dot: "#7f857f", label: "Withdrawn" },
-  EXPIRED: { bg: "#e3e7df", fg: "#4d524f", dot: "#7f857f", label: "Expired" },
+  WITHDRAWN: { bg: "#e3e7df", fg: "#4d524f", dot: "#6b726b", label: "Withdrawn" },
+  EXPIRED: { bg: "#e3e7df", fg: "#4d524f", dot: "#6b726b", label: "Expired" },
 };
 
 export default function AgentOffersScreen() {
@@ -172,7 +173,7 @@ function OfferCard({
     <View className="bg-tile rounded-[18px] overflow-hidden">
       <View className="flex-row items-center gap-2 px-3.5 py-2" style={{ backgroundColor: T.bg }}>
         <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: T.dot }} />
-        <Text className="text-[11px] font-sans-bold" style={{ color: T.fg }}>
+        <Text className="text-[11px] font-sans-semibold" style={{ color: T.fg }}>
           {T.label}
         </Text>
       </View>
@@ -187,16 +188,23 @@ function OfferCard({
           contentFit="cover"
         />
         <View className="flex-1">
-          <Text className="text-[14px] font-sans-bold text-ink" numberOfLines={1}>
+          <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
             {offer.listing?.title ?? "Property"}
           </Text>
           <Text className="text-xs text-ink-3 mt-0.5" numberOfLines={1}>
             from {offer.buyer?.name ?? "a buyer"}
           </Text>
-          <View className="mt-2 flex-row gap-2" style={{ flexWrap: "wrap" }}>
-            <PriceTag label="Asking" value={offer.listing?.priceLabel ?? "—"} />
-            <PriceTag label="Offer" value={offer.currentAmountLabel} highlight />
-          </View>
+          <OfferPrice
+            label={
+              offer.status === "ACCEPTED"
+                ? "Agreed price"
+                : offer.status === "COUNTERED" && offer.lastActor === "AGENT"
+                  ? "Your counter-offer"
+                  : "Their offer"
+            }
+            amount={offer.currentAmountLabel}
+            asking={offer.listing?.priceLabel}
+          />
         </View>
       </Pressable>
 
@@ -236,37 +244,11 @@ function OfferCard({
         </View>
       ) : offer.status === "COUNTERED" ? (
         <View className="px-3.5 py-2.5" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
-          <Text className="text-[11.5px] text-ink-3">
+          <Text className="text-[12px] text-ink-3">
             Waiting on the buyer to respond to your counter.
           </Text>
         </View>
       ) : null}
-    </View>
-  );
-}
-
-function PriceTag({
-  label,
-  value,
-  highlight,
-}: {
-  label: string;
-  value: string;
-  highlight?: boolean;
-}) {
-  const bg = highlight ? "#e3efe7" : "#e3e7df";
-  const fg = highlight ? PRIMARY_INK : "#1a2120";
-  return (
-    <View style={{ backgroundColor: bg, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 6 }}>
-      <Text
-        className="text-[11px] font-sans-bold"
-        style={{ color: highlight ? PRIMARY_INK : INK_3 }}
-      >
-        {label}
-      </Text>
-      <Text className="text-[13px] font-sans-bold mt-0.5" style={{ color: fg, letterSpacing: -0.2 }}>
-        {value}
-      </Text>
     </View>
   );
 }
@@ -318,7 +300,7 @@ function Empty({
   return (
     <View className="px-5 pt-10 items-center">
       <View className="bg-tile rounded-2xl px-4 py-10 items-center w-full">
-        <Text className="text-[15px] font-sans-bold text-ink">{title}</Text>
+        <Text className="text-section font-serif text-ink">{title}</Text>
         <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">{body}</Text>
         {actionLabel && onAction && (
           <Pressable onPress={onAction} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">

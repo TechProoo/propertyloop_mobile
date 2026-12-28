@@ -42,7 +42,7 @@ const PRIMARY_INK = "#134a2d";
 const PRIMARY_SOFT = "#e3efe7";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const LINE = "#e3e7df";
 
 // Same order and words as Explore, so the two screens teach one vocabulary.
@@ -300,7 +300,7 @@ export default function SearchResultsScreen() {
         >
           <Ionicons name="location" size={13} color={LIME} />
           <Text
-            className="text-[12px] font-sans-bold"
+            className="text-[12px] font-sans-semibold"
             style={{ color: "#ffffff" }}
             numberOfLines={1}
           >
@@ -321,7 +321,7 @@ export default function SearchResultsScreen() {
             accessibilityRole="button"
             accessibilityLabel={`Remove filter: ${c.label}`}
           >
-            <Text className="text-[12px] font-sans-bold" style={{ color: PRIMARY_INK }}>
+            <Text className="text-[12px] font-sans-semibold" style={{ color: PRIMARY_INK }}>
               {c.label}
             </Text>
             <Ionicons name="close" size={13} color={PRIMARY} />
@@ -336,7 +336,7 @@ export default function SearchResultsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Clear all filters"
           >
-            <Text className="text-[12px] font-sans-bold" style={{ color: LIME }}>Clear all</Text>
+            <Text className="text-[12px] font-sans-semibold" style={{ color: LIME }}>Clear all</Text>
           </Pressable>
         )}
       </ScrollView>
@@ -348,11 +348,11 @@ export default function SearchResultsScreen() {
         style={{ zIndex: 20 }}
       >
         <View className="flex-1">
-          <Text className="text-[15.5px] font-sans-bold text-ink" numberOfLines={1}>
+          <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
             {loading ? "Searching…" : `${total.toLocaleString()} ${total === 1 ? "home" : "homes"}`}
           </Text>
           {!!context && (
-            <Text className="text-[11.5px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
+            <Text className="text-[12px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
               {context}
             </Text>
           )}
@@ -372,7 +372,7 @@ export default function SearchResultsScreen() {
             accessibilityLabel={`Sort, currently ${sortOption.label}`}
             accessibilityState={{ expanded: sortOpen }}
           >
-            <Text className="text-[12px] font-sans-bold text-ink-2">{sortOption.short}</Text>
+            <Text className="text-[12px] font-sans-semibold text-ink-2">{sortOption.short}</Text>
             <Ionicons name={sortOpen ? "chevron-up" : "chevron-down"} size={12} color={INK_2} />
           </Pressable>
 
@@ -408,7 +408,7 @@ export default function SearchResultsScreen() {
                   >
                     <Ionicons name={o.icon} size={16} color={active ? PRIMARY : INK_2} />
                     <Text
-                      className="flex-1 text-[12.5px] font-sans-semibold"
+                      className="flex-1 text-[13px] font-sans-semibold"
                       style={{ color: active ? PRIMARY : INK }}
                     >
                       {o.label}
@@ -487,7 +487,7 @@ export default function SearchResultsScreen() {
             loadingMore ? (
               <BouncyLoader color={PRIMARY} style={{ marginTop: 4 }} />
             ) : !hasMore ? (
-              <Text className="text-center text-[12px] text-ink-3 font-sans-semibold pt-1">
+              <Text className="text-center text-[12px] text-ink-3 font-sans-medium pt-1">
                 That’s all {total} home{total === 1 ? "" : "s"}
               </Text>
             ) : null
@@ -524,7 +524,7 @@ function Empty({
       <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
         <Ionicons name={icon} size={28} color={INK_2} />
       </View>
-      <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+      <Text className="text-section font-serif text-ink mt-4 text-center">
         {title}
       </Text>
       <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">

@@ -84,10 +84,10 @@ export function Group({
       entering={FadeInDown.springify().damping(19).stiffness(150).delay(60 + at * 70)}
       style={{ marginBottom: 28 }}
     >
-      <Text accessibilityRole="header" className="font-sans-bold text-[17px] text-ink">
+      <Text accessibilityRole="header" className="font-serif text-section text-ink">
         {title}
       </Text>
-      {hint ? <Text className="mt-1 text-[13.5px] leading-5 text-ink-2">{hint}</Text> : null}
+      {hint ? <Text className="mt-1 text-[14px] leading-5 text-ink-2">{hint}</Text> : null}
       <View style={{ marginTop: 14, gap: 12 }}>{children}</View>
     </Animated.View>
   );
@@ -267,7 +267,7 @@ export function Stepper({
       >
         <Ionicons name={icon} size={18} color={value ? "#ffffff" : PRIMARY} />
       </View>
-      <Text className="ml-3 flex-1 font-sans-semibold text-[15.5px] text-ink-2">{label}</Text>
+      <Text className="ml-3 flex-1 font-sans-semibold text-[15px] text-ink-2">{label}</Text>
       <Round icon="remove" label={`Fewer ${label.toLowerCase()}`} dim={!value} onPress={() => go(-1)} />
       <View
         accessible
@@ -424,13 +424,13 @@ export function FileRow({
         <Ionicons name={icon} size={18} color="#ffffff" />
       </Animated.View>
       <View style={{ flex: 1 }}>
-        <Text numberOfLines={1} className="font-sans-semibold text-[14.5px] text-ink">
+        <Text numberOfLines={1} className="font-sans-semibold text-[15px] text-ink">
           {name}
         </Text>
         {children}
       </View>
       <Pressable hitSlop={12} onPress={onRemove} accessibilityRole="button" accessibilityLabel={`Remove ${name}`}>
-        <Ionicons name="close" size={20} color="#7f857f" />
+        <Ionicons name="close" size={20} color="#6b726b" />
       </Pressable>
     </Animated.View>
   );
@@ -457,6 +457,32 @@ export function Tag({ text, dark = false }: { text: string; dark?: boolean }) {
       >
         {text}
       </Animated.Text>
+    </Animated.View>
+  );
+}
+
+/** What went wrong, in a soft red card. */
+export function Problem({ text }: { text?: string | null }) {
+  if (!text) return null;
+  return (
+    <Animated.View
+      key={text}
+      entering={FadeInDown.springify().damping(16).stiffness(200)}
+      exiting={FadeOut.duration(120)}
+      accessibilityLiveRegion="polite"
+      style={{
+        borderRadius: 18,
+        backgroundColor: "#fdecec",
+        paddingHorizontal: 14,
+        paddingVertical: 12,
+        flexDirection: "row",
+        gap: 10,
+      }}
+    >
+      <Ionicons name="alert-circle" size={18} color="#c23b3b" />
+      <Text className="flex-1 font-sans-medium text-[14px] leading-[19px]" style={{ color: "#8f2626" }}>
+        {text}
+      </Text>
     </Animated.View>
   );
 }

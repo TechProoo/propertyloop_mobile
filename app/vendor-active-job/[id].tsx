@@ -22,7 +22,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const DISPUTE = "#c05a1f";
 const DISPUTE_INK = "#7a3a13";
 
@@ -148,7 +148,7 @@ export default function VendorActiveJobScreen() {
       <Stage title="Job">
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
-        <Text className="text-[15px] font-sans-bold text-ink">Job not found</Text>
+        <Text className="text-section font-serif text-ink">Job not found</Text>
         <Pressable onPress={() => router.back()} className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80">
           <Text className="text-white text-[13px] font-sans-bold">Go back</Text>
         </Pressable>
@@ -177,7 +177,7 @@ export default function VendorActiveJobScreen() {
         <View className="bg-tile rounded-2xl p-3 flex-row items-center gap-3">
           <PLAvatar initials={initialsOf(job.clientName)} size={44} tone="primary" />
           <View className="flex-1">
-            <Text className="text-[14px] font-sans-bold text-ink">{job.clientName ?? "Client"}</Text>
+            <Text className="text-[15px] font-sans-semibold text-ink">{job.clientName ?? "Client"}</Text>
             <Text className="text-[12px] text-ink-3" numberOfLines={1}>{job.title} · {naira(job.vendorFee)}</Text>
           </View>
           {!!job.clientPhone && (
@@ -193,7 +193,7 @@ export default function VendorActiveJobScreen() {
         {!!job.address && (
           <View className="flex-row items-center gap-1.5 mt-3 px-1">
             <Ionicons name="location-outline" size={14} color={INK_2} />
-            <Text className="text-[12.5px] text-ink-2 flex-1">{job.address}</Text>
+            <Text className="text-[13px] text-ink-2 flex-1">{job.address}</Text>
           </View>
         )}
 
@@ -201,7 +201,7 @@ export default function VendorActiveJobScreen() {
             comes out of the job price. Shown plainly so the vendor understands
             why they receive ₦180 on a ₦200 job (never surprised at payout). */}
         <View className="bg-tile rounded-2xl px-4 py-3.5 mt-4">
-          <Text className="text-[15px] font-sans-bold text-ink">
+          <Text className="text-[15px] font-sans-semibold text-ink">
             Your earnings
           </Text>
           <View className="flex-row items-center justify-between mt-2.5">
@@ -218,7 +218,7 @@ export default function VendorActiveJobScreen() {
           </View>
           <View className="h-px bg-line my-2.5" />
           <View className="flex-row items-center justify-between">
-            <Text className="text-[13.5px] font-sans-bold text-ink">You keep</Text>
+            <Text className="text-[15px] font-sans-semibold text-ink">You keep</Text>
             <Text className="text-[16px] font-sans-bold" style={{ color: PRIMARY }}>
               {naira(job.vendorFee)}
             </Text>
@@ -270,11 +270,11 @@ export default function VendorActiveJobScreen() {
         {/* Completion (only while in progress) */}
         {canComplete && (
           <>
-            <View className="flex-row items-baseline justify-between mt-2 mb-2">
-              <Text className="text-[15px] font-sans-bold text-ink">
+            <View className="flex-row items-baseline justify-between mt-7 mb-2.5">
+              <Text className="text-ask font-sans-bold text-ink">
                 Photos of finished work
               </Text>
-              <Text className="text-[11px] font-sans-semibold text-ink-3">{photos.length} added</Text>
+              <Text className="text-[11px] font-sans-medium text-ink-3">{photos.length} added</Text>
             </View>
             <View className="flex-row flex-wrap gap-1.5">
               {photos.map((uri) => (
@@ -301,7 +301,7 @@ export default function VendorActiveJobScreen() {
               )}
             </View>
 
-            <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+            <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
               Note for customer
             </Text>
             <TextInput
@@ -324,10 +324,10 @@ export default function VendorActiveJobScreen() {
             style={{ backgroundColor: "#fdf3eb", borderWidth: 1, borderColor: "#e4a87e" }}
           >
             <View className="flex-1">
-              <Text className="text-[12.5px] font-sans-bold" style={{ color: "#7a3a13" }}>
+              <Text className="text-[13px] font-sans-semibold" style={{ color: "#7a3a13" }}>
                 Customer raised a dispute
               </Text>
-              <Text className="text-[11.5px] mt-0.5" style={{ color: "#7a3a13", opacity: 0.85 }}>
+              <Text className="text-[12px] mt-0.5" style={{ color: "#7a3a13", opacity: 0.85 }}>
                 Respond with evidence so our team can review both sides.
               </Text>
             </View>
@@ -335,10 +335,10 @@ export default function VendorActiveJobScreen() {
           </Pressable>
         ) : job.status === "COMPLETED" ? (
           <View className="mt-2 bg-primary-soft rounded-2xl px-4 py-3.5">
-            <Text className="text-[12.5px] font-sans-bold" style={{ color: "#134a2d" }}>
+            <Text className="text-[13px] font-sans-semibold" style={{ color: "#134a2d" }}>
               Waiting on the customer to confirm
             </Text>
-            <Text className="text-[11.5px] mt-0.5" style={{ color: "#134a2d", opacity: 0.8 }}>
+            <Text className="text-[12px] mt-0.5" style={{ color: "#134a2d", opacity: 0.8 }}>
               Once they confirm, your {naira(job.vendorFee)} is released from escrow to your balance.
             </Text>
           </View>
@@ -363,11 +363,11 @@ export default function VendorActiveJobScreen() {
             <View className="rounded-full items-center" style={{ paddingVertical: 13, backgroundColor: "#eceee9" }}>
               <View className="flex-row items-center gap-2">
                 <Ionicons name="lock-closed" size={15} color={INK_2} />
-                <Text className="font-sans-bold text-[13.5px]" style={{ color: INK_2 }}>
+                <Text className="font-sans-bold text-[14px]" style={{ color: INK_2 }}>
                   Waiting for payment to escrow
                 </Text>
               </View>
-              <Text className="text-[11.5px] mt-0.5" style={{ color: INK_2, opacity: 0.7 }}>
+              <Text className="text-[12px] mt-0.5" style={{ color: INK_2, opacity: 0.7 }}>
                 You can start once the customer secures payment.
               </Text>
             </View>
@@ -386,7 +386,7 @@ export default function VendorActiveJobScreen() {
           </Pressable>
         ) : (
           <View className="rounded-full items-center bg-cream-2" style={{ paddingVertical: 16 }}>
-            <Text className="font-sans-bold text-[15px] text-ink-3">
+            <Text className="font-sans-medium text-[15px] text-ink-3">
               {job.status === "CONFIRMED" ? "Completed · paid out" : "Awaiting customer confirmation"}
             </Text>
           </View>

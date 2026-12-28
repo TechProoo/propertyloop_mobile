@@ -38,7 +38,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const LINE = "#e3e7df";
 const CREAM_2 = "#eceee9";
 const ONLINE = "#34c759";
@@ -648,7 +648,7 @@ export default function ConversationScreen() {
             </View>
             {subtitle ? (
               <Text
-                className="text-[11.5px] font-sans-semibold mt-0.5"
+                className="text-[12px] font-sans-semibold mt-0.5"
                 style={{
                   color: otherTyping
                     ? LIME
@@ -693,7 +693,7 @@ export default function ConversationScreen() {
                 <Ionicons name="home" size={16} color={PRIMARY} />
               </View>
               <Text
-                className="flex-1 text-[12.5px] font-sans-bold"
+                className="flex-1 text-[13px] font-sans-semibold"
                 style={{ color: PRIMARY_INK }}
               >
                 View the property in this chat
@@ -727,10 +727,10 @@ export default function ConversationScreen() {
                   >
                     <Ionicons name="chatbubbles" size={26} color={PRIMARY} />
                   </View>
-                  <Text className="text-center text-[15px] font-sans-bold text-ink">
+                  <Text className="text-center text-section font-serif text-ink">
                     Say hello
                   </Text>
-                  <Text className="text-center text-[12.5px] text-ink-3 mt-1.5 leading-5">
+                  <Text className="text-center text-[13px] text-ink-3 mt-1.5 leading-5">
                     This is the start of your conversation
                     {conv?.name ? ` with ${conv.name}` : ""}.
                   </Text>

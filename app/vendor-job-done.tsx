@@ -55,7 +55,7 @@ export default function VendorJobDoneScreen() {
           </View>
         </View>
 
-        <Text className="text-[12.5px] font-sans-bold text-primary mt-6">
+        <Text className="text-[13px] font-sans-semibold text-primary mt-6">
           Job marked complete
         </Text>
         <Text
@@ -64,7 +64,7 @@ export default function VendorJobDoneScreen() {
         >
           Nice work — <Text className="font-serif-italic">release requested</Text>
         </Text>
-        <Text className="text-[13.5px] text-ink-2 mt-2 leading-5">
+        <Text className="text-[14px] text-ink-2 mt-2 leading-5">
           We've asked the customer to confirm. Once they do,{" "}
           <Text className="font-sans-bold text-ink">{feeLabel}</Text> lands in your payout account
           — usually within 24 hours.
@@ -75,11 +75,11 @@ export default function VendorJobDoneScreen() {
           <View className="flex-row items-center justify-between">
             <View className="flex-row items-center gap-1.5">
               <Ionicons name="shield-checkmark" size={15} color={MINT} />
-              <Text className="text-[12px] font-sans-bold text-white tracking-wide">
+              <Text className="text-[12px] font-sans-semibold text-white">
                 Held in escrow
               </Text>
             </View>
-            <Text className="font-serif text-white" style={{ fontSize: 22, letterSpacing: -0.3 }}>
+            <Text className="font-sans-bold text-white" style={{ fontSize: 21, letterSpacing: -0.3 }}>
               {fee ? `₦${fee.toLocaleString("en-NG")}` : "—"}
             </Text>
           </View>
@@ -109,7 +109,7 @@ export default function VendorJobDoneScreen() {
                         <Ionicons name="checkmark" size={14} color={INK} />
                       ) : (
                         <Text
-                          className="text-[10px] font-sans-bold"
+                          className="text-[10px] font-sans-semibold"
                           style={{ color: active ? ACCENT : "rgba(255,255,255,0.55)" }}
                         >
                           {i + 1}
@@ -138,7 +138,7 @@ export default function VendorJobDoneScreen() {
                 return (
                   <Text
                     key={label}
-                    className="text-[10.5px] font-sans-bold"
+                    className="text-[11px] font-sans-semibold"
                     style={{
                       flex: 1,
                       textAlign: i === 0 ? "left" : i === arr.length - 1 ? "right" : "center",
@@ -158,7 +158,7 @@ export default function VendorJobDoneScreen() {
             style={{ borderTopWidth: 1, borderTopColor: "rgba(255,255,255,0.08)" }}
           >
             <Ionicons name="time-outline" size={13} color="rgba(255,255,255,0.6)" />
-            <Text className="text-[11.5px] flex-1" style={{ color: "rgba(255,255,255,0.6)" }}>
+            <Text className="text-[12px] flex-1" style={{ color: "rgba(255,255,255,0.6)" }}>
               Funds release as soon as the customer confirms the work.
             </Text>
           </View>

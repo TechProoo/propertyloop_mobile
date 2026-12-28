@@ -54,7 +54,7 @@ import { SwipeArea } from "@/components/tabs/SwipeArea";
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const CREAM_2 = "#eceee9";
 const LINE = "#e3e7df";
 
@@ -241,11 +241,11 @@ export default function ExploreScreen() {
         style={{ zIndex: 20 }}
       >
         <View className="flex-1">
-          <Text className="text-[13.5px] font-sans-bold text-ink">
+          <Text className="text-[15px] font-sans-semibold text-ink">
             {loading ? "Finding homes…" : `${total} home${total === 1 ? "" : "s"}`}
           </Text>
           {!loading && (debouncedSearch || location) ? (
-            <Text className="text-[10.5px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
+            <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
               {[debouncedSearch ? `“${debouncedSearch}”` : null, location ? labelForLocation(location) : null]
                 .filter(Boolean)
                 .join(" · ")}
@@ -264,7 +264,7 @@ export default function ExploreScreen() {
             accessibilityLabel={`Sort listings, currently ${sortLabel}`}
             accessibilityState={{ expanded: sortMenuOpen }}
           >
-            <Text className="text-[11.5px] font-sans-bold text-ink-2">
+            <Text className="text-[12px] font-sans-semibold text-ink-2">
               {sortLabel === "Price: low to high"
                 ? "Price ↑"
                 : sortLabel === "Price: high to low"
@@ -358,7 +358,7 @@ export default function ExploreScreen() {
             loadingMore ? (
               <BouncyLoader color={PRIMARY} style={{ alignSelf: "center", marginVertical: 10 }} />
             ) : !hasMore ? (
-              <Text className="text-center text-[11.5px] font-sans-semibold text-ink-3 py-2">
+              <Text className="text-center text-[12px] font-sans-medium text-ink-3 py-2">
                 You’ve seen all {total} home{total === 1 ? "" : "s"}
               </Text>
             ) : null
@@ -438,7 +438,7 @@ function ExploreHeader({
           accessibilityLabel={`Location: ${locationLabel}`}
         >
           <Ionicons name="location" size={13} color={LIME} />
-          <Text className="text-white text-[11px] font-sans-bold flex-shrink" numberOfLines={1}>
+          <Text className="text-white text-[11px] font-sans-semibold flex-shrink" numberOfLines={1}>
             {locationLabel}
           </Text>
           <Ionicons name="chevron-down" size={11} color="rgba(255,255,255,0.72)" />
@@ -554,7 +554,7 @@ function PropertyChip({
       accessibilityState={{ selected: active }}
     >
       <Ionicons name={icon} size={13} color={active ? LIME_INK : STAGE_TEXT_2} />
-      <Text className="text-[12px] font-sans-bold" style={{ color: active ? LIME_INK : STAGE_TEXT_2 }}>
+      <Text className="text-[12px] font-sans-semibold" style={{ color: active ? LIME_INK : STAGE_TEXT_2 }}>
         {label}
       </Text>
     </Pressable>
@@ -588,7 +588,7 @@ function SortMenu({ selected, onSelect }: { selected: Sort; onSelect: (sort: Sor
             accessibilityState={{ selected: active }}
           >
             <Ionicons name={option.icon} size={16} color={active ? PRIMARY : INK_2} />
-            <Text className="flex-1 text-[12.5px] font-sans-semibold" style={{ color: active ? PRIMARY : INK }}>
+            <Text className="flex-1 text-[13px] font-sans-semibold" style={{ color: active ? PRIMARY : INK }}>
               {option.label}
             </Text>
             {active ? <Ionicons name="checkmark" size={16} color={PRIMARY} /> : null}
@@ -663,7 +663,7 @@ function ListingPrice({
         </Text>
       ) : null}
       <Text
-        className="font-serif text-ink"
+        className="font-sans-bold text-ink"
         style={{ fontSize: size, letterSpacing: -0.4, flexShrink: 1 }}
         numberOfLines={1}
       >
@@ -671,7 +671,7 @@ function ListingPrice({
       </Text>
       {listing.period ? (
         <Text
-          className="font-sans-semibold text-ink-3 ml-1"
+          className="font-sans-medium text-ink-3 ml-1"
           style={{ fontSize: periodSize }}
           numberOfLines={1}
         >
@@ -799,7 +799,7 @@ function ExploreMapCard({
           className="absolute top-2 left-2 px-2 py-1 rounded-full"
           style={{ backgroundColor: "rgba(26,33,32,0.82)" }}
         >
-          <Text className="text-[9px] font-sans-bold text-white">{TYPE_TAG[listing.type]}</Text>
+          <Text className="text-[9px] font-sans-semibold text-white">{TYPE_TAG[listing.type]}</Text>
         </View>
       </View>
       <View className="flex-1 px-3 py-2.5">
@@ -812,7 +812,7 @@ function ExploreMapCard({
             <SaveHeart id={listing.id} size={15} color={INK_2} hitSlop={7} />
           </View>
         </View>
-        <Text className="text-[12px] font-sans-bold text-ink mt-0.5" numberOfLines={1}>
+        <Text className="text-[12px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
           {listing.title}
         </Text>
         <Text className="text-[10px] font-sans-medium text-ink-3 mt-0.5" numberOfLines={1}>
@@ -890,8 +890,8 @@ function StateView({
       <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
         <Ionicons name={icon} size={27} color={INK_2} />
       </View>
-      <Text className="text-[17px] font-sans-bold text-ink mt-4 text-center">{title}</Text>
-      <Text className="text-[12.5px] font-sans-medium text-ink-3 mt-1.5 leading-5 text-center">
+      <Text className="text-section font-serif text-ink mt-4 text-center">{title}</Text>
+      <Text className="text-[13px] font-sans-medium text-ink-3 mt-1.5 leading-5 text-center">
         {body}
       </Text>
       <Pressable

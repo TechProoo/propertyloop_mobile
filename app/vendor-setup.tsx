@@ -15,7 +15,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 export default function VendorSetupScreen() {
   const insets = useSafeAreaInsets();
@@ -134,10 +134,10 @@ export default function VendorSetupScreen() {
                 </View>
               </Pressable>
               <View className="flex-1">
-                <Text className="text-[13.5px] font-sans-bold text-ink">
+                <Text className="text-[15px] font-sans-semibold text-ink">
                   Business photo or logo
                 </Text>
-                <Text className="text-[11.5px] text-ink-3 mt-0.5">
+                <Text className="text-[12px] text-ink-3 mt-0.5">
                   Builds trust at a glance
                 </Text>
               </View>
@@ -236,7 +236,7 @@ function Field({
   return (
     <View className="mt-4">
       <View className="flex-row items-center justify-between">
-        <Text className="text-[15px] font-sans-bold text-ink">
+        <Text className="text-[15px] font-sans-semibold text-ink">
           {label}
         </Text>
         {trail}
@@ -252,7 +252,7 @@ function Field({
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
+    <Text className={`text-[15px] font-sans-semibold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

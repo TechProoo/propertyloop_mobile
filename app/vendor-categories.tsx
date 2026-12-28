@@ -14,7 +14,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 export default function VendorCategoriesScreen() {
   const insets = useSafeAreaInsets();
@@ -172,7 +172,7 @@ export default function VendorCategoriesScreen() {
                   }}
                 >
                   <Ionicons name={c.icon} size={14} color={on ? "#ffffff" : INK_2} />
-                  <Text className="text-[12.5px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                  <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
                     {c.label}
                   </Text>
                 </Pressable>
@@ -192,7 +192,7 @@ export default function VendorCategoriesScreen() {
                   }}
                 >
                   <Ionicons name="add-outline" size={14} color={on ? "#ffffff" : INK_2} />
-                  <Text className="text-[12.5px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                  <Text className="text-[13px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
                     Other
                   </Text>
                 </Pressable>
@@ -214,13 +214,13 @@ export default function VendorCategoriesScreen() {
           )}
 
           {/* Service area */}
-          <Label className="mt-6">Service area</Label>
+          <Label className="mt-8">Service area</Label>
           <View
             className="mt-2 bg-tile rounded-2xl px-3.5 py-3 flex-row items-center gap-2.5"
           >
             <Ionicons name="location-outline" size={16} color={PRIMARY} />
-            <Text className="flex-1 text-[14px] font-sans-bold text-ink">{area}</Text>
-            <Text className="text-[12px] text-ink-3 font-sans-bold">{radius} km radius</Text>
+            <Text className="flex-1 text-[15px] font-sans-semibold text-ink">{area}</Text>
+            <Text className="text-[12px] text-ink-3 font-sans-medium">{radius} km radius</Text>
           </View>
 
           {/* Work samples */}
@@ -228,7 +228,7 @@ export default function VendorCategoriesScreen() {
           <>
           <View className="flex-row items-baseline justify-between mt-6 mb-2">
             <Label className="">Work samples</Label>
-            <Text className="text-[11px] font-sans-semibold text-ink-3">{samples.length} of 8</Text>
+            <Text className="text-[11px] font-sans-medium text-ink-3">{samples.length} of 8</Text>
           </View>
           <View className="flex-row flex-wrap gap-1.5">
             {samples.map((uri) => (
@@ -298,7 +298,7 @@ export default function VendorCategoriesScreen() {
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
+    <Text className={`text-ask font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

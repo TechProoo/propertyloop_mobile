@@ -14,9 +14,9 @@ export function FinishProfile() {
   return (
     <View className="mx-4 mt-5 overflow-hidden rounded-3xl bg-tile">
       <View className="flex-row items-center justify-between px-4 pb-1 pt-4">
-        <Text className="font-sans-bold text-[16px] text-ink">Finish your profile</Text>
+        <Text className="font-serif text-section text-ink">Finish your profile</Text>
         <View className="rounded-full bg-stage px-2.5 py-1">
-          <Text className="font-sans-bold text-[11.5px]" style={{ color: "#a3e635" }}>
+          <Text className="font-sans-semibold text-[12px]" style={{ color: "#a3e635" }}>
             {gaps.length} left
           </Text>
         </View>
@@ -34,7 +34,7 @@ export function FinishProfile() {
             <Ionicons name={g.icon} size={18} color="#1f6f43" />
           </View>
           <View className="flex-1">
-            <Text className="font-sans-bold text-[14px] text-ink">{g.title}</Text>
+            <Text className="font-sans-semibold text-[15px] text-ink">{g.title}</Text>
             <Text className="mt-0.5 text-[12px] leading-4 text-ink-3">{g.detail}</Text>
           </View>
           <Text className="font-sans-bold text-[13px] text-primary">Add</Text>

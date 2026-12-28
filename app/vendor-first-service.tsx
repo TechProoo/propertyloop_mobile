@@ -12,7 +12,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const FEE_RATE = 0.1;
 
@@ -121,7 +121,7 @@ export default function VendorFirstServiceScreen() {
                 : "Customers see this on your menu and can book it directly."}
             </Text>
 
-            <Label className="mt-5">Service name</Label>
+            <Label className="mt-8">Service name</Label>
             <TextInput
               value={name}
               onChangeText={setName}
@@ -144,7 +144,7 @@ export default function VendorFirstServiceScreen() {
             />
 
             {/* Pricing */}
-            <Label className="mt-5">Pricing</Label>
+            <Label className="mt-8">Pricing</Label>
             <View className="flex-row gap-2 mt-2">
               {(["fixed", "from"] as const).map((m) => {
                 const on = priceMode === m;
@@ -168,23 +168,23 @@ export default function VendorFirstServiceScreen() {
             <View
               className="mt-2.5 bg-tile rounded-2xl px-4 py-3.5 flex-row items-center gap-1.5"
             >
-              <Text className="text-[18px] font-sans-bold text-ink-3">₦</Text>
+              <Text className="text-[18px] font-sans-medium text-ink-3">₦</Text>
               <TextInput
                 value={price}
                 onChangeText={(t) => setPrice(t.replace(/[^0-9]/g, ""))}
                 keyboardType="number-pad"
                 placeholder="0"
                 placeholderTextColor={INK_3}
-                className="flex-1 font-serif text-ink"
+                className="flex-1 font-sans-bold text-ink"
                 style={{ flex: 1, minWidth: 0, fontSize: 26, padding: 0, letterSpacing: -0.4 }}
               />
-              <Text className="text-[11px] font-sans-semibold text-ink-3">
+              <Text className="text-[11px] font-sans-medium text-ink-3">
                 You keep ₦{net.toLocaleString()} after 10% fee
               </Text>
             </View>
 
             {/* Duration */}
-            <Label className="mt-5">Typical duration</Label>
+            <Label className="mt-8">Typical duration</Label>
             <View className="flex-row gap-2 mt-2">
               {VENDOR_DURATIONS.map((d) => {
                 const on = duration === d;
@@ -198,7 +198,7 @@ export default function VendorFirstServiceScreen() {
                       backgroundColor: on ? PRIMARY : "#f1f4ee",
                     }}
                   >
-                    <Text className="text-[12px] font-sans-bold" style={{ color: on ? "#ffffff" : INK_2 }}>
+                    <Text className="text-[12px] font-sans-semibold" style={{ color: on ? "#ffffff" : INK_2 }}>
                       {d}
                     </Text>
                   </Pressable>
@@ -213,10 +213,10 @@ export default function VendorFirstServiceScreen() {
             >
               <Ionicons name="shield-checkmark" size={16} color={PRIMARY_INK} style={{ marginTop: 1 }} />
               <View className="flex-1">
-                <Text className="text-[12.5px] font-sans-bold" style={{ color: PRIMARY_INK }}>
+                <Text className="text-[13px] font-sans-semibold" style={{ color: PRIMARY_INK }}>
                   How you get paid
                 </Text>
-                <Text className="text-[11.5px] mt-1 leading-4" style={{ color: PRIMARY_INK, opacity: 0.78 }}>
+                <Text className="text-[12px] mt-1 leading-4" style={{ color: PRIMARY_INK, opacity: 0.78 }}>
                   Customers pay your listed price into escrow. After they confirm the job's done,
                   PropertyLoop releases your share (minus a 10% platform fee) to your bank.
                 </Text>
@@ -250,7 +250,7 @@ export default function VendorFirstServiceScreen() {
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
+    <Text className={`text-ask font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

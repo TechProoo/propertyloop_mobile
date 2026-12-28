@@ -24,7 +24,7 @@ import { LIME, LIME_INK, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/them
 import { PressableScale } from "@/components/anim";
 
 const PRIMARY = "#1f6f43";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 type Mode = "in-person" | "video";
 
@@ -165,7 +165,7 @@ export default function BookViewingScreen() {
               contentFit="cover"
             />
             <View className="flex-1">
-              <Text className="text-[14px] font-sans-bold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
+              <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
                 {listing?.title ?? "Loading…"}
               </Text>
               <Text className="text-xs text-ink-3 mt-0.5" numberOfLines={1}>
@@ -190,7 +190,7 @@ export default function BookViewingScreen() {
           {/* Heading */}
 
           {/* Date row */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
             {MONTHS[selectedDate.getMonth()]} {selectedDate.getFullYear()}
           </Text>
           <ScrollView
@@ -220,8 +220,8 @@ export default function BookViewingScreen() {
                     {WEEKDAYS[d.getDay()]}
                   </Text>
                   <Text
-                    className={`font-serif ${selected ? "text-white" : "text-ink"}`}
-                    style={{ fontSize: 19, letterSpacing: -0.4 }}
+                    className={`font-sans-bold ${selected ? "text-white" : "text-ink"}`}
+                    style={{ fontSize: 18, letterSpacing: -0.4 }}
                   >
                     {d.getDate()}
                   </Text>
@@ -231,7 +231,7 @@ export default function BookViewingScreen() {
           </ScrollView>
 
           {/* Slots */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2.5">
+          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
             Available times
           </Text>
           <View className="flex-row flex-wrap gap-2">
@@ -262,7 +262,7 @@ export default function BookViewingScreen() {
           </View>
 
           {/* Mode */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2.5">
+          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
             How would you like to view?
           </Text>
           <View className="flex-row gap-2">
@@ -282,10 +282,10 @@ export default function BookViewingScreen() {
 
           <View className="bg-tile rounded-2xl p-3.5 mt-5">
             <View className="flex-row items-center justify-between">
-              <Text className="text-[15px] font-sans-bold text-ink">Your request</Text>
+              <Text className="text-[15px] font-sans-semibold text-ink">Your request</Text>
               <Ionicons name="checkmark-circle" size={16} color={PRIMARY} />
             </View>
-            <Text className="text-[13.5px] font-sans-bold text-ink mt-2" numberOfLines={2}>
+            <Text className="text-[15px] font-sans-semibold text-ink mt-2" numberOfLines={2}>
               {listing?.title ?? "Property viewing"}
             </Text>
             <Text className="text-[12px] text-ink-2 mt-1">
@@ -300,7 +300,7 @@ export default function BookViewingScreen() {
           {/* Phone (only if profile has none) */}
           {needsPhone && (
             <>
-              <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+              <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
                 Your phone number
               </Text>
               <TextInput
@@ -316,10 +316,10 @@ export default function BookViewingScreen() {
 
           {/* Note */}
           <View className="flex-row items-baseline gap-1 mt-5 mb-2">
-            <Text className="text-[15px] font-sans-bold text-ink">
+            <Text className="text-ask font-sans-bold text-ink">
               Note to agent
             </Text>
-            <Text className="text-[13px] font-sans-medium text-ink-3 tracking-wider">
+            <Text className="text-[13px] font-sans-medium text-ink-3">
               · optional
             </Text>
           </View>
@@ -394,7 +394,7 @@ function ModeCard({
         borderColor: selected ? PRIMARY : "transparent",
       }}
     >
-      <Text className="text-[13px] font-sans-bold text-ink">{label}</Text>
+      <Text className="text-[14px] font-sans-semibold text-ink">{label}</Text>
       <Text className="text-[11px] text-ink-3 mt-0.5 leading-4">{detail}</Text>
     </Pressable>
   );
@@ -419,17 +419,17 @@ function ViewingRequestedScreen({
         <Text className="text-[15px] font-sans-bold text-white" numberOfLines={2}>
           {listing?.title ?? "Property viewing"}
         </Text>
-        <Text className="mt-1.5 text-[13.5px] font-sans-semibold" style={{ color: LIME }}>
+        <Text className="mt-1.5 text-[14px] font-sans-semibold" style={{ color: LIME }}>
           {whenLabel}
         </Text>
-        <Text className="mt-1 text-[12.5px]" style={{ color: STAGE_TEXT_2 }}>
+        <Text className="mt-1 text-[13px]" style={{ color: STAGE_TEXT_2 }}>
           {viewing.notes?.startsWith("Video tour") ? "Video tour" : "In-person viewing"}
           {viewing.agent?.name ? ` · ${viewing.agent.name}` : ""}
         </Text>
         {!!listing?.location && (
           <View className="flex-row items-center gap-1.5 mt-3">
             <Ionicons name="location-outline" size={14} color={STAGE_TEXT_2} />
-            <Text className="text-[12.5px]" style={{ color: STAGE_TEXT_2 }}>
+            <Text className="text-[13px]" style={{ color: STAGE_TEXT_2 }}>
               Address shared after agent confirmation
             </Text>
           </View>
@@ -447,7 +447,7 @@ function ViewingRequestedScreen({
           }}
           accessibilityRole="button"
         >
-          <Text className="text-[15.5px] font-sans-bold" style={{ color: LIME_INK }}>
+          <Text className="text-[15px] font-sans-bold" style={{ color: LIME_INK }}>
             Back to my account
           </Text>
         </PressableScale>

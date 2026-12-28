@@ -23,7 +23,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = [
@@ -150,17 +150,17 @@ export default function RentalApplicationScreen() {
               contentFit="cover"
             />
             <View className="flex-1">
-              <Text className="text-[13.5px] font-sans-bold text-ink" numberOfLines={1}>
+              <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={1}>
                 {listing?.title ?? "Property"}
               </Text>
-              <Text className="text-[11.5px] text-ink-3" numberOfLines={1}>
+              <Text className="text-[12px] text-ink-3" numberOfLines={1}>
                 {listing ? `${listing.priceLabel}${listing.period ?? "/yr"} · ${listing.location}` : ""}
               </Text>
             </View>
           </View>
 
           {/* Lease duration */}
-          <SectionLabel className="mt-5">Lease duration</SectionLabel>
+          <SectionLabel className="mt-8">Lease duration</SectionLabel>
           <View className="flex-row gap-2 mt-2">
             {LEASE_OPTIONS.map((opt) => {
               const on = lease === opt;
@@ -182,7 +182,7 @@ export default function RentalApplicationScreen() {
           </View>
 
           {/* Move-in date */}
-          <SectionLabel className="mt-5">Preferred move-in</SectionLabel>
+          <SectionLabel className="mt-8">Preferred move-in</SectionLabel>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -203,8 +203,8 @@ export default function RentalApplicationScreen() {
                     {MONTHS[d.getMonth()]}
                   </Text>
                   <Text
-                    className={`font-serif ${on ? "text-white" : "text-ink"}`}
-                    style={{ fontSize: 19, letterSpacing: -0.4 }}
+                    className={`font-sans-bold ${on ? "text-white" : "text-ink"}`}
+                    style={{ fontSize: 18, letterSpacing: -0.4 }}
                   >
                     {d.getDate()}
                   </Text>
@@ -214,7 +214,7 @@ export default function RentalApplicationScreen() {
           </ScrollView>
 
           {/* Cost breakdown */}
-          <SectionLabel className="mt-5">Move-in costs</SectionLabel>
+          <SectionLabel className="mt-8">Move-in costs</SectionLabel>
           <View
             className="mt-2 bg-tile rounded-2xl px-4 py-3.5"
           >
@@ -224,8 +224,8 @@ export default function RentalApplicationScreen() {
             <PriceLine label="Service fee (5%)" value={naira(serviceFee)} />
             <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
             <View className="flex-row items-baseline justify-between">
-              <Text className="text-[14px] font-sans-bold text-ink">Total · NGN</Text>
-              <Text className="font-serif text-ink" style={{ fontSize: 22, letterSpacing: -0.4 }}>
+              <Text className="text-[15px] font-sans-semibold text-ink">Total · NGN</Text>
+              <Text className="font-sans-bold text-ink" style={{ fontSize: 21, letterSpacing: -0.4 }}>
                 {naira(total)}
               </Text>
             </View>
@@ -233,7 +233,7 @@ export default function RentalApplicationScreen() {
 
           {needsPhone && (
             <>
-              <SectionLabel className="mt-5">Your phone number</SectionLabel>
+              <SectionLabel className="mt-8">Your phone number</SectionLabel>
               <TextInput
                 value={phone}
                 onChangeText={setPhone}
@@ -248,7 +248,7 @@ export default function RentalApplicationScreen() {
           <View className="mt-4 bg-primary-soft rounded-2xl px-3.5 py-3.5 flex-row gap-2.5">
             <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
             <Text
-              className="flex-1 text-[11.5px] leading-4"
+              className="flex-1 text-[12px] leading-4"
               style={{ color: PRIMARY_INK, opacity: 0.8 }}
             >
               Funds are held in escrow until you confirm move-in. If approved, the
@@ -296,7 +296,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
+      className={`text-ask font-sans-bold text-ink ${className ??""}`}
     >
       {children}
     </Text>

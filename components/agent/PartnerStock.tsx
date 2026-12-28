@@ -19,7 +19,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const GOLD = "#b9842c";
 
 // Registration stays on the website: the form needs a passport photo upload
@@ -56,7 +56,7 @@ export function JoinPartnerPrompt() {
       >
         <View className="p-6">
           <Text
-            className="text-[11px] font-sans-bold"
+            className="text-[11px] font-sans-semibold"
             style={{ color: "#fcd34d" }}
           >
             Agent Partner Programme
@@ -68,7 +68,7 @@ export function JoinPartnerPrompt() {
             Sell PropertyLoop stock
           </Text>
           <Text
-            className="text-[13.5px] mt-2.5"
+            className="text-[14px] mt-2.5"
             style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
           >
             Register free and you can sell property PropertyLoop holds a
@@ -105,7 +105,7 @@ export function JoinPartnerPrompt() {
             style={{ backgroundColor: "#fcd34d" }}
           >
             <Text
-              className="font-sans-bold text-[14.5px]"
+              className="font-sans-bold text-[15px]"
               style={{ color: "#3f2d06" }}
             >
               Register free
@@ -113,7 +113,7 @@ export function JoinPartnerPrompt() {
           </PressableScale>
 
           <Text
-            className="text-[11.5px] text-center mt-3"
+            className="text-[12px] text-center mt-3"
             style={{ color: "rgba(255,255,255,0.55)" }}
           >
             Opens propertyloop.ng — takes about two minutes
@@ -182,7 +182,7 @@ export function NoStockYet({
               <Ionicons name="business-outline" size={30} color="#fcd34d" />
             </View>
             <Text
-              className="text-[11px] font-sans-bold mt-4"
+              className="text-[11px] font-sans-semibold mt-4"
               style={{ color: "#fcd34d" }}
             >
               Partner {partner.code}
@@ -194,7 +194,7 @@ export function NoStockYet({
               No PropertyLoop stock yet
             </Text>
             <Text
-              className="text-[13.5px] text-center mt-2.5"
+              className="text-[14px] text-center mt-2.5"
               style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
             >
               The team has not published a property for partners to sell yet.
@@ -207,14 +207,14 @@ export function NoStockYet({
               style={{ backgroundColor: "rgba(255,255,255,0.12)" }}
             >
               <Ionicons name="refresh" size={15} color="#ffffff" />
-              <Text className="text-white font-sans-bold text-[13.5px]">Check again</Text>
+              <Text className="text-white font-sans-bold text-[14px]">Check again</Text>
             </PressableScale>
           </View>
         </View>
 
         <View className="bg-white rounded-3xl p-5" style={card}>
           <Text
-            className="text-[11px] font-sans-bold"
+            className="text-[11px] font-sans-semibold"
             style={{ color: INK_3 }}
           >
             How it works
@@ -228,7 +228,7 @@ export function NoStockYet({
                 <Ionicons name={step.icon} size={17} color={PRIMARY} />
               </View>
               <View className="flex-1">
-                <Text className="text-[13.5px] font-sans-bold" style={{ color: INK }}>
+                <Text className="text-[15px] font-sans-semibold" style={{ color: INK }}>
                   {i + 1}. {step.title}
                 </Text>
                 <Text className="text-[12px] mt-0.5" style={{ color: INK_3, lineHeight: 17 }}>
@@ -251,7 +251,7 @@ export function NoStockYet({
             <Ionicons name="share-social-outline" size={18} color={PRIMARY} />
           </View>
           <View className="flex-1">
-            <Text className="text-[13.5px] font-sans-bold" style={{ color: INK }}>
+            <Text className="text-[15px] font-sans-semibold" style={{ color: INK }}>
               Meanwhile, grow your network
             </Text>
             <Text className="text-[12px] mt-0.5" style={{ color: INK_3, lineHeight: 17 }}>
@@ -286,20 +286,20 @@ export function StockIntro({
         >
           <View className="flex-1">
             <Text
-              className="text-[11px] font-sans-bold"
+              className="text-[11px] font-sans-semibold"
               style={{ color: PRIMARY_INK }}
             >
               Partner {partner.code}
             </Text>
-            <Text className="text-[12.5px] mt-0.5" style={{ color: INK_2 }}>
+            <Text className="text-[13px] mt-0.5" style={{ color: INK_2 }}>
               {count} {count === 1 ? "property" : "properties"} you can sell ·
               commission agreed per property
             </Text>
           </View>
           <View className="items-end">
             <Text
-              className="font-serif"
-              style={{ fontSize: 20, color: PRIMARY_INK }}
+              className="font-sans-bold"
+              style={{ fontSize: 21, color: PRIMARY_INK }}
             >
               {partner.introductions}
             </Text>
@@ -361,22 +361,17 @@ export function StockCard({
             contentFit="cover"
           />
           <View className="flex-1">
-            <View className="flex-row items-baseline justify-between">
-              <Text
-                className="text-[14px] font-sans-bold text-ink"
-                numberOfLines={2}
-                style={{ flex: 1, lineHeight: 18 }}
-              >
-                {listing.title}
-              </Text>
-              <Text
-                className="font-serif text-ink ml-2"
-                style={{ fontSize: 16, letterSpacing: -0.3 }}
-              >
-                {listing.priceLabel}
-              </Text>
-            </View>
-            <Text className="text-[11.5px] text-ink-3 mt-1" numberOfLines={1}>
+            <Text
+              className="font-sans-bold text-ink"
+              style={{ fontSize: 18, letterSpacing: -0.5 }}
+              numberOfLines={1}
+            >
+              {listing.priceLabel}
+            </Text>
+            <Text className="mt-0.5 text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
+              {listing.title}
+            </Text>
+            <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
               {listing.location}
             </Text>
             <View className="flex-row gap-3 mt-2">
@@ -418,7 +413,7 @@ export function StockCard({
             You earn
           </Text>
           <Text
-            className="font-sans-semibold text-[11.5px]"
+            className="font-sans-semibold text-[12px]"
             style={{ color: PRIMARY_INK }}
           >
             Commission agreed per property

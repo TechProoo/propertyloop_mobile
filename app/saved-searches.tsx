@@ -105,7 +105,7 @@ export default function SavedSearchesScreen() {
         {status !== "authed" ? (
           <View className="items-center py-14">
             <Ionicons name="bookmark-outline" size={32} color="#1f6f43" />
-            <Text className="mt-4 text-[16px] font-sans-bold text-ink">
+            <Text className="mt-4 text-section font-serif text-ink">
               Sign in to keep your searches
             </Text>
             <Pressable
@@ -123,7 +123,7 @@ export default function SavedSearchesScreen() {
           </View>
         ) : error ? (
           <View className="items-center py-12">
-            <Text className="text-[14px] font-sans-bold text-ink">
+            <Text className="text-[15px] font-sans-semibold text-ink">
               Could not load your searches
             </Text>
             <Pressable
@@ -136,7 +136,7 @@ export default function SavedSearchesScreen() {
         ) : items.length === 0 ? (
           <View className="items-center py-14">
             <Ionicons name="search-outline" size={32} color="#1f6f43" />
-            <Text className="mt-4 text-[17px] font-sans-bold text-ink">
+            <Text className="mt-4 text-section font-serif text-ink">
               Save your next property search
             </Text>
             <Text className="mt-2 text-center text-[13px] leading-5 text-ink-3">
@@ -170,7 +170,7 @@ export default function SavedSearchesScreen() {
                     accessibilityRole="button"
                     className="flex-row items-center gap-2 rounded-full bg-primary px-4 py-3"
                   >
-                    <Text className="text-[12px] font-sans-bold text-white">
+                    <Text className="text-[12px] font-sans-semibold text-white">
                       View results
                     </Text>
                     <Ionicons name="arrow-forward" size={14} color="white" />
@@ -183,7 +183,7 @@ export default function SavedSearchesScreen() {
                     className="flex-row items-center gap-1.5 px-2 py-3"
                   >
                     <Ionicons name="trash-outline" size={15} color="#69736a" />
-                    <Text className="text-[12px] font-sans-semibold text-ink-3">
+                    <Text className="text-[12px] font-sans-medium text-ink-3">
                       {removing === item.id ? "Removing…" : "Remove"}
                     </Text>
                   </Pressable>

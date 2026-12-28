@@ -18,7 +18,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const GOLD = "#b9842c";
 
 const PARTNER_SIGNUP_URL = "https://propertyloop.ng/realtors/partners";
@@ -140,8 +140,7 @@ export default function Partnership() {
 
             <Appear delay={140} from="fade">
               <Text
-                className="text-[11px] font-sans-bold mt-6 mb-2.5 px-1"
-                style={{ color: INK_3 }}
+                className="mb-3 mt-9 px-1 text-section font-serif text-ink"
               >
                 Commission
               </Text>
@@ -154,13 +153,13 @@ export default function Partnership() {
                 >
                   <Ionicons name="cash-outline" size={26} color={INK_3} />
                   <Text
-                    className="text-[13.5px] font-sans-bold mt-2.5"
+                    className="text-[15px] font-sans-semibold mt-2.5"
                     style={{ color: INK }}
                   >
                     Nothing yet
                   </Text>
                   <Text
-                    className="text-[12.5px] text-center mt-1"
+                    className="text-[13px] text-center mt-1"
                     style={{ color: INK_3, lineHeight: 18 }}
                   >
                     Commission appears here once a buyer you introduced
@@ -204,14 +203,14 @@ function StatusCard({ partner }: { partner: PartnerMe }) {
         <View className="flex-row items-start justify-between">
           <View>
             <Text
-              className="text-[11px] font-sans-bold"
+              className="text-[11px] font-sans-semibold"
               style={{ color: "#fcd34d" }}
             >
               Partner number
             </Text>
             <Text
-              className="font-serif text-white mt-1"
-              style={{ fontSize: 28, letterSpacing: -0.5 }}
+              className="font-sans-bold text-white mt-1"
+              style={{ fontSize: 26, letterSpacing: -0.5 }}
             >
               {partner.code}
             </Text>
@@ -221,7 +220,7 @@ function StatusCard({ partner }: { partner: PartnerMe }) {
             style={{ backgroundColor: meta.bg }}
           >
             <Text
-              className="text-[11px] font-sans-bold"
+              className="text-[11px] font-sans-semibold"
               style={{ color: meta.fg }}
             >
               {meta.label}
@@ -261,7 +260,7 @@ function Stat({
         {value}
       </Text>
       <Text
-        className="text-[10.5px] mt-0.5"
+        className="text-[11px] mt-0.5"
         style={{ color: "rgba(255,255,255,0.55)" }}
       >
         {label}
@@ -283,7 +282,7 @@ function ReferralCard({
     <View
       className="bg-tile rounded-2xl p-4 mt-3"
     >
-      <Text className="text-[13.5px] font-sans-bold" style={{ color: INK }}>
+      <Text className="text-[15px] font-sans-semibold" style={{ color: INK }}>
         Your referral link
       </Text>
       <Text className="text-[12px] mt-1" style={{ color: INK_3, lineHeight: 17 }}>
@@ -295,7 +294,7 @@ function ReferralCard({
         style={{ backgroundColor: "#f5f7f5" }}
       >
         <Text
-          className="text-[11.5px]"
+          className="text-[12px]"
           style={{ color: PRIMARY_INK }}
           numberOfLines={1}
         >
@@ -351,7 +350,7 @@ function PayoutGapCard({ gaps }: { gaps: string[] }) {
           className="mt-2.5"
         >
           <Text
-            className="text-[12.5px] font-sans-bold"
+            className="text-[13px] font-sans-semibold"
             style={{ color: "#6b4a16", textDecorationLine: "underline" }}
           >
             Complete my details
@@ -371,13 +370,13 @@ function CommissionRow({ commission }: { commission: PartnerCommission }) {
       <View className="flex-row items-start justify-between gap-3">
         <View className="flex-1">
           <Text
-            className="text-[13.5px] font-sans-bold"
+            className="text-[15px] font-sans-semibold"
             style={{ color: INK }}
             numberOfLines={2}
           >
             {commission.listing ?? "Property removed"}
           </Text>
-          <Text className="text-[11.5px] mt-1" style={{ color: INK_3 }}>
+          <Text className="text-[12px] mt-1" style={{ color: INK_3 }}>
             {new Date(commission.createdAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "short",
@@ -391,7 +390,7 @@ function CommissionRow({ commission }: { commission: PartnerCommission }) {
               : ""}
           </Text>
         </View>
-        <Text className="font-serif" style={{ fontSize: 17, color: INK }}>
+        <Text className="font-sans-bold" style={{ fontSize: 17, color: INK }}>
           {naira(commission.amountNaira)}
         </Text>
       </View>
@@ -400,7 +399,7 @@ function CommissionRow({ commission }: { commission: PartnerCommission }) {
         style={{ backgroundColor: meta.bg }}
       >
         <Text
-          className="text-[11px] font-sans-bold"
+          className="text-[11px] font-sans-semibold"
           style={{ color: meta.fg }}
         >
           {meta.label}
@@ -418,7 +417,7 @@ function NotAPartner() {
     >
       <View className="p-6">
         <Text
-          className="text-[11px] font-sans-bold"
+          className="text-[11px] font-sans-semibold"
           style={{ color: "#fcd34d" }}
         >
           Agent Partner Programme
@@ -430,7 +429,7 @@ function NotAPartner() {
           You have not joined yet
         </Text>
         <Text
-          className="text-[13.5px] mt-2.5"
+          className="text-[14px] mt-2.5"
           style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
         >
           Register free and you can sell property PropertyLoop holds a mandate
@@ -446,7 +445,7 @@ function NotAPartner() {
           className="rounded-2xl mt-6 py-3.5 items-center"
           style={{ backgroundColor: "#fcd34d" }}
         >
-          <Text className="font-sans-bold text-[14.5px]" style={{ color: "#3f2d06" }}>
+          <Text className="font-sans-bold text-[15px]" style={{ color: "#3f2d06" }}>
             Register free
           </Text>
         </PressableScale>
@@ -454,7 +453,7 @@ function NotAPartner() {
           onPress={() => router.push("/(agent-tabs)/listings" as Href)}
           className="mt-3 items-center"
         >
-          <Text className="text-[12.5px]" style={{ color: "rgba(255,255,255,0.6)" }}>
+          <Text className="text-[13px]" style={{ color: "rgba(255,255,255,0.6)" }}>
             See what is on offer first
           </Text>
         </Pressable>

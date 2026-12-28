@@ -9,7 +9,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const ACCENT = "#b9842c";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 interface Review {
   id: string;
@@ -78,18 +78,18 @@ export default function VendorReviewsScreen() {
           {/* Rating hero */}
           <View className="bg-tile rounded-2xl p-4 flex-row items-center gap-4">
             <View className="items-center">
-              <Text className="font-serif text-ink" style={{ fontSize: 40, letterSpacing: -1 }}>{avg}</Text>
+              <Text className="font-sans-bold text-ink" style={{ fontSize: 36, letterSpacing: -1 }}>{avg}</Text>
               <View className="flex-row gap-0.5 mt-1">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Ionicons key={i} name="star" size={12} color={i < Math.round(avg) ? ACCENT : "#e3e7df"} />
                 ))}
               </View>
-              <Text className="text-[11px] font-sans-semibold text-ink-3 mt-1">{total} reviews</Text>
+              <Text className="text-[11px] font-sans-medium text-ink-3 mt-1">{total} reviews</Text>
             </View>
             <View className="flex-1 gap-1.5">
               {breakdown.map((r) => (
                 <View key={r.stars} className="flex-row items-center gap-2">
-                  <Text className="text-[10px] font-sans-bold text-ink-3" style={{ width: 8 }}>{r.stars}</Text>
+                  <Text className="text-[10px] font-sans-medium text-ink-3" style={{ width: 8 }}>{r.stars}</Text>
                   <View className="flex-1 rounded-full overflow-hidden" style={{ height: 5, backgroundColor: "#eceee9" }}>
                     <View style={{ width: `${r.pct}%`, height: 5, backgroundColor: ACCENT }} />
                   </View>
@@ -99,14 +99,14 @@ export default function VendorReviewsScreen() {
           </View>
 
           {/* Reviews */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+          <Text className="text-section font-serif text-ink mt-9 mb-3">
             Recent reviews
           </Text>
           {total === 0 ? (
             <View className="bg-tile rounded-2xl py-12 items-center">
               <Ionicons name="star-outline" size={26} color={INK_3} />
-              <Text className="text-[13px] font-sans-bold text-ink mt-2">No reviews yet</Text>
-              <Text className="text-[11.5px] text-ink-3 mt-1">Completed jobs earn you reviews here.</Text>
+              <Text className="text-[14px] font-sans-semibold text-ink mt-2">No reviews yet</Text>
+              <Text className="text-[12px] text-ink-3 mt-1">Completed jobs earn you reviews here.</Text>
             </View>
           ) : (
             <View className="gap-2.5">
@@ -127,8 +127,8 @@ function ReviewCard({ review }: { review: Review }) {
       <View className="flex-row items-center gap-2.5">
         <PLAvatar initials={initialsOf(review.clientName)} size={34} tone="primary" />
         <View className="flex-1">
-          <Text className="text-[13px] font-sans-bold text-ink">{review.clientName ?? "Customer"}</Text>
-          <Text className="text-[10.5px] font-sans-semibold text-ink-3">{whenOf(review.createdAt)}</Text>
+          <Text className="text-[14px] font-sans-semibold text-ink">{review.clientName ?? "Customer"}</Text>
+          <Text className="text-[11px] font-sans-medium text-ink-3">{whenOf(review.createdAt)}</Text>
         </View>
         <View className="flex-row gap-0.5">
           {Array.from({ length: Math.round(review.rating) }).map((_, i) => (
@@ -143,8 +143,8 @@ function ReviewCard({ review }: { review: Review }) {
       )}
       {review.reply ? (
         <View className="mt-2.5 rounded-xl px-3 py-2.5" style={{ backgroundColor: "#eceee9", borderLeftWidth: 2, borderLeftColor: PRIMARY }}>
-          <Text className="text-[10.5px] font-sans-bold text-primary mb-0.5">YOUR REPLY</Text>
-          <Text className="text-[12.5px] text-ink-2 leading-4">{review.reply}</Text>
+          <Text className="text-[11px] font-sans-semibold text-primary mb-0.5">YOUR REPLY</Text>
+          <Text className="text-[13px] text-ink-2 leading-4">{review.reply}</Text>
         </View>
       ) : (
         <Pressable
@@ -152,7 +152,7 @@ function ReviewCard({ review }: { review: Review }) {
           className="mt-2.5 self-start rounded-full px-3.5 py-1.5"
           style={{ backgroundColor: "#eceee9" }}
         >
-          <Text className="text-[12px] font-sans-bold text-ink">Reply publicly</Text>
+          <Text className="text-[12px] font-sans-semibold text-ink">Reply publicly</Text>
         </Pressable>
       )}
     </View>

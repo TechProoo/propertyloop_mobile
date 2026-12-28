@@ -112,7 +112,7 @@ export default function WelcomeBackScreen() {
             }}
           >
             <Text
-              className="text-[11px] font-sans-bold"
+              className="text-[11px] font-sans-semibold"
               style={{ color: PRIMARY_INK, letterSpacing: 1.3 }}
             >
               Signed in
@@ -123,14 +123,14 @@ export default function WelcomeBackScreen() {
             >
               Welcome back, <Text className="font-serif-italic">Adebayo</Text>.
             </Text>
-            <Text className="text-[13.5px] text-ink-2 mt-1 leading-5">
+            <Text className="text-[14px] text-ink-2 mt-1 leading-5">
               3 new homes match your Lekki search since you last looked.
             </Text>
           </LinearGradient>
         </View>
 
         {/* Updates */}
-        <Text className="px-5 pt-5 text-[15px] font-sans-bold text-ink">
+        <Text className="px-5 pt-5 text-section font-serif text-ink">
           Since 2 days ago
         </Text>
         <View className="px-4 pt-2.5 gap-2">
@@ -140,7 +140,7 @@ export default function WelcomeBackScreen() {
         </View>
 
         {/* Pick up where you left off */}
-        <Text className="px-5 pt-4 text-[15px] font-sans-bold text-ink">
+        <Text className="px-5 pt-4 text-section font-serif text-ink">
           Pick up where you left off
         </Text>
         <ScrollView
@@ -170,7 +170,7 @@ export default function WelcomeBackScreen() {
                 <View
                   className="absolute top-2 left-2 bg-white px-2 py-1 rounded-full"
                 >
-                  <Text className="text-[11px] font-sans-bold text-ink">
+                  <Text className="text-[11px] font-sans-semibold text-ink">
                     {c.tag}
                   </Text>
                 </View>
@@ -178,12 +178,12 @@ export default function WelcomeBackScreen() {
               <View className="px-3 py-3">
                 <View className="flex-row items-baseline gap-1">
                   <Text
-                    className="font-serif text-ink"
+                    className="font-sans-bold text-ink"
                     style={{ fontSize: 17, letterSpacing: -0.3 }}
                   >
                     {c.price}
                   </Text>
-                  <Text className="text-[11px] font-sans-semibold text-ink-3">
+                  <Text className="text-[11px] font-sans-medium text-ink-3">
                     /yr
                   </Text>
                 </View>
@@ -239,7 +239,7 @@ function UpdateRowView({ update }: { update: UpdateRow }) {
       </View>
       <View className="flex-1">
         <Text
-          className="text-[13.5px] font-sans-bold text-ink"
+          className="text-[15px] font-sans-semibold text-ink"
           numberOfLines={1}
         >
           {update.title}
@@ -248,7 +248,7 @@ function UpdateRowView({ update }: { update: UpdateRow }) {
           {update.detail}
         </Text>
       </View>
-      <Text className="text-[12.5px] font-sans-bold text-primary">
+      <Text className="text-[13px] font-sans-semibold text-primary">
         {update.cta}
       </Text>
     </Pressable>

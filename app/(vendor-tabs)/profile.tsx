@@ -23,7 +23,7 @@ import { STAGE } from "@/components/deck/theme";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const DESTRUCTIVE = "#b3261e";
 
 const ROW_TINTS: Record<string, { bg: string; fg: string }> = {
@@ -273,7 +273,7 @@ export default function VendorProfileScreen() {
               <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={60} tone="primary" />
               <View className="flex-1">
                 <View className="flex-row items-center gap-1.5">
-                  <Text className="text-[16px] font-sans-bold text-ink">{user?.name ?? "Vendor"}</Text>
+                  <Text className="text-[16px] font-sans-semibold text-ink">{user?.name ?? "Vendor"}</Text>
                   {stats?.profile.verified && (
                     <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                   )}
@@ -283,7 +283,7 @@ export default function VendorProfileScreen() {
                 </Text>
                 {!!me?.id && (
                   <Pressable onPress={() => router.push(`/vendor/${me.id}` as Href)} hitSlop={6}>
-                    <Text className="text-[12px] font-sans-bold text-primary mt-1">
+                    <Text className="text-[12px] font-sans-semibold text-primary mt-1">
                       View public profile →
                     </Text>
                   </Pressable>
@@ -314,11 +314,11 @@ export default function VendorProfileScreen() {
                 >
                   <View className="flex-row items-center gap-1">
                     {s.star && <Ionicons name="star" size={12} color="#b9842c" />}
-                    <Text className="font-serif text-ink" style={{ fontSize: 17 }}>
+                    <Text className="font-sans-bold text-ink" style={{ fontSize: 17 }}>
                       {s.n}
                     </Text>
                   </View>
-                  <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5">
+                  <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">
                     {s.l}
                   </Text>
                 </View>
@@ -329,7 +329,7 @@ export default function VendorProfileScreen() {
           {/* Groups */}
           {GROUPS.map((g) => (
             <View key={g.label} className="mt-5">
-              <Text className="text-[15px] font-sans-bold text-ink mb-2 px-1">
+              <Text className="text-ask font-sans-bold text-ink mb-2.5 px-1">
                 {g.label}
               </Text>
               <View
@@ -357,13 +357,13 @@ export default function VendorProfileScreen() {
                     </View>
                     <View className="flex-1">
                       <Text
-                        className="text-[13.5px] font-sans-bold"
+                        className="text-[15px] font-sans-semibold"
                         style={{ color: r.destructive ? (ROW_TINTS[r.id]?.fg ?? DESTRUCTIVE) : "#1a2120" }}
                       >
                         {r.title}
                       </Text>
                       {!!r.detail && !r.badge && (
-                        <Text className="text-[11.5px] text-ink-3 mt-0.5 leading-4">
+                        <Text className="text-[12px] text-ink-3 mt-0.5 leading-4">
                           {r.detail}
                         </Text>
                       )}
@@ -375,7 +375,7 @@ export default function VendorProfileScreen() {
                       >
                         <Ionicons name="shield-checkmark" size={10} color={PRIMARY_INK} />
                         <Text
-                          className="text-[11px] font-sans-bold"
+                          className="text-[11px] font-sans-semibold"
                           style={{ color: PRIMARY_INK }}
                         >
                           {r.detail}

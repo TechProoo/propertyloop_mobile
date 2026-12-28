@@ -13,7 +13,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 function initialsOf(name?: string | null) {
   if (!name) return "PL";
@@ -81,10 +81,10 @@ export default function BlockedUsersScreen() {
         ) : error ? (
           <Appear from="fade">
             <View className="items-center pt-16">
-              <Text className="text-[14px] font-sans-bold text-ink">
+              <Text className="text-[15px] font-sans-semibold text-ink">
                 Couldn't load blocked users
               </Text>
-              <Text className="text-[12.5px] text-ink-3 mt-1">
+              <Text className="text-[13px] text-ink-3 mt-1">
                 Check your connection and try again.
               </Text>
             </View>
@@ -95,10 +95,10 @@ export default function BlockedUsersScreen() {
               <View className="w-16 h-16 rounded-full bg-cream-2 items-center justify-center">
                 <Ionicons name="person-remove-outline" size={26} color={INK_2} />
               </View>
-              <Text className="text-[15px] font-sans-bold text-ink mt-4">
+              <Text className="text-section font-serif text-ink mt-4">
                 No blocked users
               </Text>
-              <Text className="text-[12.5px] text-ink-3 mt-1.5 text-center leading-5 max-w-[260px]">
+              <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5 max-w-[260px]">
                 When you block someone from a chat or their profile, they'll
                 show up here.
               </Text>
@@ -121,10 +121,10 @@ export default function BlockedUsersScreen() {
                   <PLAvatar initials={initialsOf(u.name)} size={44} tone="primary" />
                 )}
                 <View className="flex-1">
-                  <Text className="text-[13.5px] font-sans-bold text-ink">
+                  <Text className="text-[15px] font-sans-semibold text-ink">
                     {u.name}
                   </Text>
-                  <Text className="text-[11.5px] text-ink-3 mt-0.5">
+                  <Text className="text-[12px] text-ink-3 mt-0.5">
                     Blocked ·{" "}
                     {new Date(u.blockedAt).toLocaleDateString()}
                   </Text>
@@ -135,7 +135,7 @@ export default function BlockedUsersScreen() {
                   className="px-3.5 py-2 rounded-full"
                   style={{ backgroundColor: "#eceee9" }}
                 >
-                  <Text className="text-[12px] font-sans-bold text-ink-2">
+                  <Text className="text-[12px] font-sans-semibold text-ink-2">
                     {working === u.id ? "…" : "Unblock"}
                   </Text>
                 </PressableScale>

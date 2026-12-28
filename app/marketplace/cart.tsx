@@ -126,10 +126,10 @@ export default function CartScreen() {
         {lines.length === 0 ? (
           <View className="flex-1 items-center justify-center px-10">
             <Ionicons name="cart-outline" size={40} color="#c7ccc8" />
-            <Text className="text-ink text-[16px] font-sans-bold mt-4">
+            <Text className="text-ink text-section font-serif mt-4">
               Your cart is empty
             </Text>
-            <Text className="text-ink-3 text-[13.5px] text-center mt-1.5 leading-5">
+            <Text className="text-ink-3 text-[14px] text-center mt-1.5 leading-5">
               Browse the marketplace and add what you need for your home.
             </Text>
             <PressableScale
@@ -160,7 +160,7 @@ export default function CartScreen() {
 
               {/* Delivery details */}
               <View className="px-5 mt-6">
-                <Text className="text-ink text-[15px] font-sans-bold mb-3">
+                <Text className="text-ink text-ask font-sans-bold mb-3">
                   Delivery details
                 </Text>
                 <View className="gap-2.5">
@@ -247,7 +247,7 @@ function CartRow({ line }: { line: CartLine }) {
         contentFit="cover"
       />
       <View className="flex-1 min-w-0">
-        <Text numberOfLines={2} className="text-ink text-[13.5px] font-sans-semibold">
+        <Text numberOfLines={2} className="text-ink text-[14px] font-sans-semibold">
           {line.name}
         </Text>
         {line.options && Object.keys(line.options).length > 0 && (
@@ -274,7 +274,7 @@ function CartRow({ line }: { line: CartLine }) {
                 color="#1a2120"
               />
             </Pressable>
-            <Text className="text-ink text-[14px] font-sans-bold w-5 text-center">
+            <Text className="text-ink text-[15px] font-sans-semibold w-5 text-center">
               {line.quantity}
             </Text>
             <Pressable

@@ -213,7 +213,7 @@ export default function FeedUserScreen() {
                     <View className="flex-row items-center gap-1.5">
                       <Text
                         numberOfLines={1}
-                        className="text-ink text-[19px] font-sans-bold shrink"
+                        className="text-ink text-section font-serif shrink"
                       >
                         {profile.name}
                       </Text>
@@ -222,7 +222,7 @@ export default function FeedUserScreen() {
                     <View className="flex-row mt-1">
                       <RolePill role={profile.role} />
                     </View>
-                    <Text className="text-ink-3 text-[12.5px] mt-1.5">
+                    <Text className="text-ink-3 text-[13px] mt-1.5">
                       {[
                         ROLE_LABEL[profile.role] ?? profile.role,
                         profile.agency,
@@ -261,7 +261,7 @@ export default function FeedUserScreen() {
                         className="flex-1 rounded-full py-3 items-center"
                         style={{ borderWidth: 1, borderColor: LINE }}
                       >
-                        <Text className="text-ink-2 text-[14px] font-sans-bold">
+                        <Text className="text-ink-2 text-[14px] font-sans-semibold">
                           View full profile
                         </Text>
                       </Pressable>
@@ -277,10 +277,10 @@ export default function FeedUserScreen() {
                     { n: profile.counts.following, l: "Following" },
                   ].map((s) => (
                     <View key={s.l} className="flex-1 items-center">
-                      <Text className="text-ink text-[17px] font-sans-bold">
+                      <Text className="text-ink text-[18px] font-sans-bold">
                         {s.n}
                       </Text>
-                      <Text className="text-ink-3 text-[11.5px] mt-0.5">
+                      <Text className="text-ink-3 text-[12px] mt-0.5">
                         {s.l}
                       </Text>
                     </View>

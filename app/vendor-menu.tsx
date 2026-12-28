@@ -9,7 +9,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 import { LIME } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 export default function VendorMenuScreen() {
   const [services, setServices] = useState<VendorService[]>([]);
@@ -43,7 +43,7 @@ export default function VendorMenuScreen() {
           style={{ backgroundColor: LIME }}
         >
           <Ionicons name="add" size={14} color="#ffffff" />
-          <Text className="text-[12px] font-sans-bold text-white">Add</Text>
+          <Text className="text-[12px] font-sans-semibold text-white">Add</Text>
         </Pressable>}
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -57,14 +57,14 @@ export default function VendorMenuScreen() {
           {services.length === 0 ? (
             <View className="bg-tile rounded-2xl py-12 items-center">
               <Ionicons name="list-outline" size={26} color={INK_3} />
-              <Text className="text-[13px] font-sans-bold text-ink mt-2">No services yet</Text>
-              <Text className="text-[11.5px] text-ink-3 mt-1 text-center px-8">
+              <Text className="text-[14px] font-sans-semibold text-ink mt-2">No services yet</Text>
+              <Text className="text-[12px] text-ink-3 mt-1 text-center px-8">
                 Tap Add to create your first bookable service.
               </Text>
             </View>
           ) : (
             <>
-              <Text className="text-[15px] font-sans-bold text-ink mb-2 px-1">
+              <Text className="text-ask font-sans-bold text-ink mb-2.5 px-1">
                 Active · {active.length}
               </Text>
               <View className="gap-2.5">
@@ -75,7 +75,7 @@ export default function VendorMenuScreen() {
 
               {archived.length > 0 && (
                 <>
-                  <Text className="text-[15px] font-sans-bold text-ink mb-2 mt-5 px-1">
+                  <Text className="text-ask font-sans-bold text-ink mb-2.5 mt-7 px-1">
                     Archived · {archived.length}
                   </Text>
                   <View className="gap-2.5">
@@ -127,13 +127,13 @@ function ServiceCard({ service, onChanged }: { service: VendorService; onChanged
     <View className="bg-tile rounded-2xl overflow-hidden" style={{ opacity: archived ? 0.55 : 1 }}>
       <View className="p-3.5 flex-row items-start gap-3">
         <View className="flex-1">
-          <Text className="text-[14px] font-sans-bold text-ink">{service.name}</Text>
+          <Text className="text-[15px] font-sans-semibold text-ink">{service.name}</Text>
           <Text className="text-[12px] text-ink-3 mt-1 leading-4">{service.description}</Text>
         </View>
         <View className="items-end">
-          <Text className="font-serif text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{service.priceLabel}</Text>
+          <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{service.priceLabel}</Text>
           {!!service.duration && (
-            <Text className="text-[10.5px] font-sans-semibold text-ink-3 mt-0.5">{service.duration}</Text>
+            <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">{service.duration}</Text>
           )}
         </View>
       </View>
@@ -144,10 +144,10 @@ function ServiceCard({ service, onChanged }: { service: VendorService; onChanged
       ) : (
         <View className="flex-row" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
           <Pressable onPress={edit} className="flex-1 items-center py-2.5 active:opacity-80" style={{ borderRightWidth: 0.5, borderRightColor: "#e3e7df" }}>
-            <Text className="text-[12.5px] font-sans-bold text-ink">Edit</Text>
+            <Text className="text-[13px] font-sans-semibold text-ink">Edit</Text>
           </Pressable>
           <Pressable onPress={toggle} className="flex-1 items-center py-2.5 active:opacity-80">
-            <Text className="text-[12.5px] font-sans-bold text-ink-3">{archived ? "Restore" : "Archive"}</Text>
+            <Text className="text-[13px] font-sans-medium text-ink-3">{archived ? "Restore" : "Archive"}</Text>
           </Pressable>
         </View>
       )}

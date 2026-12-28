@@ -18,7 +18,7 @@ const PRIMARY_INK = "#134a2d";
 const ACCENT = "#b9842c";
 const ACCENT_INK = "#6b4a16";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const TABS = ["All", "Verified", "Owner"] as const;
 type TabId = (typeof TABS)[number];
@@ -117,7 +117,7 @@ export default function LogbookScreen() {
       ) : error || !listing ? (
         <View className="flex-1 items-center justify-center px-8">
           <Ionicons name="document-text-outline" size={36} color={INK_3} />
-          <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+          <Text className="text-section font-serif text-ink mt-4 text-center">
             Logbook unavailable
           </Text>
           <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -147,15 +147,15 @@ export default function LogbookScreen() {
               />
               <View className="flex-1">
                 <Text
-                  className="text-[11px] font-sans-bold"
+                  className="text-[11px] font-sans-semibold"
                   style={{ color: PRIMARY_INK }}
                 >
                   Property Logbook
                 </Text>
-                <Text className="text-[14.5px] font-sans-bold text-ink mt-0.5" numberOfLines={1}>
+                <Text className="text-[15px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
                   {listing.title}
                 </Text>
-                <Text className="text-[11.5px] text-ink-3" numberOfLines={1}>
+                <Text className="text-[12px] text-ink-3" numberOfLines={1}>
                   {listing.propertyType} · {listing.location}
                 </Text>
               </View>
@@ -187,10 +187,10 @@ export default function LogbookScreen() {
                 <View className="w-14 h-14 rounded-full bg-cream-2 items-center justify-center">
                   <Ionicons name="construct-outline" size={24} color={INK_2} />
                 </View>
-                <Text className="text-[14px] font-sans-bold text-ink mt-3 text-center">
+                <Text className="text-[15px] font-sans-semibold text-ink mt-3 text-center">
                   {entries.length === 0 ? "No entries yet" : "Nothing in this view"}
                 </Text>
-                <Text className="text-[12.5px] text-ink-3 mt-1 text-center leading-5">
+                <Text className="text-[13px] text-ink-3 mt-1 text-center leading-5">
                   {entries.length === 0
                     ? "Repairs and upgrades logged against this home will appear here."
                     : "Switch tabs to see other entries."}
@@ -315,7 +315,7 @@ function AddEntryModal({
             <View style={{ width: 38, height: 4, borderRadius: 2, backgroundColor: "#cfd5ca" }} />
           </View>
           <View className="flex-row items-center justify-between px-5 pt-1 pb-2">
-            <Text className="text-[15px] font-sans-bold text-ink">Log work</Text>
+            <Text className="text-ask font-sans-bold text-ink">Log work</Text>
             <Pressable onPress={onClose} hitSlop={8}>
               <Ionicons name="close" size={20} color={INK_2} />
             </Pressable>
@@ -391,22 +391,24 @@ function Input(props: React.ComponentProps<typeof TextInput>) {
 function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   return (
     <View
-      className="flex-1 rounded-2xl px-3 py-2.5"
+      className="flex-1 rounded-2xl px-2.5 py-2.5"
       style={{
         backgroundColor: tone === "primary" ? "#e3efe7" : "#f1f4ee",
       }}
     >
       <Text
-        className="font-serif"
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        className="font-sans-bold"
         style={{
-          fontSize: 18,
+          fontSize: 17,
           letterSpacing: -0.3,
           color: tone === "primary" ? PRIMARY_INK : "#1a2120",
         }}
       >
         {n}
       </Text>
-      <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5">
+      <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">
         {l}
       </Text>
     </View>
@@ -452,16 +454,16 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
       >
         <View className="flex-row items-baseline justify-between gap-2">
           <Text
-            className="text-[11px] font-sans-bold"
+            className="text-[11px] font-sans-semibold"
             style={{ color: event.verified ? PRIMARY_INK : ACCENT_INK }}
           >
             {event.category}
           </Text>
-          <Text className="text-[11px] font-sans-semibold text-ink-3">
+          <Text className="text-[11px] font-sans-medium text-ink-3">
             {fmtDate(event.completedAt)}
           </Text>
         </View>
-        <Text className="text-[14px] font-sans-bold text-ink mt-1">{event.title}</Text>
+        <Text className="text-[15px] font-sans-semibold text-ink mt-1">{event.title}</Text>
         {!!event.description && (
           <Text className="text-[12px] text-ink-3 mt-0.5 leading-5">
             {event.description}
@@ -471,20 +473,20 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
           {!!event.vendorName && (
             <View className="flex-row items-center gap-1">
               <Ionicons name="person-outline" size={12} color={INK_2} />
-              <Text className="text-[11.5px] font-sans-semibold text-ink-2">
+              <Text className="text-[12px] font-sans-semibold text-ink-2">
                 {event.vendorName}
               </Text>
             </View>
           )}
           {event.cost > 0 && (
-            <Text className="text-[11.5px] font-sans-bold text-ink">
+            <Text className="text-[11px] font-sans-semibold text-ink">
               {naira(event.cost)}
             </Text>
           )}
           {event.verified && (
             <View className="flex-row items-center gap-1 ml-auto">
               <Ionicons name="shield-checkmark" size={12} color={ACCENT} />
-              <Text className="text-[11px] font-sans-bold text-accent">Escrow-verified</Text>
+              <Text className="text-[11px] font-sans-semibold text-accent">Escrow-verified</Text>
             </View>
           )}
         </View>

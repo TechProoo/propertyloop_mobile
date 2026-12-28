@@ -177,7 +177,7 @@ export default function ProductDetailScreen() {
             }
             className="flex-row items-center gap-1.5 self-start"
           >
-            <Text className="text-primary text-[12.5px] font-sans-bold">
+            <Text className="text-primary text-[13px] font-sans-semibold">
               {product.storeName}
             </Text>
             {product.store.verified && (
@@ -204,7 +204,7 @@ export default function ProductDetailScreen() {
           {product.rating > 0 && (
             <View className="flex-row items-center gap-1 mt-1.5">
               <Ionicons name="star" size={14} color={ACCENT} />
-              <Text className="text-ink-2 text-[12.5px] font-sans-medium">
+              <Text className="text-ink-2 text-[13px] font-sans-medium">
                 {product.rating.toFixed(1)} · {product.reviews} reviews
               </Text>
             </View>
@@ -213,7 +213,7 @@ export default function ProductDetailScreen() {
           {/* Options */}
           {(product.options ?? []).map((opt) => (
             <View key={opt.label} className="mt-5">
-              <Text className="text-ink text-[13px] font-sans-bold mb-2">
+              <Text className="text-ask font-sans-bold text-ink mb-2.5">
                 {opt.label}
               </Text>
               <View className="flex-row flex-wrap gap-2">
@@ -231,7 +231,7 @@ export default function ProductDetailScreen() {
                       }`}
                     >
                       <Text
-                        className={`text-[12.5px] font-sans-medium ${
+                        className={`text-[13px] font-sans-medium ${
                           active ? "text-white" : "text-ink-2"
                         }`}
                       >
@@ -246,12 +246,12 @@ export default function ProductDetailScreen() {
 
           {/* Quantity */}
           <View className="mt-5 flex-row items-center justify-between">
-            <Text className="text-ink text-[13px] font-sans-bold">Quantity</Text>
+            <Text className="text-ask font-sans-bold text-ink">Quantity</Text>
             <View className="flex-row items-center gap-4 rounded-full bg-tile px-3 py-1.5">
               <Pressable onPress={() => setQty((q) => Math.max(1, q - 1))} hitSlop={8}>
                 <Ionicons name="remove" size={18} color="#1a2120" />
               </Pressable>
-              <Text className="text-ink text-[15px] font-sans-bold w-6 text-center">
+              <Text className="text-ink text-[15px] font-sans-semibold w-6 text-center">
                 {qty}
               </Text>
               <Pressable onPress={() => setQty((q) => Math.min(99, q + 1))} hitSlop={8}>
@@ -262,11 +262,11 @@ export default function ProductDetailScreen() {
 
           {/* Description */}
           {product.description ? (
-            <View className="mt-6">
-              <Text className="text-ink text-[14px] font-sans-bold mb-1.5">
+            <View className="mt-9">
+              <Text className="text-section font-serif text-ink mb-2">
                 Description
               </Text>
-              <Text className="text-ink-2 text-[13.5px] leading-[21px]">
+              <Text className="text-ink-2 text-[14px] leading-[21px]">
                 {product.description}
               </Text>
             </View>
@@ -274,8 +274,8 @@ export default function ProductDetailScreen() {
 
           {/* Specs */}
           {product.specs && product.specs.length > 0 && (
-            <View className="mt-6">
-              <Text className="text-ink text-[14px] font-sans-bold mb-2">
+            <View className="mt-9">
+              <Text className="text-section font-serif text-ink mb-3">
                 Details
               </Text>
               <View className="rounded-2xl bg-tile overflow-hidden">
@@ -286,8 +286,8 @@ export default function ProductDetailScreen() {
                       i > 0 ? "border-t border-line" : ""
                     }`}
                   >
-                    <Text className="text-ink-3 text-[12.5px]">{s.label}</Text>
-                    <Text className="text-ink text-[12.5px] font-sans-medium">
+                    <Text className="text-ink-3 text-[13px]">{s.label}</Text>
+                    <Text className="text-ink text-[13px] font-sans-medium">
                       {s.value}
                     </Text>
                   </View>
@@ -299,7 +299,7 @@ export default function ProductDetailScreen() {
           {/* Related */}
           {product.related.length > 0 && (
             <View className="mt-7">
-              <Text className="text-ink text-[14px] font-sans-bold mb-3">
+              <Text className="text-section font-serif text-ink mb-3">
                 More from {product.storeName}
               </Text>
               <ScrollView
@@ -333,7 +333,7 @@ export default function ProductDetailScreen() {
             </PressableScale>
           ) : (
             <View className="rounded-full bg-cream-2 py-4 items-center">
-              <Text className="text-ink-3 font-sans-bold text-[15px]">
+              <Text className="text-ink-3 font-sans-medium text-[15px]">
                 Sold out
               </Text>
             </View>

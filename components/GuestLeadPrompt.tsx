@@ -97,7 +97,7 @@ export function GuestLeadPrompt() {
               <Ionicons name="mail-outline" size={22} color={PRIMARY} />
             </View>
             <Pressable onPress={close} hitSlop={12} accessibilityLabel="Dismiss">
-              <Ionicons name="close" size={22} color="#7f857f" />
+              <Ionicons name="close" size={22} color="#6b726b" />
             </Pressable>
           </View>
 
@@ -118,7 +118,7 @@ export function GuestLeadPrompt() {
                 value={name}
                 onChangeText={setName}
                 placeholder="Your name"
-                placeholderTextColor="#7f857f"
+                placeholderTextColor="#6b726b"
                 autoCapitalize="words"
                 autoComplete="name"
                 textContentType="name"
@@ -136,7 +136,7 @@ export function GuestLeadPrompt() {
                   if (error) setError(null);
                 }}
                 placeholder="you@example.com"
-                placeholderTextColor="#7f857f"
+                placeholderTextColor="#6b726b"
                 autoCapitalize="none"
                 autoComplete="email"
                 keyboardType="email-address"

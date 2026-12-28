@@ -178,7 +178,7 @@ export const LiveField = forwardRef<TextInput, Props>(function LiveField(
           accessibilityRole="button"
           accessibilityLabel={hidden ? "Show password" : "Hide password"}
         >
-          <Ionicons name={hidden ? "eye-outline" : "eye-off-outline"} size={20} color="#7f857f" />
+          <Ionicons name={hidden ? "eye-outline" : "eye-off-outline"} size={20} color="#6b726b" />
         </Pressable>
       )}
     </Animated.View>

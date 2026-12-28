@@ -23,7 +23,7 @@ import { STAGE } from "@/components/deck/theme";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const DESTRUCTIVE = "#b3261e";
 
 const ROW_TINTS: Record<string, { bg: string; fg: string }> = {
@@ -276,7 +276,7 @@ export default function AgentProfileTab() {
               <PLAvatar initials={initialsOf(user?.name)} uri={user?.avatarUrl} size={60} tone="primary" />
               <View className="flex-1">
                 <View className="flex-row items-center gap-1.5">
-                  <Text className="text-[16px] font-sans-bold text-ink">
+                  <Text className="text-[16px] font-sans-semibold text-ink">
                     {user?.name ?? "Agent"}
                   </Text>
                   {me?.verified && (
@@ -292,13 +292,13 @@ export default function AgentProfileTab() {
                       {(me?.rating ?? 0) > 0 && (
                         <>
                           <Ionicons name="star" size={11} color="#b9842c" />
-                          <Text className="text-[11.5px] font-sans-bold text-ink">
+                          <Text className="text-[11px] font-sans-semibold text-ink">
                             {me.rating}
                           </Text>
                         </>
                       )}
                       {(me?.listingsCount ?? 0) > 0 && (
-                        <Text className="text-[11.5px] text-ink-3">
+                        <Text className="text-[12px] text-ink-3">
                           {(me?.rating ?? 0) > 0 ? "· " : ""}
                           {me.listingsCount} listings
                         </Text>
@@ -313,7 +313,7 @@ export default function AgentProfileTab() {
           {/* Groups */}
           {GROUPS.map((g) => (
             <View key={g.label} className="mt-5">
-              <Text className="text-[15px] font-sans-bold text-ink mb-2 px-1">
+              <Text className="text-ask font-sans-bold text-ink mb-2.5 px-1">
                 {g.label}
               </Text>
               <View
@@ -341,13 +341,13 @@ export default function AgentProfileTab() {
                     </View>
                     <View className="flex-1">
                       <Text
-                        className="text-[13.5px] font-sans-bold"
+                        className="text-[15px] font-sans-semibold"
                         style={{ color: r.destructive ? (ROW_TINTS[r.id]?.fg ?? DESTRUCTIVE) : "#1a2120" }}
                       >
                         {r.title}
                       </Text>
                       {r.detail && (
-                        <Text className="text-[11.5px] text-ink-3 mt-0.5">{r.detail}</Text>
+                        <Text className="text-[12px] text-ink-3 mt-0.5">{r.detail}</Text>
                       )}
                     </View>
                     {!r.destructive && (

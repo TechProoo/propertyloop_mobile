@@ -458,7 +458,7 @@ function DeckHeader({
         </Text>
         <View className="mt-0.5 flex-row items-center gap-1">
           <Ionicons name="location-outline" size={13} color={LIME} />
-          <Text className="text-[12.5px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
+          <Text className="text-[13px] font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
             {location}
           </Text>
           <Ionicons name="chevron-down" size={12} color={STAGE_TEXT_2} />
@@ -511,7 +511,7 @@ function SavedRow() {
         accessibilityLabel={`Your saved homes, ${homes.length}`}
       >
         <Ionicons name="heart" size={19} color={LIME} />
-        <Text className="text-[11px] font-sans-bold text-white">{homes.length}</Text>
+        <Text className="text-[11px] font-sans-semibold text-white">{homes.length}</Text>
       </Pressable>
       {homes.length ? (
         homes.slice(0, 12).map((h) => (
@@ -535,7 +535,7 @@ function SavedRow() {
           </Pressable>
         ))
       ) : (
-        <Text className="text-[12.5px] leading-[18px]" style={{ color: STAGE_TEXT_2 }}>
+        <Text className="text-[13px] leading-[18px]" style={{ color: STAGE_TEXT_2 }}>
           Swipe right on a home you like{"\n"}and it lands here.
         </Text>
       )}

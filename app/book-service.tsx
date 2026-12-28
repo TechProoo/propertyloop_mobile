@@ -25,7 +25,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -209,7 +209,7 @@ export default function BookServiceScreen() {
             <PLAvatar initials={initialsOf(vendor?.name)} size={48} tone="primary" />
             <View className="flex-1">
               <View className="flex-row items-center gap-1.5">
-                <Text className="text-[14px] font-sans-bold text-ink">{vendor?.name ?? "Vendor"}</Text>
+                <Text className="text-[15px] font-sans-semibold text-ink">{vendor?.name ?? "Vendor"}</Text>
                 {vendor?.verified && <Ionicons name="shield-checkmark" size={13} color={PRIMARY} />}
               </View>
               <Text className="text-xs text-ink-3">
@@ -221,7 +221,7 @@ export default function BookServiceScreen() {
           {/* Service tier */}
           
           {services.length === 0 ? (
-            <Text className="text-[12.5px] text-ink-3 mt-3">This vendor hasn't listed any services yet.</Text>
+            <Text className="text-[13px] text-ink-3 mt-3">This vendor hasn't listed any services yet.</Text>
           ) : (
             <View className="mt-2.5 gap-2">
               {services.map((t) => {
@@ -237,10 +237,10 @@ export default function BookServiceScreen() {
                       {isOn && <View style={{ width: 7, height: 7, borderRadius: 7, backgroundColor: "white" }} />}
                     </View>
                     <View className="flex-1">
-                      <Text className="text-[13.5px] font-sans-bold text-ink">{t.name}</Text>
+                      <Text className="text-[15px] font-sans-semibold text-ink">{t.name}</Text>
                       {!!t.duration && <Text className="text-[11px] text-ink-3 mt-0.5">{t.duration}</Text>}
                     </View>
-                    <Text className="font-serif text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{t.priceLabel}</Text>
+                    <Text className="font-sans-bold text-ink" style={{ fontSize: 17, letterSpacing: -0.3 }}>{t.priceLabel}</Text>
                   </Pressable>
                 );
               })}
@@ -248,7 +248,7 @@ export default function BookServiceScreen() {
           )}
 
           {/* Where */}
-          <SectionLabel className="mt-5">Where</SectionLabel>
+          <SectionLabel className="mt-8">Where</SectionLabel>
           <TextInput
             value={address}
             onChangeText={setAddress}
@@ -258,7 +258,7 @@ export default function BookServiceScreen() {
           />
 
           {/* When */}
-          <SectionLabel className="mt-5">When</SectionLabel>
+          <SectionLabel className="mt-8">When</SectionLabel>
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingTop: 8 }}>
             {dates.map((d, i) => {
               const isOn = dateIdx === i;
@@ -272,7 +272,7 @@ export default function BookServiceScreen() {
                   <Text className={`text-[11px] font-sans-bold ${isOn ?"text-white/70" : "text-ink/60"}`}>
                     {WEEKDAYS[d.getDay()]}
                   </Text>
-                  <Text className={`font-serif ${isOn ? "text-white" : "text-ink"}`} style={{ fontSize: 18, letterSpacing: -0.4 }}>{d.getDate()}</Text>
+                  <Text className={`font-sans-bold ${isOn ? "text-white" : "text-ink"}`} style={{ fontSize: 18, letterSpacing: -0.4 }}>{d.getDate()}</Text>
                   <Text className={`text-[9px] font-sans-semibold ${isOn ? "text-white/60" : "text-ink-3"}`}>{MONTHS[d.getMonth()]}</Text>
                 </Pressable>
               );
@@ -280,7 +280,7 @@ export default function BookServiceScreen() {
           </ScrollView>
 
           {/* Note */}
-          <SectionLabel className="mt-5">Notes for vendor</SectionLabel>
+          <SectionLabel className="mt-8">Notes for vendor</SectionLabel>
           <TextInput
             value={note}
             onChangeText={setNote}
@@ -293,8 +293,8 @@ export default function BookServiceScreen() {
           />
 
           {/* Photos of what needs fixing */}
-          <SectionLabel className="mt-5">Photos · optional</SectionLabel>
-          <Text className="text-[11.5px] text-ink-3 mt-1">
+          <SectionLabel className="mt-8">Photos · optional</SectionLabel>
+          <Text className="text-[12px] text-ink-3 mt-1">
             Show the vendor what needs fixing — up to {MAX_PHOTOS}.
           </Text>
           <View className="flex-row flex-wrap gap-2 mt-2">
@@ -332,7 +332,7 @@ export default function BookServiceScreen() {
                 }}
               >
                 <Ionicons name="camera-outline" size={20} color={INK_2} />
-                <Text className="text-[10px] font-sans-bold text-ink-3 mt-0.5">Add</Text>
+                <Text className="text-[10px] font-sans-medium text-ink-3 mt-0.5">Add</Text>
               </Pressable>
             )}
           </View>
@@ -340,7 +340,7 @@ export default function BookServiceScreen() {
           {/* Name (if missing) */}
           {!(user?.name ?? "").trim() && (
             <>
-              <SectionLabel className="mt-5">Your name</SectionLabel>
+              <SectionLabel className="mt-8">Your name</SectionLabel>
               <TextInput
                 value={name}
                 onChangeText={setName}
@@ -355,7 +355,7 @@ export default function BookServiceScreen() {
           {/* Phone (if missing) */}
           {!(user?.phone ?? "").trim() && (
             <>
-              <SectionLabel className="mt-5">Your phone number</SectionLabel>
+              <SectionLabel className="mt-8">Your phone number</SectionLabel>
               <TextInput
                 value={phone}
                 onChangeText={setPhone}
@@ -370,12 +370,12 @@ export default function BookServiceScreen() {
           {/* Escrow summary */}
           <View className="mt-4 bg-stage rounded-2xl px-3.5 py-3.5">
             <View className="flex-row items-baseline justify-between">
-              <Text className="text-[11px] font-sans-bold" style={{ color: "rgba(255,255,255,0.7)" }}>You'll pay</Text>
-              <Text className="font-serif text-white" style={{ fontSize: 24, letterSpacing: -0.5 }}>{naira(total)}</Text>
+              <Text className="text-[11px] font-sans-semibold" style={{ color: "rgba(255,255,255,0.7)" }}>You'll pay</Text>
+              <Text className="font-sans-bold text-white" style={{ fontSize: 26, letterSpacing: -0.5 }}>{naira(total)}</Text>
             </View>
             <View className="flex-row gap-1.5 mt-2.5 items-start">
               <Ionicons name="shield-checkmark" size={13} color="#7ad296" style={{ marginTop: 2 }} />
-              <Text className="flex-1 text-[11.5px] leading-4" style={{ color: "rgba(255,255,255,0.75)" }}>
+              <Text className="flex-1 text-[12px] leading-4" style={{ color: "rgba(255,255,255,0.75)" }}>
                 Held in escrow and released to the vendor after you confirm the job is done.
               </Text>
             </View>
@@ -408,6 +408,6 @@ export default function BookServiceScreen() {
 
 function SectionLabel({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>{children}</Text>
+    <Text className={`text-ask font-sans-bold text-ink ${className ??""}`}>{children}</Text>
   );
 }

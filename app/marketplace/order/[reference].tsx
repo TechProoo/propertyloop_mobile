@@ -105,7 +105,7 @@ export default function OrderConfirmationScreen() {
         <StageScroll contentContainerStyle={{ paddingBottom: 40 }}>
           {/* Items */}
           <View className="px-5 mt-2">
-            <Text className="text-ink text-[14px] font-sans-bold mb-2.5">
+            <Text className="text-ink text-[15px] font-sans-semibold mb-2.5">
               {order.items.length} item{order.items.length === 1 ? "" : "s"}
             </Text>
             <View className="rounded-2xl bg-tile overflow-hidden">
@@ -127,7 +127,7 @@ export default function OrderConfirmationScreen() {
                       {it.storeName} · Qty {it.quantity}
                     </Text>
                   </View>
-                  <Text className="text-ink text-[13px] font-sans-bold">
+                  <Text className="text-ink text-[14px] font-sans-semibold">
                     {naira(it.lineTotal)}
                   </Text>
                 </View>
@@ -151,7 +151,7 @@ export default function OrderConfirmationScreen() {
           <View className="mx-5 mt-4 rounded-2xl bg-tile p-4">
             <View className="flex-row items-center gap-2 mb-1.5">
               <Ionicons name="location-outline" size={15} color={PRIMARY} />
-              <Text className="text-ink text-[13px] font-sans-bold">Deliver to</Text>
+              <Text className="text-ink text-[14px] font-sans-semibold">Deliver to</Text>
             </View>
             <Text className="text-ink-2 text-[13px] leading-5">
               {order.buyerName}
@@ -167,12 +167,12 @@ export default function OrderConfirmationScreen() {
             {disputed || order.status === "DISPUTED" ? (
               <View className="flex-row items-center gap-1.5">
                 <Ionicons name="alert-circle" size={15} color="#b9842c" />
-                <Text className="text-[12.5px] font-sans-medium text-accent">
+                <Text className="text-[13px] font-sans-medium text-accent">
                   Our team is reviewing your report.
                 </Text>
               </View>
             ) : order.status === "REFUNDED" ? (
-              <Text className="text-[12.5px] text-ink-3">
+              <Text className="text-[13px] text-ink-3">
                 This order has been refunded.
               </Text>
             ) : canDispute ? (
@@ -183,8 +183,8 @@ export default function OrderConfirmationScreen() {
                 }}
                 className="flex-row items-center gap-1.5"
               >
-                <Ionicons name="alert-circle-outline" size={15} color="#7f857f" />
-                <Text className="text-[12.5px] font-sans-semibold text-ink-2 underline">
+                <Ionicons name="alert-circle-outline" size={15} color="#6b726b" />
+                <Text className="text-[13px] font-sans-semibold text-ink-2 underline">
                   Something wrong? Report a problem
                 </Text>
               </Pressable>
@@ -300,11 +300,11 @@ function DisputeModal({
                 </Text>
               </View>
               <Pressable onPress={onClose} hitSlop={10}>
-                <Ionicons name="close" size={24} color="#7f857f" />
+                <Ionicons name="close" size={24} color="#6b726b" />
               </Pressable>
             </View>
 
-            <Text className="text-ink text-[12.5px] font-sans-bold mt-5 mb-2">
+            <Text className="text-ask font-sans-bold text-ink mt-6 mb-2.5">
               What went wrong?
             </Text>
             <View className="flex-row flex-wrap gap-2">
@@ -330,7 +330,7 @@ function DisputeModal({
               })}
             </View>
 
-            <Text className="text-ink text-[12.5px] font-sans-bold mt-4 mb-2">
+            <Text className="text-ask font-sans-bold text-ink mt-6 mb-2.5">
               Tell us more
             </Text>
             <TextInput
@@ -338,7 +338,7 @@ function DisputeModal({
               onChangeText={setDetails}
               multiline
               placeholder="Describe what happened."
-              placeholderTextColor="#7f857f"
+              placeholderTextColor="#6b726b"
               className="rounded-xl bg-tile px-3.5 py-3 text-[14px] text-ink"
               style={{ minHeight: 96, textAlignVertical: "top" }}
             />

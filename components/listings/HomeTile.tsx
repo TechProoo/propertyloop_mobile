@@ -47,7 +47,7 @@ export function HomeTile({
         <View
           style={{ position: "absolute", left: 12, top: 15, borderRadius: 12, backgroundColor: "rgba(11,29,19,0.8)", paddingHorizontal: 9, paddingVertical: 4 }}
         >
-          <Text className="text-[11px] font-sans-bold text-white">Unavailable</Text>
+          <Text className="text-[11px] font-sans-semibold text-white">Unavailable</Text>
         </View>
       ) : null}
       <Pressable
@@ -68,10 +68,10 @@ export function HomeTile({
           {home.priceLabel}
           <Text className="text-[11px] font-sans-medium text-white/70">{shortPeriod(home.period)}</Text>
         </Text>
-        <Text className="mt-0.5 text-[12.5px] font-sans-medium text-white" numberOfLines={1}>
+        <Text className="mt-0.5 text-[13px] font-sans-medium text-white" numberOfLines={1}>
           {home.title.trim()}
         </Text>
-        <Text className="mt-0.5 text-[11.5px] font-sans-medium text-white/65" numberOfLines={1}>
+        <Text className="mt-0.5 text-[12px] font-sans-medium text-white/65" numberOfLines={1}>
           {home.location}
         </Text>
       </View>

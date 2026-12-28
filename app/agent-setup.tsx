@@ -185,7 +185,7 @@ export default function AgentSetupScreen() {
                   Reg. number · NIESV or CAC
                 </Text>
                 <View className="bg-amber-100 px-2 py-0.5 rounded-full">
-                  <Text className="text-amber-700 text-[10px] font-sans-bold">
+                  <Text className="text-amber-700 text-[10px] font-sans-semibold">
                     Will be verified
                   </Text>
                 </View>
@@ -194,7 +194,7 @@ export default function AgentSetupScreen() {
                 value={licenseNumber}
                 onChangeText={setLicenseNumber}
                 placeholder="e.g. F1234 (NIESV) or BN1234567 (CAC)"
-                placeholderTextColor="#7f857f"
+                placeholderTextColor="#6b726b"
                 autoCapitalize="characters"
                 className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
               />
@@ -278,7 +278,7 @@ export default function AgentSetupScreen() {
                 value={bio}
                 onChangeText={setBio}
                 placeholder="A line or two on your focus areas, deals you've closed, why buyers like working with you."
-                placeholderTextColor="#7f857f"
+                placeholderTextColor="#6b726b"
                 multiline
                 numberOfLines={4}
                 textAlignVertical="top"
@@ -325,7 +325,7 @@ function Field({ label, ...inputProps }: FieldProps) {
       </Text>
       <TextInput
         {...inputProps}
-        placeholderTextColor="#7f857f"
+        placeholderTextColor="#6b726b"
         className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-base"
       />
     </View>

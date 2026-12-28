@@ -8,7 +8,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const RESPONSE_TIMES = [
   { id: "instant", label: "Instant", detail: "Within 5 min" },
@@ -70,7 +70,7 @@ export default function ListingDefaultsScreen() {
           showsVerticalScrollIndicator={false}
         >
           {/* Response time */}
-          <Label className="mt-6">Stated response time</Label>
+          <Label className="mt-8">Stated response time</Label>
           <View className="gap-2 mt-2">
             {RESPONSE_TIMES.map((r) => {
               const on = responseTime === r.id;
@@ -102,17 +102,17 @@ export default function ListingDefaultsScreen() {
                       />
                     )}
                   </View>
-                  <Text className="flex-1 text-[13.5px] font-sans-bold text-ink">
+                  <Text className="flex-1 text-[15px] font-sans-semibold text-ink">
                     {r.label}
                   </Text>
-                  <Text className="text-[11.5px] text-ink-3">{r.detail}</Text>
+                  <Text className="text-[12px] text-ink-3">{r.detail}</Text>
                 </Pressable>
               );
             })}
           </View>
 
           {/* Default area */}
-          <Label className="mt-6">Default area</Label>
+          <Label className="mt-8">Default area</Label>
           <TextInput
             value={defaultArea}
             onChangeText={setDefaultArea}
@@ -121,12 +121,12 @@ export default function ListingDefaultsScreen() {
             placeholderTextColor={INK_3}
             className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px] mt-1.5"
           />
-          <Text className="text-[11.5px] text-ink-3 mt-1.5">
+          <Text className="text-[12px] text-ink-3 mt-1.5">
             Pre-selected when you start a new listing.
           </Text>
 
           {/* Viewing hours */}
-          <Label className="mt-6">Default viewing hours</Label>
+          <Label className="mt-8">Default viewing hours</Label>
           <TextInput
             value={hours}
             onChangeText={setHours}
@@ -136,7 +136,7 @@ export default function ListingDefaultsScreen() {
           />
 
           {/* Open days */}
-          <Label className="mt-6">Open days</Label>
+          <Label className="mt-8">Open days</Label>
           <View className="flex-row gap-1.5 mt-1.5 flex-wrap">
             {DAYS.map((d) => {
               const on = openDays.includes(d);
@@ -151,7 +151,7 @@ export default function ListingDefaultsScreen() {
                   }}
                 >
                   <Text
-                    className="text-[11.5px] font-sans-bold"
+                    className="text-[12px] font-sans-semibold"
                     style={{ color: on ? "#ffffff" : INK_2 }}
                   >
                     {d}
@@ -172,10 +172,10 @@ export default function ListingDefaultsScreen() {
               <Ionicons name="chatbubble-ellipses-outline" size={18} color={PRIMARY} />
             </View>
             <View className="flex-1">
-              <Text className="text-[13.5px] font-sans-bold text-ink">
+              <Text className="text-[15px] font-sans-semibold text-ink">
                 Auto-reply to new inquiries
               </Text>
-              <Text className="text-[11.5px] text-ink-3 mt-0.5">
+              <Text className="text-[12px] text-ink-3 mt-0.5">
                 First message sent within seconds
               </Text>
             </View>
@@ -210,10 +210,10 @@ export default function ListingDefaultsScreen() {
               <Ionicons name="shield-checkmark-outline" size={18} color="#6b4a16" />
             </View>
             <View className="flex-1">
-              <Text className="text-[13.5px] font-sans-bold text-ink">
+              <Text className="text-[15px] font-sans-semibold text-ink">
                 Only accept verified buyers
               </Text>
-              <Text className="text-[11.5px] text-ink-3 mt-0.5">
+              <Text className="text-[12px] text-ink-3 mt-0.5">
                 Filters out inquiries from un-KYC'd accounts
               </Text>
             </View>
@@ -253,7 +253,7 @@ export default function ListingDefaultsScreen() {
 
 function Label({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <Text className={`text-[15px] font-sans-bold text-ink ${className ??""}`}>
+    <Text className={`text-ask font-sans-bold text-ink ${className ??""}`}>
       {children}
     </Text>
   );

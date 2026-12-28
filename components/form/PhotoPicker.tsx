@@ -75,7 +75,7 @@ export function PhotoPicker({
                   backgroundColor: LIME,
                 }}
               >
-                <Text className="font-sans-bold text-[12.5px]" style={{ color: LIME_INK }}>
+                <Text className="font-sans-semibold text-[13px]" style={{ color: LIME_INK }}>
                   Cover
                 </Text>
               </View>
@@ -162,7 +162,7 @@ export function PhotoPicker({
                     {photos.length ? "Add more" : "Add your photos"}
                   </Text>
                   {!photos.length && (
-                    <Text className="mt-1 text-[13.5px] text-ink-2">Up to {max}, from your library</Text>
+                    <Text className="mt-1 text-[14px] text-ink-2">Up to {max}, from your library</Text>
                   )}
                 </View>
               </View>

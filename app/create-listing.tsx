@@ -959,7 +959,7 @@ export default function CreateListingScreen() {
           {submitting && sending ? (
             <Text
               accessibilityLiveRegion="polite"
-              className="mt-2.5 text-center font-sans-medium text-[13.5px] text-ink-2"
+              className="mt-2.5 text-center font-sans-medium text-[14px] text-ink-2"
             >
               {sending}
             </Text>

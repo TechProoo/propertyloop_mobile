@@ -95,7 +95,7 @@ export function ListingPreview({ draft, compact = false }: { draft: Draft; compa
             style={{ fontSize: compact ? 18 : 24, color: draft.price ? "#1f6f43" : "#b9c2b8" }}
           />
           {draft.price > 0 && draft.per ? (
-            <Text className="font-sans-medium text-[13.5px] text-ink-2"> {draft.per}</Text>
+            <Text className="font-sans-medium text-[14px] text-ink-2"> {draft.per}</Text>
           ) : null}
         </Text>
         <Line text={draft.title} blank="80%" lines={compact ? 1 : 2} />
@@ -152,7 +152,7 @@ function Line({
       {area && <Ionicons name="location-outline" size={14} color="#1f6f43" />}
       <Text
         numberOfLines={lines}
-        className={area ? "flex-1 text-[13.5px] text-ink-2" : "flex-1 font-sans-semibold text-[15.5px] text-ink"}
+        className={area ? "flex-1 text-[14px] text-ink-2" : "flex-1 font-sans-semibold text-[15px] text-ink"}
       >
         {text}
       </Text>

@@ -186,7 +186,7 @@ export function Stage({
         </Animated.View>
         {body ? (
           <Text
-            className="mt-2 text-[13.5px] font-sans-medium"
+            className="mt-2 text-[14px] font-sans-medium"
             style={{ color: STAGE_TEXT_2, lineHeight: 20 }}
           >
             {body}
@@ -238,7 +238,7 @@ export function Stage({
         >
           <Animated.View pointerEvents="none" style={[styles.smallTitle, smallTitle]}>
             {bare ? null : (
-              <Text numberOfLines={1} className="text-[15.5px] font-sans-bold text-white">
+              <Text numberOfLines={1} className="text-[15px] font-sans-bold text-white">
                 {title.replace(/\*/g, "")}
               </Text>
             )}

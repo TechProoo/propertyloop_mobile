@@ -133,7 +133,7 @@ export default function FeedCommentsScreen() {
                     }}
                   >
                     <View className="flex-row items-center gap-1.5">
-                      <Text className="text-ink text-[13.5px] font-sans-bold">
+                      <Text className="text-ink text-[15px] font-sans-semibold">
                         {item.comment.author.name}
                       </Text>
                       {item.comment.author.verified && (
@@ -154,12 +154,12 @@ export default function FeedCommentsScreen() {
                         }}
                         hitSlop={6}
                       >
-                        <Text className="text-ink-3 text-xs font-sans-bold">
+                        <Text className="text-ink-3 text-xs font-sans-medium">
                           Reply
                         </Text>
                       </Pressable>
                     )}
-                    <Text className="text-ink-3 text-xs font-sans-bold">
+                    <Text className="text-ink-3 text-xs font-sans-medium">
                       {timeAgo(item.comment.createdAt)}
                     </Text>
                   </View>
@@ -205,7 +205,7 @@ export default function FeedCommentsScreen() {
                 value={draft}
                 onChangeText={setDraft}
                 placeholder={replyTo ? "Write a reply…" : "Add a comment…"}
-                placeholderTextColor="#7f857f"
+                placeholderTextColor="#6b726b"
                 multiline
                 maxLength={2000}
                 className="flex-1 bg-cream-2 rounded-2xl px-4 py-3 text-ink text-[15px] max-h-28"

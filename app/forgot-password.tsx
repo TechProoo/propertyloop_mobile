@@ -1,215 +1,363 @@
-import { useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
-import { Alert } from "@/lib/dialog";
-import { Stack, router, type Href } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
+import { useEffect, useRef, useState } from "react";
+import { Pressable, ScrollView, Text, type TextInput, View } from "react-native";
+import Animated, { FadeInDown, FadeInLeft, FadeInRight, ZoomIn } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Stack, router, useLocalSearchParams } from "expo-router";
 import authService from "@/api/services/auth";
-import { Stage, StageScroll } from "@/components/stage/Stage";
+import { StageStatusBar } from "@/components/deck/StageStatusBar";
+import { LIME, LIME_INK, STAGE, STAGE_TEXT_2 } from "@/components/deck/theme";
+import { Stage, StageScroll, StageWords } from "@/components/stage/Stage";
+import { PressableScale } from "@/components/anim";
+import { CodeBoxes } from "@/components/form/CodeBoxes";
+import { Note, Problem } from "@/components/form/Controls";
+import { Doorway } from "@/components/form/Doorway";
+import { LiveField } from "@/components/form/LiveField";
+import { PasswordRules, passwordOk } from "@/components/form/PasswordRules";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { tapLight, tapMedium, tapSuccess } from "@/lib/haptics";
 
-const PRIMARY = "#1f6f43";
-const INK_3 = "#7f857f";
-
-// Mirrors backend: 8+ chars, at least 1 lowercase, 1 uppercase, 1 digit.
-const PASSWORD_RULE = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
 const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// The server allows three codes a minute.
+const RESEND_WAIT = 30;
 
-type Step = "request" | "reset";
+const STEPS = ["email", "code", "password"] as const;
+type Step = (typeof STEPS)[number];
+
+function reason(e: any, fallback: string): string {
+  if (!e?.response) return "We couldn't reach PropertyLoop. Check your internet and try again.";
+  if (e.response.status === 429) return "Too many tries. Wait a minute, then try again.";
+  const msg = e.response.data?.message ?? fallback;
+  return Array.isArray(msg) ? msg.join(", ") : msg;
+}
 
 export default function ForgotPasswordScreen() {
-  const [step, setStep] = useState<Step>("request");
-  const [email, setEmail] = useState("");
+  const params = useLocalSearchParams<{ email?: string }>();
+  const [step, setStep] = useState<Step>("email");
+  const [forward, setForward] = useState(true);
+  const [email, setEmail] = useState(params.email ?? "");
   const [code, setCode] = useState("");
   const [password, setPassword] = useState("");
-  const [hidden, setHidden] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [done, setDone] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [nudge, setNudge] = useState(0);
+  const [wait, setWait] = useState(0);
+  const [resent, setResent] = useState(false);
+  const codeRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInput>(null);
 
-  const requestCode = async () => {
+  const emailOk = EMAIL_RULE.test(email.trim());
+
+  useEffect(() => {
+    if (!wait) return;
+    const t = setTimeout(() => setWait((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [wait]);
+
+  // Ready to type as soon as the step has slid in.
+  useEffect(() => {
+    if (step === "email") return;
+    const t = setTimeout(() => (step === "code" ? codeRef : passwordRef).current?.focus(), 380);
+    return () => clearTimeout(t);
+  }, [step]);
+
+  const go = (to: Step) => {
+    setForward(STEPS.indexOf(to) > STEPS.indexOf(step));
     setError(null);
-    if (!EMAIL_RULE.test(email.trim())) {
-      setError("Enter a valid email address.");
-      return;
-    }
-    setSubmitting(true);
-    try {
-      // Always succeeds server-side (no account-existence leak); move on so the
-      // user can enter the code that lands in their inbox.
-      await authService.forgotPassword(email);
-      setStep("reset");
-    } catch (e: any) {
-      setError(e?.response?.data?.message ?? "Couldn't send the code. Try again.");
-    } finally {
-      setSubmitting(false);
-    }
+    setStep(to);
+  };
+  const refuse = (why: string) => {
+    tapMedium();
+    setNudge((n) => n + 1);
+    setError(why);
   };
 
-  const doReset = async () => {
+  const sendCode = async () => {
+    if (busy) return;
+    if (!emailOk) return refuse("Enter the email you signed up with.");
+    setBusy(true);
     setError(null);
-    if (code.trim().length < 6) {
-      setError("Enter the 6-digit code from your email.");
-      return;
-    }
-    if (!PASSWORD_RULE.test(password)) {
-      setError("Password must be 8+ characters with an uppercase letter, lowercase letter, and number.");
-      return;
-    }
-    setSubmitting(true);
     try {
-      await authService.resetPassword({ email, code, password });
-      Alert.alert(
-        "Password reset",
-        "Your password has been changed. Sign in with your new password.",
-        [{ text: "OK", onPress: () => router.replace("/login" as Href) }],
-      );
-    } catch (e: any) {
-      setError(
-        e?.response?.data?.message ??
-          "That code is invalid or has expired. Request a new one.",
-      );
+      // Succeeds for unknown emails too, so nobody can find out who has an account.
+      await authService.forgotPassword(email);
+      setCode("");
+      setVerified(false);
+      setResent(false);
+      setWait(RESEND_WAIT);
+      go("code");
+    } catch (e) {
+      refuse(reason(e, "Couldn't send the code. Try again."));
     } finally {
-      setSubmitting(false);
+      setBusy(false);
     }
   };
 
   const resend = async () => {
+    if (busy || wait) return;
+    tapLight();
+    setBusy(true);
     setError(null);
+    setResent(false);
     try {
       await authService.forgotPassword(email);
-      Alert.alert("Code sent", `We've emailed a new code to ${email.trim()}.`);
-    } catch {
-      Alert.alert("Couldn't resend", "Please try again in a moment.");
+      setCode("");
+      setResent(true);
+      setWait(RESEND_WAIT);
+    } catch (e) {
+      setError(reason(e, "Couldn't send a new code. Try again."));
+    } finally {
+      setBusy(false);
     }
+  };
+
+  const checkCode = async (value: string) => {
+    if (busy) return;
+    if (value.length < 6) return refuse("Enter all 6 numbers from the email.");
+    setBusy(true);
+    setError(null);
+    try {
+      await authService.verifyResetCode({ email, code: value });
+      tapSuccess();
+      setVerified(true);
+      // Let the boxes light up before moving on.
+      await new Promise((r) => setTimeout(r, 700));
+      go("password");
+    } catch (e: any) {
+      refuse(
+        e?.response?.status === 400
+          ? "That code is wrong or has expired. Check it, or ask for a new one."
+          : reason(e, "Couldn't check that code. Try again."),
+      );
+      if (e?.response?.status === 400) setCode("");
+      setTimeout(() => codeRef.current?.focus(), 50);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const save = async () => {
+    if (busy) return;
+    if (!passwordOk(password)) return refuse("Your password needs everything on the list above.");
+    setBusy(true);
+    setError(null);
+    try {
+      await authService.resetPassword({ email, code, password });
+      tapSuccess();
+      setDone(true);
+    } catch (e: any) {
+      if (e?.response?.status === 400 && /code/i.test(String(e.response.data?.message))) {
+        // It ran out while they were choosing a password.
+        setVerified(false);
+        setCode("");
+        go("code");
+        setError("That code has expired. Ask for a new one below.");
+      } else refuse(reason(e, "Couldn't save your password. Try again."));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (done) return <AllSet email={email.trim()} />;
+
+  const heads: Record<Step, { big: string; body: string }> = {
+    email: { big: "Forgot your *password*?", body: "It happens. We’ll email you a code." },
+    code: { big: "Check your *email*", body: `If ${email.trim()} has an account, a 6-digit code is on its way.` },
+    password: { big: "Pick a *new one*", body: "Make it one you’ll remember." },
   };
 
   return (
     <Stage
       title="Reset password"
-      big="Reset your *password*"
-      onBack={() => (step === "reset" ? setStep("request") : router.back())}
-      right={<Pressable onPress={() => router.back()} hitSlop={8}>
-            <Text className="text-[13px] font-sans-bold text-white/70">Cancel</Text>
-          </Pressable>}
+      big={heads[step].big}
+      body={heads[step].body}
+      step={[STEPS.indexOf(step) + 1, STEPS.length]}
+      aside={
+        <Doorway
+          size={92}
+          lamp={step === "email" ? emailOk : true}
+          door={verified ? "ajar" : "shut"}
+          rattle={nudge}
+        />
+      }
+      close={step === "email"}
+      // A used code can't be typed again, so the last step goes back to the start.
+      onBack={() => (step === "email" ? router.back() : go("email"))}
+      bottom
     >
       <Stack.Screen options={{ headerShown: false }} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      <StageScroll
+        keyboardOffset={step === "password" ? 190 : 136}
         style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 20, paddingTop: 26, paddingBottom: 20 }}
       >
-        <StageScroll
-          contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 32, paddingBottom: 24 }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}
+        <Animated.View
+          key={step}
+          entering={(forward ? FadeInRight : FadeInLeft).springify().damping(20).stiffness(150)}
+          style={{ gap: 14 }}
         >
-          {/* Lock badge */}
-
-          {step === "request" ? (
+          {step === "email" && (
             <>
-              <Text className="text-[14px] text-ink-2 mt-2 leading-5">
-                Enter your account email and we'll send you a 6-digit reset code.
-              </Text>
-
-              <Label className="mt-6">Email</Label>
-              <TextInput
+              <LiveField
+                label="Email"
+                icon="mail"
                 value={email}
-                onChangeText={setEmail}
+                valid={emailOk}
+                nudge={nudge}
+                onChangeText={(t) => {
+                  setEmail(t);
+                  setError(null);
+                }}
                 placeholder="you@example.com"
-                placeholderTextColor={INK_3}
                 autoCapitalize="none"
+                autoCorrect={false}
                 autoComplete="email"
                 keyboardType="email-address"
                 textContentType="emailAddress"
-                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[15px]"
+                returnKeyType="send"
+                onSubmitEditing={sendCode}
               />
+              <Problem text={error} />
+              <SubmitButton label="Email me a code" busyLabel="Sending your code" ready={emailOk} busy={busy} onPress={sendCode} />
             </>
-          ) : (
+          )}
+
+          {step === "code" && (
             <>
-              <Text className="text-[14px] text-ink-2 mt-2 leading-5">
-                We emailed a 6-digit code to{" "}
-                <Text className="font-sans-bold text-ink">{email.trim()}</Text>. Enter
-                it below with your new password. The code expires in 15 minutes.
-              </Text>
-
-              <Label className="mt-6">Reset code</Label>
-              <TextInput
+              <CodeBoxes
+                ref={codeRef}
                 value={code}
-                onChangeText={(t) => setCode(t.replace(/[^0-9]/g, "").slice(0, 6))}
-                placeholder="123456"
-                placeholderTextColor={INK_3}
-                keyboardType="number-pad"
-                textContentType="oneTimeCode"
-                className="bg-tile rounded-2xl px-4 py-3.5 text-ink text-[18px] tracking-[6px]"
+                good={verified}
+                bad={!!error && !code}
+                nudge={nudge}
+                locked={busy}
+                onChange={(v) => {
+                  setCode(v);
+                  if (v) setError(null);
+                  // Checks itself once the last number is in.
+                  if (v.length === 6 && v !== code) void checkCode(v);
+                }}
               />
+              <Problem text={error} />
+              <Note text={resent && !error && "We sent a new code. The old one no longer works."} />
+              <SubmitButton
+                label="Continue"
+                busyLabel="Checking your code"
+                ready={code.length === 6}
+                busy={busy}
+                onPress={() => checkCode(code)}
+              />
+              <Pressable
+                onPress={resend}
+                disabled={!!wait || busy}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !!wait || busy }}
+                className="items-center justify-center self-center px-5 active:opacity-60"
+                style={{ height: 48 }}
+              >
+                <Text className={`font-sans-bold text-[15px] ${wait ? "text-ink-2" : "text-primary"}`}>
+                  {wait ? `Send a new code in ${wait}s` : "Send a new code"}
+                </Text>
+              </Pressable>
+              <Text className="text-center text-[14px] leading-5 text-ink-2">
+                Not there? Look in your spam folder. The code works for 15 minutes.
+              </Text>
+            </>
+          )}
 
-              <Label className="mt-4">New password</Label>
-              <View className="bg-tile rounded-2xl px-4 flex-row items-center">
-                <TextInput
+          {step === "password" && (
+            <>
+              <View>
+                <LiveField
+                  ref={passwordRef}
+                  label="New password"
+                  icon="lock-closed"
                   value={password}
-                  onChangeText={setPassword}
-                  placeholder="8+ chars · upper, lower, number"
-                  placeholderTextColor={INK_3}
-                  secureTextEntry={hidden}
+                  valid={passwordOk(password)}
+                  nudge={nudge}
+                  onChangeText={(t) => {
+                    setPassword(t);
+                    setError(null);
+                  }}
+                  secure
                   autoCapitalize="none"
                   autoComplete="new-password"
                   textContentType="newPassword"
-                  className="flex-1 py-3.5 text-ink text-[15px]"
+                  returnKeyType="go"
+                  onSubmitEditing={save}
                 />
-                <Pressable onPress={() => setHidden((v) => !v)} hitSlop={8} className="pl-2">
-                  <Ionicons
-                    name={hidden ? "eye-outline" : "eye-off-outline"}
-                    size={20}
-                    color={INK_3}
-                  />
-                </Pressable>
+                <PasswordRules password={password} />
               </View>
-
-              <Pressable onPress={resend} hitSlop={6} className="mt-3 self-start">
-                <Text className="text-[13px] font-sans-bold text-primary">
-                  Resend code
-                </Text>
-              </Pressable>
+              <Problem text={error} />
+              <SubmitButton label="Save new password" busyLabel="Saving your password" ready={passwordOk(password)} busy={busy} onPress={save} />
+              <Text className="text-center text-[14px] leading-5 text-ink-2">
+                This signs you out on every device, to keep your account safe.
+              </Text>
             </>
           )}
-
-          {error && (
-            <Text className="text-red-600 text-xs mt-3 leading-4">{error}</Text>
-          )}
-
-          <Text className="text-xs text-ink-3 mt-5 leading-5">
-            For your security, we'll sign you out from all devices once your
-            password is reset.
-          </Text>
-        </StageScroll>
-
-        {/* Sticky CTA */}
-        <View className="px-5 pb-8 pt-2">
-          <Pressable
-            onPress={step === "request" ? requestCode : doReset}
-            disabled={submitting}
-            className="bg-primary rounded-full items-center active:opacity-80 disabled:opacity-60"
-            style={{ paddingVertical: 17 }}
-          >
-            <Text className="text-white font-sans-bold text-[15px]">
-              {submitting
-                ? step === "request"
-                  ? "Sending…"
-                  : "Resetting…"
-                : step === "request"
-                  ? "Send reset code"
-                  : "Reset password"}
-            </Text>
-          </Pressable>
-        </View>
-      </KeyboardAvoidingView>
+        </Animated.View>
+      </StageScroll>
     </Stage>
   );
 }
 
-function Label({ children, className }: { children: React.ReactNode; className?: string }) {
+function AllSet({ email }: { email: string }) {
+  const insets = useSafeAreaInsets();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setOpen(true), 420);
+    return () => clearTimeout(t);
+  }, []);
   return (
-    <Text
-      className={`text-[13px] font-sans-semibold text-ink-2 mb-1.5 ${className ??""}`}
-    >
-      {children}
-    </Text>
+    <View style={{ flex: 1, backgroundColor: STAGE }}>
+      <Stack.Screen options={{ headerShown: false, gestureEnabled: false }} />
+      <StageStatusBar />
+      <ScrollView
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          paddingHorizontal: 28,
+          paddingTop: insets.top + 24,
+          paddingBottom: insets.bottom + 24,
+        }}
+      >
+        <Animated.View entering={ZoomIn.springify().damping(15).stiffness(130)}>
+          <Doorway size={176} lamp door={open ? "open" : "ajar"} />
+        </Animated.View>
+        <Animated.View entering={FadeInDown.springify().damping(18).delay(380)} style={{ marginTop: 38 }}>
+          <Text
+            accessibilityRole="header"
+            className="text-center font-serif text-white"
+            style={{ fontSize: 34, lineHeight: 41, letterSpacing: -0.7 }}
+          >
+            <StageWords>You’re *all set*</StageWords>
+          </Text>
+          <Text className="mt-2 text-center text-[15px] leading-[22px]" style={{ color: STAGE_TEXT_2 }}>
+            Sign in with your new password.
+          </Text>
+        </Animated.View>
+        <Animated.View
+          entering={FadeInDown.springify().damping(18).delay(520)}
+          style={{ marginTop: 30, alignSelf: "stretch" }}
+        >
+          <PressableScale
+            accessibilityRole="button"
+            onPress={() => {
+              tapLight();
+              router.dismissTo({ pathname: "/login", params: { email } });
+            }}
+          >
+            <View
+              style={{ height: 58, borderRadius: 29, backgroundColor: LIME, alignItems: "center", justifyContent: "center" }}
+            >
+              <Text className="font-sans-bold text-[16px]" style={{ color: LIME_INK }}>
+                Sign in
+              </Text>
+            </View>
+          </PressableScale>
+        </Animated.View>
+      </ScrollView>
+    </View>
   );
 }

@@ -10,7 +10,6 @@ import {
   View,
 } from "react-native";
 import Animated, {
-  FadeInDown,
   interpolateColor,
   LinearTransition,
   useAnimatedStyle,
@@ -34,6 +33,7 @@ import { type SignupPayload } from "@/api/services/auth";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { LIME, STAGE_SOFT } from "@/components/deck/theme";
 import { Appear, stagger } from "@/components/anim";
+import { Problem } from "@/components/form/Controls";
 import { HouseLights } from "@/components/form/HouseLights";
 import { LiveField } from "@/components/form/LiveField";
 import { PasswordRules, passwordOk } from "@/components/form/PasswordRules";
@@ -403,27 +403,9 @@ export default function SignupScreen() {
               </AgreeRow>
             </Appear>
 
-            {problem && (
-              <Animated.View
-                key={problem}
-                entering={FadeInDown.springify().damping(16).stiffness(200)}
-                accessibilityLiveRegion="polite"
-                style={{
-                  marginTop: 12,
-                  borderRadius: 18,
-                  backgroundColor: "#fdecec",
-                  paddingHorizontal: 14,
-                  paddingVertical: 12,
-                  flexDirection: "row",
-                  gap: 10,
-                }}
-              >
-                <Ionicons name="alert-circle" size={18} color="#c23b3b" />
-                <Text className="flex-1 font-sans-medium text-[13px] leading-[18px]" style={{ color: "#8f2626" }}>
-                  {problem}
-                </Text>
-              </Animated.View>
-            )}
+            <View style={{ marginTop: problem ? 12 : 0 }}>
+              <Problem text={problem} />
+            </View>
 
             <Appear delay={stagger(4, 140)} style={{ marginTop: 18 }}>
               <SubmitButton
@@ -506,7 +488,7 @@ function AgreeRow({
             <Ionicons name="checkmark" size={18} color="#ffffff" />
           </Animated.View>
         </Animated.View>
-        <Text className="flex-1 text-ink-2 text-[12.5px] leading-[18px]">{children}</Text>
+        <Text className="flex-1 text-ink-2 text-[13px] leading-[18px]">{children}</Text>
       </Animated.View>
     </Pressable>
   );

@@ -6,7 +6,7 @@ import { Stage } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK = "#1a2120";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const WEBSITE_URL = "https://propertyloop.ng/account/billing";
 
@@ -43,7 +43,7 @@ export default function AddCardScreen() {
             <Text className="font-serif text-ink text-center mt-5" style={{ fontSize: 22 }}>
               Manage this on the <Text className="font-serif-italic">website</Text>
             </Text>
-            <Text className="text-[13.5px] text-ink-3 text-center mt-2 leading-5">
+            <Text className="text-[14px] text-ink-3 text-center mt-2 leading-5">
               Escrow for service bookings is the only payment the app handles. Cards and
               billing details are managed securely at propertyloop.ng — visit the website
               for more information.
@@ -54,7 +54,7 @@ export default function AddCardScreen() {
             <Text className="font-serif text-ink text-center mt-5" style={{ fontSize: 22 }}>
               No saved cards <Text className="font-serif-italic">needed</Text>
             </Text>
-            <Text className="text-[13.5px] text-ink-3 text-center mt-2 leading-5">
+            <Text className="text-[14px] text-ink-3 text-center mt-2 leading-5">
               Escrow for service bookings is the only payment the app handles, and
               it&apos;s completed securely at checkout each time — nothing is stored here.
             </Text>

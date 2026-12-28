@@ -25,7 +25,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const ACCENT = "#b9842c";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 type IonName = keyof typeof Ionicons.glyphMap;
 
@@ -227,7 +227,7 @@ export default function ServicesScreen() {
                   color={isOn ? "#ffffff" : PRIMARY}
                 />
                 <Text
-                  className={`text-[12.5px] font-sans-bold ${
+                  className={`text-[13px] font-sans-bold ${
                     isOn ? "text-white" : "text-ink"
                   }`}
                 >
@@ -264,11 +264,11 @@ export default function ServicesScreen() {
         >
         {/* Vendors header */}
         <View className="px-5 pt-4 flex-row items-baseline justify-between">
-          <Text className="text-[14px] font-sans-bold text-ink tracking-tight">
+          <Text className="text-[15px] font-sans-semibold text-ink tracking-tight">
             {selected === "all" ? "All vendors" : selectedFilter.label}
           </Text>
           {!loading && filtered.length > 0 && (
-            <Text className="text-[12px] font-sans-semibold text-ink-3">
+            <Text className="text-[12px] font-sans-medium text-ink-3">
               {filtered.length} {filtered.length === 1 ? "vendor" : "vendors"}
             </Text>
           )}
@@ -284,10 +284,10 @@ export default function ServicesScreen() {
             <View className="w-14 h-14 rounded-2xl bg-cream-2 items-center justify-center">
               <Ionicons name="search-outline" size={24} color={INK_3} />
             </View>
-            <Text className="text-[14px] font-sans-bold text-ink mt-3">
+            <Text className="text-[15px] font-sans-semibold text-ink mt-3">
               No vendors found
             </Text>
-            <Text className="text-[12.5px] text-ink-3 mt-1 text-center leading-5">
+            <Text className="text-[13px] text-ink-3 mt-1 text-center leading-5">
               {query.trim()
                 ? `Nothing matches “${query.trim()}”.`
                 : `No ${selected === "all" ? "" : `${selectedFilter.label.toLowerCase()} `}vendors are available yet.`}
@@ -300,7 +300,7 @@ export default function ServicesScreen() {
                 }}
                 className="mt-4 bg-stage rounded-full px-5 py-2.5 active:opacity-90"
               >
-                <Text className="text-white font-sans-bold text-[12.5px]">
+                <Text className="text-white font-sans-semibold text-[13px]">
                   View all services
                 </Text>
               </Pressable>
@@ -341,7 +341,7 @@ export default function ServicesScreen() {
             <Ionicons name="business" size={18} color="#ffffff" />
           </View>
           <View className="flex-1">
-            <Text className="text-[13px] font-sans-bold text-ink">
+            <Text className="text-[14px] font-sans-semibold text-ink">
               Managing a whole building?
             </Text>
             <Text className="text-[11px] text-ink-2 mt-0.5 leading-4">
@@ -415,7 +415,7 @@ function VendorCard({
         <View className="flex-1">
           <View className="flex-row items-start gap-2">
             <View className="flex-1">
-              <Text className="text-[14px] font-sans-bold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
+              <Text className="text-[15px] font-sans-semibold text-ink" numberOfLines={2} style={{ lineHeight: 18 }}>
                 {vendor.name}
               </Text>
               <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
@@ -446,7 +446,7 @@ function VendorCard({
                 style={{ backgroundColor: "#e7f3ec" }}
               >
                 <Ionicons name="shield-checkmark" size={11} color={PRIMARY} />
-                <Text className="text-[10.5px] font-sans-bold" style={{ color: PRIMARY }}>
+                <Text className="text-[11px] font-sans-semibold" style={{ color: PRIMARY }}>
                   Verified business
                 </Text>
               </View>
@@ -464,7 +464,7 @@ function VendorCard({
                 }}
               />
               <Text
-                className="text-[10.5px] font-sans-bold"
+                className="text-[11px] font-sans-semibold"
                 style={{ color: available ? "#1f6f43" : INK_3 }}
               >
                 {available ? "Available for work" : "Unavailable"}
@@ -479,19 +479,19 @@ function VendorCard({
         {rating > 0 && (
           <View className="flex-row items-center gap-1">
             <Ionicons name="star" size={12} color={ACCENT} />
-            <Text className="text-[12px] font-sans-bold text-ink">{rating.toFixed(1)}</Text>
+            <Text className="text-[12px] font-sans-semibold text-ink">{rating.toFixed(1)}</Text>
             <Text className="text-[11px] text-ink-3">({jobs || 0} reviews)</Text>
           </View>
         )}
         {jobs > 0 && (
-          <Text className="text-[12px] font-sans-semibold text-ink-3">
+          <Text className="text-[12px] font-sans-medium text-ink-3">
             {jobs} {jobs === 1 ? "job" : "jobs"} done
           </Text>
         )}
         {!!vendor.serviceArea && (
           <View className="flex-row items-center gap-1 flex-shrink">
             <Ionicons name="location-outline" size={12} color={INK_3} />
-            <Text className="text-[12px] font-sans-semibold text-ink-3 flex-shrink" numberOfLines={1}>
+            <Text className="text-[12px] font-sans-medium text-ink-3 flex-shrink" numberOfLines={1}>
               {vendor.serviceArea}
             </Text>
           </View>
@@ -502,7 +502,7 @@ function VendorCard({
       <View className="flex-row items-center justify-between mt-3 pt-3" style={{ borderTopWidth: 0.5, borderTopColor: "#e3e7df" }}>
         {priceLabel ? (
           <View>
-            <Text className="text-[11px] font-sans-bold text-ink-3">From</Text>
+            <Text className="text-[11px] font-sans-medium text-ink-3">From</Text>
             <Text className="text-[14px] font-sans-bold text-primary" numberOfLines={1}>
               {String(priceLabel).replace(/^from\s+/i, "")}
             </Text>
@@ -514,7 +514,7 @@ function VendorCard({
           onPress={goToProfile}
           className="flex-row items-center gap-1.5 rounded-full bg-primary px-4 py-2.5 active:opacity-85"
         >
-          <Text className="text-white text-[12.5px] font-sans-bold">View profile</Text>
+          <Text className="text-white text-[13px] font-sans-semibold">View profile</Text>
           <Ionicons name="arrow-forward" size={13} color="#ffffff" />
         </Pressable>
       </View>

@@ -18,7 +18,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 const DISPUTE_BG = "#fdf3eb";
 const DISPUTE_BORDER = "#e4a87e";
 const DISPUTE_FG = "#7a3a13";
@@ -141,7 +141,7 @@ export default function VendorDisputeScreen() {
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="shield-outline" size={36} color={INK_3} />
-        <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+        <Text className="text-section font-serif text-ink mt-4 text-center">
           Dispute unavailable
         </Text>
         <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -176,11 +176,11 @@ export default function VendorDisputeScreen() {
         >
           <View className="flex-row items-center gap-2">
             <View className="px-2 py-0.5 rounded-full" style={{ backgroundColor: DISPUTE_PILL }}>
-              <Text className="text-[11px] font-sans-bold text-white">
+              <Text className="text-[11px] font-sans-semibold text-white">
                 Open dispute
               </Text>
             </View>
-            <Text className="text-[11px] font-sans-bold" style={{ color: DISPUTE_FG }}>
+            <Text className="text-[11px] font-sans-semibold" style={{ color: DISPUTE_FG }}>
               {naira(dispute.amountHeldNaira)} on hold
             </Text>
           </View>
@@ -192,7 +192,7 @@ export default function VendorDisputeScreen() {
           </Text>
           {!!dispute.reason && (
             <Text
-              className="text-[13.5px] mt-1.5 leading-5"
+              className="text-[14px] mt-1.5 leading-5"
               style={{ color: DISPUTE_FG, fontFamily: "PlayfairDisplay_400Regular_Italic" }}
             >
               “{dispute.reason}”
@@ -202,7 +202,7 @@ export default function VendorDisputeScreen() {
             Respond with evidence. Our team reviews both sides and decides the outcome.
           </Text>
           {hrs != null && (
-            <Text className="text-[11px] font-sans-bold mt-2.5" style={{ color: DISPUTE_FG }}>
+            <Text className="text-[11px] font-sans-semibold mt-2.5" style={{ color: DISPUTE_FG }}>
               ⏱ {hrs} hr{hrs === 1 ? "" : "s"} left to respond
             </Text>
           )}
@@ -219,11 +219,11 @@ export default function VendorDisputeScreen() {
             tone="accent"
           />
           <View className="flex-1">
-            <Text className="text-[13px] font-sans-bold text-ink">
+            <Text className="text-[14px] font-sans-semibold text-ink">
               {dispute.customer.name ?? "Customer"}
               {dispute.service ? ` · ${dispute.service}` : ""}
             </Text>
-            <Text className="text-[11.5px] text-ink-3">
+            <Text className="text-[12px] text-ink-3">
               {[shortDate(dispute.scheduledFor ?? dispute.completedAt), dispute.address, naira(dispute.amountTotalNaira)]
                 .filter(Boolean)
                 .join(" · ")}
@@ -232,7 +232,7 @@ export default function VendorDisputeScreen() {
         </View>
 
         {/* Conversation */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
           Conversation
         </Text>
         <View className="gap-2">
@@ -242,7 +242,7 @@ export default function VendorDisputeScreen() {
         </View>
 
         {/* Your response */}
-        <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+        <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
           Your response
         </Text>
         <TextInput
@@ -327,7 +327,7 @@ function MessageBubble({ message: m }: { message: DisputeMessage }) {
   if (m.role === "SYSTEM") {
     return (
       <View className="self-center rounded-full px-3 py-1.5" style={{ backgroundColor: "#e3efe7" }}>
-        <Text className="text-[11px] font-sans-bold" style={{ color: "#134a2d" }}>
+        <Text className="text-[11px] font-sans-semibold" style={{ color: "#134a2d" }}>
           {m.body}
         </Text>
       </View>
@@ -344,10 +344,10 @@ function MessageBubble({ message: m }: { message: DisputeMessage }) {
         borderBottomLeftRadius: isMine ? 16 : 4,
       }}
     >
-      <Text className="text-[10.5px] font-sans-bold text-ink-3 mb-1">
+      <Text className="text-[11px] font-sans-medium text-ink-3 mb-1">
         {m.author.toUpperCase()}
       </Text>
-      <Text className="text-[13.5px] text-ink leading-5">{m.body}</Text>
+      <Text className="text-[14px] text-ink leading-5">{m.body}</Text>
       {m.attachments.length > 0 && (
         <View className="flex-row flex-wrap gap-1.5 mt-2">
           {m.attachments.map((url) => (

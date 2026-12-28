@@ -76,7 +76,7 @@ export function StageDone({
               <StageWords>{title}</StageWords>
             </Text>
             <Text
-              className="mt-3 text-center text-[14.5px] font-sans-medium"
+              className="mt-3 text-center text-[15px] font-sans-medium"
               style={{ color: STAGE_TEXT_2, lineHeight: 22 }}
             >
               {body}

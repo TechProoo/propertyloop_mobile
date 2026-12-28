@@ -22,7 +22,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = [
@@ -143,12 +143,12 @@ export default function ShortletRequestScreen() {
             />
             <View className="flex-1">
               <Text
-                className="text-[11px] font-sans-bold"
+                className="text-[11px] font-sans-semibold"
                 style={{ color: PRIMARY }}
               >
                 Shortlet
               </Text>
-              <Text className="text-[14px] font-sans-bold text-ink mt-0.5" numberOfLines={1}>
+              <Text className="text-[15px] font-sans-semibold text-ink mt-0.5" numberOfLines={1}>
                 {listing?.title ?? "Loading…"}
               </Text>
               <Text className="text-xs text-ink-3" numberOfLines={1}>
@@ -158,7 +158,7 @@ export default function ShortletRequestScreen() {
           </View>
 
           {/* Check-in date */}
-          <SectionLabel className="mt-5">Check-in</SectionLabel>
+          <SectionLabel className="mt-8">Check-in</SectionLabel>
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -179,8 +179,8 @@ export default function ShortletRequestScreen() {
                     {WEEKDAYS[d.getDay()]}
                   </Text>
                   <Text
-                    className={`font-serif ${on ? "text-white" : "text-ink"}`}
-                    style={{ fontSize: 19, letterSpacing: -0.4 }}
+                    className={`font-sans-bold ${on ? "text-white" : "text-ink"}`}
+                    style={{ fontSize: 18, letterSpacing: -0.4 }}
                   >
                     {d.getDate()}
                   </Text>
@@ -207,17 +207,17 @@ export default function ShortletRequestScreen() {
 
           {/* Trip summary */}
           <View className="mt-3 bg-cream-2 rounded-2xl px-4 py-3">
-            <Text className="text-[12.5px] font-sans-bold text-ink">
+            <Text className="text-[13px] font-sans-semibold text-ink">
               {fmtDate(checkIn)} → {fmtDate(checkOut)}
             </Text>
-            <Text className="text-[11.5px] text-ink-3 mt-0.5">
+            <Text className="text-[12px] text-ink-3 mt-0.5">
               {nights} night{nights === 1 ? "" : "s"} · {guests} guest
               {guests === 1 ? "" : "s"}
             </Text>
           </View>
 
           {/* Price summary */}
-          <SectionLabel className="mt-5">Price summary</SectionLabel>
+          <SectionLabel className="mt-8">Price summary</SectionLabel>
           <View
             className="mt-2 bg-tile rounded-2xl px-4 py-3.5"
           >
@@ -225,8 +225,8 @@ export default function ShortletRequestScreen() {
             <PriceLine label="Service fee" value={naira(serviceFee)} />
             <View className="my-2.5" style={{ height: 0.5, backgroundColor: "#e3e7df" }} />
             <View className="flex-row items-baseline justify-between">
-              <Text className="text-[14px] font-sans-bold text-ink">Total · NGN</Text>
-              <Text className="font-serif text-ink" style={{ fontSize: 22, letterSpacing: -0.4 }}>
+              <Text className="text-[15px] font-sans-semibold text-ink">Total · NGN</Text>
+              <Text className="font-sans-bold text-ink" style={{ fontSize: 21, letterSpacing: -0.4 }}>
                 {naira(total)}
               </Text>
             </View>
@@ -234,7 +234,7 @@ export default function ShortletRequestScreen() {
 
           {needsPhone && (
             <>
-              <SectionLabel className="mt-5">Your phone number</SectionLabel>
+              <SectionLabel className="mt-8">Your phone number</SectionLabel>
               <TextInput
                 value={phone}
                 onChangeText={setPhone}
@@ -249,7 +249,7 @@ export default function ShortletRequestScreen() {
           <View className="mt-4 bg-primary-soft rounded-2xl px-3.5 py-3.5 flex-row gap-2.5">
             <Ionicons name="shield-checkmark" size={18} color={PRIMARY_INK} style={{ marginTop: 1 }} />
             <Text
-              className="flex-1 text-[11.5px] leading-4"
+              className="flex-1 text-[12px] leading-4"
               style={{ color: PRIMARY_INK, opacity: 0.8 }}
             >
               The host reviews and confirms within 24 hrs. Payment and arrival are
@@ -303,7 +303,7 @@ function Stepper({
     <View
       className="flex-row items-center justify-between bg-tile rounded-2xl px-4 py-3"
     >
-      <Text className="text-[13.5px] font-sans-bold text-ink">{label}</Text>
+      <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
       <View className="flex-row items-center gap-3">
         <Pressable
           onPress={onDec}
@@ -312,7 +312,7 @@ function Stepper({
         >
           <Ionicons name="remove" size={14} color={INK_2} />
         </Pressable>
-        <Text className="font-serif text-ink" style={{ fontSize: 17, minWidth: 20, textAlign: "center" }}>
+        <Text className="font-sans-bold text-ink" style={{ fontSize: 17, minWidth: 20, textAlign: "center" }}>
           {value}
         </Text>
         <Pressable
@@ -336,7 +336,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
+      className={`text-ask font-sans-bold text-ink ${className ??""}`}
     >
       {children}
     </Text>

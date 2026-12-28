@@ -34,7 +34,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const STATUS_UI: Record<string, { label: string; bg: string; fg: string }> = {
   ACTIVE: { label: "Live", bg: "#e3efe7", fg: PRIMARY_INK },
@@ -304,7 +304,7 @@ export default function AgentListingsScreen() {
                       }}
                     >
                       <Text
-                        className="text-[12.5px] font-sans-bold"
+                        className="text-[13px] font-sans-semibold"
                         style={{ color: on ? "#ffffff" : INK_2 }}
                       >
                         {f.label}
@@ -348,7 +348,7 @@ export default function AgentListingsScreen() {
           ) : (
           <View className="px-4 pt-3 gap-3.5">
             {allFiltered.length > 0 && (
-              <Text className="text-[11.5px] font-sans-semibold text-ink-3 px-1">
+              <Text className="text-[12px] font-sans-medium text-ink-3 px-1">
                 {allFiltered.length} of {allTotal} live{" "}
                 {allTotal === 1 ? "listing" : "listings"}
               </Text>
@@ -452,7 +452,7 @@ function EmptyState({
         >
           <Ionicons name={icon} size={28} color={PRIMARY} />
         </View>
-        <Text className="text-[14px] font-sans-bold text-ink">{title}</Text>
+        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
         <Text className="text-[12px] text-ink-3 mt-1.5 text-center px-8 leading-5">
           {detail}
         </Text>
@@ -492,13 +492,13 @@ function PortfolioCard({ listing }: { listing: Listing }) {
         style={{ backgroundColor: meta.bg }}
       >
         <Text
-          className="text-[11px] font-sans-bold"
+          className="text-[11px] font-sans-semibold"
           style={{ color: meta.fg }}
         >
           {meta.label}
         </Text>
         <Text
-          className="text-[10.5px] font-sans-bold tracking-wider"
+          className="text-[11px] font-sans-semibold"
           style={{ color: meta.fg, opacity: 0.85 }}
         >
           {listing.viewsCount} views
@@ -513,15 +513,13 @@ function PortfolioCard({ listing }: { listing: Listing }) {
           contentFit="cover"
         />
         <View className="flex-1">
-          <View className="flex-row items-baseline justify-between">
-            <Text className="text-[14px] font-sans-bold text-ink" numberOfLines={2} style={{ flex: 1, lineHeight: 18 }}>
-              {listing.title}
-            </Text>
-            <Text className="font-serif text-ink ml-2" style={{ fontSize: 16, letterSpacing: -0.3 }}>
-              {listing.priceLabel}
-            </Text>
-          </View>
-          <Text className="text-[11.5px] text-ink-3 mt-1" numberOfLines={1}>
+          <Text className="font-sans-bold text-ink" style={{ fontSize: 18, letterSpacing: -0.5 }} numberOfLines={1}>
+            {listing.priceLabel}
+          </Text>
+          <Text className="mt-0.5 text-[14px] font-sans-semibold text-ink" numberOfLines={1}>
+            {listing.title}
+          </Text>
+          <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
             {listing.location}
           </Text>
           <View className="flex-row gap-3 mt-2">
@@ -579,7 +577,7 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
         <View className="absolute right-3 top-3 flex-row gap-1.5">
           {mine && (
             <View className="bg-primary rounded-full px-2.5 py-1">
-              <Text className="text-white font-sans-bold text-[11px]">
+              <Text className="text-white font-sans-semibold text-[11px]">
                 Yours
               </Text>
             </View>
@@ -595,13 +593,13 @@ function MarketCard({ listing, mine }: { listing: Listing; mine: boolean }) {
       {/* Body */}
       <View className="p-3.5">
         <View className="flex-row items-baseline justify-between">
-          <Text className="text-[15px] font-sans-bold text-ink flex-1" numberOfLines={2} style={{ lineHeight: 19 }}>
+          <Text className="text-[15px] font-sans-semibold text-ink flex-1" numberOfLines={2} style={{ lineHeight: 19 }}>
             {listing.title}
           </Text>
           {listing.rating > 0 && (
             <View className="flex-row items-center gap-1 ml-2">
               <Ionicons name="star" size={11} color="#b9842c" />
-              <Text className="text-[11.5px] font-sans-bold text-ink">
+              <Text className="text-[11px] font-sans-semibold text-ink">
                 {listing.rating.toFixed(1)}
               </Text>
             </View>
@@ -652,7 +650,7 @@ function MetricChip({
   return (
     <View className="flex-row items-center gap-1">
       <Ionicons name={icon} size={12} color={INK_2} />
-      <Text className="text-[11px] font-sans-bold text-ink-2">{value}</Text>
+      <Text className="text-[11px] font-sans-semibold text-ink-2">{value}</Text>
       <Text className="text-[11px] font-sans-medium text-ink-3">{label}</Text>
     </View>
   );

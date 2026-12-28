@@ -218,7 +218,7 @@ export function SwipeCard({
             <View style={{ flex: 1 }}>
               <View className="flex-row items-center gap-1.5">
                 <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: LIME }} />
-                <Text className="text-[11.5px] font-sans-semibold text-white/75" numberOfLines={1}>
+                <Text className="text-[12px] font-sans-semibold text-white/75" numberOfLines={1}>
                   {TYPE_LABEL[listing.type]} · {homeFacts(listing)}
                 </Text>
                 {listing.verified ? (
@@ -237,7 +237,7 @@ export function SwipeCard({
                   {listing.period ?? ""}
                 </Text>
               </Text>
-              <Text className="text-[12.5px] font-sans-medium text-white/80 mt-0.5" numberOfLines={1}>
+              <Text className="text-[13px] font-sans-medium text-white/80 mt-0.5" numberOfLines={1}>
                 {listing.title.trim()}
               </Text>
             </View>

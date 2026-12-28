@@ -345,7 +345,7 @@ export default function AccountScreen() {
                made the page read as broken rather than new — so it collapses
                to one card offering the two ways in. */
             <>
-              <SectionLabel className="px-5 pt-5">Get started</SectionLabel>
+              <SectionLabel className="px-5 pt-9">Get started</SectionLabel>
               <View
                 className="mx-4 mt-2.5 rounded-2xl bg-tile overflow-hidden"
               >
@@ -372,7 +372,7 @@ export default function AccountScreen() {
             </>
           ) : (
             <>
-              <SectionLabel className="px-5 pt-5">Up next</SectionLabel>
+              <SectionLabel className="px-5 pt-9">Up next</SectionLabel>
               {upNext.length > 0 ? (
                 <View className="px-4 pt-2.5 gap-2">
                   {upNext.map((u) => (
@@ -390,7 +390,7 @@ export default function AccountScreen() {
 
               {ARTISAN_CORNER && (
               <>
-              <SectionLabel className="px-5 pt-5">
+              <SectionLabel className="px-5 pt-9">
                 Service Loop · open jobs
               </SectionLabel>
               {openJobs.length > 0 ? (
@@ -436,9 +436,9 @@ function StatBox({
   const body = (
     <View className="items-center justify-center">
       <Text
-        className="font-serif"
+        className="font-sans-bold"
         style={{
-          fontSize: 24,
+          fontSize: 26,
           letterSpacing: -0.4,
           color: empty ? "rgba(255,255,255,0.45)" : LIME,
         }}
@@ -488,7 +488,7 @@ function SectionLabel({
 }) {
   return (
     <Text
-      className={`text-[15px] font-sans-bold text-ink ${className ??""}`}
+      className={`text-section font-serif text-ink ${className ??""}`}
     >
       {children}
     </Text>
@@ -522,10 +522,10 @@ function EmptyActionCard({
         <Ionicons name={icon} size={19} color={accent} />
       </View>
       <View className="flex-1">
-        <Text className="text-[13.5px] font-sans-bold text-ink">{title}</Text>
+        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
         <Text className="text-[12px] text-ink-3 leading-4 mt-0.5">{detail}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={16} color="#7f857f" />
+      <Ionicons name="chevron-forward" size={16} color="#6b726b" />
     </Pressable>
   );
 }
@@ -562,10 +562,10 @@ function StartRow({
         <Ionicons name={icon} size={19} color={fg} />
       </View>
       <View className="flex-1">
-        <Text className="text-[13.5px] font-sans-bold text-ink">{title}</Text>
+        <Text className="text-[15px] font-sans-semibold text-ink">{title}</Text>
         <Text className="text-[12px] text-ink-3 leading-4 mt-0.5">{detail}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={16} color="#7f857f" />
+      <Ionicons name="chevron-forward" size={16} color="#6b726b" />
     </Pressable>
   );
 }
@@ -584,22 +584,22 @@ function UpNextRow({ item }: { item: UpNextItem }) {
       </View>
       <View className="flex-1">
         <Text
-          className="text-[11px] font-sans-bold"
+          className="text-[11px] font-sans-semibold"
           style={{ color: TONE_FG[item.tone] }}
         >
           {item.tag}
         </Text>
         <Text
-          className="text-[13.5px] font-sans-bold text-ink mt-0.5"
+          className="text-[15px] font-sans-semibold text-ink mt-0.5"
           numberOfLines={1}
         >
           {item.title}
         </Text>
-        <Text className="text-[11.5px] text-ink-3 mt-0.5" numberOfLines={1}>
+        <Text className="text-[12px] text-ink-3 mt-0.5" numberOfLines={1}>
           {item.detail}
         </Text>
       </View>
-      <Text className="text-[12.5px] font-sans-bold text-primary">
+      <Text className="text-[13px] font-sans-semibold text-primary">
         {item.cta}
       </Text>
     </Pressable>
@@ -611,12 +611,12 @@ const JOB_STATUS: Record<string, { label: string; dot: string }> = {
   ACCEPTED: { label: "Scheduled", dot: "#1f6f43" },
   IN_PROGRESS: { label: "In progress", dot: "#1f6f43" },
   COMPLETED: { label: "Confirm to release", dot: "#b9842c" },
-  CONFIRMED: { label: "Paid", dot: "#7f857f" },
+  CONFIRMED: { label: "Paid", dot: "#6b726b" },
   DISPUTED: { label: "Disputed", dot: "#b3261e" },
 };
 
 function ServiceJobRow({ job }: { job: VendorJob }) {
-  const meta = JOB_STATUS[job.status] ?? { label: job.status, dot: "#7f857f" };
+  const meta = JOB_STATUS[job.status] ?? { label: job.status, dot: "#6b726b" };
   const initials = (job.vendor?.name ?? "Vendor")
     .trim()
     .split(/\s+/)
@@ -633,12 +633,12 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
       <PLAvatar initials={initials || "SV"} size={36} tone="primary" />
       <View className="flex-1">
         <Text
-          className="text-[13.5px] font-sans-bold text-ink"
+          className="text-[15px] font-sans-semibold text-ink"
           numberOfLines={1}
         >
           {job.vendor?.name ?? "Vendor"}
         </Text>
-        <Text className="text-[11.5px] text-ink-3" numberOfLines={1}>
+        <Text className="text-[12px] text-ink-3" numberOfLines={1}>
           {job.title}
         </Text>
         <View className="flex-row items-center gap-1.5 mt-1">
@@ -650,21 +650,21 @@ function ServiceJobRow({ job }: { job: VendorJob }) {
               backgroundColor: meta.dot,
             }}
           />
-          <Text className="text-[11px] font-sans-bold text-ink-2">
+          <Text className="text-[11px] font-sans-semibold text-ink-2">
             {meta.label}
           </Text>
         </View>
       </View>
       <View className="items-end">
         <Text
-          className="font-serif text-ink"
-          style={{ fontSize: 15, letterSpacing: -0.3 }}
+          className="font-sans-bold text-ink"
+          style={{ fontSize: 17, letterSpacing: -0.3 }}
         >
           ₦{Math.round(job.vendorFee).toLocaleString("en-NG")}
         </Text>
         {job.status === "COMPLETED" && (
           <View className="mt-1 bg-primary rounded-full px-2.5 py-1">
-            <Text className="text-[10.5px] font-sans-bold text-white tracking-wider">
+            <Text className="text-[11px] font-sans-semibold text-white">
               Release
             </Text>
           </View>

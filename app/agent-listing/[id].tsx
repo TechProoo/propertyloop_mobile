@@ -20,7 +20,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const INK = "#1a2120";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const STATUS_UI: Record<string, { label: string; bg: string; fg: string }> = {
   ACTIVE: { label: "Live", bg: "#e3efe7", fg: PRIMARY_INK },
@@ -116,7 +116,7 @@ export default function AgentListingDetailScreen() {
 <View className="flex-1 items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="albums-outline" size={34} color={INK_3} />
-        <Text className="text-[16px] font-sans-bold text-ink mt-4">Listing not found</Text>
+        <Text className="text-section font-serif text-ink mt-4">Listing not found</Text>
         <Pressable
           onPress={() => router.back()}
           className="mt-4 px-5 py-2.5 rounded-full bg-stage active:opacity-80"
@@ -152,7 +152,7 @@ export default function AgentListingDetailScreen() {
           />
           <View className="absolute top-3 left-3 px-2 py-1 rounded-full" style={{ backgroundColor: meta.bg }}>
             <Text
-              className="text-[11px] font-sans-bold"
+              className="text-[11px] font-sans-semibold"
               style={{ color: meta.fg }}
             >
               {meta.label}
@@ -161,18 +161,23 @@ export default function AgentListingDetailScreen() {
         </View>
 
         <View className="px-5 pt-4">
-          <Text className="font-serif text-ink" style={{ fontSize: 26, letterSpacing: -0.5, lineHeight: 28 }}>
-            {listing.title}
-          </Text>
-          <View className="flex-row items-baseline justify-between mt-1.5">
-            <Text className="text-[12.5px] text-ink-3" numberOfLines={1} style={{ flex: 1 }}>
-              {listing.location}
-            </Text>
-            <Text className="font-serif text-ink ml-2" style={{ fontSize: 22, letterSpacing: -0.4 }}>
-              {listing.priceLabel}
+          <Text
+            className="font-sans-bold text-ink"
+            style={{ fontSize: 32, lineHeight: 40, letterSpacing: -1.2 }}
+            numberOfLines={1}
+            adjustsFontSizeToFit
+          >
+            {listing.priceLabel}
+            <Text className="font-sans-medium text-ink-2" style={{ fontSize: 15, letterSpacing: 0 }}>
               {listing.period ?? ""}
             </Text>
-          </View>
+          </Text>
+          <Text className="mt-1 text-[17px] font-sans-semibold text-ink" style={{ lineHeight: 23, letterSpacing: -0.3 }}>
+            {listing.title}
+          </Text>
+          <Text className="mt-1 text-[13px] text-ink-3" numberOfLines={1}>
+            {listing.location}
+          </Text>
 
           {/* Metrics */}
           <View className="flex-row gap-2 mt-4">
@@ -191,8 +196,8 @@ export default function AgentListingDetailScreen() {
               <Ionicons name="create-outline" size={17} color={PRIMARY} />
             </View>
             <View className="flex-1">
-              <Text className="text-[13.5px] font-sans-bold text-ink">Edit details</Text>
-              <Text className="text-[11.5px] text-ink-3 mt-0.5">
+              <Text className="text-[15px] font-sans-semibold text-ink">Edit details</Text>
+              <Text className="text-[12px] text-ink-3 mt-0.5">
                 Price, photos, description, amenities
               </Text>
             </View>
@@ -200,8 +205,8 @@ export default function AgentListingDetailScreen() {
           </Pressable>
 
           {/* Lifecycle */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
-            Lifecycle
+          <Text className="text-section font-serif text-ink mt-9 mb-3">
+            Manage this listing
           </Text>
           {busy ? (
             <View className="py-4 items-center">
@@ -252,14 +257,14 @@ export default function AgentListingDetailScreen() {
               )}
               {listing.status === "PENDING_REVIEW" && (
                 <View className="bg-tile rounded-2xl px-3.5 py-3">
-                  <Text className="text-[12.5px] text-ink-2">
+                  <Text className="text-[13px] text-ink-2">
                     This listing is awaiting review. You&apos;ll be notified once it goes live.
                   </Text>
                 </View>
               )}
               {isClosed && (
                 <View className="bg-tile rounded-2xl px-3.5 py-3">
-                  <Text className="text-[12.5px] text-ink-2">
+                  <Text className="text-[13px] text-ink-2">
                     This listing is {meta.label.toLowerCase()}.
                   </Text>
                 </View>
@@ -292,16 +297,18 @@ export default function AgentListingDetailScreen() {
 function Stat({ n, l, tone }: { n: string; l: string; tone?: "primary" }) {
   return (
     <View
-      className="flex-1 rounded-2xl px-3.5 py-2.5"
+      className="flex-1 rounded-2xl px-2.5 py-2.5"
       style={{ backgroundColor: tone === "primary" ? "#e3efe7" : "#f1f4ee" }}
     >
       <Text
-        className="font-serif"
-        style={{ fontSize: 18, letterSpacing: -0.3, color: tone === "primary" ? PRIMARY_INK : INK }}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        className="font-sans-bold"
+        style={{ fontSize: 17, letterSpacing: -0.3, color: tone === "primary" ? PRIMARY_INK : INK }}
       >
         {n}
       </Text>
-      <Text className="text-[11px] font-sans-bold text-ink-3 mt-0.5">
+      <Text className="text-[11px] font-sans-medium text-ink-3 mt-0.5">
         {l}
       </Text>
     </View>
@@ -321,8 +328,9 @@ function LifecycleBtn({
   tone?: "primary";
   destructive?: boolean;
 }) {
-  const bg = tone === "primary" ? PRIMARY : destructive ? "#fde6e4" : "#f1f4ee";
-  const fg = tone === "primary" ? "#ffffff" : destructive ? "#b3261e" : INK;
+  // Quiet next to the main button at the foot of the page.
+  const bg = tone === "primary" ? "#e3efe7" : destructive ? "transparent" : "#f1f4ee";
+  const fg = tone === "primary" ? PRIMARY_INK : destructive ? "#b3261e" : INK;
   return (
     <Pressable
       onPress={onPress}
@@ -332,7 +340,7 @@ function LifecycleBtn({
       }}
     >
       <Ionicons name={icon} size={17} color={fg} />
-      <Text className="text-[13.5px] font-sans-bold" style={{ color: fg }}>
+      <Text className="text-[15px] font-sans-semibold" style={{ color: fg }}>
         {label}
       </Text>
     </Pressable>

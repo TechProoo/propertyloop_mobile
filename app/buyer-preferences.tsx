@@ -166,7 +166,7 @@ export default function BuyerPreferencesScreen() {
                     />
                   </View>
                   <View className="flex-1">
-                    <Text className="text-ink font-sans-bold text-base">
+                    <Text className="text-ink font-serif text-base">
                       {opt.title}
                     </Text>
                     <Text className="text-ink-2 text-[13px] mt-0.5">
@@ -181,7 +181,7 @@ export default function BuyerPreferencesScreen() {
                     }`}
                   >
                     {selected && (
-                      <Text className="text-white text-xs font-sans-bold">✓</Text>
+                      <Text className="text-white text-xs font-sans-semibold">✓</Text>
                     )}
                   </View>
                 </Pressable>
@@ -192,7 +192,7 @@ export default function BuyerPreferencesScreen() {
           {/* Areas */}
           <View className="mt-7">
             <View className="flex-row items-baseline justify-between">
-              <Text className="text-ink font-sans-bold text-base">
+              <Text className="text-ink font-serif text-base">
                 Areas you like
               </Text>
               <Text className="text-ink-3 text-xs">
@@ -237,7 +237,7 @@ export default function BuyerPreferencesScreen() {
           {BUDGETS[intent].length > 0 && (
             <View className="mt-7">
               <View className="flex-row items-baseline justify-between">
-                <Text className="text-ink font-sans-bold text-base">
+                <Text className="text-ink font-serif text-base">
                   {intent === "RENTING" ? "Yearly budget" : "Budget"}
                 </Text>
                 <Text className="text-ink-3 text-xs">optional</Text>

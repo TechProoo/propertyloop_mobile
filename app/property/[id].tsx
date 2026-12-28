@@ -37,7 +37,7 @@ const PRIMARY = "#1f6f43";
 const PRIMARY_INK = "#134a2d";
 const ACCENT = "#b9842c";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 function initialsOf(name?: string | null) {
   if (!name) return "PL";
@@ -117,7 +117,7 @@ export default function ListingDetailScreen() {
       <View className="flex-1 bg-cream items-center justify-center px-8">
         <Stack.Screen options={{ headerShown: false }} />
         <Ionicons name="home-outline" size={36} color={INK_3} />
-        <Text className="text-[16px] font-sans-bold text-ink mt-4 text-center">
+        <Text className="text-section font-serif text-ink mt-4 text-center">
           This listing isn’t available
         </Text>
         <Text className="text-[13px] text-ink-3 mt-1.5 text-center leading-5">
@@ -274,7 +274,7 @@ function ListingDetail({
               <View className="bg-accent-soft px-2.5 py-1.5 rounded-full flex-row items-center gap-1">
                 <Ionicons name="star" size={12} color={ACCENT} />
                 <Text
-                  className="text-[12.5px] font-sans-bold"
+                  className="text-[13px] font-sans-semibold"
                   style={{ color: "#6b4a16" }}
                 >
                   {listing.rating}
@@ -282,11 +282,11 @@ function ListingDetail({
               </View>
             )}
             <View className="bg-cream-2 px-3 py-1.5 rounded-full">
-              <Text className="text-[12px] font-sans-bold text-ink-2">
+              <Text className="text-[12px] font-sans-semibold text-ink-2">
                 {listing.propertyType}
               </Text>
             </View>
-            <Text className="ml-auto text-[12px] font-sans-semibold text-ink-3">
+            <Text className="ml-auto text-[12px] font-sans-medium text-ink-3">
               {listedDays === 0 ? "Listed today" : `Listed ${listedDays} day${listedDays === 1 ? "" : "s"} ago`}
             </Text>
           </View>
@@ -316,7 +316,7 @@ function ListingDetail({
 
           {listing.type === "RENT" && (
             <View className="bg-tile rounded-2xl p-4 mt-3.5">
-              <Text className="text-[15px] font-sans-bold text-ink">Estimated move-in costs</Text>
+              <Text className="text-ask font-sans-bold text-ink">Estimated move-in costs</Text>
               <CostRow label="Rent" value={`${formatNaira(listing.priceNaira)} per year`} />
               <CostRow label="Agency fee · 10%" value={formatNaira(fees)} />
               <CostRow label="Legal fee · 10%" value={formatNaira(fees)} />
@@ -328,14 +328,14 @@ function ListingDetail({
           {!!listing.description && (
             <Reveal>
               <>
-                <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+                <Text className="text-section font-serif text-ink mt-9 mb-3">
                   About this home
                 </Text>
                 <RichText
                   html={listing.description}
                   style={{
-                    fontSize: 13.5,
-                    lineHeight: 22,
+                    fontSize: 15,
+                    lineHeight: 24,
                     color: INK_2,
                     fontFamily: "Inter_400Regular",
                   }}
@@ -348,13 +348,12 @@ function ListingDetail({
           <View className="bg-tile rounded-2xl p-4 mt-6">
             <View className="flex-row items-center justify-between">
               <View>
-                <Text className="text-[15px] font-sans-bold text-ink">Listing details</Text>
-                <Text className="text-[12px] text-ink-2 mt-1">ID {listing.id.slice(-8).toUpperCase()} · {listing.viewsCount.toLocaleString("en-NG")} views</Text>
-                <Text className="text-[12px] text-ink-3 mt-0.5">Listed {listedDays === 0 ? "today" : `${listedDays} days ago`}</Text>
+                <Text className="text-[15px] font-sans-semibold text-ink">Listing details</Text>
+                <Text className="text-[12px] text-ink-2 mt-0.5">ID {listing.id.slice(-8).toUpperCase()}</Text>
               </View>
               <Pressable onPress={openMap} className="rounded-full px-3 py-2 flex-row items-center gap-1.5" style={{ backgroundColor: "#e3efe7" }}>
                 <Ionicons name="map-outline" size={14} color={PRIMARY} />
-                <Text className="text-[12px] font-sans-bold text-primary">View on map</Text>
+                <Text className="text-[12px] font-sans-semibold text-primary">View on map</Text>
               </Pressable>
             </View>
           </View>
@@ -362,7 +361,7 @@ function ListingDetail({
           {/* Features */}
           {listing.features?.length > 0 && (
             <Reveal>
-              <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2.5">
+              <Text className="text-section font-serif text-ink mt-9 mb-3">
                 Features
               </Text>
               <View className="flex-row flex-wrap gap-2">
@@ -372,7 +371,7 @@ function ListingDetail({
                     className="bg-cream-2 px-3 py-2 rounded-full flex-row items-center gap-1.5"
                   >
                     <Ionicons name="checkmark-circle" size={13} color={PRIMARY} />
-                    <Text className="text-[12.5px] font-sans-medium text-ink-2">
+                    <Text className="text-[13px] font-sans-medium text-ink-2">
                       {f}
                     </Text>
                   </View>
@@ -384,7 +383,7 @@ function ListingDetail({
           {/* Video tour */}
           {videos.length > 0 && (
             <Reveal>
-              <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2.5">
+              <Text className="text-section font-serif text-ink mt-9 mb-3">
                 {videos.length > 1 ? "Video tours" : "Video tour"}
               </Text>
               <View className="gap-3">
@@ -399,7 +398,7 @@ function ListingDetail({
           {listing.agent && (
             <Reveal>
               <>
-                <Text className="text-[14px] font-sans-bold text-ink mt-6 mb-2.5">
+                <Text className="text-section font-serif text-ink mt-9 mb-3">
                   Listed by
                 </Text>
                 <Pressable
@@ -411,14 +410,14 @@ function ListingDetail({
                   <PLAvatar initials={initialsOf(listing.agent.name)} size={46} tone="primary" />
                   <View className="flex-1">
                     <View className="flex-row items-center gap-1.5">
-                      <Text className="text-[14px] font-sans-bold text-ink">
+                      <Text className="text-[15px] font-sans-semibold text-ink">
                         {listing.agent.name}
                       </Text>
                       {listing.agent.verified && (
                         <Ionicons name="shield-checkmark" size={14} color={PRIMARY} />
                       )}
                     </View>
-                    <Text className="text-xs font-sans-semibold text-ink-3 mt-0.5">
+                    <Text className="text-xs font-sans-medium text-ink-3 mt-0.5">
                       {[
                         listing.agent.agency,
                         listing.agent.soldRentedCount > 0
@@ -498,7 +497,7 @@ function ListingDetail({
               accessibilityRole="button"
               accessibilityLabel="Book a viewing"
             >
-              <Text className="text-[14px] font-sans-bold text-ink">
+              <Text className="text-[15px] font-sans-semibold text-ink">
                 Book a viewing
               </Text>
             </PressableScale>
@@ -550,8 +549,8 @@ function CostRow({
       className="flex-row items-center justify-between py-2.5"
       style={{ borderBottomWidth: last ? 0 : 0.5, borderBottomColor: "#e3e7df" }}
     >
-      <Text className="text-[12.5px] text-ink-2">{label}</Text>
-      <Text className="text-[12.5px] font-sans-bold text-ink">{value}</Text>
+      <Text className="text-[13px] text-ink-2">{label}</Text>
+      <Text className="text-[13px] font-sans-semibold text-ink">{value}</Text>
     </View>
   );
 }

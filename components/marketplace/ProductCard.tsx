@@ -50,14 +50,14 @@ export function ProductCard({
             className="absolute left-2.5 top-2.5 rounded-full px-2.5 py-1"
             style={{ backgroundColor: product.tag === "sale" ? "#c2410c" : "#1f6f43" }}
           >
-            <Text className="text-white text-[11px] font-sans-bold">
+            <Text className="text-white text-[11px] font-sans-semibold">
               {TAG_LABEL[product.tag] ?? product.tag}
             </Text>
           </View>
         )}
         {!product.inStock && (
           <View className="absolute inset-0 items-center justify-center bg-black/35">
-            <Text className="text-white text-xs font-sans-bold">
+            <Text className="text-white text-xs font-sans-semibold">
               Sold out
             </Text>
           </View>
@@ -67,7 +67,7 @@ export function ProductCard({
       <View className="p-3">
         <Text
           numberOfLines={2}
-          className="text-ink text-[13.5px] font-sans-semibold leading-[18px]"
+          className="text-ink text-[14px] font-sans-semibold leading-[18px]"
         >
           {product.name}
         </Text>
@@ -77,7 +77,7 @@ export function ProductCard({
 
         <View className="flex-row items-end justify-between mt-2">
           <View className="flex-1 min-w-0">
-            <Text className="text-primary-ink text-[15px] font-sans-bold">
+            <Text className="text-ink text-[17px] font-sans-bold tracking-tight">
               {naira(product.priceNaira)}
             </Text>
             {onSale && (

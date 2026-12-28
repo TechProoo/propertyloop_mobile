@@ -126,24 +126,24 @@ export default function StorefrontScreen() {
           <View className="flex-row flex-wrap items-center gap-x-4 gap-y-1 mt-2.5">
             <View className="flex-row items-center gap-1">
               <Ionicons name="star" size={13} color={ACCENT} />
-              <Text className="text-ink-2 text-[12.5px] font-sans-medium">
+              <Text className="text-ink-2 text-[13px] font-sans-medium">
                 {store.rating.toFixed(1)} ({store.reviews})
               </Text>
             </View>
             <View className="flex-row items-center gap-1">
-              <Ionicons name="cube-outline" size={13} color="#7f857f" />
-              <Text className="text-ink-2 text-[12.5px]">
+              <Ionicons name="cube-outline" size={13} color="#6b726b" />
+              <Text className="text-ink-2 text-[13px]">
                 {store.ordersFulfilled} delivered
               </Text>
             </View>
             <View className="flex-row items-center gap-1">
-              <Ionicons name="location-outline" size={13} color="#7f857f" />
-              <Text className="text-ink-2 text-[12.5px]">{store.location}</Text>
+              <Ionicons name="location-outline" size={13} color="#6b726b" />
+              <Text className="text-ink-2 text-[13px]">{store.location}</Text>
             </View>
           </View>
 
           {store.bio ? (
-            <Text className="text-ink-2 text-[13.5px] mt-3 leading-5">
+            <Text className="text-ink-2 text-[14px] mt-3 leading-5">
               {store.bio}
             </Text>
           ) : null}
@@ -154,7 +154,7 @@ export default function StorefrontScreen() {
           <View className="mx-5 mt-4 rounded-2xl bg-accent-soft p-4 flex-row items-center gap-3">
             <Ionicons name="pricetag" size={20} color={ACCENT} />
             <View className="flex-1">
-              <Text className="text-ink text-[13.5px] font-sans-bold">
+              <Text className="text-ink text-[15px] font-sans-semibold">
                 {store.promo.title}
               </Text>
               <Text className="text-ink-2 text-[12px] mt-0.5">
@@ -187,7 +187,7 @@ export default function StorefrontScreen() {
 
         {/* Products */}
         <View className="px-5 mt-6">
-          <Text className="text-[15px] font-sans-bold text-ink mb-3">
+          <Text className="text-section font-serif text-ink mb-3">
             {store.products.length} product
             {store.products.length === 1 ? "" : "s"}
           </Text>

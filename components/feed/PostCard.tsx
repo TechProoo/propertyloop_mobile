@@ -72,14 +72,14 @@ export function PostCard({
           >
             <Text
               numberOfLines={1}
-              className="text-ink text-[15.5px] font-sans-bold shrink"
+              className="text-ink text-[15px] font-sans-semibold shrink"
             >
               {post.author.name}
             </Text>
             {post.author.verified && <VerifiedTick />}
             <RolePill role={post.author.role} />
           </Pressable>
-          <Text numberOfLines={1} className="text-ink-3 text-[12.5px] mt-0.5">
+          <Text numberOfLines={1} className="text-ink-3 text-[13px] mt-0.5">
             {authorSubtitle(post.author, post.createdAt)}
           </Text>
         </View>
@@ -98,8 +98,8 @@ export function PostCard({
         <View className="flex-row items-center gap-1.5 mt-3.5">
           <Ionicons name={tag.icon} size={13} color={tag.color} />
           <Text
-            className="text-[11px] font-sans-bold"
-            style={{ color: tag.color, letterSpacing: 0.4 }}
+            className="text-[11px] font-sans-semibold"
+            style={{ color: tag.color }}
           >
             {tag.label}
           </Text>
@@ -144,7 +144,7 @@ export function PostCard({
             style={{ backgroundColor: PRIMARY_SOFT }}
           >
             <Ionicons name="trending-up" size={17} color={PRIMARY} />
-            <Text className="flex-1 text-ink text-sm font-sans-bold">
+            <Text className="flex-1 text-ink text-[15px] font-sans-semibold">
               {post.insight.metric}
               {post.insight.period ? ` · ${post.insight.period}` : ""}
             </Text>
@@ -191,10 +191,10 @@ export function PostCard({
             contentFit="cover"
           />
           <View className="flex-1 p-3.5">
-            <Text className="text-ink font-serif text-[21px]">
+            <Text className="text-ink font-sans-bold text-[21px]">
               {post.listing.priceLabel}
               {post.listing.period ? (
-                <Text className="text-ink-3 text-xs font-sans-semibold">
+                <Text className="text-ink-3 text-xs font-sans-medium">
                   {" "}
                   {post.listing.period}
                 </Text>
@@ -202,7 +202,7 @@ export function PostCard({
             </Text>
             <Text
               numberOfLines={1}
-              className="text-ink text-[15px] font-sans-bold mt-1"
+              className="text-ink text-[15px] font-sans-semibold mt-1"
             >
               {post.listing.title}
             </Text>
@@ -210,7 +210,7 @@ export function PostCard({
               <Ionicons name="location-outline" size={11} color={INK_3} />
               <Text
                 numberOfLines={1}
-                className="text-ink-3 text-[12.5px] flex-1"
+                className="text-ink-3 text-[13px] flex-1"
               >
                 {post.listing.address}
               </Text>
@@ -265,7 +265,7 @@ export function PostCard({
                   }}
                 />
                 <View className="flex-row items-center">
-                  <Text className="text-ink text-sm font-sans-bold">
+                  <Text className="text-ink text-[15px] font-sans-semibold">
                     {opt.text}
                   </Text>
                   {mine && (
@@ -336,7 +336,7 @@ function Stat({ icon, label }: { icon: IonName; label: string }) {
   return (
     <View className="flex-row items-center gap-1">
       <Ionicons name={icon} size={13} color={INK_3} />
-      <Text className="text-ink-2 text-[12.5px] font-sans-semibold">
+      <Text className="text-ink-2 text-[13px] font-sans-semibold">
         {label}
       </Text>
     </View>
@@ -361,7 +361,7 @@ function Action({
     >
       <Ionicons name={icon} size={18} color={active ? PRIMARY : INK_2} />
       <Text
-        className="text-[13.5px] font-sans-bold"
+        className="text-[14px] font-sans-bold"
         style={{ color: active ? PRIMARY : INK_2 }}
       >
         {label}

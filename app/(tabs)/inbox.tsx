@@ -420,7 +420,7 @@ function ConversationRow({
                 className="bg-primary rounded-full items-center justify-center"
                 style={{ minWidth: 20, height: 20, paddingHorizontal: 6 }}
               >
-                <Text className="text-[10.5px] font-sans-bold text-white">
+                <Text className="text-[11px] font-sans-semibold text-white">
                   {conv.unread}
                 </Text>
               </View>
@@ -454,7 +454,7 @@ function Empty({
         >
           <Ionicons name={icon} size={32} color={PRIMARY} />
         </View>
-        <Text className="text-[17px] font-sans-bold text-ink mt-5 text-center">
+        <Text className="text-section font-serif text-ink mt-8 text-center">
           {title}
         </Text>
         <Text className="text-[13px] text-ink-3 mt-2 text-center leading-5">

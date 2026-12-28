@@ -14,7 +14,7 @@ import agentsService from "@/api/services/agents";
 import { AgencyField } from "@/components/profile/AgencyField";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 function initialsOf(name?: string | null) {
   if (!name) return "PL";
@@ -191,7 +191,7 @@ export default function EditProfileScreen() {
                 <Ionicons name="camera" size={15} color="#ffffff" />
               </View>
             </Pressable>
-            <Text className="text-[15px] font-sans-bold text-ink mt-3">
+            <Text className="text-[15px] font-sans-semibold text-ink mt-3">
               Profile photo
             </Text>
           </View>
@@ -217,7 +217,7 @@ export default function EditProfileScreen() {
                 className="flex-row items-center rounded-2xl bg-tile px-4 py-3.5 active:opacity-80"
               >
                 <View className="flex-1">
-                  <Text className="text-[14px] font-sans-bold text-ink">What you’re looking for</Text>
+                  <Text className="text-[15px] font-sans-semibold text-ink">What you’re looking for</Text>
                   <Text className="mt-0.5 text-[12px] text-ink-3" numberOfLines={1}>
                     {[
                       user.buyerProfile?.lookingFor,

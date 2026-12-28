@@ -10,10 +10,11 @@ import listingsService from "@/api/services/listings";
 import offersService from "@/api/services/offers";
 import type { Listing } from "@/api/types";
 import { Stage, StageScroll } from "@/components/stage/Stage";
+import { nairaWords, withCommas } from "@/lib/naira";
 
 const PRIMARY = "#1f6f43";
 const INK_2 = "#4d524f";
-const INK_3 = "#7f857f";
+const INK_3 = "#6b726b";
 
 const QUICK_ADJUSTMENTS = [
   { label: "-₦1M", delta: -1_000_000 },
@@ -22,10 +23,6 @@ const QUICK_ADJUSTMENTS = [
 ];
 
 type Financing = "cash" | "own";
-
-function formatNaira(n: number): string {
-  return n.toLocaleString("en-NG");
-}
 
 export default function MakeOfferScreen() {
   const { listingId } = useLocalSearchParams<{ listingId?: string }>();
@@ -133,11 +130,11 @@ export default function MakeOfferScreen() {
               />
             )}
             <View className="flex-1">
-              <Text className="text-[12.5px] font-sans-bold text-primary">
+              <Text className="text-[13px] font-sans-semibold text-primary">
                 For sale
               </Text>
               <Text
-                className="text-[14px] font-sans-bold text-ink mt-0.5"
+                className="text-[15px] font-sans-semibold text-ink mt-0.5"
                 numberOfLines={1}
               >
                 {listing?.title ?? "Loading…"}
@@ -149,7 +146,7 @@ export default function MakeOfferScreen() {
           </View>
 
           {/* Your offer */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-6 mb-2">
+          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
             Your offer
           </Text>
           <View
@@ -162,16 +159,23 @@ export default function MakeOfferScreen() {
             }}
           >
             <View className="flex-row items-baseline gap-1">
-              <Text className="text-[22px] font-sans-bold text-ink-3">₦</Text>
-              <Text
-                className="font-serif text-ink"
-                style={{ fontSize: 38, letterSpacing: -1.1, lineHeight: 38 }}
-              >
-                {formatNaira(amount)}
-              </Text>
+              <Text className="text-[22px] font-sans-medium text-ink-3">₦</Text>
+              <TextInput
+                value={amount ? withCommas(String(amount)) : ""}
+                onChangeText={(t) => setAmount(Number(t.replace(/[^0-9]/g, "").slice(0, 13)) || 0)}
+                keyboardType="number-pad"
+                placeholder="0"
+                placeholderTextColor={INK_3}
+                accessibilityLabel="Your offer in naira"
+                className="flex-1 font-sans-bold text-ink"
+                style={{ fontSize: 34, letterSpacing: -1.2, padding: 0, minWidth: 0 }}
+              />
             </View>
-            <View className="mt-2.5 flex-row items-center justify-between">
-              <Text className="text-xs font-sans-semibold text-ink-3">
+            <Text className="mt-1 text-[13px] font-sans-medium text-ink-2">
+              {nairaWords(amount) || "Tap to type an amount"}
+            </Text>
+            <View className="mt-3.5 flex-row items-center justify-between">
+              <Text className="text-[13px] font-sans-medium text-ink-3">
                 <Text style={{ color: offerColor, fontFamily: "Inter_700Bold" }}>
                   {asking ? offerLabel : "Set your amount"}
                 </Text>
@@ -181,9 +185,10 @@ export default function MakeOfferScreen() {
                   <Pressable
                     key={q.label}
                     onPress={() => setAmount((a) => Math.max(0, a + q.delta))}
-                    className="bg-cream-2 rounded-full px-2 py-1"
+                    hitSlop={6}
+                    className="bg-cream-2 rounded-full px-2.5 py-1.5"
                   >
-                    <Text className="text-[11px] font-sans-bold text-ink">
+                    <Text className="text-[11px] font-sans-semibold text-ink">
                       {q.label}
                     </Text>
                   </Pressable>
@@ -192,25 +197,8 @@ export default function MakeOfferScreen() {
             </View>
           </View>
 
-          {/* Manual amount entry */}
-          <View
-            className="mt-2.5 bg-tile rounded-2xl px-3.5"
-          >
-            <TextInput
-              value={amount ? String(amount) : ""}
-              onChangeText={(t) =>
-                setAmount(Number(t.replace(/[^0-9]/g, "")) || 0)
-              }
-              keyboardType="number-pad"
-              placeholder="Enter exact amount"
-              placeholderTextColor={INK_3}
-              className="text-ink text-[14px] font-sans-semibold"
-              style={{ paddingVertical: 12 }}
-            />
-          </View>
-
           {/* Financing */}
-          <Text className="text-[15px] font-sans-bold text-ink mt-5 mb-2">
+          <Text className="text-ask font-sans-bold text-ink mt-7 mb-2.5">
             How you&apos;ll pay the seller
           </Text>
           <View className="gap-2">
@@ -231,11 +219,11 @@ export default function MakeOfferScreen() {
           </View>
 
           {/* Note */}
-          <View className="flex-row items-baseline gap-1 mt-5 mb-2">
-            <Text className="text-[15px] font-sans-bold text-ink">
+          <View className="flex-row items-baseline gap-1 mt-7 mb-2.5">
+            <Text className="text-ask font-sans-bold text-ink">
               Note to seller
             </Text>
-            <Text className="text-[13px] font-sans-medium text-ink-3 tracking-wider">
+            <Text className="text-[13px] font-sans-medium text-ink-3">
               · optional
             </Text>
           </View>
@@ -319,7 +307,7 @@ function FinancingOption({
         <Ionicons name={icon} size={20} color={selected ? PRIMARY : INK_2} />
       </View>
       <View className="flex-1">
-        <Text className="text-[13.5px] font-sans-bold text-ink">{label}</Text>
+        <Text className="text-[15px] font-sans-semibold text-ink">{label}</Text>
         <Text className="text-xs text-ink-3 mt-0.5">{detail}</Text>
       </View>
       <View

@@ -19,7 +19,7 @@ export function AgencyField({
           value={value}
           onChangeText={onChange}
           placeholder="e.g. Lekki Premier Realty"
-          placeholderTextColor="#7f857f"
+          placeholderTextColor="#6b726b"
           autoCapitalize="words"
           accessibilityLabel="Agency name"
           className="rounded-2xl bg-tile px-4 py-3.5 text-[15px] text-ink"

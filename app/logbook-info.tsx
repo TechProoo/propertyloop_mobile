@@ -111,12 +111,12 @@ export default function LogbookInfoScreen() {
               <View className="flex-1">
                 <View className="flex-row items-baseline gap-2">
                   <Text
-                    className="font-serif text-primary"
-                    style={{ fontSize: 14 }}
+                    className="font-sans-bold text-primary"
+                    style={{ fontSize: 17 }}
                   >
                     {s.n}
                   </Text>
-                  <Text className="text-[14.5px] font-sans-bold text-ink">
+                  <Text className="text-[15px] font-sans-semibold text-ink">
                     {s.title}
                   </Text>
                 </View>
@@ -132,7 +132,7 @@ export default function LogbookInfoScreen() {
         <View
           className="mt-6 bg-tile rounded-2xl px-4 py-3.5"
         >
-          <Text className="text-[15px] font-sans-bold text-ink mb-3">
+          <Text className="text-ask font-sans-bold text-ink mb-3">
             Two kinds of entry
           </Text>
           <View className="flex-row items-center gap-2.5 mb-2.5">
@@ -144,7 +144,7 @@ export default function LogbookInfoScreen() {
                 backgroundColor: PRIMARY,
               }}
             />
-            <Text className="flex-1 text-[12.5px] text-ink-3">
+            <Text className="flex-1 text-[13px] text-ink-3">
               <Text className="font-sans-bold text-ink">Verified </Text>—
               from a job paid through PropertyLoop, receipt attached
             </Text>
@@ -160,7 +160,7 @@ export default function LogbookInfoScreen() {
                 borderColor: "#cfd5ca",
               }}
             />
-            <Text className="flex-1 text-[12.5px] text-ink-3">
+            <Text className="flex-1 text-[13px] text-ink-3">
               <Text className="font-sans-bold text-ink">Self-reported </Text>—
               logged by the owner, unverified
             </Text>
