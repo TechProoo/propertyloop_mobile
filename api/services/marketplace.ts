@@ -49,6 +49,9 @@ export type StorePolicy = {
   detail: string;
 };
 
+/** A discount buyers get by typing the code at checkout. */
+export type StorePromo = { title: string; subtitle: string; code: string; percentOff?: number };
+
 export interface Storefront {
   ownerUserId?: string;
   slug: string;
@@ -69,8 +72,12 @@ export interface Storefront {
   verified: boolean;
   responseTime: string;
   deliveryAreas: string[];
+  /** Per order, 0 when it is always free. The seller keeps all of it. */
+  deliveryFeeNaira?: number;
+  /** Orders of this much or more ship free. Null when there is no such offer. */
+  freeDeliveryFrom?: number | null;
   policies: StorePolicy[];
-  promo?: { title: string; subtitle: string; code: string };
+  promo?: StorePromo | null;
   products: StoreProduct[];
 }
 
@@ -84,8 +91,10 @@ export interface ProductDetail extends ProductWithStore {
     category: string;
     verified: boolean;
     ordersFulfilled: number;
+    deliveryFeeNaira?: number;
+    freeDeliveryFrom?: number | null;
     policies: StorePolicy[];
-    promo?: { title: string; subtitle: string; code: string };
+    promo?: StorePromo | null;
   };
   related: ProductWithStore[];
 }
@@ -115,8 +124,26 @@ export interface CreateOrderPayload {
   city: string;
   state: string;
   notes?: string;
+  discountCode?: string;
+  /** The total on screen. The server refuses to charge anything else. */
+  expectedTotal: number;
   returnUrl?: string;
   items: { productId: string; quantity: number; options?: Record<string, string> }[];
+}
+
+/** What a cart costs, worked out by the server. */
+export interface CartQuote {
+  subtotal: number;
+  discountNaira: number;
+  deliveryFee: number;
+  platformFee: number;
+  total: number;
+  stores: {
+    storeSlug: string;
+    storeName: string;
+    deliveryFee: number;
+    freeDeliveryFrom: number | null;
+  }[];
 }
 
 export interface InitOrderResult {
@@ -145,9 +172,16 @@ export interface MarketplaceOrder {
   state: string;
   notes?: string;
   subtotal: number;
+  discountNaira?: number;
+  discountCode?: string;
   deliveryFee: number;
   platformFee: number;
   total: number;
+  refundedNaira?: number;
+  /** On the seller's own list: their money, their delivery fee, and whether it is done. */
+  yourShareNaira?: number;
+  yourDeliveryNaira?: number;
+  delivered?: boolean;
   paidAt?: string;
   placedAt: string;
   items: {
@@ -160,6 +194,9 @@ export interface MarketplaceOrder {
     quantity: number;
     options?: Record<string, string>;
     lineTotal: number;
+    deliveredAt?: string;
+    /** The stars this buyer already gave it. */
+    yourRating?: number;
     /** On the seller's own order list: the agent who sent this buyer. */
     recommendedBy?: string;
   }[];
@@ -180,6 +217,10 @@ export interface StorePayload {
   email: string;
   established?: string;
   deliveryAreas: string[];
+  deliveryFeeNaira: number;
+  freeDeliveryFrom: number | null;
+  /** Null removes it. */
+  promo: Required<StorePromo> | null;
 }
 
 export interface ProductPayload {
@@ -237,6 +278,34 @@ const marketplaceService = {
       `/marketplace/products/${id}`,
     );
     return data;
+  },
+
+  async quote(
+    items: { productId: string; quantity: number }[],
+    discountCode?: string,
+  ): Promise<CartQuote> {
+    const { data } = await api.post<CartQuote>("/marketplace/orders/quote", { items, discountCode });
+    return data;
+  },
+
+  /** One of the signed-in buyer's orders, by its number. */
+  async myOrder(orderNumber: string): Promise<MarketplaceOrder> {
+    for (let page = 1, pages = 1; page <= pages; page += 1) {
+      const { data } = await api.get<Paginated<MarketplaceOrder>>("/marketplace/orders/mine", {
+        params: { page, limit: 50 },
+      });
+      const order = data.items.find((o) => o.orderNumber === orderNumber);
+      if (order) return order;
+      pages = data.pages;
+    }
+    throw new Error("Order not found");
+  },
+
+  async review(
+    orderNumber: string,
+    payload: { productId: string; rating: number; comment?: string },
+  ): Promise<void> {
+    await api.post(`/marketplace/orders/${orderNumber}/reviews`, payload);
   },
 
   async createOrder(payload: CreateOrderPayload): Promise<InitOrderResult> {
@@ -314,6 +383,11 @@ const marketplaceService = {
       pages = data.pages;
     }
     return orders;
+  },
+
+  /** Tells the buyer it has arrived. It can't be undone. */
+  async markDelivered(orderId: string): Promise<void> {
+    await api.post(`/marketplace/vendor/orders/${orderId}/delivered`);
   },
 
   async sellerEarnings(): Promise<SellerEarnings> {

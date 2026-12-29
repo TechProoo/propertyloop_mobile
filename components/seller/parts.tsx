@@ -308,6 +308,33 @@ export const orderValue = (o: MarketplaceOrder) => o.items.reduce((sum, i) => su
 export const orderDate = (o: MarketplaceOrder) =>
   new Date(o.paidAt ?? o.placedAt).toLocaleDateString("en-NG", { day: "numeric", month: "short", year: "numeric" });
 
+export type OrderStage = "todo" | "done" | "stopped";
+
+/** The buyer got only some of their money back, so may still be owed the goods. */
+export const partRefund = (o: MarketplaceOrder) => !!o.refundedNaira && o.refundedNaira < o.total;
+
+/** Where this seller's part of an order stands. */
+export function orderState(o: MarketplaceOrder): { stage: OrderStage; label: string; bg: string; fg: string } {
+  if (o.status === "REFUNDED") {
+    const label = partRefund(o) ? "Partly refunded" : "Refunded";
+    return { stage: "stopped", label, bg: "#fdecec", fg: "#8f2626" };
+  }
+  if (o.status === "DISPUTED") return { stage: "stopped", label: "Problem reported", bg: "#f5ead4", fg: "#6b4a16" };
+  if (o.delivered) return { stage: "done", label: "Delivered", bg: "#dcf5c4", fg: "#134a2d" };
+  return { stage: "todo", label: "To deliver", bg: "#0b1d13", fg: "#ffffff" };
+}
+
+export function OrderPill({ order }: { order: MarketplaceOrder }) {
+  const s = orderState(order);
+  return (
+    <View className="self-start rounded-full px-2 py-1" style={{ backgroundColor: s.bg }}>
+      <Text className="font-sans-semibold text-note" style={{ color: s.fg }}>
+        {s.label}
+      </Text>
+    </View>
+  );
+}
+
 export function OrderRow({ order }: { order: MarketplaceOrder }) {
   const [first, ...rest] = order.items;
   return (
@@ -322,7 +349,7 @@ export function OrderRow({ order }: { order: MarketplaceOrder }) {
       className="flex-row items-center gap-4 rounded-3xl bg-tile p-2"
     >
       <View>
-        <Image source={{ uri: first?.image }} style={{ width: 72, height: 72, borderRadius: 20 }} contentFit="cover" />
+        <Image source={{ uri: first?.image }} style={{ width: 88, height: 88, borderRadius: 20 }} contentFit="cover" />
         {rest.length > 0 && (
           <View
             className="absolute h-6 items-center justify-center rounded-full bg-stage px-2"
@@ -337,11 +364,11 @@ export function OrderRow({ order }: { order: MarketplaceOrder }) {
           {first?.name}
         </Text>
         <Text numberOfLines={1} className="mt-1 text-body text-ink-2">
-          {order.buyerName}, {order.city}
+          {order.buyerName} · {orderDate(order)}
         </Text>
         <View className="mt-1 flex-row items-center justify-between">
           <Text className="font-sans-bold text-row text-primary">{naira(orderValue(order))}</Text>
-          <Text className="font-sans-medium text-note text-ink-3">{orderDate(order)}</Text>
+          <OrderPill order={order} />
         </View>
       </View>
     </PressableScale>

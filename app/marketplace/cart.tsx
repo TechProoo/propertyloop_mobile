@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Platform, Pressable, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Stack, router, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -15,15 +15,18 @@ import {
 } from "@/lib/storeCart";
 import { tapLight } from "@/lib/haptics";
 import { Alert } from "@/lib/dialog";
-import {
-  naira,
-  estimateDelivery,
-  estimatePlatformFee,
-} from "@/lib/money";
+import { naira } from "@/lib/money";
+import { errText } from "@/lib/errText";
+import { useCartQuote } from "@/lib/useCartQuote";
+import { Note, Problem } from "@/components/form/Controls";
+import { LiveArea } from "@/components/form/LiveArea";
+import { LiveField } from "@/components/form/LiveField";
 import { useAuth } from "@/context/auth";
 import marketplaceService from "@/api/services/marketplace";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { EmptyScene } from "@/components/ui/EmptyScene";
+
+const EMAIL_RULE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 export default function CartScreen() {
   // A few things from the shop, to dress an empty cart.
@@ -51,14 +54,18 @@ export default function CartScreen() {
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  const delivery = estimateDelivery(subtotal);
-  const platformFee = estimatePlatformFee(subtotal);
-  const total = subtotal + delivery + platformFee;
+  const [codeInput, setCodeInput] = useState("");
+  const [code, setCode] = useState("");
+  const { quote, error, retry } = useCartQuote(code);
+  const codeWorks = !!code && !!quote?.discountNaira;
+  const codeFails = !!code && !!quote && !quote.discountNaira;
+  const applied = !!code && codeInput.trim() === code;
+  const amount = (n?: number) => (n === undefined ? (error ? "–" : "…") : naira(n));
 
   function validate(): string | null {
     if (lines.length === 0) return "Your cart is empty.";
     if (!name.trim()) return "Please enter your name.";
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()))
+    if (!EMAIL_RULE.test(email.trim()))
       return "Please enter a valid email.";
     if (!phone.trim()) return "Please enter a phone number.";
     if (!address.trim()) return "Please enter a delivery address.";
@@ -68,6 +75,7 @@ export default function CartScreen() {
   }
 
   async function checkout() {
+    if (!quote) return;
     const err = validate();
     if (err) {
       Alert.alert("Almost there", err);
@@ -84,6 +92,8 @@ export default function CartScreen() {
         city: city.trim(),
         state: stateField.trim(),
         notes: notes.trim() || undefined,
+        discountCode: codeWorks ? code : undefined,
+        expectedTotal: quote.total,
         returnUrl,
         items: lines.map((l) => ({
           productId: l.productId,
@@ -106,10 +116,9 @@ export default function CartScreen() {
         router.replace(`/marketplace/order/${reference}` as Href);
       }
     } catch (e: any) {
-      Alert.alert(
-        "Checkout failed",
-        e?.response?.data?.message ?? "We couldn't start the payment. Please try again.",
-      );
+      Alert.alert("Checkout failed", errText(e));
+      // A price or delivery fee may have changed, so show the new total.
+      retry();
     } finally {
       setSubmitting(false);
     }
@@ -170,53 +179,110 @@ export default function CartScreen() {
                 <Text className="text-ink text-ask font-sans-bold mb-4">
                   Delivery details
                 </Text>
-                <View className="gap-2">
-                  <Field label="Full name" value={name} onChange={setName} />
-                  <Field
+                <View className="gap-4">
+                  <LiveField label="Full name" icon="person-outline" value={name} valid={!!name.trim()} onChangeText={setName} autoCapitalize="words" autoComplete="name" />
+                  <LiveField
                     label="Email"
+                    icon="mail-outline"
                     value={email}
-                    onChange={setEmail}
+                    valid={EMAIL_RULE.test(email.trim())}
+                    onChangeText={setEmail}
                     keyboardType="email-address"
+                    autoCapitalize="none"
+                    autoComplete="email"
                   />
-                  <Field
+                  <LiveField
                     label="Phone"
+                    icon="call-outline"
                     value={phone}
-                    onChange={setPhone}
+                    valid={phone.replace(/\D/g, "").length >= 10}
+                    onChangeText={setPhone}
                     keyboardType="phone-pad"
+                    autoComplete="tel"
                   />
-                  <Field label="Address" value={address} onChange={setAddress} />
-                  <View className="flex-row gap-2">
-                    <View className="flex-1">
-                      <Field label="City" value={city} onChange={setCity} />
-                    </View>
-                    <View className="flex-1">
-                      <Field label="State" value={stateField} onChange={setStateField} />
-                    </View>
-                  </View>
-                  <Field
-                    label="Notes (optional)"
-                    value={notes}
-                    onChange={setNotes}
-                    multiline
-                  />
+                  <LiveField label="Address" icon="location-outline" value={address} valid={!!address.trim()} onChangeText={setAddress} placeholder="12 Admiralty Way" autoCapitalize="words" />
+                  <LiveField label="City" icon="business-outline" value={city} valid={!!city.trim()} onChangeText={setCity} placeholder="Lekki" autoCapitalize="words" />
+                  <LiveField label="State" icon="map-outline" value={stateField} valid={!!stateField.trim()} onChangeText={setStateField} placeholder="Lagos" autoCapitalize="words" />
+                  <LiveArea label="Notes (optional)" icon="create-outline" value={notes} onChangeText={setNotes} placeholder="A landmark, or a good time to come" />
                 </View>
               </View>
 
+              {/* Discount code */}
+              <View className="mx-4 mt-8">
+                <Text className="mb-4 text-ask font-sans-bold text-ink">Discount code</Text>
+                <View className="flex-row items-center gap-2">
+                  <View className="flex-1">
+                    <LiveField
+                      label="Enter code"
+                      icon="pricetag-outline"
+                      value={codeInput}
+                      valid={applied && codeWorks}
+                      onChangeText={(t) => setCodeInput(t.toUpperCase())}
+                      autoCapitalize="characters"
+                      autoCorrect={false}
+                      maxLength={40}
+                      returnKeyType="done"
+                      onSubmitEditing={() => setCode(codeInput.trim())}
+                    />
+                  </View>
+                  <PressableScale
+                    disabled={!codeInput.trim()}
+                    onPress={() => {
+                      tapLight();
+                      if (applied) setCodeInput("");
+                      setCode(applied ? "" : codeInput.trim());
+                    }}
+                    accessibilityRole="button"
+                    className="h-12 items-center justify-center rounded-full bg-stage px-6"
+                    style={codeInput.trim() ? undefined : { opacity: 0.4 }}
+                  >
+                    <Text className="font-sans-bold text-body text-white">{applied ? "Remove" : "Apply"}</Text>
+                  </PressableScale>
+                </View>
+                {codeFails ? (
+                  <Note bad text="That code does not work for anything in your cart" />
+                ) : (
+                  <Note text={codeWorks && `You save ${naira(quote!.discountNaira)}`} />
+                )}
+              </View>
+
               {/* Summary */}
-              <View className="mx-4 mt-6 rounded-2xl bg-tile p-4">
-                <SummaryRow label="Subtotal" value={naira(subtotal)} />
-                <SummaryRow
-                  label="Delivery (est.)"
-                  value={delivery === 0 ? "Free" : naira(delivery)}
-                />
-                <SummaryRow label="Service fee (est.)" value={naira(platformFee)} />
+              <View className="mx-4 mt-8 rounded-2xl bg-tile p-4">
+                <SummaryRow label="Subtotal" value={naira(quote?.subtotal ?? subtotal)} />
+                {codeWorks && <SummaryRow label={`Discount (${code})`} value={`− ${naira(quote!.discountNaira)}`} />}
+                {quote ? (
+                  quote.stores.map((s) => (
+                    <View key={s.storeSlug}>
+                      <SummaryRow
+                        label={quote.stores.length > 1 ? `Delivery by ${s.storeName}` : "Delivery"}
+                        value={s.deliveryFee ? naira(s.deliveryFee) : "Free"}
+                      />
+                      {s.deliveryFee && s.freeDeliveryFrom ? (
+                        <Text className="text-note font-sans-medium text-primary">
+                          Free when you spend {naira(s.freeDeliveryFrom)} at this store
+                        </Text>
+                      ) : null}
+                    </View>
+                  ))
+                ) : (
+                  <SummaryRow label="Delivery" value={amount()} />
+                )}
+                <SummaryRow label="Service fee" value={amount(quote?.platformFee)} />
                 <View className="h-px bg-line my-2" />
-                <SummaryRow label="Total" value={naira(total)} bold />
+                <SummaryRow label="Total" value={amount(quote?.total)} bold />
                 <Text className="text-ink-3 text-note mt-2">
-                  Delivery and fees are confirmed at payment. Held safely until
-                  your order is delivered.
+                  Each store delivers its own items. If something goes wrong,
+                  report it from your order page.
                 </Text>
               </View>
+              {error ? (
+                <View className="mx-4 mt-4">
+                  <Problem text={error} />
+                  <Pressable onPress={retry} accessibilityRole="button" className="h-12 items-center justify-center">
+                    <Text className="font-sans-bold text-body text-primary">Try again</Text>
+                  </Pressable>
+                </View>
+              ) : null}
             </StageScroll>
 
             {/* Sticky checkout */}
@@ -227,13 +293,13 @@ export default function CartScreen() {
               <View className="px-4 py-4">
                 <PressableScale
                   onPress={checkout}
-                  disabled={submitting}
+                  disabled={submitting || !quote}
                   className="rounded-full bg-primary py-4 flex-row items-center justify-center gap-2"
-                  style={submitting ? { opacity: 0.7 } : undefined}
+                  style={submitting || !quote ? { opacity: 0.6 } : undefined}
                 >
                   <Ionicons name="lock-closed" size={16} color="#ffffff" />
                   <Text className="text-white font-sans-bold text-row">
-                    {submitting ? "Starting payment…" : `Pay ${naira(total)}`}
+                    {submitting ? "Starting payment…" : quote ? `Pay ${naira(quote.total)}` : error ? "We need your total first" : "Working out your total…"}
                   </Text>
                 </PressableScale>
               </View>
@@ -309,9 +375,9 @@ function SummaryRow({
   bold?: boolean;
 }) {
   return (
-    <View className="flex-row justify-between py-1">
+    <View className="flex-row justify-between gap-4 py-1">
       <Text
-        className={`text-body ${bold ? "text-ink font-sans-bold" : "text-ink-2"}`}
+        className={`flex-1 text-body ${bold ? "text-ink font-sans-bold" : "text-ink-2"}`}
       >
         {label}
       </Text>
@@ -322,37 +388,6 @@ function SummaryRow({
       >
         {value}
       </Text>
-    </View>
-  );
-}
-
-function Field({
-  label,
-  value,
-  onChange,
-  keyboardType,
-  multiline,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  keyboardType?: "email-address" | "phone-pad";
-  multiline?: boolean;
-}) {
-  return (
-    <View>
-      <Text className="text-ink-2 text-body font-sans-semibold mb-1">
-        {label}
-      </Text>
-      <TextInput
-        value={value}
-        onChangeText={onChange}
-        keyboardType={keyboardType}
-        multiline={multiline}
-        autoCapitalize={keyboardType === "email-address" ? "none" : "sentences"}
-        className="rounded-xl bg-tile px-4 py-4 text-field text-ink"
-        style={multiline ? { minHeight: 64, textAlignVertical: "top" } : undefined}
-      />
     </View>
   );
 }

@@ -12,6 +12,7 @@ import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
 import { Appear, PressableScale } from "@/components/anim";
+import { DeliveryPrice } from "@/components/marketplace/DeliveryPrice";
 import { ProductCard } from "@/components/marketplace/ProductCard";
 import { cart, useCartCount } from "@/lib/storeCart";
 import { tapLight, tapSuccess } from "@/lib/haptics";
@@ -209,6 +210,10 @@ export default function ProductDetailScreen() {
               </Text>
             </View>
           )}
+
+          <View className="mt-2">
+            <DeliveryPrice store={product.store} />
+          </View>
 
           {/* Options */}
           {(product.options ?? []).map((opt) => (

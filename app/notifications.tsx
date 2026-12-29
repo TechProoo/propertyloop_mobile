@@ -59,8 +59,12 @@ function hrefFor(n: AppNotification, role?: string): Href | null {
     const toHost = n.type === "STAY_REQUESTED" || n.type === "STAY_CANCELLED";
     return (toHost ? "/(agent-tabs)/leads?tab=stay" : "/stays") as Href;
   }
-  // Marketplace orders. Only sellers are told about these.
-  if (d.orderId && role === "VENDOR") return `/seller-order/${d.orderId}` as Href;
+  // Marketplace orders. "Delivered" always goes to the buyer; the rest go to
+  // sellers too.
+  if (d.orderNumber && n.type.startsWith("MARKETPLACE")) {
+    const toSeller = role === "VENDOR" && n.type !== "MARKETPLACE_ORDER_DELIVERED";
+    return (toSeller ? `/seller-order/${d.orderId}` : `/marketplace/order/number?number=${d.orderNumber}`) as Href;
+  }
   const isAgent = role === "AGENT";
   if (d.applicationId && n.type.startsWith("RENTAL")) {
     const toAgent = n.type === "RENTAL_APPLIED" || n.type === "RENTAL_WITHDRAWN";

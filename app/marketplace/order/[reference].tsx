@@ -16,6 +16,7 @@ import { PressableScale } from "@/components/anim";
 import { tapLight } from "@/lib/haptics";
 import { Alert } from "@/lib/dialog";
 import { naira } from "@/lib/money";
+import { RateItem } from "@/components/marketplace/RateItem";
 import marketplaceService, {
   type MarketplaceOrder,
 } from "@/api/services/marketplace";
@@ -32,7 +33,8 @@ const DISPUTE_REASONS = [
 ];
 
 export default function OrderConfirmationScreen() {
-  const { reference } = useLocalSearchParams<{ reference: string }>();
+  // From a notification only the order number is known (/order/number?number=…).
+  const { reference, number } = useLocalSearchParams<{ reference: string; number?: string }>();
   const [order, setOrder] = useState<MarketplaceOrder | null>(null);
   const [phase, setPhase] = useState<"loading" | "ok" | "error">("loading");
   const [disputeOpen, setDisputeOpen] = useState(false);
@@ -44,8 +46,7 @@ export default function OrderConfirmationScreen() {
       setPhase("error");
       return;
     }
-    marketplaceService
-      .verifyOrder(reference)
+    (number ? marketplaceService.myOrder(number) : marketplaceService.verifyOrder(reference))
       .then((o) => {
         if (!alive) return;
         setOrder(o);
@@ -55,7 +56,7 @@ export default function OrderConfirmationScreen() {
     return () => {
       alive = false;
     };
-  }, [reference]);
+  }, [reference, number]);
 
   if (phase === "loading") {
     return (
@@ -85,7 +86,8 @@ export default function OrderConfirmationScreen() {
     );
   }
 
-  const paid = order.status === "PAID" || order.status === "FULFILLED";
+  const delivered = order.items.every((it) => it.deliveredAt);
+  const head = headFor(order, delivered);
   const canDispute =
     (order.status === "PAID" || order.status === "FULFILLED") && !disputed;
 
@@ -94,12 +96,8 @@ export default function OrderConfirmationScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <Stage
         title="Your order"
-        big={paid ? "Order *confirmed*" : "Payment *pending*"}
-        body={`${
-          paid
-            ? "Thank you. The store has been notified and will prepare your items for delivery."
-            : "We haven't confirmed your payment yet. If you were charged, it will update shortly."
-        }\nOrder ${order.orderNumber}`}
+        big={head.big}
+        body={`${head.body}\nOrder ${order.orderNumber}`}
         onBack={() => goBack("/marketplace")}
       >
         <StageScroll contentContainerStyle={{ paddingBottom: 40 }}>
@@ -112,8 +110,9 @@ export default function OrderConfirmationScreen() {
               {order.items.map((it, i) => (
                 <View
                   key={it.productId + i}
-                  className={`flex-row gap-4 p-4 ${i > 0 ? "border-t border-line" : ""}`}
+                  className={`p-4 ${i > 0 ? "border-t border-line" : ""}`}
                 >
+                  <View className="flex-row gap-4">
                   <Image
                     source={{ uri: it.image }}
                     style={{ width: 56, height: 56, borderRadius: 10 }}
@@ -126,10 +125,22 @@ export default function OrderConfirmationScreen() {
                     <Text className="text-ink-3 text-note mt-1">
                       {it.storeName} · Qty {it.quantity}
                     </Text>
+                    {it.deliveredAt ? (
+                      <Text className="mt-1 font-sans-semibold text-note text-primary">Delivered</Text>
+                    ) : null}
                   </View>
                   <Text className="text-ink text-body font-sans-semibold">
                     {naira(it.lineTotal)}
                   </Text>
+                  </View>
+                  {it.deliveredAt ? (
+                    <RateItem
+                      orderNumber={order.orderNumber}
+                      productId={it.productId}
+                      name={it.name}
+                      given={it.yourRating}
+                    />
+                  ) : null}
                 </View>
               ))}
             </View>
@@ -138,13 +149,17 @@ export default function OrderConfirmationScreen() {
           {/* Totals */}
           <View className="mx-4 mt-4 rounded-2xl bg-tile p-4">
             <Row label="Subtotal" value={naira(order.subtotal)} />
+            {order.discountNaira ? (
+              <Row label={`Discount (${order.discountCode})`} value={`− ${naira(order.discountNaira)}`} />
+            ) : null}
             <Row
               label="Delivery"
               value={order.deliveryFee === 0 ? "Free" : naira(order.deliveryFee)}
             />
             <Row label="Service fee" value={naira(order.platformFee)} />
             <View className="h-px bg-line my-2" />
-            <Row label="Total paid" value={naira(order.total)} bold />
+            <Row label={head.paid ? "Total paid" : "Total"} value={naira(order.total)} bold />
+            {order.refundedNaira ? <Row label="Refunded" value={naira(order.refundedNaira)} bold /> : null}
           </View>
 
           {/* Delivery address */}
@@ -224,6 +239,32 @@ export default function OrderConfirmationScreen() {
       />
     </View>
   );
+}
+
+function headFor(order: MarketplaceOrder, delivered: boolean): { big: string; body: string; paid: boolean } {
+  switch (order.status) {
+    case "REFUNDED":
+      return { big: "Order *refunded*", body: `${naira(order.refundedNaira ?? order.total)} is on its way back to you.`, paid: true };
+    case "DISPUTED":
+      return { big: "We’re *looking* into it", body: "Our team is reviewing what you reported.", paid: true };
+    case "PAID":
+    case "FULFILLED":
+      return delivered
+        ? { big: "Order *delivered*", body: "Tell other buyers how it was. If something is wrong, report it below.", paid: true }
+        : {
+            big: "Order *confirmed*",
+            body: "Thank you. The store has been notified and will prepare your items for delivery.",
+            paid: true,
+          };
+    case "CANCELLED":
+      return { big: "Order *cancelled*", body: "This order was not paid for.", paid: false };
+    default:
+      return {
+        big: "Payment *pending*",
+        body: "We haven't confirmed your payment yet. If you were charged, it will update shortly.",
+        paid: false,
+      };
+  }
 }
 
 function Row({

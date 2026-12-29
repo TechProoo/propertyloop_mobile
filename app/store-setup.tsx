@@ -1,4 +1,4 @@
-// Open a store, or change one. Two short steps, with the store card filling in
+// Open a store, or change one. Three short steps, with the store card filling in
 // at the top as you go.
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -23,13 +23,17 @@ import { Stage, StageScroll, goBack } from "@/components/stage/Stage";
 import { StageDone } from "@/components/stage/StageDone";
 import { useAuth } from "@/context/auth";
 import { useSeller } from "@/hooks/useSeller";
+import { errText } from "@/lib/errText";
+import { nairaWords, withCommas } from "@/lib/naira";
 import { tapSelection, tapSuccess } from "@/lib/haptics";
-import { errText, pickPhotos, shareStore } from "@/lib/seller";
+import { pickPhotos, shareStore } from "@/lib/seller";
 import { STORE_CATEGORIES } from "@/lib/storeCategories";
 
 // The first is what the website gives a new store.
 const COLOURS = ["#2b4e3b", "#1f6f43", "#0b1d13", "#1d3557", "#7a2e2e", "#8a5a2b", "#4a3b6b"];
 const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const digits = (t: string) => t.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+type Step = 0 | 1 | 2;
 const leave = () => goBack("/(seller-tabs)" as Href);
 
 export default function StoreSetupScreen() {
@@ -64,16 +68,29 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
     phone: store?.phone ?? user?.phone ?? "",
     email: store?.email ?? user?.email ?? "",
     areas: (store?.deliveryAreas ?? []).join(", "),
+    fee: String(store?.deliveryFeeNaira ?? 5000),
+    // A new store starts with the usual offer; null means theirs is off.
+    freeFrom: store?.freeDeliveryFrom === null ? "" : String(store?.freeDeliveryFrom ?? 250000),
+    promoTitle: store?.promo?.title ?? "",
+    promoNote: store?.promo?.subtitle ?? "",
+    promoCode: store?.promo?.code ?? "",
+    promoPercent: store?.promo?.percentOff ? String(store.promo.percentOff) : "",
   });
   const set = (patch: Partial<typeof form>) => setForm((f) => ({ ...f, ...patch }));
 
-  const [step, setStep] = useState<0 | 1>(0);
+  const [step, setStep] = useState<Step>(0);
   const [forward, setForward] = useState(true);
   const [tries, setTries] = useState(0);
   const [sending, setSending] = useState("");
   const [problem, setProblem] = useState("");
   const [done, setDone] = useState<Storefront | null>(null);
   const scroller = useAnimatedRef<Animated.ScrollView>();
+
+  const fee = Number(form.fee);
+  const freeFrom = Number(form.freeFrom);
+  const percent = Number(form.promoPercent);
+  // All of it or none of it.
+  const hasPromo = !!(form.promoTitle.trim() || form.promoCode.trim() || form.promoPercent || form.promoNote.trim());
 
   const missing = {
     banner: !form.banner,
@@ -83,11 +100,16 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
     tagline: !form.tagline.trim(),
     phone: form.phone.replace(/\D/g, "").length < 10,
     email: !EMAIL_RULE.test(form.email.trim()),
+    fee: !form.fee || fee > 5_000_000,
+    promoTitle: hasPromo && !form.promoTitle.trim(),
+    promoCode: hasPromo && !form.promoCode.trim(),
+    promoPercent: hasPromo && !(percent >= 1 && percent <= 90),
   };
   const looksOk = !missing.banner && !missing.logo;
   const sellsOk = !missing.name && !missing.category && !missing.tagline;
   const reachOk = !missing.phone && !missing.email;
-  const ready = step === 0 ? looksOk && sellsOk : looksOk && sellsOk && reachOk;
+  const deliverOk = !missing.fee && !missing.promoTitle && !missing.promoCode && !missing.promoPercent;
+  const ready = [looksOk && sellsOk, reachOk, deliverOk][step];
   const nudge = (field: keyof typeof missing) => (missing[field] ? tries : 0);
   const wrong = (field: keyof typeof missing) => tries > 0 && missing[field];
 
@@ -96,7 +118,7 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
       "worklet";
       scrollTo(scroller, 0, y, animated);
     })();
-  const show = (to: 0 | 1) => {
+  const show = (to: Step) => {
     setForward(to > step);
     setTries(0);
     setProblem("");
@@ -135,6 +157,16 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
           .split(",")
           .map((a) => a.trim())
           .filter(Boolean),
+        deliveryFeeNaira: fee,
+        freeDeliveryFrom: fee && freeFrom ? freeFrom : null,
+        promo: hasPromo
+          ? {
+              title: form.promoTitle.trim(),
+              subtitle: form.promoNote.trim(),
+              code: form.promoCode.trim().toUpperCase(),
+              percentOff: percent,
+            }
+          : null,
       });
       await onChanged();
       tapSuccess();
@@ -150,10 +182,11 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
     if (!ready) {
       setTries((n) => n + 1);
       if (step === 0) slideTo(looksOk ? 640 : 240, true);
+      else slideTo(step === 2 && !missing.fee ? 560 : 240, true);
       return;
     }
-    if (step === 0) show(1);
-    else void save();
+    if (step === 2) void save();
+    else show(step === 0 ? 1 : 2);
   };
 
   if (done) {
@@ -193,12 +226,12 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
   return (
     <Stage
       title={store ? "Edit store" : "Open your store"}
-      big={step === 1 ? "How buyers *reach* you" : store ? "Edit your *store*" : "Open your *store*"}
-      body={step === 1 ? "We show these on your store page." : "This is how buyers will know you."}
-      step={[step + 1, 2]}
-      aside={<HouseLights lit={[looksOk, sellsOk, reachOk]} />}
+      big={["", "How buyers *reach* you", "How you *deliver*"][step] || (store ? "Edit your *store*" : "Open your *store*")}
+      body={["This is how buyers will know you.", "We show these on your store page.", "You deliver, so the delivery money is all yours."][step]}
+      step={[step + 1, 3]}
+      aside={<HouseLights lit={[looksOk, sellsOk, reachOk, step === 2 && deliverOk]} />}
       close={step === 0}
-      onBack={() => (step === 0 ? leave() : show(0))}
+      onBack={() => (step === 0 ? leave() : show(step === 1 ? 0 : 1))}
       bottom
     >
       <Stack.Screen options={{ headerShown: false }} />
@@ -314,7 +347,7 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
                 </View>
               </Group>
             </>
-          ) : (
+          ) : step === 1 ? (
             <>
               <Group title="Your contacts">
                 <View>
@@ -360,18 +393,6 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
                   autoCapitalize="words"
                   maxLength={120}
                 />
-                <View>
-                  <LiveField
-                    label="Where you deliver (optional)"
-                    icon="car-outline"
-                    value={form.areas}
-                    valid={!!form.areas.trim()}
-                    onChangeText={(areas) => set({ areas })}
-                    placeholder="Lekki, Ikoyi, Nationwide"
-                    autoCapitalize="words"
-                  />
-                  <Note text={!!form.areas.trim() && "Put a comma between places"} />
-                </View>
               </Group>
               <Group title="Your story" at={2}>
                 <LiveArea
@@ -384,12 +405,136 @@ function StoreForm({ saved, onChanged }: { saved: Storefront | null; onChanged: 
                 />
               </Group>
             </>
+          ) : (
+            <>
+              <Group title="Delivery">
+                <View>
+                  <LiveField
+                    label="Delivery price per order (₦)"
+                    icon="car-outline"
+                    value={withCommas(form.fee)}
+                    valid={!missing.fee}
+                    nudge={nudge("fee")}
+                    onChangeText={(t) => set({ fee: digits(t).slice(0, 7) })}
+                    placeholder="5,000"
+                    keyboardType="number-pad"
+                  />
+                  {wrong("fee") ? (
+                    <Note bad text={form.fee ? "That is more than we allow" : "Enter your price, or 0 if delivery is free"} />
+                  ) : (
+                    <Note text={form.fee === "0" ? "Buyers see “Free delivery”" : nairaWords(fee)} />
+                  )}
+                </View>
+                {fee > 0 && (
+                  <View>
+                    <LiveField
+                      label="Free from (₦, optional)"
+                      icon="gift-outline"
+                      value={withCommas(form.freeFrom)}
+                      valid={freeFrom > 0}
+                      onChangeText={(t) => set({ freeFrom: digits(t).slice(0, 9) })}
+                      placeholder="250,000"
+                      keyboardType="number-pad"
+                    />
+                    <Note
+                      text={
+                        freeFrom > 0
+                          ? `You cover delivery on orders of ₦${withCommas(String(freeFrom))} or more`
+                          : "Leave it empty to always charge for delivery"
+                      }
+                    />
+                  </View>
+                )}
+                <View>
+                  <LiveField
+                    label="Where you deliver (optional)"
+                    icon="location-outline"
+                    value={form.areas}
+                    valid={!!form.areas.trim()}
+                    onChangeText={(areas) => set({ areas })}
+                    placeholder="Lekki, Ikoyi, Nationwide"
+                    autoCapitalize="words"
+                  />
+                  <Note text={!!form.areas.trim() && "Put a comma between places"} />
+                </View>
+              </Group>
+              <Group
+                title="Discount code (optional)"
+                hint="Buyers type the code when they pay. The discount comes out of your price."
+                at={1}
+              >
+                <View>
+                  <LiveField
+                    label="Name of the offer"
+                    icon="megaphone-outline"
+                    value={form.promoTitle}
+                    valid={!!form.promoTitle.trim()}
+                    nudge={nudge("promoTitle")}
+                    onChangeText={(promoTitle) => set({ promoTitle })}
+                    placeholder="New year sale"
+                    autoCapitalize="sentences"
+                    maxLength={80}
+                  />
+                  <Note bad text={wrong("promoTitle") && "Name the offer"} />
+                </View>
+                <View>
+                  <LiveField
+                    label="Code"
+                    icon="pricetag-outline"
+                    value={form.promoCode}
+                    valid={!!form.promoCode.trim()}
+                    nudge={nudge("promoCode")}
+                    onChangeText={(t) => set({ promoCode: t.toUpperCase().replace(/\s/g, "") })}
+                    placeholder="NEWYEAR"
+                    autoCapitalize="characters"
+                    autoCorrect={false}
+                    maxLength={40}
+                  />
+                  <Note bad text={wrong("promoCode") && "Choose the code buyers will type"} />
+                </View>
+                <View>
+                  <LiveField
+                    label="Discount (%)"
+                    icon="trending-down-outline"
+                    value={form.promoPercent}
+                    valid={percent >= 1 && percent <= 90}
+                    nudge={nudge("promoPercent")}
+                    onChangeText={(t) => set({ promoPercent: digits(t).slice(0, 2) })}
+                    placeholder="10"
+                    keyboardType="number-pad"
+                  />
+                  <Note bad text={wrong("promoPercent") && "Enter a number from 1 to 90"} />
+                </View>
+                <LiveField
+                  label="Short note (optional)"
+                  icon="chatbox-ellipses-outline"
+                  value={form.promoNote}
+                  valid={!!form.promoNote.trim()}
+                  onChangeText={(promoNote) => set({ promoNote })}
+                  placeholder="On everything this month"
+                  autoCapitalize="sentences"
+                  maxLength={160}
+                />
+                {hasPromo && (
+                  <Pressable
+                    onPress={() => {
+                      tapSelection();
+                      set({ promoTitle: "", promoCode: "", promoPercent: "", promoNote: "" });
+                    }}
+                    accessibilityRole="button"
+                    className="h-12 items-center justify-center active:opacity-60"
+                  >
+                    <Text className="font-sans-bold text-body text-primary">Clear this offer</Text>
+                  </Pressable>
+                )}
+              </Group>
+            </>
           )}
         </Animated.View>
         <View style={{ gap: 16 }}>
           <Problem text={problem} />
           <SubmitButton
-            label={step === 0 ? "Continue" : store ? "Save changes" : "Open my store"}
+            label={step < 2 ? "Continue" : store ? "Save changes" : "Open my store"}
             busyLabel={sending}
             ready={ready}
             busy={!!sending}

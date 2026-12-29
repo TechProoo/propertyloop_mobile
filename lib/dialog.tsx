@@ -170,9 +170,6 @@ export function DialogHost() {
                 <Ionicons name={tone.icon} size={24} color={tone.color} />
               </View>
               <View className="flex-1 pt-1">
-                <Text className="text-micro font-sans-bold tracking-widest uppercase" style={{ color: tone.color }}>
-                  {tone === TONES.error ? "Please confirm" : tone === TONES.success ? "All set" : "PropertyLoop"}
-                </Text>
                 {!!current.title && (
                   <Text className="text-section font-serif text-ink mt-1">
                     {current.title}

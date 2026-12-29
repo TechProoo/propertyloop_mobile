@@ -1,15 +1,20 @@
 // One order, as the seller needs it: what to pack, where it goes, who to call.
+import { useState } from "react";
 import { Linking, Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Appear, PressableScale, stagger } from "@/components/anim";
 import { LIME, STAGE } from "@/components/deck/theme";
-import { Waiting, orderDate, orderValue } from "@/components/seller/parts";
+import { SubmitButton } from "@/components/form/SubmitButton";
+import { OrderPill, Waiting, orderDate, orderState, orderValue, partRefund } from "@/components/seller/parts";
 import { Stage, StageScroll, goBack } from "@/components/stage/Stage";
 import { EmptyScene } from "@/components/ui/EmptyScene";
+import marketplaceService from "@/api/services/marketplace";
 import { useSeller } from "@/hooks/useSeller";
-import { tapLight } from "@/lib/haptics";
+import { Alert } from "@/lib/dialog";
+import { errText } from "@/lib/errText";
+import { tapLight, tapSuccess } from "@/lib/haptics";
 import { naira } from "@/lib/money";
 
 const open = (url: string) => void Linking.openURL(url).catch(() => {});
@@ -18,6 +23,7 @@ export default function SellerOrderScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { seller, failed, reload } = useSeller();
   const order = seller?.orders.find((o) => o.id === id);
+  const [busy, setBusy] = useState(false);
   const back = () => goBack("/(seller-tabs)/orders" as Href);
 
   if (!order) {
@@ -31,7 +37,7 @@ export default function SellerOrderScreen() {
             <EmptyScene
               icon="receipt-outline"
               title="We can’t show this order"
-              body="It may have been refunded, or the buyer has reported a problem with it."
+              body="It isn’t in your store’s orders."
               action="See my orders"
               onAction={() => router.replace("/(seller-tabs)/orders" as Href)}
             />
@@ -41,19 +47,59 @@ export default function SellerOrderScreen() {
     );
   }
 
+  const state = orderState(order);
+  const markDelivered = () =>
+    Alert.alert("Has it arrived?", `We will tell ${order.buyerName} it was delivered. This can’t be undone.`, [
+      { text: "Not yet", style: "cancel" },
+      {
+        text: "Yes, delivered",
+        onPress: async () => {
+          setBusy(true);
+          try {
+            await marketplaceService.markDelivered(order.id);
+            await reload();
+            tapSuccess();
+          } catch (e) {
+            Alert.alert("That didn’t save", errText(e));
+            void reload();
+          } finally {
+            setBusy(false);
+          }
+        },
+      },
+    ]);
   const place = [order.address, order.city, order.state].filter(Boolean).join(", ");
   return (
     <Stage
       title="Order"
       big={`For *${order.buyerName.trim().split(/\s+/)[0]}*`}
       body={`Order ${order.orderNumber}\nPaid ${orderDate(order)}`}
+      extra={<OrderPill order={order} />}
       onBack={back}
+      bottom
     >
       <Stack.Screen options={{ headerShown: false }} />
       <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 40 }}>
         <View style={{ gap: 32 }}>
+          {state.stage === "stopped" && (
+            <View className="flex-row gap-4 rounded-3xl p-4" style={{ backgroundColor: state.bg }}>
+              <Ionicons name="hand-left" size={20} color={state.fg} />
+              <View className="flex-1">
+                <Text className="font-sans-bold text-row" style={{ color: state.fg }}>
+                  {partRefund(order) ? "Check before you send" : order.delivered ? "Already delivered" : "Don’t send this"}
+                </Text>
+                <Text className="mt-1 text-body" style={{ color: state.fg }}>
+                  {partRefund(order)
+                    ? `${naira(order.refundedNaira!)} went back to the buyer. Ask our team what is still to be delivered.`
+                    : order.status === "REFUNDED"
+                    ? "The buyer has been given their money back."
+                    : "The buyer reported a problem. Our team is looking into it and will tell you what happens next."}
+                </Text>
+              </View>
+            </View>
+          )}
           <Appear delay={stagger(0, 100)}>
-            <Title>What to pack</Title>
+            <Title>{state.stage === "todo" ? "What to pack" : "What they bought"}</Title>
             <View className="rounded-3xl bg-tile p-4" style={{ gap: 16 }}>
               {order.items.map((it, i) => (
                 <View key={it.productId + i} className="flex-row items-center gap-4">
@@ -74,11 +120,24 @@ export default function SellerOrderScreen() {
                 <Text className="font-sans-semibold text-row text-ink-2">Items total</Text>
                 <Text className="font-sans-bold text-ask text-ink">{naira(orderValue(order))}</Text>
               </View>
+              {order.yourShareNaira !== undefined && order.status !== "REFUNDED" && (
+                <View className="flex-row items-start justify-between gap-4">
+                  <View className="flex-1">
+                    <Text className="font-sans-semibold text-row text-ink-2">Your share</Text>
+                    <Text className="mt-1 text-body text-ink-3">
+                      {order.yourDeliveryNaira
+                        ? `After commission, with ${naira(order.yourDeliveryNaira)} for delivery`
+                        : "After commission"}
+                    </Text>
+                  </View>
+                  <Text className="font-sans-bold text-ask text-primary">{naira(order.yourShareNaira)}</Text>
+                </View>
+              )}
             </View>
           </Appear>
 
           <Appear delay={stagger(1, 100)}>
-            <Title>Where it goes</Title>
+            <Title>{state.stage === "todo" ? "Where it goes" : "The buyer"}</Title>
             <View className="rounded-3xl bg-tile p-4">
               <Text className="font-sans-semibold text-row text-ink">{order.buyerName}</Text>
               <Text selectable className="mt-1 text-row leading-6 text-ink-2">
@@ -101,6 +160,9 @@ export default function SellerOrderScreen() {
               </View>
             </View>
           </Appear>
+          {state.stage === "todo" && (
+            <SubmitButton label="Mark as delivered" busyLabel="Telling the buyer" ready busy={busy} onPress={markDelivered} />
+          )}
         </View>
       </StageScroll>
     </Stage>

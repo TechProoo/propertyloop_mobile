@@ -1,3 +1,4 @@
+import { DeliveryPrice } from "@/components/marketplace/DeliveryPrice";
 import { StoreLogo } from "@/components/marketplace/StoreLogo";
 import { useEffect, useState } from "react";
 import {
@@ -127,7 +128,7 @@ export default function StorefrontScreen() {
             <View className="flex-row items-center gap-1">
               <Ionicons name="star" size={13} color={ACCENT} />
               <Text className="text-ink-2 text-body font-sans-medium">
-                {store.rating.toFixed(1)} ({store.reviews})
+                {store.reviews > 0 ? `${store.rating.toFixed(1)} (${store.reviews})` : "New"}
               </Text>
             </View>
             <View className="flex-row items-center gap-1">
@@ -140,6 +141,7 @@ export default function StorefrontScreen() {
               <Ionicons name="location-outline" size={13} color="#6b726b" />
               <Text className="text-ink-2 text-body">{store.location}</Text>
             </View>
+            <DeliveryPrice store={store} />
           </View>
 
           {store.bio ? (
@@ -150,7 +152,7 @@ export default function StorefrontScreen() {
         </View>
 
         {/* Promo */}
-        {store.promo && (
+        {!!store.promo?.percentOff && (
           <View className="mx-4 mt-4 rounded-2xl bg-accent-soft p-4 flex-row items-center gap-4">
             <Ionicons name="pricetag" size={20} color={ACCENT} />
             <View className="flex-1">
@@ -158,7 +160,8 @@ export default function StorefrontScreen() {
                 {store.promo.title}
               </Text>
               <Text className="text-ink-2 text-note mt-1">
-                {store.promo.subtitle} · Code {store.promo.code}
+                {store.promo.percentOff}% off with code {store.promo.code}
+                {store.promo.subtitle ? ` · ${store.promo.subtitle}` : ""}
               </Text>
             </View>
           </View>

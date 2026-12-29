@@ -19,9 +19,10 @@ import { StageDone } from "@/components/stage/StageDone";
 import { EmptyScene } from "@/components/ui/EmptyScene";
 import { useSeller } from "@/hooks/useSeller";
 import { Alert } from "@/lib/dialog";
+import { errText } from "@/lib/errText";
 import { tapSuccess } from "@/lib/haptics";
 import { nairaWords, withCommas } from "@/lib/naira";
-import { errText, pickPhotos, takePhoto } from "@/lib/seller";
+import { pickPhotos, takePhoto } from "@/lib/seller";
 
 const MAX_PHOTOS = 6;
 const leave = () => goBack("/(seller-tabs)/products" as Href);
@@ -380,7 +381,11 @@ function ProductForm({
               icon="layers-outline"
               value={form.stock}
               valid={!!form.stock}
-              onChangeText={(t) => set({ stock: digits(t).slice(0, 6) })}
+              onChangeText={(t) => {
+                const stock = digits(t).slice(0, 6);
+                // Typing a count says whether there is any left.
+                set(stock ? { stock, inStock: Number(stock) > 0 } : { stock });
+              }}
               placeholder="12"
               keyboardType="number-pad"
             />

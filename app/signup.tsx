@@ -248,7 +248,7 @@ export default function SignupScreen() {
 
             {role === "VENDOR" && (
               <Text className="mt-4 text-body text-ink-2">
-                After you verify your email, open your store and add your first product.
+                Opening a store is free. PropertyLoop takes 5% or 7% of each sale, depending on what you sell.
               </Text>
             )}
 
