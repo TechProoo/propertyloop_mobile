@@ -3,7 +3,7 @@ import { Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
 import { router, type Href } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
+import { PARTNER_SIGNUP_ON_SITE, openPartnerSignup } from "@/lib/partnerSignup";
 import { Appear, PressableScale } from "@/components/anim";
 import type { HouseListing, PartnerMe } from "@/api/services/partners";
 
@@ -22,11 +22,6 @@ const INK = "#1a2120";
 const INK_2 = "#4d524f";
 const INK_3 = "#6b726b";
 const GOLD = "#b9842c";
-
-// Registration stays on the website: the form needs a passport photo upload
-// and a live Paystack account-name lookup, both of which already work there.
-// Duplicating it in the app would be a second thing to keep correct.
-const PARTNER_SIGNUP_URL = "https://propertyloop.ng/realtors/partners";
 
 function MetricChip({
   icon,
@@ -71,7 +66,7 @@ export function JoinPartnerPrompt() {
             className="text-body mt-2"
             style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
           >
-            Register free and you can sell property PropertyLoop holds a
+            Join free and you can sell property PropertyLoop holds a
             mandate on — no listing of your own required. Bring the buyer, earn
             the commission.
           </Text>
@@ -95,12 +90,7 @@ export function JoinPartnerPrompt() {
           </View>
 
           <PressableScale
-            onPress={() =>
-              void WebBrowser.openBrowserAsync(PARTNER_SIGNUP_URL, {
-                presentationStyle:
-                  WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
-              })
-            }
+            onPress={openPartnerSignup}
             className="rounded-2xl mt-6 py-4 items-center"
             style={{ backgroundColor: "#fcd34d" }}
           >
@@ -108,16 +98,18 @@ export function JoinPartnerPrompt() {
               className="font-sans-bold text-row"
               style={{ color: "#3f2d06" }}
             >
-              Register free
+              {PARTNER_SIGNUP_ON_SITE ? "Register free" : "Ask us about joining"}
             </Text>
           </PressableScale>
 
-          <Text
-            className="text-note text-center mt-4"
-            style={{ color: "rgba(255,255,255,0.55)" }}
-          >
-            Opens propertyloop.ng — takes about two minutes
-          </Text>
+          {PARTNER_SIGNUP_ON_SITE ? (
+            <Text
+              className="text-note text-center mt-4"
+              style={{ color: "rgba(255,255,255,0.55)" }}
+            >
+              Opens propertyloop.ng — takes about two minutes
+            </Text>
+          ) : null}
         </View>
       </View>
     </Appear>

@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { Pressable, RefreshControl, Share, Text, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useFocusEffect, type Href } from "expo-router";
-import * as WebBrowser from "expo-web-browser";
+import { PARTNER_SIGNUP_ON_SITE, openPartnerSignup } from "@/lib/partnerSignup";
 import { Appear, PressableScale, stagger } from "@/components/anim";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import partnersService from "@/api/services/partners";
@@ -21,7 +21,6 @@ const INK_2 = "#4d524f";
 const INK_3 = "#6b726b";
 const GOLD = "#b9842c";
 
-const PARTNER_SIGNUP_URL = "https://propertyloop.ng/realtors/partners";
 
 const naira = (n: number) => `₦${Math.round(n).toLocaleString("en-NG")}`;
 
@@ -341,18 +340,14 @@ function PayoutGapCard({ gaps }: { gaps: string[] }) {
           You can keep selling — this only blocks the transfer.
         </Text>
         <Pressable
-          onPress={() =>
-            void WebBrowser.openBrowserAsync(PARTNER_SIGNUP_URL, {
-              presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
-            })
-          }
+          onPress={openPartnerSignup}
           className="mt-2"
         >
           <Text
             className="text-body font-sans-semibold"
             style={{ color: "#6b4a16", textDecorationLine: "underline" }}
           >
-            Complete my details
+            {PARTNER_SIGNUP_ON_SITE ? "Complete my details" : "Ask us to add them"}
           </Text>
         </Pressable>
       </View>
@@ -430,21 +425,17 @@ function NotAPartner() {
           className="text-body mt-2"
           style={{ color: "rgba(255,255,255,0.75)", lineHeight: 20 }}
         >
-          Register free and you can sell property PropertyLoop holds a mandate
+          Join free and you can sell property PropertyLoop holds a mandate
           on, without listing anything of your own. Bring the buyer, earn the
           commission.
         </Text>
         <PressableScale
-          onPress={() =>
-            void WebBrowser.openBrowserAsync(PARTNER_SIGNUP_URL, {
-              presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
-            })
-          }
+          onPress={openPartnerSignup}
           className="rounded-2xl mt-6 py-4 items-center"
           style={{ backgroundColor: "#fcd34d" }}
         >
           <Text className="font-sans-bold text-row" style={{ color: "#3f2d06" }}>
-            Register free
+            {PARTNER_SIGNUP_ON_SITE ? "Register free" : "Ask us about joining"}
           </Text>
         </PressableScale>
         <Pressable
