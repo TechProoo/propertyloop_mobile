@@ -1,4 +1,3 @@
-import { ARTISAN_CORNER } from '@/config/features';
 import {
   createContext,
   useCallback,
@@ -192,7 +191,7 @@ export function roleHome(role: AuthUser["role"]): string {
     case "AGENT":
       return "/(agent-tabs)";
     case "VENDOR":
-      return ARTISAN_CORNER ? "/(vendor-tabs)" : "/(tabs)";
+      return "/(seller-tabs)";
     default:
       return "/(tabs)";
   }

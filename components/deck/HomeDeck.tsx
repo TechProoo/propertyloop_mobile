@@ -423,7 +423,7 @@ function DeckHeader({
             (user?.role === "AGENT"
               ? "/(agent-tabs)/profile"
               : user?.role === "VENDOR"
-                ? "/(vendor-tabs)/profile"
+                ? "/(seller-tabs)"
                 : "/(tabs)/account") as Href,
           );
         }}

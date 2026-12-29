@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
-import { ARTISAN_CORNER, PRODUCT_MARKETPLACE } from "@/config/features";
+import { PRODUCT_MARKETPLACE } from "@/config/features";
 import {
   Linking,
   Pressable,
@@ -450,20 +450,12 @@ interface QuickAction {
   tint: string;
   title: string;
   a11y: string;
-  /** Buyers only — agents and vendors share these tabs. */
+  /** Buyers only — agents and sellers share these tabs. */
   buyerOnly?: boolean;
   onPress: () => void;
 }
 
 const QUICK_ACTIONS: QuickAction[] = [
-  {
-    id: "services",
-    icon: "construct",
-    tint: PRIMARY,
-    title: "Services",
-    a11y: "Service Loop — hire verified artisans, paid safely via escrow",
-    onPress: () => router.push("/services" as Href),
-  },
   {
     id: "sell",
     icon: "logo-whatsapp",
@@ -508,9 +500,7 @@ const QUICK_ACTIONS: QuickAction[] = [
 function QuickActions() {
   const { user } = useAuth();
   const actions = QUICK_ACTIONS.filter(
-    (a) =>
-      (!a.buyerOnly || user?.role === "BUYER") &&
-      (ARTISAN_CORNER || a.id !== "services"),
+    (a) => !a.buyerOnly || user?.role === "BUYER",
   );
 
   return (

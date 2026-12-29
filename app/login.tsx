@@ -3,9 +3,7 @@ import { Pressable, Text, type TextInput, View } from "react-native";
 import Animated, { LinearTransition } from "react-native-reanimated";
 import { Stack, router, useLocalSearchParams, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { ARTISAN_CORNER } from "@/config/features";
 import { useAuth, roleHome } from "@/context/auth";
-import vendorsService from "@/api/services/vendors";
 import { Stage, StageScroll } from "@/components/stage/Stage";
 import { Appear, PressableScale, stagger } from "@/components/anim";
 import { Problem } from "@/components/form/Controls";
@@ -65,14 +63,8 @@ export default function LoginScreen() {
       }
       tapSuccess();
       setInside(true);
-      // A verified vendor who hasn't finished the setup wizard yet (no bio on
-      // their trade profile) resumes onboarding; everyone else goes straight to
-      // their role's home.
-      const [setup] = await Promise.all([
-        ARTISAN_CORNER && user.role === "VENDOR" ? vendorsService.needsOnboarding() : false,
-        new Promise((done) => setTimeout(done, DOOR_MS)),
-      ]);
-      router.replace((setup ? "/vendor-setup" : roleHome(user.role)) as Href);
+      await new Promise((done) => setTimeout(done, DOOR_MS));
+      router.replace(roleHome(user.role) as Href);
     } catch (e: any) {
       const msg = e?.response
         ? (e.response.data?.message ?? "Couldn't sign you in. Check your details and try again.")

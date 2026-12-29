@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { ARTISAN_CORNER } from '@/config/features';
 import {
   Pressable,
   Text,
@@ -28,12 +27,10 @@ const DESTRUCTIVE = "#b3261e";
 
 const ROW_TINTS: Record<string, { bg: string; fg: string }> = {
   browse: { bg: "#e3efe7", fg: PRIMARY },
-  vendors: { bg: "#dcf0ef", fg: "#0e7c7b" },
   edit: { bg: "#e3efe7", fg: PRIMARY },
   public: { bg: "#e4ecfb", fg: "#3b5bdb" },
   notif: { bg: "#fbeacd", fg: "#b9842c" },
   help: { bg: "#e4ecfb", fg: "#3b5bdb" },
-  escrow: { bg: "#e3efe7", fg: PRIMARY },
   logbook: { bg: "#dcf0ef", fg: "#0e7c7b" },
   terms: { bg: "#ebe6fb", fg: "#6741d9" },
   privacy: { bg: "#e4ecfb", fg: "#3b5bdb" },
@@ -75,10 +72,6 @@ const GROUPS: { label: string; rows: LinkRow[] }[] = [
     label: "Marketplace",
     rows: [
       { id: "browse",  icon: "home-outline",         title: "Browse properties",  detail: "Search & save listings", href: "/(tabs)" },
-      // Artisan Corner is hidden (config/features.ts).
-      ...(ARTISAN_CORNER
-        ? [{ id: "vendors" as const, icon: "construct-outline" as const, title: "Hire vendors", detail: "Find service professionals", href: "/services" }]
-        : []),
       { id: "feed",    icon: "chatbubbles-outline",  title: "Community feed",     detail: "Share updates, insights & projects", href: "/feed" },
     ],
   },
@@ -112,9 +105,6 @@ const GROUPS: { label: string; rows: LinkRow[] }[] = [
     label: "Support",
     rows: [
       { id: "help",    icon: "help-circle-outline",   title: "Help centre", href: "/help" },
-      ...(ARTISAN_CORNER
-        ? [{ id: "escrow" as const, icon: "lock-closed-outline" as const, title: "How escrow works", href: "/escrow-info" }]
-        : []),
       { id: "logbook", icon: "document-text-outline", title: "Using the Logbook", href: "/logbook-info" },
     ],
   },

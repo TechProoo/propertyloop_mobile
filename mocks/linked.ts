@@ -1,27 +1,6 @@
 // Mocks for the X1-X6 "linked" detail screens spun out of the dead-button
 // audit. Each constant matches the corresponding screen design.
 
-export const SERVICE_JOB_DETAIL = {
-  id: "sj-1",
-  vendor: "Sparkle & Co.",
-  initials: "SC",
-  category: "Standard clean · 2 bed",
-  amount: "₦18,000",
-  ref: "SL-2026-04812",
-  booked: "Sat · 25 May, 10:00 AM",
-  completed: "Sat · 25 May, 12:40 PM",
-  where: "Cedar Court 14 · Magodo GRA II",
-  vendorNote:
-    "Living room, kitchen and 2 baths done. Replaced the dish-sponge — the old one had given up. Hope it shows.",
-  photos: ["clean-1", "clean-2", "clean-3"],
-  steps: [
-    { label: "Paid in", done: true },
-    { label: "Locked", done: true },
-    { label: "Job done", done: true },
-    { label: "Released", done: false },
-  ],
-};
-
 export const SIGN_DOCUMENT = {
   title: "Title-search authorisation",
   property: "Cedar Court 14",

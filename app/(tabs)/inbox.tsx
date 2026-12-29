@@ -57,7 +57,7 @@ function timeAgo(iso: string): string {
   return `${Math.floor(d / 7)}w`;
 }
 
-export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {}) {
+export default function InboxScreen() {
   const { status, user, requireAuth } = useAuth();
   const [items, setItems] = useState<Conversation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -132,7 +132,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
               <Text className="mt-2 text-body font-sans-medium" style={{ color: STAGE_TEXT_2 }}>
                 {unreadTotal > 0
                   ? `${unreadTotal} unread`
-                  : guest || vendor
+                  : guest
                     ? "Every conversation in one place."
                     : items.length > 0
                       ? "You’re all caught up."
@@ -217,7 +217,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
               load();
             }}
           />
-        ) : items.length === 0 && !vendor ? (
+        ) : items.length === 0 ? (
           <ChatIntro
             title="No chats yet"
             body="Open a home you like and tap the message button. The agent’s replies land here."
@@ -227,12 +227,8 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
         ) : filtered.length === 0 ? (
           <Empty
             icon="chatbubbles-outline"
-            title={query ? "No matches" : "No conversations yet"}
-            body={
-              query
-                ? "Try another name or home."
-                : "Messages from your clients will show up here."
-            }
+            title="No matches"
+            body="Try another name or home."
           />
         ) : (
           <>
@@ -241,7 +237,7 @@ export default function InboxScreen({ vendor = false }: { vendor?: boolean } = {
                 <ConversationRow key={c.id} conv={c} index={i} />
               ))}
             </View>
-            {!vendor && user?.role === "BUYER" && !query.trim() && items.length <= 4 ? (
+            {user?.role === "BUYER" && !query.trim() && items.length <= 4 ? (
               <AskNext asked={items} />
             ) : null}
           </>

@@ -12,39 +12,12 @@ export interface BankAccount {
   bankName: string;
 }
 
-export interface JobEscrowInit {
-  paymentUrl: string;
-  reference: string;
-}
-
-export interface JobPaymentStatus {
-  escrowStatus: string;
-  jobId?: string;
-}
-
 const paymentsService = {
   listBanks(): Promise<Bank[]> {
     return api.get("/payments/banks").then((r) => {
       const d = r.data;
       return Array.isArray(d) ? d : (d?.banks ?? d?.data ?? []);
     });
-  },
-
-  /**
-   * Start a Paystack checkout to fund a service job's escrow. Returns a hosted
-   * `paymentUrl` to open in an in-app browser. Pass `returnUrl` (a deep link)
-   * so Paystack sends the user back into the app after paying. The app should
-   * then call `verifyJobPayment` to confirm and lock escrow.
-   */
-  initJobEscrow(jobId: string, returnUrl?: string): Promise<JobEscrowInit> {
-    return api
-      .post(`/payments/initialize/${jobId}`, returnUrl ? { returnUrl } : {})
-      .then((r) => r.data);
-  },
-
-  /** Read the current escrow state for a job by its Paystack reference. */
-  verifyJobPayment(reference: string): Promise<JobPaymentStatus> {
-    return api.get(`/payments/verify/${reference}`).then((r) => r.data);
   },
   getBankAccount(): Promise<BankAccount | null> {
     return api
@@ -54,7 +27,7 @@ const paymentsService = {
   },
   /**
    * Ask Paystack who owns this account number at this bank. Returns the real
-   * account holder name so the vendor can confirm before saving — guarding
+   * account holder name so the owner can confirm before saving — guarding
    * against payouts to a mistyped / wrong account.
    */
   resolveAccount(

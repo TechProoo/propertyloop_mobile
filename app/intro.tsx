@@ -25,11 +25,11 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    titlePre: "Every home, ",
-    titleItalic: "walked",
-    titlePost: " in person.",
+    titlePre: "Swipe your way ",
+    titleItalic: "home",
+    titlePost: ".",
     subtitle:
-      "Our inspectors visit each property before it's listed. No catfish, no surprises — just verified addresses, photos, and details.",
+      "Browse homes to buy, rent or book for a short stay. Swipe right to save the ones you love, or left to skip.",
     image: require("@/assets/images/intro-verified.jpg"),
   },
   {

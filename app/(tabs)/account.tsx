@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from "react";
-import { ARTISAN_CORNER } from '@/config/features';
 import { Pressable, Text, View } from "react-native";
 import { router, useFocusEffect, type Href } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
@@ -17,7 +16,6 @@ import offersService, {
   type Offer,
   type PropertyPurchase,
 } from "@/api/services/offers";
-import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
 import { FinishProfile } from "@/components/profile/FinishProfile";
 import { GuestAccount } from "@/components/account/GuestAccount";
 import { RevealScrollView } from "@/components/anim";
@@ -109,19 +107,15 @@ export default function AccountScreen() {
   const [purchases, setPurchases] = useState<PropertyPurchase[]>([]);
   const [stays, setStays] = useState<StayBooking[]>([]);
   const [rentals, setRentals] = useState<RentalApplication[]>([]);
-  const [jobs, setJobs] = useState<VendorJob[]>([]);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
     try {
-      const [bm, vw, of, pu, jb, st, rn] = await Promise.all([
+      const [bm, vw, of, pu, st, rn] = await Promise.all([
         bookmarksService.listProperties().catch(() => []),
         viewingsService.listMine().catch(() => ({ items: [] as Viewing[] })),
         offersService.listMine().catch(() => ({ items: [] as Offer[] })),
         offersService.listPurchases().catch(() => [] as PropertyPurchase[]),
-        vendorJobsService
-          .listMine({ limit: 20 })
-          .catch(() => ({ items: [] as VendorJob[] })),
         shortletsService.listMine().catch(() => ({ items: [] as StayBooking[] })),
         rentalsService.listMine().catch(() => ({ items: [] as RentalApplication[] })),
       ]);
@@ -129,7 +123,6 @@ export default function AccountScreen() {
       setViewings(vw.items);
       setOffers(of.items);
       setPurchases(pu);
-      setJobs(jb.items);
       setStays(st.items);
       setRentals(rn.items);
     } finally {
@@ -138,7 +131,7 @@ export default function AccountScreen() {
   }, []);
 
   // The account dashboard is entirely account-based (bookmarks, viewings,
-  // offers, purchases, jobs) — a guest has none of it, so skip the fetch.
+  // offers, purchases) — a guest has none of it, so skip the fetch.
   useFocusEffect(
     useCallback(() => {
       if (status === "authed") load();
@@ -293,13 +286,6 @@ export default function AccountScreen() {
     return items.slice(0, 5);
   }, [upcomingViewings, stays, rentals, offers, activePurchases]);
 
-  const openJobs = jobs.filter(
-    (j) =>
-      j.status !== "CONFIRMED" &&
-      j.status !== "CANCELLED" &&
-      j.status !== "DECLINED",
-  );
-
   // Browsing without an account has nowhere else to land on this tab — show
   // a sign-in prompt instead of a dashboard with nothing in it.
   if (status !== "authed") {
@@ -379,7 +365,7 @@ export default function AccountScreen() {
             <View className="py-10 items-center">
               <BouncyLoader color={PRIMARY} />
             </View>
-          ) : upNext.length === 0 && (!ARTISAN_CORNER || openJobs.length === 0) ? (
+          ) : upNext.length === 0 ? (
             /* A new buyer has nothing in either section. Two headed sections,
                each with a paragraph AND a card repeating that same paragraph,
                made the page read as broken rather than new — so it collapses
@@ -396,18 +382,7 @@ export default function AccountScreen() {
                   title="Browse properties"
                   detail="Homes to buy, rent or shortlet"
                   onPress={() => router.push("/(tabs)/explore" as Href)}
-                  divider
                 />
-                {ARTISAN_CORNER && (
-                <StartRow
-                  icon="construct-outline"
-                  tint="#f5ead4"
-                  fg={ACCENT_INK}
-                  title="Find a service provider"
-                  detail="Vetted pros, paid through escrow"
-                  onPress={() => router.push("/services" as Href)}
-                />
-                )}
               </View>
             </>
           ) : (
@@ -426,29 +401,6 @@ export default function AccountScreen() {
                   detail="Viewings and offers will show up here."
                   onPress={() => router.push("/(tabs)/explore" as Href)}
                 />
-              )}
-
-              {ARTISAN_CORNER && (
-              <>
-              <SectionLabel className="px-4 pt-8">
-                Service Loop · open jobs
-              </SectionLabel>
-              {openJobs.length > 0 ? (
-                <View className="px-4 pt-2 gap-2">
-                  {openJobs.map((j) => (
-                    <ServiceJobRow key={j.id} job={j} />
-                  ))}
-                </View>
-              ) : (
-                <EmptyActionCard
-                  icon="construct-outline"
-                  title="Find help for your home"
-                  detail="Book a trusted professional for your next task."
-                  onPress={() => router.push("/services" as Href)}
-                  tone="accent"
-                />
-              )}
-              </>
               )}
             </>
           )}
@@ -642,69 +594,3 @@ function UpNextRow({ item }: { item: UpNextItem }) {
   );
 }
 
-const JOB_STATUS: Record<string, { label: string; dot: string }> = {
-  PENDING: { label: "Requested", dot: "#b9842c" },
-  ACCEPTED: { label: "Scheduled", dot: "#1f6f43" },
-  IN_PROGRESS: { label: "In progress", dot: "#1f6f43" },
-  COMPLETED: { label: "Confirm to release", dot: "#b9842c" },
-  CONFIRMED: { label: "Paid", dot: "#6b726b" },
-  DISPUTED: { label: "Disputed", dot: "#b3261e" },
-};
-
-function ServiceJobRow({ job }: { job: VendorJob }) {
-  const meta = JOB_STATUS[job.status] ?? { label: job.status, dot: "#6b726b" };
-  const initials = (job.vendor?.name ?? "Vendor")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-
-  return (
-    <Pressable
-      onPress={() => router.push(`/service-job/${job.id}` as Href)}
-      className="bg-tile rounded-2xl px-4 py-4 flex-row items-center gap-4 active:opacity-90"
-    >
-      <PLAvatar initials={initials || "SV"} size={36} tone="primary" />
-      <View className="flex-1">
-        <Text
-          className="text-row font-sans-semibold text-ink"
-          numberOfLines={1}
-        >
-          {job.vendor?.name ?? "Vendor"}
-        </Text>
-        <Text className="text-note text-ink-3" numberOfLines={1}>
-          {job.title}
-        </Text>
-        <View className="flex-row items-center gap-2 mt-1">
-          <View
-            style={{
-              width: 6,
-              height: 6,
-              borderRadius: 6,
-              backgroundColor: meta.dot,
-            }}
-          />
-          <Text className="text-note font-sans-semibold text-ink-2">
-            {meta.label}
-          </Text>
-        </View>
-      </View>
-      <View className="items-end">
-        <Text
-          className="text-ask font-sans-bold text-ink"
-        >
-          ₦{Math.round(job.vendorFee).toLocaleString("en-NG")}
-        </Text>
-        {job.status === "COMPLETED" && (
-          <View className="mt-1 bg-primary rounded-full px-2 py-1">
-            <Text className="text-note font-sans-semibold text-white">
-              Release
-            </Text>
-          </View>
-        )}
-      </View>
-    </Pressable>
-  );
-}

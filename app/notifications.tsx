@@ -1,4 +1,3 @@
-import { ARTISAN_CORNER } from "@/config/features";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
@@ -46,6 +45,7 @@ function iconFor(type: string): {
   if (type.startsWith("VIEWING")) return { icon: "calendar-outline", tone: "primary" };
   if (type.startsWith("STAY")) return { icon: "bed-outline", tone: "primary" };
   if (type.startsWith("RENTAL")) return { icon: "key-outline", tone: "primary" };
+  if (type.startsWith("MARKETPLACE")) return { icon: "bag-handle-outline", tone: "primary" };
   if (type.startsWith("KYC")) return { icon: "shield-checkmark-outline", tone: "accent" };
   if (type === "MESSAGE") return { icon: "chatbubble-outline", tone: "neutral" };
   return { icon: "notifications-outline", tone: "neutral" };
@@ -59,6 +59,8 @@ function hrefFor(n: AppNotification, role?: string): Href | null {
     const toHost = n.type === "STAY_REQUESTED" || n.type === "STAY_CANCELLED";
     return (toHost ? "/(agent-tabs)/leads?tab=stay" : "/stays") as Href;
   }
+  // Marketplace orders. Only sellers are told about these.
+  if (d.orderId && role === "VENDOR") return `/seller-order/${d.orderId}` as Href;
   const isAgent = role === "AGENT";
   if (d.applicationId && n.type.startsWith("RENTAL")) {
     const toAgent = n.type === "RENTAL_APPLIED" || n.type === "RENTAL_WITHDRAWN";
@@ -75,21 +77,6 @@ function hrefFor(n: AppNotification, role?: string): Href | null {
   if (d.viewingId) {
     return (
       isAgent ? "/(agent-tabs)/leads?tab=viewing" : "/(tabs)/account"
-    ) as Href;
-  }
-  // Withdrawal decisions land the vendor on their earnings tab, where the
-  // paid/returned balance is visible.
-  if (d.withdrawalId) return "/(vendor-tabs)/earnings" as Href;
-  // Job events route to the recipient's own job screen: the vendor's
-  // active-job view (surfaces the dispute banner), or the buyer's service-job
-  // view (where they confirm/release escrow).
-  if (d.jobId) {
-    // A service job has no screen while Artisan Corner is hidden.
-    if (role !== "VENDOR" && !ARTISAN_CORNER) return null;
-    return (
-      role === "VENDOR"
-        ? `/vendor-active-job/${d.jobId}`
-        : `/service-job/${d.jobId}`
     ) as Href;
   }
   return null;

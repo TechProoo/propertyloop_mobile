@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ARTISAN_CORNER } from '@/config/features';
 import {
   AppState,
   KeyboardAvoidingView,
@@ -45,7 +44,7 @@ type Role = "BUYER" | "AGENT" | "VENDOR";
 const ROLE_LABEL: Record<Role, string> = {
   BUYER: "Buyer / Renter",
   AGENT: "Real estate professional",
-  VENDOR: "Building services vendor",
+  VENDOR: "Marketplace seller",
 };
 
 const EMAIL_RULE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,16 +60,11 @@ export default function SignupScreen() {
   // (see lib/profileGaps). Only what the account needs is asked for here.
   const params = useLocalSearchParams<{ role?: string }>();
   const role: Role =
-    params.role === "AGENT" || (ARTISAN_CORNER && params.role === "VENDOR") ? params.role : "BUYER";
+    params.role === "AGENT" || params.role === "VENDOR" ? params.role : "BUYER";
   // Common
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  // Vendor-specific
-  const [serviceCategory, setServiceCategory] = useState("");
-  const [yearsExperience, setYearsExperience] = useState("");
-  const [serviceArea, setServiceArea] = useState("");
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -87,13 +81,8 @@ export default function SignupScreen() {
     password: passwordOk(password),
     terms: agreedToTerms,
   };
-  const trade = {
-    category: !!serviceCategory.trim(),
-    years: !!yearsExperience.trim(),
-    area: !!serviceArea.trim(),
-  };
   const lit = Object.values(parts);
-  const ready = lit.every(Boolean) && (role !== "VENDOR" || Object.values(trade).every(Boolean));
+  const ready = lit.every(Boolean);
 
   // How many times the button was pressed with something missing. Each press
   // shakes whatever is still missing.
@@ -115,9 +104,6 @@ export default function SignupScreen() {
     if (!parts.name) return "Please enter your full name.";
     if (!parts.email) return "Please enter a valid email address.";
     if (!parts.password) return "Your password still needs a few things.";
-    if (role === "VENDOR" && !Object.values(trade).every(Boolean)) {
-      return "Service category, years of experience, and service area are required.";
-    }
     if (!parts.terms) return "Please agree to the Terms of Service to continue.";
     return null;
   };
@@ -188,15 +174,6 @@ export default function SignupScreen() {
       email: email.trim().toLowerCase(),
       password,
       role,
-      ...(role === "VENDOR"
-        ? {
-            vendor: {
-              serviceCategory: serviceCategory.trim(),
-              yearsExperience: yearsExperience.trim(),
-              serviceArea: serviceArea.trim(),
-            },
-          }
-        : {}),
     };
 
     try {
@@ -208,9 +185,7 @@ export default function SignupScreen() {
       // Signup creates the account unverified and the backend emails a
       // verification link. Everyone, agents included, must verify their email
       // before entering: we drop the just-created session and send them to
-      // "Check your inbox". After verifying and logging back in, vendors are
-      // routed into the setup wizard (see login.tsx / SessionRedirect in
-      // _layout.tsx).
+      // "Check your inbox".
       //
       // Agents used to be kept signed in here to complete an ID/licence/
       // headshot verification step. That step is gone, so the app no longer
@@ -237,7 +212,7 @@ export default function SignupScreen() {
       title="Create account"
       big={greeting ?? "Let’s get you *started*"}
       aside={<HouseLights lit={lit} />}
-      step={role === "VENDOR" ? undefined : [2, 2]}
+      step={[2, 2]}
       right={
         <Pressable hitSlop={12} onPress={() => router.push("/help" as Href)} accessibilityRole="button">
           <Text className="text-body font-sans-bold text-white/70">Help</Text>
@@ -268,6 +243,12 @@ export default function SignupScreen() {
             {role === "AGENT" && (
               <Text className="mt-4 text-body text-ink-2">
                 Agent access costs ₦5,000 per month. Subscribe after verifying your email.
+              </Text>
+            )}
+
+            {role === "VENDOR" && (
+              <Text className="mt-4 text-body text-ink-2">
+                After you verify your email, open your store and add your first product.
               </Text>
             )}
 
@@ -334,41 +315,6 @@ export default function SignupScreen() {
                   <PasswordRules password={password} />
                 )}
               </Appear>
-
-              {role === "VENDOR" && (
-                <>
-                  <LiveField
-                    label="Service category"
-                    icon="construct"
-                    value={serviceCategory}
-                    valid={trade.category}
-                    nudge={nudge(trade.category)}
-                    onChangeText={setServiceCategory}
-                    placeholder="Plumbing, electrical, cleaning"
-                    autoCapitalize="words"
-                  />
-                  <LiveField
-                    label="Years of experience"
-                    icon="time"
-                    value={yearsExperience}
-                    valid={trade.years}
-                    nudge={nudge(trade.years)}
-                    onChangeText={setYearsExperience}
-                    placeholder="5"
-                    keyboardType="number-pad"
-                  />
-                  <LiveField
-                    label="Service area"
-                    icon="location"
-                    value={serviceArea}
-                    valid={trade.area}
-                    nudge={nudge(trade.area)}
-                    onChangeText={setServiceArea}
-                    placeholder="Lekki, Ajah, VI"
-                    autoCapitalize="words"
-                  />
-                </>
-              )}
             </View>
 
             <Animated.View layout={LinearTransition.springify().damping(20).stiffness(180)}>

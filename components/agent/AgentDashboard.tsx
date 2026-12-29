@@ -1,4 +1,3 @@
-import { ARTISAN_CORNER } from "@/config/features";
 import { useCallback, useState } from "react";
 import { Pressable, RefreshControl, Text, View } from "react-native";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
@@ -24,7 +23,6 @@ import { NotificationBell } from "@/components/brand/NotificationBell";
 import agentsService, { type AgentStats } from "@/api/services/agents";
 import listingsService from "@/api/services/listings";
 import offersService from "@/api/services/offers";
-import vendorJobsService, { type VendorJob } from "@/api/services/vendorJobs";
 import notificationsService from "@/api/services/notifications";
 import type { Listing } from "@/api/types";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
@@ -58,7 +56,7 @@ const STATUS_UI: Record<string, { label: string; bg: string; fg: string }> = {
   ARCHIVED: { label: "Archived", bg: "#eceee9", fg: "#6b726b" },
 };
 
-type UpNextTag = "Offers" | "Leads" | "Viewings" | "Listings" | "Vendors";
+type UpNextTag = "Offers" | "Leads" | "Viewings" | "Listings";
 const UPNEXT_UI: Record<
   UpNextTag,
   { icon: keyof typeof Ionicons.glyphMap; bg: string; fg: string }
@@ -67,32 +65,10 @@ const UPNEXT_UI: Record<
   Leads: { icon: "people", bg: "#e3efe7", fg: PRIMARY_INK },
   Viewings: { icon: "calendar", bg: "#e3efe7", fg: PRIMARY_INK },
   Listings: { icon: "home", bg: "#eceee9", fg: INK_2 },
-  Vendors: { icon: "construct", bg: "#f5ead4", fg: "#6b4a16" },
 };
-
-// Per-status presentation for hired-vendor jobs on the dashboard. `action`
-// flags states that need the agent to do something (pay escrow / confirm).
-const JOB_UI: Record<
-  string,
-  { label: string; bg: string; fg: string; action?: boolean }
-> = {
-  PENDING: { label: "Awaiting vendor", bg: "#eceee9", fg: INK_2 },
-  ACCEPTED: { label: "Accepted", bg: "#e3efe7", fg: PRIMARY_INK },
-  IN_PROGRESS: { label: "In progress", bg: "#e3efe7", fg: PRIMARY_INK },
-  COMPLETED: { label: "Confirm & pay", bg: "#f5ead4", fg: "#6b4a16", action: true },
-  DISPUTED: { label: "Disputed", bg: "#fdecea", fg: "#7a1d12", action: true },
-};
-
-// Jobs still in flight — the ones worth keeping on the dashboard. Confirmed,
-// declined and cancelled jobs have run their course and drop off.
-const LIVE_JOB_STATUSES = ["PENDING", "ACCEPTED", "IN_PROGRESS", "COMPLETED", "DISPUTED"];
-
-function naira(n?: number) {
-  return `₦${Math.round(n ?? 0).toLocaleString("en-NG")}`;
-}
 
 /**
- * The agent's operational dashboard — stats, "up next" nudges, hired vendors,
+ * The agent's operational dashboard — stats, "up next" nudges,
  * quick actions and their listings. Previously the Home tab; now lives behind
  * the Profile tab's "Profile" toggle, so it takes an `embedded` flag to drop
  * the status-bar top inset (the Profile tab header already owns that space).
@@ -104,26 +80,20 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
   const [stats, setStats] = useState<AgentStats | null>(null);
   const [listings, setListings] = useState<Listing[]>([]);
   const [offersToReview, setOffersToReview] = useState(0);
-  const [jobs, setJobs] = useState<VendorJob[]>([]);
   const [unread, setUnread] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
     try {
-      const [s, l, offers, myJobs, notif] = await Promise.all([
+      const [s, l, offers, notif] = await Promise.all([
         agentsService.getStats(),
         listingsService.listMine({ limit: 5 }),
         offersService.listReceived().catch(() => ({ items: [] as any[] })),
-        // Hired vendors are hidden with Artisan Corner (config/features.ts).
-        ARTISAN_CORNER
-          ? vendorJobsService.listMine({ limit: 20 }).catch(() => ({ items: [] as VendorJob[] }))
-          : { items: [] as VendorJob[] },
         notificationsService.unreadCount().catch(() => ({ unread: 0 })),
       ]);
       setStats(s);
       setListings(l.items);
-      setJobs(myJobs.items.filter((j) => LIVE_JOB_STATUSES.includes(j.status)));
       setUnread(notif.unread);
       setOffersToReview(
         offers.items.filter(
@@ -165,23 +135,7 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
   });
   const firstName = user?.name?.split(/\s+/)[0] ?? "there";
 
-  // Action-needed jobs (confirm & pay / disputed) float to the top of the
-  // hired-vendors list and drive the "Up next" nudge.
-  const jobsNeedingAction = jobs.filter((j) => JOB_UI[j.status]?.action);
-  const sortedJobs = [...jobs].sort(
-    (a, b) =>
-      (JOB_UI[b.status]?.action ? 1 : 0) - (JOB_UI[a.status]?.action ? 1 : 0),
-  );
-
   const upNext: { tag: UpNextTag; title: string; href: Href }[] = [];
-  if (jobsNeedingAction.length) {
-    const n = jobsNeedingAction.length;
-    upNext.push({
-      tag: "Vendors",
-      title: `${n} job${n === 1 ? "" : "s"} to confirm & pay`,
-      href: `/service-job/${jobsNeedingAction[0].id}` as Href,
-    });
-  }
   if (offersToReview) {
     upNext.push({
       tag: "Offers",
@@ -414,31 +368,6 @@ export default function AgentDashboard({ embedded = false }: { embedded?: boolea
               </>
             )}
 
-            {/* Hired vendors — persistent home for service jobs the agent has
-                booked, so they no longer vanish into notifications. */}
-            {sortedJobs.length > 0 && (
-              <>
-                <View className="px-4 pt-8 flex-row items-baseline justify-between">
-                  <SectionLabel>Hired vendors</SectionLabel>
-                  <Pressable
-                    onPress={() => router.push("/services" as Href)}
-                    hitSlop={6}
-                  >
-                    <Text className="text-body font-sans-semibold text-primary">
-                      Find vendors
-                    </Text>
-                  </Pressable>
-                </View>
-                <View className="px-4 pt-2 gap-2">
-                  {sortedJobs.slice(0, 4).map((j, idx) => (
-                    <Appear key={j.id} delay={stagger(idx, 120)}>
-                      <JobRow job={j} />
-                    </Appear>
-                  ))}
-                </View>
-              </>
-            )}
-
             {/* Quick actions */}
             <SectionLabel className="px-4 pt-8">Quick actions</SectionLabel>
             <View className="px-4 pt-2 flex-row gap-2">
@@ -654,68 +583,6 @@ function QuickAction({
         <Ionicons name={icon} size={22} color={tint} />
       </View>
       <Text className="text-note font-sans-semibold text-ink">{label}</Text>
-    </PressableScale>
-  );
-}
-
-function JobRow({ job }: { job: VendorJob }) {
-  const meta = JOB_UI[job.status] ?? JOB_UI.PENDING;
-  return (
-    <PressableScale
-      onPress={() => router.push(`/service-job/${job.id}` as Href)}
-      activeScale={0.98}
-      className="bg-white rounded-2xl p-2 flex-row items-center gap-4"
-      style={{
-        shadowColor: INK,
-        shadowOpacity: 0.05,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 2 },
-        elevation: 1,
-        borderWidth: meta.action ? 1 : 0,
-        borderColor: meta.action ? "#e7d2a6" : "transparent",
-      }}
-    >
-      <View
-        style={{
-          width: 48,
-          height: 48,
-          borderRadius: 14,
-          backgroundColor: "#e3efe7",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <Ionicons name="construct" size={20} color={PRIMARY} />
-      </View>
-      <View className="flex-1">
-        <Text className="text-row font-sans-semibold text-ink" numberOfLines={1}>
-          {job.vendor?.name ?? job.title ?? "Vendor"}
-        </Text>
-        <Text className="text-note text-ink-3 mt-1" numberOfLines={1}>
-          {job.category ?? job.vendor?.category ?? job.title ?? "Service"}
-        </Text>
-        <View className="flex-row items-center gap-2 mt-2">
-          <View
-            className="px-2 py-1 rounded-full"
-            style={{ backgroundColor: meta.bg }}
-          >
-            <Text
-              className="text-note font-sans-semibold"
-              style={{ color: meta.fg }}
-            >
-              {meta.label}
-            </Text>
-          </View>
-        </View>
-      </View>
-      <View className="items-end">
-        <Text
-          className="text-ask font-sans-bold text-ink"
-        >
-          {naira(job.vendorFee)}
-        </Text>
-        <Ionicons name="chevron-forward" size={15} color={INK_3} style={{ marginTop: 4 }} />
-      </View>
     </PressableScale>
   );
 }

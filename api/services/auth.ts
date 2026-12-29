@@ -8,7 +8,6 @@ export interface SignupPayload {
   phone?: string;
   role: "BUYER" | "AGENT" | "VENDOR";
   buyer?: { preferredLocations?: string; lookingFor?: string; budgetRange?: string };
-  vendor?: { serviceCategory: string; yearsExperience: string; serviceArea: string };
 }
 
 export interface LoginPayload {

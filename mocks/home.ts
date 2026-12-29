@@ -73,37 +73,6 @@ export const NEARBY_ALL: NearbyRow[] = [
   { id: "n2", price: "₦1.8M", period: "/yr", title: "Adesoji Court · Mini", area: "Yaba · yesterday", beds: 2, baths: 1, rating: "4.7", imageSeed: "near-2" },
 ];
 
-// ─── Service Loop categories (tile row) ─────────────────────────
-export type ServiceCategory = {
-  id: string;
-  label: string;
-  icon: IonName;
-};
-
-export const SERVICE_CATEGORIES: ServiceCategory[] = [
-  { id: "plumbing",   label: "Plumbing",  icon: "water-outline" },
-  { id: "electric",   label: "Electric",  icon: "flash-outline" },
-  { id: "cleaning",   label: "Cleaning",  icon: "sparkles-outline" },
-  { id: "ac",         label: "A/C",       icon: "snow-outline" },
-  { id: "carpentry",  label: "Carpentry", icon: "hammer-outline" },
-  { id: "painting",   label: "Painting",  icon: "color-palette-outline" },
-  { id: "inspector",  label: "Inspector", icon: "search-outline" },
-  { id: "movers",     label: "Movers",    icon: "cube-outline" },
-];
-
-// ─── Featured vendor (single card under categories) ─────────────
-export const FEATURED_VENDOR = {
-  id: "v1",
-  initials: "SC",
-  name: "Sparkle & Co.",
-  category: "Cleaning",
-  area: "Lekki",
-  rating: "4.9",
-  jobs: 287,
-  fromPrice: "₦18,000",
-  topRated: true,
-};
-
 // ─── Shortlets carousel ─────────────────────────────────────────
 export type ShortletCard = {
   id: string;

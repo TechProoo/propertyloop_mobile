@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { ARTISAN_CORNER } from '@/config/features';
 import { Pressable, Text, View } from "react-native";
 import { Stack, router, type Href } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -18,7 +17,7 @@ type Role = "BUYER" | "AGENT" | "VENDOR";
 type RoleCard = {
   id: Role;
   badge: string;
-  badgeTone: "emerald" | "slate" | "amber";
+  badgeTone: "emerald" | "slate" | "ochre";
   iconBg: string;
   iconName: keyof typeof Ionicons.glyphMap;
   iconColor: string;
@@ -31,7 +30,7 @@ type RoleCard = {
   ctaLabel: string;
 };
 
-const ALL_CARDS: RoleCard[] = [
+const CARDS: RoleCard[] = [
   {
     id: "BUYER",
     badge: "BUYER · RENTER",
@@ -58,26 +57,22 @@ const ALL_CARDS: RoleCard[] = [
   },
   {
     id: "VENDOR",
-    badge: "SERVICE LOOP",
-    badgeTone: "amber",
-    iconBg: "bg-amber-100",
-    iconName: "construct-outline",
-    iconColor: "#b45309", // amber-700
-    title: "I provide building services",
-    desc: "Plumbers, cleaners, inspectors, movers — find verified work near you.",
-    chips: ["Job board", "Quotes", "Reviews"],
-    ctaLabel: "Continue as service provider",
+    badge: "MARKETPLACE",
+    badgeTone: "ochre",
+    iconBg: "bg-accent-soft",
+    iconName: "storefront-outline",
+    iconColor: "#8a5f17",
+    title: "I want to sell products",
+    desc: "Open a store for furniture, building materials, lighting, appliances and more.",
+    chips: ["Your own store", "Orders", "Earnings"],
+    ctaLabel: "Continue as a seller",
   },
 ];
-
-const CARDS = ARTISAN_CORNER
-  ? ALL_CARDS
-  : ALL_CARDS.filter((c) => c.id !== 'VENDOR');
 
 const badgeClasses: Record<RoleCard["badgeTone"], string> = {
   emerald: "bg-primary",
   slate: "bg-stage",
-  amber: "bg-amber-500",
+  ochre: "bg-[#8a5f17]",
 };
 
 export default function RoleSelectScreen() {

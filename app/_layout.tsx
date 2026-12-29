@@ -1,5 +1,4 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { ARTISAN_CORNER } from '@/config/features';
 import maintenance from '@/config/maintenance.json';
 import { MaintenanceScreen } from '@/components/brand/MaintenanceScreen';
 import { Stack, router, useSegments, useRootNavigationState, type Href } from 'expo-router';
@@ -11,7 +10,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { AuthProvider, useAuth, roleHome } from '@/context/auth';
-import vendorsService from '@/api/services/vendors';
 import { AppLaunchScreen } from '@/components/brand/AppLaunchScreen';
 import { IndependenceSplash } from '@/components/brand/IndependenceSplash';
 import { useLaunchUpdate } from '@/lib/launchUpdate';
@@ -120,15 +118,6 @@ function ApplicationLayout() {
         <Stack.Screen name="shortlet/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="shortlet-request" options={SHEET} />
         <Stack.Screen name="rental-application" options={SHEET} />
-        {/* Service providers: while Artisan Corner is off these screens do not
-            exist, so old links and notifications cannot open them either. */}
-        <Stack.Protected guard={ARTISAN_CORNER}>
-          <Stack.Screen name="services" options={{ headerShown: false }} />
-          <Stack.Screen name="book-service" options={SHEET} />
-          <Stack.Screen name="vendor/[id]" options={{ headerShown: false }} />
-          <Stack.Screen name="service-job/[id]" options={{ headerShown: false }} />
-          <Stack.Screen name="escrow-info" options={SHEET} />
-        </Stack.Protected>
         {/* Returning user login (R1, R2) */}
         <Stack.Screen name="login" options={{ headerShown: false }} />
         {/* Email verification — "check your inbox" after signup / blocked login */}
@@ -137,7 +126,7 @@ function ApplicationLayout() {
         <Stack.Screen name="payment-callback" options={FADE} />
         <Stack.Screen name="forgot-password" options={SHEET} />
         {/* Inbox thread */}
-        {/* Community feed — one shared stack for buyers, agents and vendors;
+        {/* Community feed — one shared stack for buyers, agents and sellers;
             the list is readable by guests (GET /feed is optional-auth). */}
         <Stack.Screen name="feed/index" options={{ headerShown: false }} />
         <Stack.Screen
@@ -174,6 +163,11 @@ function ApplicationLayout() {
         <Stack.Screen name="blocked-users" options={{ headerShown: false }} />
         {/* Agent journey */}
         <Stack.Screen name="(agent-tabs)" options={FADE} />
+        {/* Marketplace sellers */}
+        <Stack.Screen name="(seller-tabs)" options={FADE} />
+        <Stack.Screen name="store-setup" options={SHEET} />
+        <Stack.Screen name="product-form" options={SHEET} />
+        <Stack.Screen name="seller-order/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="agent-offers" options={{ headerShown: false }} />
         <Stack.Screen name="create-listing" options={SHEET} />
         <Stack.Screen name="agent-listing/[id]" options={{ headerShown: false }} />
@@ -181,23 +175,6 @@ function ApplicationLayout() {
         <Stack.Screen name="top-agents" options={{ headerShown: false }} />
         <Stack.Screen name="reschedule-viewing" options={SHEET} />
         <Stack.Screen name="payout-bank" options={{ headerShown: false }} />
-        {/* Vendor (Service Loop) journey */}
-        <Stack.Screen name="vendor-setup" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-categories" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-first-service" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-payout-setup" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-submitted" options={{ headerShown: false }} />
-        <Stack.Screen name="(vendor-tabs)" options={FADE} />
-        <Stack.Screen name="vendor-request/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-active-job/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-job-done" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-dispute/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-reviews" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-menu" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-availability" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-edit-profile" options={{ headerShown: false }} />
-        <Stack.Screen name="vendor-reply" options={SHEET} />
-        <Stack.Screen name="vendor-blackout" options={SHEET} />
         {/* Product marketplace (config/features.ts) */}
         <Stack.Screen name="marketplace/index" options={{ headerShown: false }} />
         <Stack.Screen name="marketplace/store/[slug]" options={{ headerShown: false }} />
@@ -256,19 +233,7 @@ function SessionRedirect() {
     if (status === 'loading' || done.current) return;
     done.current = true;
     if (status === 'authed' && user) {
-      // A vendor who hasn't finished the setup wizard yet (no bio on their
-      // trade profile) resumes onboarding instead of landing on an empty
-      // dashboard; everyone else goes straight to their role's home.
-      if (ARTISAN_CORNER && user.role === 'VENDOR') {
-        vendorsService
-          .needsOnboarding()
-          .then((needs) =>
-            router.replace((needs ? '/vendor-setup' : roleHome(user.role)) as Href),
-          )
-          .catch(() => router.replace(roleHome(user.role) as Href));
-      } else {
-        router.replace(roleHome(user.role) as Href);
-      }
+      router.replace(roleHome(user.role) as Href);
     }
   }, [navState?.key, status, user]);
 

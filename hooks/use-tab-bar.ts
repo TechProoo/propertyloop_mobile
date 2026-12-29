@@ -8,7 +8,7 @@ export const TAB_BAR_HEIGHT = 64;
 const ANDROID_NAV_FALLBACK = 48;
 
 /**
- * Where the floating tab bar sits, shared by the buyer, agent and vendor tabs.
+ * Where the floating tab bar sits, shared by the buyer and agent tabs.
  *
  * The app runs edge-to-edge on Android, so it paints behind the system
  * navigation bar and the tab bar has to float above `insets.bottom`. Android

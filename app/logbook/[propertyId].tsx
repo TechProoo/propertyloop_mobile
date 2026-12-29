@@ -480,7 +480,7 @@ function EventRow({ event, last }: { event: LogbookEntry; last: boolean }) {
           {event.verified && (
             <View className="flex-row items-center gap-1 ml-auto">
               <Ionicons name="shield-checkmark" size={12} color={ACCENT} />
-              <Text className="text-note font-sans-semibold text-accent">Escrow-verified</Text>
+              <Text className="text-note font-sans-semibold text-accent">Verified</Text>
             </View>
           )}
         </View>
