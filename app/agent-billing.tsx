@@ -14,6 +14,8 @@ import agentsService, { type AgentSubscription } from "@/api/services/agents";
 import { useAuth } from "@/context/auth";
 import { Alert } from "@/lib/dialog";
 import { Stage, StageButton, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
+import { SELLS_AGENT_PLAN } from "@/config/features";
 
 const RETURN_URL = "propertyloopmobile://agent-billing";
 const INK = "#172b22";
@@ -44,7 +46,9 @@ export default function AgentBillingScreen() {
       const refresh = () => {
         Promise.all([load(), refreshUser()]).catch(() =>
           setError(
-            "We couldn’t load your billing details. Tap Refresh billing to try again.",
+            SELLS_AGENT_PLAN
+              ? "We couldn’t load your billing details. Tap Refresh billing to try again."
+              : "We couldn’t check your account. Please try again.",
           ),
         );
       };
@@ -72,11 +76,15 @@ export default function AgentBillingScreen() {
       if (subscription?.pendingReference) {
         await agentsService.verifySubscription(subscription.pendingReference);
       }
-      await load();
+      const info = await load();
       await refreshUser();
+      if (!SELLS_AGENT_PLAN && !(Date.parse(info.accessUntil ?? "") > Date.now()))
+        setError("Your account still isn’t active.");
     } catch {
       setError(
-        "We couldn’t confirm your subscription yet. Please try again shortly.",
+        SELLS_AGENT_PLAN
+          ? "We couldn’t confirm your subscription yet. Please try again shortly."
+          : "We couldn’t check your account. Please try again.",
       );
     } finally {
       setBusy(false);
@@ -126,7 +134,7 @@ export default function AgentBillingScreen() {
       "Turn off auto-renewal?",
       "You’ll keep access until your paid period ends.",
       [
-        { text: "Keep subscription", style: "cancel" },
+        { text: SELLS_AGENT_PLAN ? "Keep subscription" : "Keep it on", style: "cancel" },
         { text: "Turn off renewal", onPress: () => void cancel() },
       ],
     );
@@ -153,6 +161,53 @@ export default function AgentBillingScreen() {
           ? "Checkout started"
           : "Access required";
   const settings = () => router.push("/settings" as Href);
+
+  // No price, no checkout and no mention of paying: see SELLS_AGENT_PLAN.
+  if (!SELLS_AGENT_PLAN) {
+    const until = active
+      ? new Date(subscription!.accessUntil!).toLocaleDateString("en-NG", { dateStyle: "medium" })
+      : "";
+    return (
+      <Stage
+        title="Agent access"
+        noBack
+        bottom
+        aside={
+          <StageButton icon="settings-outline" label="Account settings" onPress={() => (busy ? undefined : settings())} />
+        }
+      >
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24, paddingBottom: 32 }}>
+          {!subscription && !error ? (
+            <ActivityIndicator size="small" color={GREEN} style={{ marginTop: 64 }} />
+          ) : (
+            <EmptyScene
+              icon={active ? "shield-checkmark-outline" : "time-outline"}
+              title={active ? "Your account is active" : "Your account isn’t active yet"}
+              body={
+                active
+                  ? `You have agent access until ${until}.`
+                  : "Listings, leads and viewings open here once your agent account is active."
+              }
+              action={active ? "Go to dashboard" : busy ? "Checking…" : "Check again"}
+              onAction={active ? () => router.replace("/(agent-tabs)" as Href) : () => (busy ? undefined : void checkPayment())}
+            />
+          )}
+          {error ? (
+            <Text accessibilityRole="alert" className="mt-4 text-center font-sans-semibold text-body text-[#922f20]">
+              {error}
+            </Text>
+          ) : null}
+          <View className="mt-6">
+            {active && canCancel ? (
+              <BillingAction icon="calendar-outline" title="Turn off auto-renewal" disabled={busy} onPress={confirmCancel} />
+            ) : null}
+            <BillingAction icon="help-circle-outline" title="Get help" disabled={busy} onPress={() => router.push("/help" as Href)} />
+            <BillingAction icon="log-out-outline" title="Sign out" disabled={busy} onPress={leave} />
+          </View>
+        </StageScroll>
+      </Stage>
+    );
+  }
 
   return (
     <Stage

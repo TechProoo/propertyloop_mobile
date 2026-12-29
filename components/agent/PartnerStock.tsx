@@ -1,3 +1,4 @@
+import { SELLS_AGENT_PLAN } from "@/config/features";
 import { Text, View } from "react-native";
 import { Image } from "expo-image";
 import { Ionicons } from "@expo/vector-icons";
@@ -77,7 +78,7 @@ export function JoinPartnerPrompt() {
 
           <View className="gap-2 mt-6">
             {[
-              "Agent access with your PropertyLoop subscription",
+              ...(SELLS_AGENT_PLAN ? ["Agent access with your PropertyLoop subscription"] : []),
               "Commission paid through escrow",
               "Your own referral link",
             ].map((line) => (

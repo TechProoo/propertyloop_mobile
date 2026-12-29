@@ -89,6 +89,7 @@ api.interceptors.response.use(
       | undefined;
     const status = error.response?.status;
     if (status === 402 && error.response?.data?.code === "AGENT_SUBSCRIPTION_REQUIRED") {
+      error.response.data.message = "Your agent account isn’t active yet.";
       onAgentSubscriptionRequired?.();
     }
     const url = original?.url || "";

@@ -26,6 +26,7 @@ import {
   type Href,
 } from "expo-router";
 import { useAuth } from "@/context/auth";
+import { SELLS_AGENT_PLAN } from "@/config/features";
 import { capturePartialSignup } from "@/api/services/partialSignups";
 import { clearGuestLead, getGuestPrefill } from "@/lib/guestLead";
 import { type SignupPayload } from "@/api/services/auth";
@@ -240,7 +241,7 @@ export default function SignupScreen() {
           style={{ flex: 1 }}
         >
           <StageScroll contentContainerStyle={{ flexGrow: 1, paddingHorizontal: 16, paddingBottom: 24 }}>
-            {role === "AGENT" && (
+            {role === "AGENT" && SELLS_AGENT_PLAN && (
               <Text className="mt-4 text-body text-ink-2">
                 Agent access costs ₦5,000 per month. Subscribe after verifying your email.
               </Text>

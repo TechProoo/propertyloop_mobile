@@ -1,3 +1,4 @@
+import { SELLS_AGENT_PLAN } from "@/config/features";
 import { useCallback, useState } from "react";
 import {
   Pressable,
@@ -97,7 +98,9 @@ const GROUPS: { label: string; rows: LinkRow[] }[] = [
   {
     label: "Preferences",
     rows: [
-      { id: "billing", icon: "card-outline", title: "Subscription billing", detail: "Manage your agent access", href: "/agent-billing" },
+      SELLS_AGENT_PLAN
+        ? { id: "billing", icon: "card-outline", title: "Subscription billing", detail: "Manage your agent access", href: "/agent-billing" }
+        : { id: "billing", icon: "shield-checkmark-outline", title: "Agent access", detail: "See if your account is active", href: "/agent-billing" },
       { id: "notif",   icon: "notifications-outline", title: "Notifications", detail: "Messages, email, SMS", href: "/notification-settings" },
     ],
   },

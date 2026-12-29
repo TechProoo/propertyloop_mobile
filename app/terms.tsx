@@ -1,3 +1,4 @@
+import { SELLS_AGENT_PLAN } from "@/config/features";
 import { Text, View } from "react-native";
 import { Stack } from "expo-router";
 import { Stage, StageScroll } from "@/components/stage/Stage";
@@ -29,7 +30,11 @@ const SECTIONS: { h: string; b: string[] }[] = [
     h: "4. Fees",
     b: [
       "Buyers, renters and shortlet guests pay the price listed by the agent. PropertyLoop adds no mark-up to what you pay, and payments are processed securely through Paystack.",
-      "Agent access costs ₦5,000 per month and renews automatically through Paystack until you turn off renewal. You keep access through the end of your paid period.",
+      ...(SELLS_AGENT_PLAN
+        ? [
+            "Agent access costs ₦5,000 per month and renews automatically through Paystack until you turn off renewal. You keep access through the end of your paid period.",
+          ]
+        : []),
     ],
   },
   {
