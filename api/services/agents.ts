@@ -91,6 +91,10 @@ const agentsService = {
       .get(`/payments/subscription/verify/${encodeURIComponent(reference)}`)
       .then((r) => r.data);
   },
+  /** Emails an agent without access their next step again. */
+  resendAccessEmail(): Promise<{ sent: boolean }> {
+    return api.post<{ sent: boolean }>("/auth/agent-access-email", {}).then((r) => r.data);
+  },
   cancelSubscription(): Promise<{ success: boolean }> {
     return api.post("/agents/me/subscription/cancel", {}).then((r) => r.data);
   },

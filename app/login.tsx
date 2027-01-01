@@ -57,7 +57,7 @@ export default function LoginScreen() {
         await signOut();
         router.replace({
           pathname: "/verify-email-sent",
-          params: { email: user.email, from: "login" },
+          params: { email: user.email, from: "login", role: user.role },
         });
         return;
       }

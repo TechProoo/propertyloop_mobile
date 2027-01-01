@@ -12,7 +12,9 @@ import * as SplashScreen from 'expo-splash-screen';
 import { AuthProvider, useAuth, roleHome } from '@/context/auth';
 import { AppLaunchScreen } from '@/components/brand/AppLaunchScreen';
 import { IndependenceSplash } from '@/components/brand/IndependenceSplash';
+import { UpdateScreen } from '@/components/brand/UpdateScreen';
 import { useLaunchUpdate } from '@/lib/launchUpdate';
+import { useRequiredUpdate } from '@/lib/requiredUpdate';
 import { DialogHost } from '@/lib/dialog';
 // v0.4 of @expo-google-fonts moved to per-weight subpaths so you only
 // bundle the weights you actually use (instead of all 18 variants).
@@ -55,6 +57,7 @@ export default function RootLayout() {
 
 function ApplicationLayout() {
   const colorScheme = useColorScheme();
+  const update = useRequiredUpdate();
 
   const [fontsLoaded, fontError] = useFonts({
     Inter_400Regular,
@@ -77,6 +80,9 @@ function ApplicationLayout() {
   if (!fontsLoaded && !fontError) {
     return null;
   }
+
+  // Too old to keep using: nothing else opens until they update.
+  if (update.required) return <UpdateScreen />;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -184,7 +190,7 @@ function ApplicationLayout() {
         </Stack>
         <StatusBar style="auto" />
         <DialogHost />
-        <BootGate />
+        <BootGate buildChecked={update.settled} />
       </ThemeProvider>
       </AuthProvider>
     </KeyboardProvider>
@@ -198,7 +204,7 @@ function ApplicationLayout() {
  * animation has played its minimum beat + fade-out). Lives inside AuthProvider
  * so it can read session status.
  */
-function BootGate() {
+function BootGate({ buildChecked }: { buildChecked: boolean }) {
   const { status } = useAuth();
   // Holds the launch screen while an over-the-air update is found and fetched,
   // then restarts straight into it — so a release shows on the launch that
@@ -210,7 +216,7 @@ function BootGate() {
   if (done) return <IndependenceSplash />;
   return (
     <AppLaunchScreen
-      authReady={status !== 'loading' && launch.settled}
+      authReady={status !== 'loading' && launch.settled && buildChecked}
       note={launch.updating ? 'Getting the latest version…' : undefined}
       onDone={() => setDone(true)}
     />

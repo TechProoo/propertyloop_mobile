@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import authService from "@/api/services/auth";
 import { Stage } from "@/components/stage/Stage";
 import { Appear } from "@/components/anim";
+import { SELLS_AGENT_PLAN } from "@/config/features";
 
 const INK_3 = "#6b726b";
 const PRIMARY = "#2f9e61";
@@ -19,9 +20,11 @@ const RESEND_COOLDOWN = 30;
  * they've confirmed. See backend POST /auth/resend-verification-public.
  */
 export default function VerifyEmailSentScreen() {
-  const params = useLocalSearchParams<{ email?: string; from?: string }>();
+  const params = useLocalSearchParams<{ email?: string; from?: string; role?: string }>();
   const email = params.email ?? "your email";
   const fromLogin = params.from === "login";
+  // On iPhone an agent's next step comes in a second email.
+  const moreMail = params.role === "AGENT" && !SELLS_AGENT_PLAN;
 
   const [cooldown, setCooldown] = useState(0);
   const [sending, setSending] = useState(false);
@@ -78,7 +81,11 @@ export default function VerifyEmailSentScreen() {
         fromLogin
           ? "Your email isn't verified yet. We've sent a verification link to"
           : "We've sent a verification link to"
-      } ${email}. Open it to confirm your account, then come back and sign in.`}
+      } ${email}. ${
+        moreMail
+          ? "Open it to confirm your account. We’ll then send a second email with your next step, so keep an eye on your mail."
+          : "Open it to confirm your account, then come back and sign in."
+      }`}
       bottom
     >
       <Stack.Screen options={{ headerShown: false }} />

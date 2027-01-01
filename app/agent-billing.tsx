@@ -33,6 +33,7 @@ export default function AgentBillingScreen() {
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [mailed, setMailed] = useState(false);
 
   const load = useCallback(async () => {
     const info = await agentsService.getSubscription();
@@ -85,6 +86,26 @@ export default function AgentBillingScreen() {
         SELLS_AGENT_PLAN
           ? "We couldn’t confirm your subscription yet. Please try again shortly."
           : "We couldn’t check your account. Please try again.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function sendEmail() {
+    setBusy(true);
+    setError("");
+    setMailed(false);
+    try {
+      const { sent } = await agentsService.resendAccessEmail();
+      if (sent) setMailed(true);
+      // Nothing to send: their account went active in the meantime.
+      else await Promise.all([load(), refreshUser()]);
+    } catch (e) {
+      setError(
+        (e as { response?: { status?: number } })?.response?.status === 429
+          ? "Please wait a minute, then try again."
+          : "We couldn’t send the email. Please try again.",
       );
     } finally {
       setBusy(false);
@@ -181,17 +202,24 @@ export default function AgentBillingScreen() {
             <ActivityIndicator size="small" color={GREEN} style={{ marginTop: 64 }} />
           ) : (
             <EmptyScene
-              icon={active ? "shield-checkmark-outline" : "time-outline"}
-              title={active ? "Your account is active" : "Your account isn’t active yet"}
+              icon={active ? "shield-checkmark-outline" : "mail-unread-outline"}
+              title={active ? "Your account is active" : "Check your mail"}
               body={
                 active
                   ? `You have agent access until ${until}.`
-                  : "Listings, leads and viewings open here once your agent account is active."
+                  : `We sent your next step to ${user.email}. Open the email called “Finish setting up your agent account”. If you can’t see it, look in spam.`
               }
               action={active ? "Go to dashboard" : busy ? "Checking…" : "Check again"}
               onAction={active ? () => router.replace("/(agent-tabs)" as Href) : () => (busy ? undefined : void checkPayment())}
+              second={active ? undefined : "Send the email again"}
+              onSecond={() => (busy ? undefined : void sendEmail())}
             />
           )}
+          {mailed ? (
+            <Text accessibilityLiveRegion="polite" className="mt-4 text-center font-sans-semibold text-body text-primary">
+              Sent. Check your mail.
+            </Text>
+          ) : null}
           {error ? (
             <Text accessibilityRole="alert" className="mt-4 text-center font-sans-semibold text-body text-[#922f20]">
               {error}

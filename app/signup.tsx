@@ -195,7 +195,7 @@ export default function SignupScreen() {
       await signOut();
       router.replace({
         pathname: "/verify-email-sent",
-        params: { email: payload.email },
+        params: { email: payload.email, role },
       });
     } catch (e: any) {
       const msg = e?.response?.data?.message ?? "Signup failed. Please try again.";
