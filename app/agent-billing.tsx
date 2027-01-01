@@ -276,7 +276,7 @@ export default function AgentBillingScreen() {
             <Text className="mb-4 mt-1 font-sans text-body text-[#dceadd]">
               {active && subscription?.accessUntil
                 ? `Access through ${new Date(subscription.accessUntil).toLocaleDateString("en-NG", { dateStyle: "medium" })}.`
-                : "Renews monthly. Turn off automatic renewal anytime in Billing."}
+                : "Cards renew monthly until you turn renewal off. With other methods, you pay again each month."}
             </Text>
             <Pressable
               accessibilityRole="button"
