@@ -1,14 +1,15 @@
-// Asks the server whether this iPhone build is too old to keep using.
+// Asks the server whether this build of the app is too old to keep using.
 //
 // It goes by the build number inside the installed app. The version in the Expo
 // config won't do: that comes with each over-the-air update, so an old app
 // would claim to be the newest one.
 //
 // If the server can't be reached, or says nothing useful, the app opens. A bad
-// connection must never lock anyone out. Android isn't checked.
+// connection must never lock anyone out.
 import { useEffect, useRef, useState } from "react";
 import { AppState, Platform } from "react-native";
 import Constants from "expo-constants";
+import { requireOptionalNativeModule } from "expo";
 import axios from "axios";
 import api from "@/api/client";
 
@@ -17,16 +18,37 @@ const LAUNCH_BUDGET_MS = 2_500;
 /** Coming back to the app asks again, at most this often. */
 const ASK_AGAIN_MS = 60 * 60 * 1000;
 
-export const APP_STORE_URL = "https://apps.apple.com/app/id6790199019";
+const IOS = Platform.OS === "ios";
+export const STORE = IOS
+  ? { name: "the App Store", url: "https://apps.apple.com/app/id6790199019" }
+  : { name: "Google Play", url: "https://play.google.com/store/apps/details?id=ng.propertyloop.app" };
 
-const build = Platform.OS === "ios" ? Number(Constants.platform?.ios?.buildNumber) : NaN;
+/**
+ * Android doesn't report its build number, so it comes from the copy of the app
+ * config packed inside the install, which over-the-air updates don't replace.
+ */
+function androidBuild(): number {
+  try {
+    const { manifest } = requireOptionalNativeModule("ExponentConstants") ?? {};
+    const config = typeof manifest === "string" ? JSON.parse(manifest) : manifest;
+    return Number(config?.android?.versionCode);
+  } catch {
+    return NaN;
+  }
+}
+
+const build = IOS
+  ? Number(Constants.platform?.ios?.buildNumber)
+  : Platform.OS === "android"
+    ? androidBuild()
+    : NaN;
 // Expo Go carries its own build number, and dev builds shouldn't be stopped.
 const checked = !__DEV__ && Number.isInteger(build) && build > 0;
 
 export function useRequiredUpdate(): {
   /** True once the app may be shown. */
   settled: boolean;
-  /** True when this build has to be updated from the App Store. */
+  /** True when this build has to be updated from its store. */
   required: boolean;
 } {
   const [settled, setSettled] = useState(!checked);
@@ -43,7 +65,7 @@ export function useRequiredUpdate(): {
       return axios
         .get(`${api.defaults.baseURL}/app/minimum-build`, { timeout: 10_000 })
         .then(({ data }) => {
-          const min = data?.ios;
+          const min = IOS ? data?.ios : data?.android;
           if (!on || typeof min !== "number") return;
           blocked.current = build < min;
           setRequired(blocked.current);

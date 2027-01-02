@@ -9,7 +9,7 @@ import { PhotoFan } from "@/components/deck/PhotoFan";
 import { LIME, LIME_INK, STAGE, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { AmbientLight } from "@/components/ui/Ambient";
 import { tapMedium } from "@/lib/haptics";
-import { APP_STORE_URL } from "@/lib/requiredUpdate";
+import { STORE } from "@/lib/requiredUpdate";
 
 export function UpdateScreen() {
   const { height } = useWindowDimensions();
@@ -53,8 +53,8 @@ export function UpdateScreen() {
 
             <Appear delay={360}>
               <Text className="font-sans text-row mt-4 leading-6" style={{ color: STAGE_TEXT_2 }}>
-                This version of PropertyLoop no longer works. Get the new one from
-                the App Store to carry on. Your account, saved homes and messages
+                This version of PropertyLoop no longer works. Get the new one from{" "}
+                {STORE.name} to carry on. Your account, saved homes and messages
                 will still be there.
               </Text>
             </Appear>
@@ -62,11 +62,11 @@ export function UpdateScreen() {
             <Appear delay={460}>
               <PressableScale
                 accessibilityRole="button"
-                accessibilityLabel="Update on the App Store"
+                accessibilityLabel={`Update on ${STORE.name}`}
                 onPress={() => {
                   tapMedium();
                   setFailed(false);
-                  Linking.openURL(APP_STORE_URL).catch(() => setFailed(true));
+                  Linking.openURL(STORE.url).catch(() => setFailed(true));
                 }}
                 style={{
                   marginTop: 24,
@@ -78,7 +78,7 @@ export function UpdateScreen() {
                 }}
               >
                 <Text className="font-sans-bold text-row" style={{ color: LIME_INK }}>
-                  Update on the App Store
+                  Update on {STORE.name}
                 </Text>
               </PressableScale>
             </Appear>
@@ -88,7 +88,7 @@ export function UpdateScreen() {
                 accessibilityLiveRegion="polite"
                 className="font-sans text-body text-white text-center mt-4"
               >
-                The App Store didn’t open. Open it yourself and search for
+                That didn’t open. Open {STORE.name} yourself and search for
                 PropertyLoop.
               </Text>
             ) : null}
