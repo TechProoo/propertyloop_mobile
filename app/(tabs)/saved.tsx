@@ -24,13 +24,14 @@ import { HomeTile } from "@/components/listings/HomeTile";
 import { LIME, STAGE, STAGE_LINE, STAGE_SOFT, STAGE_TEXT_2 } from "@/components/deck/theme";
 import { Appear, PressableScale, Reveal, RevealScrollView } from "@/components/anim";
 import { useAuth } from "@/context/auth";
+import { SELLS_MEMBERSHIP } from "@/config/features";
 import { AmbientLight } from "@/components/ui/Ambient";
 import { EmptyScene } from "@/components/ui/EmptyScene";
 
 const PRIMARY = "#1f6f43";
 
 export default function SavedScreen() {
-  const { status } = useAuth();
+  const { isAuthed, owesMembership } = useAuth();
   const insets = useSafeAreaInsets();
   const offset = useSharedValue(0);
   const stage = useSharedValue(0);
@@ -56,12 +57,12 @@ export default function SavedScreen() {
   // nothing to fetch and no point hitting the API just to 401.
   useFocusEffect(
     useCallback(() => {
-      if (status === "authed") load();
+      if (isAuthed) load();
       else setLoading(false);
-    }, [load, status]),
+    }, [load, isAuthed]),
   );
 
-  const count = status === "authed" ? items.length : onDevice.length;
+  const count = isAuthed ? items.length : onDevice.length;
 
   const unsave = (b: PropertyBookmark) => {
     Alert.alert("Remove from shortlist?", b.listing?.title ?? "", [
@@ -130,13 +131,15 @@ export default function SavedScreen() {
           </Appear>
         </View>
 
-        {status !== "authed" && onDevice.length > 0 ? (
-          <GuestShortlist homes={onDevice} />
-        ) : status !== "authed" ? (
+        {!isAuthed && onDevice.length > 0 ? (
+          <GuestShortlist homes={onDevice} owes={owesMembership} />
+        ) : !isAuthed ? (
           <EmptyBlock
             icon="heart-outline"
             title="No saved homes yet"
-            body="Swipe right on a home to save it on this phone. With a free account you can see your list on any device."
+            body={`Swipe right on a home to save it on this phone. ${
+              SELLS_MEMBERSHIP ? "With a paid account" : "With a free account"
+            } you can see your list on any device.`}
             actionLabel="Start swiping"
             onAction={() => router.push("/(tabs)" as Href)}
           />
@@ -189,32 +192,34 @@ export default function SavedScreen() {
 }
 
 /** What a guest has saved on this phone, and the way to keep it. */
-function GuestShortlist({ homes }: { homes: SavedHome[] }) {
+function GuestShortlist({ homes, owes }: { homes: SavedHome[]; owes: boolean }) {
   return (
     <View>
       <View className="mx-4 mt-4 rounded-[26px] p-4" style={{ backgroundColor: "#e3efe7" }}>
         <Text className="text-section font-serif text-ink">Keep these homes</Text>
         <Text className="mt-1 text-body text-ink-2">
-          They’re saved on this phone only. Sign in and we’ll move them to your account.
+          {owes
+            ? "They’re saved on this phone only. Once your account is paid we’ll move them to it."
+            : "They’re saved on this phone only. Sign in and we’ll move them to your account."}
         </Text>
         <View className="mt-4 flex-row gap-2">
           <PressableScale
-            onPress={() => router.push("/login" as Href)}
+            onPress={() => router.push((owes ? "/membership" : "/login") as Href)}
             className="flex-1 items-center rounded-full py-4"
             style={{ backgroundColor: "#0b1d13" }}
             accessibilityRole="button"
           >
             <Text className="text-body font-sans-bold text-white">
-              Sign in
+              {owes ? "Pay ₦5,000" : "Sign in"}
             </Text>
           </PressableScale>
-          <PressableScale
+          {owes ? null : <PressableScale
             onPress={() => router.push("/intro" as Href)}
             className="flex-1 items-center rounded-full bg-white py-4"
             accessibilityRole="button"
           >
             <Text className="text-body font-sans-semibold text-ink">Create account</Text>
-          </PressableScale>
+          </PressableScale>}
         </View>
       </View>
       <View style={GRID}>

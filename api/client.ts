@@ -1,6 +1,7 @@
 import axios from "axios";
 import { tokenStore } from "./tokenStore";
 import { resolveApiBaseUrl } from "./endpoint";
+import { SELLS_MEMBERSHIP } from "@/config/features";
 
 // EXPO_PUBLIC_* env vars are baked into the JS bundle at build time and
 // readable on the device. Set EXPO_PUBLIC_API_URL in .env at project root.
@@ -16,6 +17,8 @@ const api = axios.create({
     // Tells the backend to return the refresh token in the JSON body (React
     // Native has no cookie jar). See auth.controller attachRefreshCookie.
     "X-Client-Platform": "mobile",
+    // Without this the server never asks a buyer or seller to pay.
+    ...(SELLS_MEMBERSHIP ? { "X-Membership": "1" } : {}),
   },
 });
 
@@ -40,6 +43,13 @@ let onAgentSubscriptionRequired: (() => void) | null = null;
 
 export function setOnAgentSubscriptionRequired(cb: (() => void) | null) {
   onAgentSubscriptionRequired = cb;
+}
+
+let onMembershipRequired: ((tried: boolean) => void) | null = null;
+
+/** `tried` is true when the person was doing something, not just looking. */
+export function setOnMembershipRequired(cb: ((tried: boolean) => void) | null) {
+  onMembershipRequired = cb;
 }
 
 /** Let the auth context react when the session can no longer be refreshed. */
@@ -91,6 +101,9 @@ api.interceptors.response.use(
     if (status === 402 && error.response?.data?.code === "AGENT_SUBSCRIPTION_REQUIRED") {
       error.response.data.message = "Your agent account isn’t active yet.";
       onAgentSubscriptionRequired?.();
+    }
+    if (status === 402 && error.response?.data?.code === "MEMBERSHIP_REQUIRED") {
+      onMembershipRequired?.((original?.method ?? "get").toLowerCase() !== "get");
     }
     const url = original?.url || "";
     const isAuthCall =

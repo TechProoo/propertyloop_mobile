@@ -12,7 +12,13 @@ import authService, {
   type LoginPayload,
   type SignupPayload,
 } from "@/api/services/auth";
-import { refreshSession, setOnAgentSubscriptionRequired, setOnSessionExpired } from "@/api/client";
+import {
+  refreshSession,
+  setOnAgentSubscriptionRequired,
+  setOnMembershipRequired,
+  setOnSessionExpired,
+} from "@/api/client";
+import { SELLS_MEMBERSHIP } from "@/config/features";
 import { tokenStore } from "@/api/tokenStore";
 import { syncSavedFromServer, clearSaved } from "@/lib/favourites";
 import { getChatSocket, disconnectChatSocket } from "@/api/socket";
@@ -24,7 +30,10 @@ type Status = "loading" | "authed" | "guest";
 interface AuthContextValue {
   user: AuthUser | null;
   status: Status;
+  /** Signed in and able to use the account. False while a month is unpaid. */
   isAuthed: boolean;
+  /** Signed in, but this month isn't paid for. Never true on iPhone. */
+  owesMembership: boolean;
   signIn: (payload: LoginPayload) => Promise<AuthUser>;
   signUp: (payload: SignupPayload) => Promise<AuthUser>;
   signOut: () => Promise<void>;
@@ -94,13 +103,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         ? { ...current, agentAccessUntil: null }
         : current);
     });
+    setOnMembershipRequired((tried) => {
+      setUser((current) =>
+        current?.membershipUntil ? { ...current, membershipUntil: null } : current,
+      );
+      if (tried) router.push("/membership" as Href);
+    });
     return () => {
+      setOnMembershipRequired(null);
       setOnSessionExpired(null);
       setOnAgentSubscriptionRequired(null);
     };
   }, []);
 
-  const chatEnabled = status === "authed" &&
+  const owesMembership =
+    SELLS_MEMBERSHIP &&
+    status === "authed" &&
+    !!user?.needsMembership &&
+    !(Date.parse(user.membershipUntil ?? "") > Date.now());
+
+  const chatEnabled = status === "authed" && !owesMembership &&
     (user?.role !== "AGENT" || Date.parse(user.agentAccessUntil ?? "") > Date.now());
   useEffect(() => {
     if (chatEnabled) getChatSocket();
@@ -141,12 +163,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const requireAuth = useCallback(
     (action?: string) => {
+      if (owesMembership) {
+        Alert.alert(
+          "Pay to use your account",
+          action
+            ? `Your account costs ₦5,000 a month. Pay to ${action}.`
+            : "Your account costs ₦5,000 a month. Pay to continue.",
+          [
+            { text: "Not now", style: "cancel" },
+            { text: "Continue", onPress: () => router.push("/membership" as Href) },
+          ],
+        );
+        return false;
+      }
       if (status === "authed" && user) return true;
+      const create = SELLS_MEMBERSHIP ? "Create an account" : "Create a free account";
       Alert.alert(
         "Sign in required",
         action
-          ? `Create a free account or sign in to ${action}.`
-          : "Create a free account or sign in to continue.",
+          ? `${create} or sign in to ${action}.`
+          : `${create} or sign in to continue.`,
         [
           { text: "Not now", style: "cancel" },
           { text: "Sign in", onPress: () => router.push("/login" as Href) },
@@ -158,7 +194,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       );
       return false;
     },
-    [status, user],
+    [status, user, owesMembership],
   );
 
   return (
@@ -166,7 +202,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         user,
         status,
-        isAuthed: status === "authed" && !!user,
+        isAuthed: status === "authed" && !!user && !owesMembership,
+        owesMembership,
         signIn,
         signUp,
         signOut,

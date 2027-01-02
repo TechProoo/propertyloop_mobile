@@ -91,6 +91,7 @@ function ApplicationLayout() {
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
         <SessionRedirect />
         <AgentAccessRedirect />
+        <MembershipRedirect />
         <Stack
           initialRouteName="welcome"
           screenOptions={{
@@ -112,6 +113,7 @@ function ApplicationLayout() {
         <Stack.Screen name="buyer-preferences" options={{ headerShown: false }} />
         <Stack.Screen name="agent-setup" options={{ headerShown: false }} />
         <Stack.Screen name="agent-billing" options={{ headerShown: false }} />
+        <Stack.Screen name="membership" options={{ headerShown: false }} />
         <Stack.Screen name="signup" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={FADE} />
         {/* Buyer flow — modal-style sheets pushed from the listing detail */}
@@ -242,6 +244,32 @@ function SessionRedirect() {
       router.replace(roleHome(user.role) as Href);
     }
   }, [navState?.key, status, user]);
+
+  return null;
+}
+
+/**
+ * Shows the payment page to a buyer or seller who hasn't paid this month. A
+ * buyer sees it once per launch and can go on browsing. A seller can only reach
+ * the orders they still have to deliver, and the money from them.
+ */
+function MembershipRedirect() {
+  const { user, owesMembership } = useAuth();
+  const navState = useRootNavigationState();
+  const [screen, tab] = useSegments() as string[];
+  const askedFor = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!navState?.key || !owesMembership || !user?.emailVerifiedAt) return;
+    if (user.role === 'VENDOR') {
+      if (screen === '(seller-tabs)' && (tab === 'orders' || tab === 'earnings')) return;
+      if (['membership', 'seller-order', 'payout-bank', 'settings', 'edit-profile', 'notification-settings', 'terms', 'privacy', 'help'].includes(screen)) return;
+      router.replace('/membership' as Href);
+    } else if (screen === '(tabs)' && askedFor.current !== user.id) {
+      askedFor.current = user.id;
+      router.push('/membership' as Href);
+    }
+  }, [navState?.key, owesMembership, screen, tab, user]);
 
   return null;
 }

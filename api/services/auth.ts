@@ -24,6 +24,9 @@ export interface AuthUser {
   avatarUrl?: string | null;
   emailVerifiedAt?: string | null;
   agentAccessUntil?: string | null;
+  /** Buyers and sellers pay monthly; our own team doesn't. */
+  needsMembership?: boolean;
+  membershipUntil?: string | null;
   // Undefined when the server did not send it; blank strings mean not filled in.
   agentProfile?: {
     agencyName: string;

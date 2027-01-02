@@ -17,7 +17,10 @@ import {
 } from "@/components/deck/theme";
 import { useSavedHomes } from "@/lib/favourites";
 import { tapLight } from "@/lib/haptics";
+import { SELLS_MEMBERSHIP } from "@/config/features";
 import { AmbientLight } from "@/components/ui/Ambient";
+
+const CREATE = SELLS_MEMBERSHIP ? "Create an account" : "Create a free account";
 
 type IonName = keyof typeof Ionicons.glyphMap;
 
@@ -83,7 +86,7 @@ export function GuestAccount() {
                 className="mt-2 text-center text-body font-sans-medium"
                 style={{ color: STAGE_TEXT_2, lineHeight: 21, maxWidth: 300 }}
               >
-                One free account keeps your homes, chats, viewings and offers together.
+                {SELLS_MEMBERSHIP ? "One" : "One free"} account keeps your homes, chats, viewings and offers together.
               </Text>
             </View>
           </Appear>
@@ -105,10 +108,10 @@ export function GuestAccount() {
                   gap: 8,
                 }}
                 accessibilityRole="button"
-                accessibilityLabel="Create a free account"
+                accessibilityLabel={CREATE}
               >
                 <Text className="text-row font-sans-bold" style={{ color: LIME_INK }}>
-                  Create a free account
+                  {CREATE}
                 </Text>
                 <Ionicons name="arrow-forward" size={17} color={LIME_INK} />
               </PressableScale>

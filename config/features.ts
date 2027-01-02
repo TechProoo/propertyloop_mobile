@@ -17,3 +17,9 @@ export const PRODUCT_MARKETPLACE = true;
  * pay either. Agents pay on the website; the app just checks for access.
  */
 export const SELLS_AGENT_PLAN = Platform.OS !== "ios";
+
+/**
+ * Whether buyers and sellers pay monthly in this app. Same rule: iPhone has no
+ * price, no payment and no word about it, and the server doesn't ask it for any.
+ */
+export const SELLS_MEMBERSHIP = Platform.OS !== "ios";

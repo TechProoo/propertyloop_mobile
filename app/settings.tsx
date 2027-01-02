@@ -5,6 +5,7 @@ import { Ionicons } from "@expo/vector-icons";
 import Constants from "expo-constants";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
+import { SELLS_MEMBERSHIP } from "@/config/features";
 import usersService from "@/api/services/users";
 import { confirmAccountDeletion } from "@/lib/accountSecurity";
 import { Stage, StageScroll } from "@/components/stage/Stage";
@@ -16,6 +17,7 @@ const DESTRUCTIVE = "#b3261e";
 // Icons are green, apart from the ones that sign you out or end the account.
 const TINTS: Record<string, { bg: string; fg: string }> = {
   edit:    { bg: "#e3efe7", fg: "#1f6f43" }, // green
+  plan:    { bg: "#e3efe7", fg: "#1f6f43" },
   notif:   { bg: "#e3efe7", fg: "#1f6f43" },
   help:    { bg: "#e3efe7", fg: "#1f6f43" },
   logbook: { bg: "#e3efe7", fg: "#1f6f43" },
@@ -80,6 +82,13 @@ const GROUPS: { label: string; links: SettingsLink[] }[] = [
     ],
   },
 ];
+
+const PLAN: (typeof GROUPS)[number] = {
+  label: "Payment",
+  links: [
+    { id: "plan", icon: "card-outline", title: "Monthly plan", detail: "See when it ends and pay", href: "/membership" },
+  ],
+};
 
 function initialsOf(name?: string | null) {
   if (!name) return "PL";
@@ -197,7 +206,7 @@ export default function SettingsScreen() {
         </View>
 
         {/* Groups */}
-        {GROUPS.map((g) => (
+        {(SELLS_MEMBERSHIP && user?.needsMembership ? [PLAN, ...GROUPS] : GROUPS).map((g) => (
           <View key={g.label} className="mt-6">
             <Text className="text-ask font-sans-bold text-ink mb-2 px-1">
               {g.label}

@@ -26,7 +26,7 @@ import {
   type Href,
 } from "expo-router";
 import { useAuth } from "@/context/auth";
-import { SELLS_AGENT_PLAN } from "@/config/features";
+import { SELLS_AGENT_PLAN, SELLS_MEMBERSHIP } from "@/config/features";
 import { capturePartialSignup } from "@/api/services/partialSignups";
 import { clearGuestLead, getGuestPrefill } from "@/lib/guestLead";
 import { type SignupPayload } from "@/api/services/auth";
@@ -247,9 +247,15 @@ export default function SignupScreen() {
               </Text>
             )}
 
-            {role === "VENDOR" && (
+            {role !== "AGENT" && SELLS_MEMBERSHIP && (
               <Text className="mt-4 text-body text-ink-2">
-                Opening a store is free. PropertyLoop takes 5% or 7% of each sale, depending on what you sell.
+                An account costs ₦5,000 per month. You pay by bank transfer after verifying your email.
+              </Text>
+            )}
+
+            {role === "VENDOR" && (
+              <Text className={`${SELLS_MEMBERSHIP ? "mt-2" : "mt-4"} text-body text-ink-2`}>
+                {SELLS_MEMBERSHIP ? "" : "Opening a store is free. "}PropertyLoop takes 5% or 7% of each sale, depending on what you sell.
               </Text>
             )}
 

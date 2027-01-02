@@ -32,7 +32,8 @@ const SECTIONS: { h: string; b: string[] }[] = [
       "Buyers, renters and shortlet guests pay the price listed by the agent. PropertyLoop adds no mark-up to what you pay, and payments are processed securely through Paystack.",
       ...(SELLS_AGENT_PLAN
         ? [
-            "Agent access costs ₦5,000 per month and renews automatically through Paystack until you turn off renewal. You keep access through the end of your paid period.",
+            "Browsing without an account is free. Using an account costs ₦5,000 per month for buyers, renters, marketplace sellers and agents. You pay by bank transfer through Paystack, one month at a time, and it does not renew automatically. Agents who subscribed by card renew monthly until they turn off renewal.",
+            "When your paid month ends you need to pay again to use your account. You can still see stays and orders you already paid for, and sellers can still deliver and be paid for orders they already have.",
           ]
         : []),
     ],

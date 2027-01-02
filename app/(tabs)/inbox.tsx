@@ -13,6 +13,7 @@ import { PLAvatar } from "@/components/brand/PLAvatar";
 import { Appear, PressableScale, stagger } from "@/components/anim/motion";
 import messagesService, { type Conversation } from "@/api/services/messages";
 import { useAuth } from "@/context/auth";
+import { SELLS_MEMBERSHIP } from "@/config/features";
 import { RevealScrollView } from "@/components/anim";
 import { StageStatusBar } from "@/components/deck/StageStatusBar";
 import {
@@ -58,7 +59,7 @@ function timeAgo(iso: string): string {
 }
 
 export default function InboxScreen() {
-  const { status, user, requireAuth } = useAuth();
+  const { isAuthed, owesMembership, user, requireAuth } = useAuth();
   const [items, setItems] = useState<Conversation[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -79,9 +80,9 @@ export default function InboxScreen() {
   // Messaging is account-based — a guest has no conversations to fetch.
   useFocusEffect(
     useCallback(() => {
-      if (status === "authed") load();
+      if (isAuthed) load();
       else setLoading(false);
-    }, [load, status]),
+    }, [load, isAuthed]),
   );
 
   const filtered = query.trim()
@@ -92,7 +93,7 @@ export default function InboxScreen() {
 
   const unreadTotal = items.reduce((n, c) => n + (c.unread > 0 ? 1 : 0), 0);
 
-  const guest = status !== "authed";
+  const guest = !isAuthed;
   const insets = useSafeAreaInsets();
   const offset = useSharedValue(0);
   const stage = useSharedValue(0);
@@ -193,11 +194,18 @@ export default function InboxScreen() {
         </View>
 
         {/* List */}
-        {guest ? (
+        {owesMembership ? (
           <ChatIntro
             title="Ask before you visit"
-            body="Message agents straight from a listing. You just need a free account."
-            action="Create a free account"
+            body="Message agents straight from a listing. Pay for your month to open your chats."
+            action="Pay ₦5,000"
+            onAction={() => router.push("/membership" as Href)}
+          />
+        ) : guest ? (
+          <ChatIntro
+            title="Ask before you visit"
+            body={`Message agents straight from a listing. You just need ${SELLS_MEMBERSHIP ? "an" : "a free"} account.`}
+            action={SELLS_MEMBERSHIP ? "Create an account" : "Create a free account"}
             onAction={() => router.push("/intro" as Href)}
             second="I already have an account"
             onSecond={() => router.push("/login" as Href)}

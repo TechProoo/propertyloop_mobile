@@ -15,7 +15,7 @@ import { Stage, StageScroll } from "@/components/stage/Stage";
 import { EmptyScene } from "@/components/ui/EmptyScene";
 
 export default function SavedSearchesScreen() {
-  const { status, user, requireAuth } = useAuth();
+  const { isAuthed, owesMembership, user, requireAuth } = useAuth();
   const [items, setItems] = useState<SavedSearch[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -24,7 +24,7 @@ export default function SavedSearchesScreen() {
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      if (status !== "authed" || !user?.id) {
+      if (!isAuthed || !user?.id) {
         setLoading(false);
         return;
       }
@@ -46,7 +46,7 @@ export default function SavedSearchesScreen() {
       };
       // Account changes and explicit retries must restart the focus request.
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [status, user?.id, retry]),
+    }, [isAuthed, user?.id, retry]),
   );
 
   function open(item: SavedSearch) {
@@ -103,12 +103,16 @@ export default function SavedSearchesScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       
       <StageScroll contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
-        {status !== "authed" ? (
+        {!isAuthed ? (
           <EmptyScene
             icon="bookmark-outline"
             title="Keep your searches"
-            body="Sign in and they’ll be here on any phone."
-            action="Sign in"
+            body={
+              owesMembership
+                ? "Once your account is paid they’ll be here on any phone."
+                : "Sign in and they’ll be here on any phone."
+            }
+            action={owesMembership ? "Continue" : "Sign in"}
             onAction={() => requireAuth("save your searches")}
           />
         ) : loading ? (

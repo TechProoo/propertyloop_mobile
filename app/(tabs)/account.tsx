@@ -100,7 +100,7 @@ function displayName(name?: string | null) {
 }
 
 export default function AccountScreen() {
-  const { user, status } = useAuth();
+  const { user, status, owesMembership } = useAuth();
   const [bookmarksCount, setBookmarksCount] = useState(0);
   const [viewings, setViewings] = useState<Viewing[]>([]);
   const [offers, setOffers] = useState<Offer[]>([]);
@@ -359,7 +359,23 @@ export default function AccountScreen() {
             </View>
           </View>
 
-          <FinishProfile />
+          {owesMembership ? (
+            <View className="mx-4 mt-6 rounded-[26px] p-4" style={{ backgroundColor: "#e3efe7" }}>
+              <Text className="text-section font-serif text-ink">Your month isn’t paid</Text>
+              <Text className="mt-1 text-body text-ink-2">
+                Pay ₦5,000 to message agents, book viewings and make offers. Stays you already booked are still here.
+              </Text>
+              <Pressable
+                onPress={() => router.push("/membership" as Href)}
+                className="mt-4 items-center rounded-full bg-stage py-4 active:opacity-80"
+                accessibilityRole="button"
+              >
+                <Text className="text-body font-sans-bold text-white">Pay ₦5,000</Text>
+              </Pressable>
+            </View>
+          ) : (
+            <FinishProfile />
+          )}
 
           {loading ? (
             <View className="py-10 items-center">
