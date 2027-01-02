@@ -1,0 +1,62 @@
+[
+  {
+    "version": "1.0.4",
+    "build": 13,
+    "runtime": "0e5d348eaebd06b1df364978a16d6f9f9d56334a"
+  },
+  {
+    "version": "1.0.4",
+    "build": 12,
+    "runtime": "f809e2a14e4e33222826c18e7b56cd5e846f07fa"
+  },
+  {
+    "version": "1.0.3",
+    "build": 12,
+    "runtime": "cd1c5ef0b39bac93dd8ceca3a67f50c3479bf576"
+  },
+  {
+    "version": "1.0.3",
+    "build": 11,
+    "runtime": "fcf6979c567097fbc8cf725563ed853278685cb0"
+  },
+  {
+    "version": "1.0.2",
+    "build": 10,
+    "runtime": "a31516ac21dfe2a6322feb8baa321e1db689d693"
+  },
+  {
+    "version": "1.0.2",
+    "build": 8,
+    "runtime": "70113519856f0d5f29baa047f0834e2ac8e8cbc0"
+  },
+  {
+    "version": "1.0.2",
+    "build": 8,
+    "runtime": "90e113abda3bb4cc3a9d900ce650f7bd72495248"
+  },
+  {
+    "version": "1.0.1",
+    "build": 7,
+    "runtime": "d8f3319819dd60a0491e3bcc20ba05733ee9daea"
+  },
+  {
+    "version": "1.0.1",
+    "build": 6,
+    "runtime": "c4ed37082433983f24f9b4e94f936ebd121e58f0"
+  },
+  {
+    "version": "1.0.1",
+    "build": 5,
+    "runtime": "a4987b1e39e60f48497f72ccca18e6bb60be672b"
+  },
+  {
+    "version": "1.0.1",
+    "build": 3,
+    "runtime": "58381c2293c8ecb544819eef81298f5cb19fae51"
+  },
+  {
+    "version": "1.0.1",
+    "build": 2,
+    "runtime": "bef0b8406749c3926c35ff3c367e153e09afc6b7"
+  }
+]
