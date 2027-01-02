@@ -1,7 +1,6 @@
 import axios from "axios";
 import { tokenStore } from "./tokenStore";
 import { resolveApiBaseUrl } from "./endpoint";
-import { SELLS_MEMBERSHIP } from "@/config/features";
 
 // EXPO_PUBLIC_* env vars are baked into the JS bundle at build time and
 // readable on the device. Set EXPO_PUBLIC_API_URL in .env at project root.
@@ -17,8 +16,8 @@ const api = axios.create({
     // Tells the backend to return the refresh token in the JSON body (React
     // Native has no cookie jar). See auth.controller attachRefreshCookie.
     "X-Client-Platform": "mobile",
-    // Without this the server never asks a buyer or seller to pay.
-    ...(SELLS_MEMBERSHIP ? { "X-Membership": "1" } : {}),
+    // Without this the server never stops a buyer or seller who hasn't paid.
+    "X-Membership": "1",
   },
 });
 
@@ -103,6 +102,8 @@ api.interceptors.response.use(
       onAgentSubscriptionRequired?.();
     }
     if (status === 402 && error.response?.data?.code === "MEMBERSHIP_REQUIRED") {
+      // The server's own words mention paying, which iPhone may not.
+      error.response.data.message = "Your account isn’t active yet.";
       onMembershipRequired?.((original?.method ?? "get").toLowerCase() !== "get");
     }
     const url = original?.url || "";

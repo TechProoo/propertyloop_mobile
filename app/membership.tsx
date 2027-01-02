@@ -1,5 +1,5 @@
-// Where buyers and sellers pay for their month. Android only: on iPhone nobody
-// is asked to pay, so this page sends them home (see SELLS_MEMBERSHIP).
+// Where buyers and sellers pay for their month. On iPhone it only says whether
+// the account is active and points to their email (see SELLS_MEMBERSHIP).
 import { useCallback, useState } from "react";
 import { ActivityIndicator, AppState, Pressable, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -7,7 +7,9 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Redirect, router, Stack, useFocusEffect, type Href } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import membershipService, { type MembershipInfo } from "@/api/services/membership";
+import agentsService from "@/api/services/agents";
 import { Stage, StageButton, StageScroll } from "@/components/stage/Stage";
+import { EmptyScene } from "@/components/ui/EmptyScene";
 import { SELLS_MEMBERSHIP } from "@/config/features";
 import { roleHome, useAuth } from "@/context/auth";
 import { syncSavedFromServer } from "@/lib/favourites";
@@ -34,7 +36,8 @@ export default function MembershipScreen() {
   const [plan, setPlan] = useState<MembershipInfo | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const pays = SELLS_MEMBERSHIP && !!user?.needsMembership;
+  const pays = !!user?.needsMembership;
+  const [mailed, setMailed] = useState(false);
 
   const load = useCallback(async () => {
     const [info] = await Promise.all([membershipService.get(), refreshUser()]);
@@ -45,7 +48,7 @@ export default function MembershipScreen() {
     useCallback(() => {
       if (!pays) return;
       const refresh = () => {
-        load().catch(() => setError("We couldn’t load your plan. Check your connection and try again."));
+        load().catch(() => setError("We couldn’t check your account. Check your connection and try again."));
       };
       refresh();
       const listener = AppState.addEventListener("change", (state) => {
@@ -106,6 +109,83 @@ export default function MembershipScreen() {
     }, "We couldn’t sign you out. Please try again.");
 
   const canPay = !active || !!plan?.canPayAhead;
+
+  // No price, no checkout and no mention of paying: see SELLS_MEMBERSHIP.
+  if (!SELLS_MEMBERSHIP) {
+    const again = () =>
+      run(async () => {
+        const info = await membershipService.get();
+        await refreshUser();
+        if (Date.parse(info.accessUntil ?? "") > Date.now()) void syncSavedFromServer();
+        else setError("Your account still isn’t active.");
+      }, "We couldn’t check your account. Please try again.");
+    const send = () => {
+      // The server only writes to confirmed addresses, so that comes first.
+      if (!user.emailVerifiedAt)
+        return router.push({ pathname: "/verify-email-sent", params: { email: user.email, role: user.role } } as unknown as Href);
+      return run(async () => {
+        setMailed(false);
+        const { sent } = await agentsService.resendAccessEmail();
+        if (sent) setMailed(true);
+        // Nothing to send: the account went active in the meantime.
+        else await refreshUser();
+      }, "We couldn’t send the email. Please wait a minute, then try again.");
+    };
+    return (
+      <Stage
+        title="Account access"
+        noBack={seller && !active}
+        bottom
+        aside={
+          <StageButton icon="settings-outline" label="Account settings" onPress={() => router.push("/settings" as Href)} />
+        }
+      >
+        <Stack.Screen options={{ headerShown: false }} />
+        <StageScroll contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 24, paddingBottom: 32 }}>
+          <EmptyScene
+            icon={active ? "shield-checkmark-outline" : "mail-unread-outline"}
+            title={active ? "Your account is active" : "Check your mail"}
+            body={
+              active
+                ? user.membershipUntil
+                  ? `It’s active until ${day(user.membershipUntil)}.`
+                  : undefined
+                : `Your next step is in an email to ${user.email}, called “Finish setting up your account”. Can’t find it? We’ll send it now.`
+            }
+            action={busy ? "One moment…" : active ? (seller ? "Go to my store" : "Continue") : mailed ? "Check again" : "Send me the email"}
+            onAction={() => (busy ? undefined : active ? home() : void (mailed ? again() : send()))}
+            second={active ? undefined : mailed ? "Send the email again" : "Check again"}
+            onSecond={() => (busy ? undefined : void (mailed ? send() : again()))}
+          />
+          {mailed && !active ? (
+            <Text accessibilityLiveRegion="polite" className="mt-4 text-center font-sans-semibold text-body text-primary">
+              Sent. Check your mail, and your spam folder.
+            </Text>
+          ) : null}
+          {error ? (
+            <Text accessibilityRole="alert" className="mt-4 text-center font-sans-semibold text-body text-[#922f20]">
+              {error}
+            </Text>
+          ) : null}
+          <View className="mt-6">
+            {active ? null : seller ? (
+              <Row
+                icon="receipt-outline"
+                title="Orders I still have to deliver"
+                disabled={busy}
+                onPress={() => router.push("/(seller-tabs)/orders" as Href)}
+              />
+            ) : (
+              <Row icon="home-outline" title="Keep browsing" disabled={busy} onPress={home} />
+            )}
+            <Row icon="help-circle-outline" title="Get help" disabled={busy} onPress={() => router.push("/help" as Href)} />
+            {active ? null : <Row icon="log-out-outline" title="Sign out" disabled={busy} onPress={leave} />}
+          </View>
+        </StageScroll>
+      </Stage>
+    );
+  }
+
   return (
     <Stage
       title={seller ? "Seller plan" : "Monthly plan"}

@@ -19,7 +19,8 @@ export const PRODUCT_MARKETPLACE = true;
 export const SELLS_AGENT_PLAN = Platform.OS !== "ios";
 
 /**
- * Whether buyers and sellers pay monthly in this app. Same rule: iPhone has no
- * price, no payment and no word about it, and the server doesn't ask it for any.
+ * Whether buyers and sellers can pay monthly inside this app. Same rule: on
+ * iPhone they still need a paid month, but the app only says their account isn't
+ * active and that the next step is in their email. No price, no word of paying.
  */
 export const SELLS_MEMBERSHIP = Platform.OS !== "ios";

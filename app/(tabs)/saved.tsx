@@ -138,7 +138,7 @@ export default function SavedScreen() {
             icon="heart-outline"
             title="No saved homes yet"
             body={`Swipe right on a home to save it on this phone. ${
-              SELLS_MEMBERSHIP ? "With a paid account" : "With a free account"
+              SELLS_MEMBERSHIP ? "With a paid account" : "With an account"
             } you can see your list on any device.`}
             actionLabel="Start swiping"
             onAction={() => router.push("/(tabs)" as Href)}
@@ -199,7 +199,7 @@ function GuestShortlist({ homes, owes }: { homes: SavedHome[]; owes: boolean }) 
         <Text className="text-section font-serif text-ink">Keep these homes</Text>
         <Text className="mt-1 text-body text-ink-2">
           {owes
-            ? "They’re saved on this phone only. Once your account is paid we’ll move them to it."
+            ? `They’re saved on this phone only. Once your account is ${SELLS_MEMBERSHIP ? "paid" : "active"} we’ll move them to it.`
             : "They’re saved on this phone only. Sign in and we’ll move them to your account."}
         </Text>
         <View className="mt-4 flex-row gap-2">
@@ -210,7 +210,7 @@ function GuestShortlist({ homes, owes }: { homes: SavedHome[]; owes: boolean }) 
             accessibilityRole="button"
           >
             <Text className="text-body font-sans-bold text-white">
-              {owes ? "Pay ₦5,000" : "Sign in"}
+              {!owes ? "Sign in" : SELLS_MEMBERSHIP ? "Pay ₦5,000" : "Continue"}
             </Text>
           </PressableScale>
           {owes ? null : <PressableScale

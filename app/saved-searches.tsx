@@ -109,7 +109,7 @@ export default function SavedSearchesScreen() {
             title="Keep your searches"
             body={
               owesMembership
-                ? "Once your account is paid they’ll be here on any phone."
+                ? "Once your account is active they’ll be here on any phone."
                 : "Sign in and they’ll be here on any phone."
             }
             action={owesMembership ? "Continue" : "Sign in"}

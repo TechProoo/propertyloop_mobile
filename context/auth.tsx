@@ -32,7 +32,7 @@ interface AuthContextValue {
   status: Status;
   /** Signed in and able to use the account. False while a month is unpaid. */
   isAuthed: boolean;
-  /** Signed in, but this month isn't paid for. Never true on iPhone. */
+  /** Signed in, but this month isn't paid for. */
   owesMembership: boolean;
   signIn: (payload: LoginPayload) => Promise<AuthUser>;
   signUp: (payload: SignupPayload) => Promise<AuthUser>;
@@ -42,7 +42,7 @@ interface AuthContextValue {
    * Gate an account-based action for a guest browsing without signing in.
    * Returns true (and does nothing) if already signed in; otherwise prompts
    * to sign in / create an account and returns false so the caller aborts.
-   * `action` fills "Create a free account or sign in to {action}." — pass a
+   * `action` fills "Create an account or sign in to {action}." — pass a
    * verb phrase like "save this home" or "message this agent".
    */
   requireAuth: (action?: string) => boolean;
@@ -117,7 +117,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const owesMembership =
-    SELLS_MEMBERSHIP &&
     status === "authed" &&
     !!user?.needsMembership &&
     !(Date.parse(user.membershipUntil ?? "") > Date.now());
@@ -165,8 +164,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     (action?: string) => {
       if (owesMembership) {
         Alert.alert(
-          "Pay to use your account",
-          action
+          SELLS_MEMBERSHIP ? "Pay to use your account" : "Your account isn’t active yet",
+          !SELLS_MEMBERSHIP
+            ? "We’ll help you finish setting it up."
+            : action
             ? `Your account costs ₦5,000 a month. Pay to ${action}.`
             : "Your account costs ₦5,000 a month. Pay to continue.",
           [
@@ -177,12 +178,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return false;
       }
       if (status === "authed" && user) return true;
-      const create = SELLS_MEMBERSHIP ? "Create an account" : "Create a free account";
       Alert.alert(
         "Sign in required",
         action
-          ? `${create} or sign in to ${action}.`
-          : `${create} or sign in to continue.`,
+          ? `Create an account or sign in to ${action}.`
+          : "Create an account or sign in to continue.",
         [
           { text: "Not now", style: "cancel" },
           { text: "Sign in", onPress: () => router.push("/login" as Href) },

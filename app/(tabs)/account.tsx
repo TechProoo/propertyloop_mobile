@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { BouncyLoader } from "@/components/brand/BouncyLoader";
 import { PLAvatar } from "@/components/brand/PLAvatar";
 import { useAuth } from "@/context/auth";
+import { SELLS_MEMBERSHIP } from "@/config/features";
 import bookmarksService from "@/api/services/bookmarks";
 import viewingsService, { type Viewing } from "@/api/services/viewings";
 import rentalsService, { type RentalApplication } from "@/api/services/rentals";
@@ -361,16 +362,18 @@ export default function AccountScreen() {
 
           {owesMembership ? (
             <View className="mx-4 mt-6 rounded-[26px] p-4" style={{ backgroundColor: "#e3efe7" }}>
-              <Text className="text-section font-serif text-ink">Your month isn’t paid</Text>
+              <Text className="text-section font-serif text-ink">
+                {SELLS_MEMBERSHIP ? "Your month isn’t paid" : "Your account isn’t active yet"}
+              </Text>
               <Text className="mt-1 text-body text-ink-2">
-                Pay ₦5,000 to message agents, book viewings and make offers. Stays you already booked are still here.
+                {SELLS_MEMBERSHIP ? "Pay ₦5,000" : "Finish setting it up"} to message agents, book viewings and make offers. Stays you already booked are still here.
               </Text>
               <Pressable
                 onPress={() => router.push("/membership" as Href)}
                 className="mt-4 items-center rounded-full bg-stage py-4 active:opacity-80"
                 accessibilityRole="button"
               >
-                <Text className="text-body font-sans-bold text-white">Pay ₦5,000</Text>
+                <Text className="text-body font-sans-bold text-white">{SELLS_MEMBERSHIP ? "Pay ₦5,000" : "Continue"}</Text>
               </Pressable>
             </View>
           ) : (

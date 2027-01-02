@@ -84,9 +84,11 @@ const GROUPS: { label: string; links: SettingsLink[] }[] = [
 ];
 
 const PLAN: (typeof GROUPS)[number] = {
-  label: "Payment",
+  label: SELLS_MEMBERSHIP ? "Payment" : "Access",
   links: [
-    { id: "plan", icon: "card-outline", title: "Monthly plan", detail: "See when it ends and pay", href: "/membership" },
+    SELLS_MEMBERSHIP
+      ? { id: "plan", icon: "card-outline", title: "Monthly plan", detail: "See when it ends and pay", href: "/membership" }
+      : { id: "plan", icon: "shield-checkmark-outline", title: "Account access", detail: "See if your account is active", href: "/membership" },
   ],
 };
 
@@ -206,7 +208,7 @@ export default function SettingsScreen() {
         </View>
 
         {/* Groups */}
-        {(SELLS_MEMBERSHIP && user?.needsMembership ? [PLAN, ...GROUPS] : GROUPS).map((g) => (
+        {(user?.needsMembership ? [PLAN, ...GROUPS] : GROUPS).map((g) => (
           <View key={g.label} className="mt-6">
             <Text className="text-ask font-sans-bold text-ink mb-2 px-1">
               {g.label}

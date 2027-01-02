@@ -1,17 +1,13 @@
 import { io, type Socket } from "socket.io-client";
 import { tokenStore } from "./tokenStore";
 import { resolveApiBaseUrl } from "./endpoint";
-import { SELLS_MEMBERSHIP } from "@/config/features";
 
 // Same origin as the REST API, minus the trailing /api path. The chat gateway
 // lives on the `/chat` namespace and authenticates with the access token
 // (handshake query `token`, see ChatGateway.extractToken).
 const baseURL = resolveApiBaseUrl(process.env.EXPO_PUBLIC_API_URL);
-// `membership` tells the server this app can take the monthly payment.
-const query = () => ({
-  token: tokenStore.getAccess() ?? "",
-  ...(SELLS_MEMBERSHIP ? { membership: "1" } : {}),
-});
+// `membership` tells the server this app has a screen for unpaid accounts.
+const query = () => ({ token: tokenStore.getAccess() ?? "", membership: "1" });
 const origin = baseURL.replace(/\/api\/?$/, "");
 
 let socket: Socket | null = null;

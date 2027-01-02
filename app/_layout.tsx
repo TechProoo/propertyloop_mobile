@@ -249,7 +249,7 @@ function SessionRedirect() {
 }
 
 /**
- * Shows the payment page to a buyer or seller who hasn't paid this month. A
+ * Shows the plan page to a buyer or seller who hasn't paid this month. A
  * buyer sees it once per launch and can go on browsing. A seller can only reach
  * the orders they still have to deliver, and the money from them.
  */

@@ -23,8 +23,8 @@ export default function VerifyEmailSentScreen() {
   const params = useLocalSearchParams<{ email?: string; from?: string; role?: string }>();
   const email = params.email ?? "your email";
   const fromLogin = params.from === "login";
-  // On iPhone an agent's next step comes in a second email.
-  const moreMail = params.role === "AGENT" && !SELLS_AGENT_PLAN;
+  // On iPhone everyone's next step comes in a second email.
+  const moreMail = !SELLS_AGENT_PLAN;
 
   const [cooldown, setCooldown] = useState(0);
   const [sending, setSending] = useState(false);

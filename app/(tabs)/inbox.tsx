@@ -197,15 +197,17 @@ export default function InboxScreen() {
         {owesMembership ? (
           <ChatIntro
             title="Ask before you visit"
-            body="Message agents straight from a listing. Pay for your month to open your chats."
-            action="Pay ₦5,000"
+            body={`Message agents straight from a listing. ${
+              SELLS_MEMBERSHIP ? "Pay for your month to open your chats." : "Finish setting up your account to open your chats."
+            }`}
+            action={SELLS_MEMBERSHIP ? "Pay ₦5,000" : "Continue"}
             onAction={() => router.push("/membership" as Href)}
           />
         ) : guest ? (
           <ChatIntro
             title="Ask before you visit"
-            body={`Message agents straight from a listing. You just need ${SELLS_MEMBERSHIP ? "an" : "a free"} account.`}
-            action={SELLS_MEMBERSHIP ? "Create an account" : "Create a free account"}
+            body="Message agents straight from a listing. You just need an account."
+            action="Create an account"
             onAction={() => router.push("/intro" as Href)}
             second="I already have an account"
             onSecond={() => router.push("/login" as Href)}
